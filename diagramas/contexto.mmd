@@ -1,0 +1,19 @@
+C4Context
+title LogiAndes — Diagrama de contexto (nivel 1)
+
+Person(cliente, "Cliente corporativo", "Registra pedidos y consulta entregas desde portal o API")
+Person(conductor, "Conductor", "Envía ubicación GPS cada 15 segundos y eventos de entrega")
+Person(operaciones, "Operaciones y facturación", "Gestiona pedidos, entregas y comprobantes")
+
+System_Boundary(logiandes, "Plataforma LogiAndes — nube pública") {
+  System(plataforma, "Plataforma LogiAndes", "Portal + API + servicios logísticos", "Recibe pedidos, administra entregas, rastreo y facturación")
+}
+
+System_Ext(sri, "SRI Ecuador", "Sistema externo de autorización de comprobantes electrónicos")
+
+Rel(cliente, plataforma, "Crea pedidos y consulta estado", "HTTPS/TLS + JSON")
+Rel(conductor, plataforma, "Envía GPS y eventos de entrega", "HTTPS/TLS + JSON")
+Rel(operaciones, plataforma, "Gestiona pedidos y facturación", "HTTPS/TLS")
+Rel(plataforma, sri, "Envía comprobantes y consulta autorización; integración asíncrona", "SOAP/HTTPS según interfaz vigente")
+
+UpdateLayoutConfig($c4ShapeInRow="2", $c4BoundaryInRow="1")

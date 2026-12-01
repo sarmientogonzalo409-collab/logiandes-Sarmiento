@@ -1,0 +1,43 @@
+C4Container
+title LogiAndes — Diagrama de contenedores (nivel 2)
+
+Person(cliente, "Cliente corporativo", "Portal y API")
+Person(conductor, "Conductor", "Aplicación móvil y GPS")
+Person(operaciones, "Operaciones", "Gestión y facturación")
+System_Ext(sri, "SRI Ecuador", "Autorización tributaria externa")
+
+System_Boundary(cloud, "AWS sa-east-1 — región primaria / 2 AZ") {
+  Container(edge, "WAF + Application Load Balancer", "AWS WAF + ALB", "Entrada HTTPS redundante entre zonas")
+  Container(app, "API y aplicación LogiAndes", "Contenedores ECS Fargate x2+", "Monolito modular stateless; escalado horizontal")
+  Container(workers, "Workers de integración", "ECS Fargate x2+", "Procesamiento asíncrono de facturación y reintentos")
+  ContainerDb(orders, "BD transaccional", "Amazon RDS PostgreSQL Multi-AZ", "Pedidos, clientes, estados, facturas y outbox; writer activo y standby")
+  ContainerDb(tracking, "BD de rastreo", "PostgreSQL particionado", "Posiciones GPS con retención temporal; writer activo")
+  ContainerQueue(queue, "Cola de facturas", "Amazon SQS + DLQ", "Entrega durable, reintentos y mensajes fallidos")
+  Container(cache, "Caché", "Amazon ElastiCache Redis", "Datos reconstruibles; no es fuente de verdad")
+  Container(files, "Documentos y evidencias", "Amazon S3 + versionado + KMS", "XML, RIDE y evidencias")
+  Container(obs, "Observabilidad", "CloudWatch + X-Ray", "Métricas, logs, trazas y alertas")
+}
+
+System_Boundary(dr, "AWS us-east-1 — recuperación warm standby") {
+  Container(drreplica, "Recursos de recuperación", "Capacidad mínima + réplica/backup", "Se activa según runbook y pruebas de DR")
+}
+
+Rel(cliente, edge, "Pedidos y consultas", "HTTPS")
+Rel(conductor, edge, "GPS y eventos", "HTTPS")
+Rel(operaciones, edge, "Operación y facturación", "HTTPS")
+Rel(edge, app, "Enruta solicitudes", "HTTPS interno")
+Rel(app, orders, "Lee/escribe pedidos y outbox", "TLS 5432")
+Rel(app, tracking, "Registra/consulta posiciones", "TLS 5432")
+Rel(app, cache, "Consulta caché", "TLS 6379")
+Rel(app, queue, "Publica comprobantes", "HTTPS API")
+Rel(app, files, "Almacena XML/RIDE", "HTTPS API")
+Rel(workers, queue, "Consume y confirma mensajes", "HTTPS API")
+Rel(workers, sri, "Envía comprobantes y consulta estado", "SOAP/HTTPS + backoff")
+Rel(workers, files, "Lee/escribe evidencias", "HTTPS API")
+Rel(app, obs, "Emite métricas y trazas", "HTTPS")
+Rel(workers, obs, "Emite métricas y trazas", "HTTPS")
+Rel(orders, drreplica, "Réplica/backup regional", "Servicio administrado")
+Rel(tracking, drreplica, "Backup regional", "Servicio administrado")
+Rel(files, drreplica, "Replicación de objetos", "S3 CRR")
+
+UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")
