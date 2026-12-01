@@ -57,3 +57,136 @@ La selección de regiones de nube indicada en el informe constituye un supuesto 
 **Repositorio Git:** [LogiAndes – Gonzalo Sarmiento](https://github.com/sarmientogonzalo409-collab/logiandes-Sarmiento)
 
 El informe final está disponible en `informe/Sarmiento_Gonzalo_Tarea1.pdf`. Para la entrega académica, debe cargarse ese documento en el aula virtual con el nombre `Sarmiento_Gonzalo_Tarea1.pdf`, de acuerdo con las indicaciones de la actividad.
+
+---
+
+# Tarea 2 - Infraestructura como codigo
+
+## Objetivo
+
+Implementar y validar una infraestructura de nube
+automatizada, segura y tolerante a fallos para LogiAndes.
+
+## Tecnologias utilizadas
+
+- Microsoft Azure for Students.
+- OpenTofu 1.13.11.
+- AzureRM 4.81.0.
+- Ubuntu Server 24.04 LTS.
+- HAProxy.
+- Python 3.
+- TFLint.
+- Gitleaks.
+- Azure CLI.
+
+## Arquitectura implementada
+
+La infraestructura se despliega en Chile Central
+y contempla:
+
+- Una red virtual 10.0.0.0/16.
+- Una subred publica.
+- Dos subredes privadas de aplicaciones.
+- Una subred aislada de datos.
+- Dos servidores de aplicacion en diferentes zonas.
+- Un servidor bastion con HAProxy.
+- Grupos de seguridad con denegacion por defecto.
+- Acceso SSH mediante llaves.
+- Backend remoto cifrado en Azure Blob Storage.
+
+## Estructura del proyecto
+
+| Directorio | Descripcion |
+|---|---|
+| adr/ | Decisiones de arquitectura |
+| diagramas/ | Diagramas de la solucion |
+| infra/envs/dev/ | Configuracion del entorno DEV |
+| infra/modules/network/ | Modulo de red y seguridad |
+| infra/modules/compute/ | Modulo de maquinas virtuales |
+| scripts/ | Monitoreo de disponibilidad |
+| informe/ | Informes academicos |
+
+## Procedimiento de despliegue
+
+1. Autenticarse en Azure mediante Azure CLI.
+2. Preparar el almacenamiento remoto y sus permisos.
+3. Configurar el backend correspondiente.
+4. Crear terraform.tfvars desde el archivo de ejemplo.
+5. Configurar la variable TF_VAR_state_passphrase.
+6. Ejecutar tofu init.
+7. Ejecutar tofu fmt -check -recursive.
+8. Ejecutar tofu validate.
+9. Ejecutar TFLint y Gitleaks.
+10. Ejecutar tofu plan y revisar los cambios.
+11. Ejecutar tofu apply con el plan aprobado.
+
+## Resultados de la implementacion
+
+| Indicador | Resultado |
+|---|---:|
+| Recursos desplegados | 40 |
+| Maquinas virtuales | 3 |
+| Zonas de disponibilidad de aplicaciones | 2 |
+| Solicitudes HTTP | 240 |
+| Solicitudes exitosas | 234 |
+| Solicitudes fallidas | 6 |
+| Disponibilidad experimental | 97,50% |
+| Deteccion desde orden de apagado | 18,05 s |
+| Recuperacion desde orden de encendido | 26,15 s |
+| Versiones del estado observadas | 37 |
+
+## Seguridad
+
+- Cifrado del estado y planes mediante AES-GCM.
+- Derivacion de clave mediante PBKDF2.
+- Bloqueo remoto mediante Azure Blob Lease.
+- Versionado del estado remoto.
+- Autenticacion SSH mediante llave publica.
+- Acceso root y contrasenas deshabilitados en la
+  configuracion SSH de las aplicaciones.
+- Segmentacion de red mediante NSG.
+
+## Limitaciones
+
+El bastion y HAProxy comparten una maquina virtual
+debido a las restricciones de cuota de la suscripcion.
+
+La tolerancia a fallos demostrada corresponde a la capa
+de aplicaciones, no al balanceador de carga.
+
+La disponibilidad obtenida corresponde exclusivamente
+a la ventana experimental de monitoreo.
+
+La subred de datos se encuentra reservada para una
+futura implementacion de PostgreSQL.
+
+## Decision de arquitectura
+
+Consultar ADR-004 para conocer la justificacion de
+la implementacion en Microsoft Azure.
+
+
+## Configuracion del backend remoto
+
+Desde infra/envs/dev:
+
+    cp backend.hcl.example backend.hcl
+    nano backend.hcl
+    tofu init -backend-config=backend.hcl
+
+Completar backend.hcl con los datos del almacenamiento
+remoto previamente creado en Azure.
+
+La contraseña de cifrado debe configurarse mediante
+TF_VAR_state_passphrase y nunca publicarse en GitHub.
+
+## Ejecucion del monitoreo
+
+Desde la raiz del repositorio:
+
+    export LOGIANDES_URL="http://IP_BALANCEADOR/healthz"
+    python3 scripts/monitor_ha.py
+
+El script realiza 240 solicitudes programadas a intervalos
+de un segundo y genera un archivo CSV de resultados.
+

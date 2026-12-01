@@ -4,3 +4,40 @@ Thumbs.db
 *.tmp
 *.bak
 ~$*
+
+# OpenTofu
+.terraform/
+.tofu/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+
+# Credenciales
+*.pem
+*.key
+*.pfx
+*.p12
+*.pub
+logiandes_azure*
+.env
+.env.*
+
+# Registros y evidencias privadas
+*.log
+evidencias/
+crash.log
+
+# Python
+__pycache__/
+*.pyc
+
+# Archivos comprimidos
+*.tar.gz
+*.zip
+
+# Configuracion privada del backend
+backend.hcl
+!backend.hcl.example

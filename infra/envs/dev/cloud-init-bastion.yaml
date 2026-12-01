@@ -1,0 +1,72 @@
+#cloud-config
+disable_root: true
+ssh_pwauth: false
+package_update: true
+package_upgrade: false
+
+packages:
+  - haproxy
+  - openssl
+
+write_files:
+  - path: /etc/ssh/sshd_config.d/00-logiandes.conf
+    permissions: '0644'
+    content: |
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      PermitRootLogin no
+      PubkeyAuthentication yes
+      AllowUsers deploy
+      AllowTcpForwarding local
+      GatewayPorts no
+
+  - path: /etc/haproxy/logiandes.cfg
+    permissions: '0644'
+    content: |
+      global
+          log /dev/log local0
+          user haproxy
+          group haproxy
+          maxconn 1024
+
+      defaults
+          log global
+          mode http
+          option httplog
+          timeout connect 2s
+          timeout client 10s
+          timeout server 10s
+          timeout check 2s
+
+      frontend logiandes_front
+          bind *:80
+          bind *:443 ssl crt /etc/haproxy/certs/logiandes.pem
+          default_backend logiandes_apps
+
+      backend logiandes_apps
+          balance roundrobin
+          option httpchk GET /healthz
+          option log-health-checks
+          http-check expect status 200
+          default-server inter 5s fall 2 rise 2
+          server app01 10.0.11.4:8080 check
+          server app02 10.0.12.4:8080 check
+
+runcmd:
+  - /usr/sbin/sshd -t
+  - systemctl restart ssh
+  - mkdir -p /etc/haproxy/certs
+  - >
+    openssl req -x509 -nodes -newkey rsa:2048
+    -keyout /etc/haproxy/certs/logiandes.key
+    -out /etc/haproxy/certs/logiandes.crt
+    -days 365 -subj "/CN=logiandes"
+  - >
+    cat /etc/haproxy/certs/logiandes.crt
+    /etc/haproxy/certs/logiandes.key
+    > /etc/haproxy/certs/logiandes.pem
+  - chmod 600 /etc/haproxy/certs/logiandes.key /etc/haproxy/certs/logiandes.pem
+  - cp /etc/haproxy/logiandes.cfg /etc/haproxy/haproxy.cfg
+  - haproxy -c -f /etc/haproxy/haproxy.cfg
+  - systemctl enable haproxy
+  - systemctl restart haproxy

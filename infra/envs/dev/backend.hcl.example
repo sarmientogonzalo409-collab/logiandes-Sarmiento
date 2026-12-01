@@ -1,0 +1,6 @@
+resource_group_name  = "REEMPLAZAR_GRUPO_RECURSOS"
+storage_account_name = "REEMPLAZAR_CUENTA_STORAGE"
+container_name       = "tfstate"
+key                  = "dev/infra.tfstate"
+use_azuread_auth     = true
+use_cli              = true

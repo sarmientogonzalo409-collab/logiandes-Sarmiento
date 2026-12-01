@@ -1,0 +1,35 @@
+flowchart TD
+    U[Usuarios de Internet]
+    A[Administrador TI]
+
+    subgraph AZ["Azure - Chile Central"]
+        subgraph VNET["VNet 10.0.0.0/16"]
+            subgraph PUB["Subred publica 10.0.1.0/24"]
+                B["Bastion + HAProxy<br/>10.0.1.4<br/>Zona 1"]
+            end
+
+            subgraph S1["Subred privada 10.0.11.0/24"]
+                APP1["App01<br/>10.0.11.4<br/>Zona 1"]
+            end
+
+            subgraph S2["Subred privada 10.0.12.0/24"]
+                APP2["App02<br/>10.0.12.4<br/>Zona 2"]
+            end
+
+            subgraph DATA["Subred aislada 10.0.21.0/24"]
+                DB["Datos - Reservada"]
+            end
+        end
+
+        ST["Azure Blob Storage<br/>Estado remoto cifrado"]
+    end
+
+    T[OpenTofu]
+
+    U -->|HTTP HTTPS| B
+    A -->|SSH 22 IP autorizada| B
+    B -->|8080 y SSH 22| APP1
+    B -->|8080 y SSH 22| APP2
+    APP1 -.->|5432 permitido| DB
+    APP2 -.->|5432 permitido| DB
+    T -->|Estado cifrado y bloqueo| ST
