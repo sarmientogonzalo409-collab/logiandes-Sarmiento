@@ -1,62 +1,35 @@
-# Publicar LogiAndes en GitHub — Gonzalo Sarmiento
+# Actualizar el repositorio LogiAndes — Gonzalo Sarmiento
 
-## 1. Crear el repositorio
-1. Entra en https://github.com/ e inicia sesión.
-2. Pulsa **New repository**.
-3. Nombre: `logiandes-sarmiento`.
-4. Elige **Public** o **Private** según indique el docente.
-5. No marques las opciones para crear README, `.gitignore` o licencia (ya están incluidos).
-6. Pulsa **Create repository**.
+El repositorio ya fue creado y publicado. **No vuelvas a ejecutar `git init` ni `git remote add origin`.** Estas instrucciones sirven para incorporar los archivos corregidos sin perder la conexión Git existente.
 
-Copia la URL HTTPS del repositorio, que tendrá esta forma:
-`https://github.com/TU_USUARIO/logiandes-sarmiento.git`
+## 1. Preparar los archivos
+1. Descarga y extrae `LogiAndes_Tarea1_actualizado.zip`.
+2. Abre la carpeta `LogiAndes_Tarea1_actualizado`.
+3. Copia su contenido dentro de tu carpeta local del repositorio `logiandes-Sarmiento`.
+4. Si Windows pregunta si deseas reemplazar archivos, acepta. No elimines la carpeta oculta `.git` de tu repositorio local.
 
-## 2. Preparar la carpeta
-1. Descarga y extrae `logiandes-sarmiento.zip`.
-2. Guarda la carpeta extraída en una ubicación sencilla, por ejemplo `Documentos`.
-3. Abre la carpeta `logiandes-sarmiento`.
-4. Haz clic derecho en un espacio vacío y elige **Open Git Bash Here**.
+## 2. Abrir Git Bash
+Abre Git Bash dentro de la carpeta local `logiandes-Sarmiento`.
 
-## 3. Configurar Git (solo la primera vez en esa computadora)
-Sustituye los datos por tu nombre y correo:
+## 3. Comprobar y publicar los cambios
+Ejecuta estos comandos uno por uno:
+
 ```bash
-git config --global user.name "Gonzalo Sarmiento"
-git config --global user.email "TU_CORREO_DE_GITHUB"
-```
-Comprueba la configuración:
-```bash
-git config --global --list
-```
-
-## 4. Subir los archivos
-Ejecuta estos comandos uno por uno desde la carpeta raíz `logiandes-sarmiento`:
-```bash
-git init
+git status
 git add .
 git status
-git commit -m "Entrega inicial - Tarea 1 LogiAndes"
-git branch -M main
-git remote add origin https://github.com/TU_USUARIO/logiandes-sarmiento.git
-git push -u origin main
-```
-**Importante:** reemplaza `TU_USUARIO` por tu usuario real de GitHub. No escribas literalmente el texto `TU_USUARIO`.
-
-Si Git indica que `origin` ya existe, usa:
-```bash
-git remote set-url origin https://github.com/TU_USUARIO/logiandes-sarmiento.git
-git push -u origin main
+git commit -m "Corrige documentación y ADR de Tarea 1"
+git push origin main
 ```
 
-Si GitHub solicita autenticación, completa el inicio de sesión en el navegador que se abra. No compartas contraseñas ni tokens.
+Si Git indica que no hay cambios para confirmar, revisa que hayas copiado los archivos dentro de la carpeta correcta del repositorio.
 
-## 5. Verificar
-1. Actualiza la página del repositorio en GitHub.
-2. Confirma que aparecen `README.md`, `informe`, `diagramas` y `adr`.
-3. Abre el PDF y comprueba la portada.
-4. Copia la URL del repositorio para incluirla en el aula virtual.
+## 4. Verificar en GitHub
+Abre https://github.com/sarmientogonzalo409-collab/logiandes-Sarmiento y confirma que:
+- `README.md` muestra la URL real del repositorio.
+- `informe/Sarmiento_Gonzalo_Tarea1.pdf` es la versión actualizada.
+- `diagramas/` contiene los dos archivos `.mmd`.
+- `adr/` contiene los tres ADR actualizados.
 
-## 6. Antes de entregar
-- Reemplaza `TU_USUARIO` en la portada del PDF por tu usuario real.
-- Si el repositorio es privado, concede al docente tutor acceso de lectura.
-- Sube también el PDF al aula virtual si así lo exige la tarea.
-- Revisa la Guía de laboratorio 1 del aula virtual y ajusta la evaluación Well-Architected si la plantilla institucional exige preguntas o evidencias específicas.
+## 5. Entrega en el aula virtual
+Carga `Sarmiento_Gonzalo_Tarea1.pdf`. El ZIP es un paquete auxiliar para actualizar el repositorio; no reemplaza el PDF solicitado por el aula virtual.

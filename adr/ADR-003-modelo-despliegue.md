@@ -20,3 +20,9 @@ Usar **AWS como referencia técnica**, con `sa-east-1` (São Paulo) como región
 - No se deben cargar datos personales reales hasta completar la evaluación de privacidad y transferencia.
 - Se deben medir p95/p99 desde las tres ciudades y realizar estimación de costos por entorno.
 - La selección de región debe revisarse si la latencia o la normativa no satisfacen los requisitos.
+
+## Cumplimiento
+- Antes de producción, obtener revisión documentada del responsable de privacidad/jurídico sobre residencia, finalidad, encargados y transferencias internacionales de datos personales.
+- Medir latencia p95/p99 desde Quito, Guayaquil y Cuenca y comparar con los objetivos de rendimiento.
+- Elaborar una estimación de costos por ambiente y región, incluyendo transferencia interregional, respaldos y warm standby.
+- Mantener la región como decisión provisional hasta completar las verificaciones legales, de latencia y costo; no cargar datos personales reales antes de la aprobación correspondiente.

@@ -20,3 +20,9 @@ Adoptar **Multi-AZ en la región primaria y warm standby en una segunda región*
 - Se requiere automatizar copias, retención, cifrado y verificación de restauración.
 - El runbook debe cubrir DNS, credenciales de emergencia, conmutación y retorno.
 - La réplica no sustituye pruebas de restauración ni garantiza por sí sola RTO/RPO.
+
+## Cumplimiento
+- Realizar trimestralmente un ejercicio documentado de restauración y conmutación regional.
+- Medir el tiempo real de recuperación y la antigüedad de los datos recuperados; comparar los resultados con los RTO/RPO definidos para cada almacén.
+- Verificar integridad de copias, cifrado, versionado y disponibilidad de credenciales/runbooks de emergencia.
+- Registrar evidencias, desviaciones y acciones correctivas; la decisión no se considera validada hasta demostrar los objetivos en un ejercicio.

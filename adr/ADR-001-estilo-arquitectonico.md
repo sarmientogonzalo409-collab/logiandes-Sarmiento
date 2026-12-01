@@ -20,3 +20,9 @@ Adoptar un **monolito modular desplegado en contenedores**, stateless y escalabl
 - Los workers de facturación escalan por profundidad de cola.
 - Los módulos deben mantener contratos claros para facilitar una futura extracción de servicios.
 - El diseño no elimina el writer lógico único de cada base de datos; se mitiga con failover administrado y recuperación probada.
+
+## Cumplimiento
+- Ejecutar pruebas de carga con al menos 3× la demanda promedio estimada y verificar el objetivo p95 de la API de pedidos (<400 ms) desde Ecuador.
+- Verificar que la capa de aplicación escala horizontalmente y que una instancia puede detenerse sin interrumpir el servicio.
+- Ejecutar pruebas de contrato entre módulos y comprobar que los workers procesan la cola sin duplicar facturas ante reintentos.
+- Conservar resultados de pruebas, métricas y trazas como evidencia de aceptación.
