@@ -1,0 +1,86 @@
+scope: logiandes-pg
+namespace: /service/
+
+restapi:
+  listen: 0.0.0.0:8008
+
+etcd3:
+  hosts:
+    - etcd1:2379
+    - etcd2:2379
+    - etcd3:2379
+
+bootstrap:
+  dcs:
+    ttl: 30
+    loop_wait: 10
+    retry_timeout: 10
+    maximum_lag_on_failover: 1048576
+
+    synchronous_mode: "off"
+    synchronous_mode_strict: false
+
+    postgresql:
+      use_pg_rewind: true
+      use_slots: true
+
+      parameters:
+        wal_level: replica
+        hot_standby: "on"
+        wal_log_hints: "on"
+        max_wal_senders: 10
+        max_replication_slots: 10
+        wal_keep_size: 128MB
+        synchronous_commit: "on"
+        password_encryption: scram-sha-256
+        shared_buffers: 128MB
+        max_connections: 100
+
+  initdb:
+    - encoding: UTF8
+    - data-checksums
+
+  pg_hba:
+    - local all all peer
+    - hostssl all postgres 127.0.0.1/32 scram-sha-256
+    - hostssl replication replicator 10.0.21.0/24 scram-sha-256
+    - hostssl all rewind_user 10.0.21.0/24 scram-sha-256
+    - hostssl all postgres 10.0.21.0/24 scram-sha-256
+    - hostssl logi logiapp 10.0.21.0/24 scram-sha-256
+    - hostssl logi logiapp 10.0.11.0/24 scram-sha-256
+    - hostssl logi logiapp 10.0.12.0/24 scram-sha-256
+    - host all all 0.0.0.0/0 reject
+    - host all all ::/0 reject
+
+postgresql:
+  listen: 0.0.0.0:5432
+  data_dir: /var/lib/postgresql/data/pgdata
+  bin_dir: /usr/lib/postgresql/16/bin
+  pgpass: /var/lib/postgresql/.pgpass
+
+  authentication:
+    superuser:
+      username: postgres
+      sslmode: require
+
+    replication:
+      username: replicator
+      sslmode: require
+
+    rewind:
+      username: rewind_user
+      sslmode: require
+
+  parameters:
+    ssl: "on"
+    ssl_cert_file: /etc/postgresql/tls/server.crt
+    ssl_key_file: /etc/postgresql/tls/server.key
+    ssl_ca_file: /etc/postgresql/tls/ca.crt
+    ssl_min_protocol_version: TLSv1.2
+    unix_socket_directories: /var/run/postgresql
+
+tags:
+  nofailover: false
+  noloadbalance: false
+  clonefrom: false
+  nosync: false

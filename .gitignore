@@ -52,3 +52,9 @@ data/**/pgdata/
 data/**/etcd-data/
 data/**/minio-data/
 data/**/secrets/
+
+# Material criptografico generado localmente
+data/tls/ca/
+data/tls/pg1/
+data/tls/pg2/
+data/tls/pg3/

@@ -1,0 +1,67 @@
+x-pg-common: &pg-common
+  image: logiandes/postgres-patroni:1.0
+  restart: unless-stopped
+  depends_on:
+    - etcd1
+    - etcd2
+    - etcd3
+
+x-pg-env: &pg-env
+  PATRONI_SUPERUSER_PASSWORD: ${PATRONI_SUPERUSER_PASSWORD:?required}
+  PATRONI_REPLICATION_PASSWORD: ${PATRONI_REPLICATION_PASSWORD:?required}
+  PATRONI_REWIND_PASSWORD: ${PATRONI_REWIND_PASSWORD:?required}
+
+services:
+
+  pg1:
+    <<: *pg-common
+    hostname: pg1
+    environment:
+      <<: *pg-env
+      PATRONI_NAME: pg1
+      PATRONI_RESTAPI_CONNECT_ADDRESS: pg1:8008
+      PATRONI_POSTGRESQL_CONNECT_ADDRESS: pg1:5432
+    volumes:
+      - pg1-data:/var/lib/postgresql/data
+      - ./patroni/patroni.yml:/etc/patroni/patroni.yml:ro
+      - ./tls/pg1:/etc/postgresql/tls:ro
+    networks:
+      data-net:
+        ipv4_address: 10.0.21.11
+
+  pg2:
+    <<: *pg-common
+    hostname: pg2
+    environment:
+      <<: *pg-env
+      PATRONI_NAME: pg2
+      PATRONI_RESTAPI_CONNECT_ADDRESS: pg2:8008
+      PATRONI_POSTGRESQL_CONNECT_ADDRESS: pg2:5432
+    volumes:
+      - pg2-data:/var/lib/postgresql/data
+      - ./patroni/patroni.yml:/etc/patroni/patroni.yml:ro
+      - ./tls/pg2:/etc/postgresql/tls:ro
+    networks:
+      data-net:
+        ipv4_address: 10.0.21.12
+
+  pg3:
+    <<: *pg-common
+    hostname: pg3
+    environment:
+      <<: *pg-env
+      PATRONI_NAME: pg3
+      PATRONI_RESTAPI_CONNECT_ADDRESS: pg3:8008
+      PATRONI_POSTGRESQL_CONNECT_ADDRESS: pg3:5432
+    volumes:
+      - pg3-data:/var/lib/postgresql/data
+      - ./patroni/patroni.yml:/etc/patroni/patroni.yml:ro
+      - ./tls/pg3:/etc/postgresql/tls:ro
+    networks:
+      data-net:
+        ipv4_address: 10.0.21.13
+
+volumes:
+  pg1-data:
+  pg2-data:
+  pg3-data:

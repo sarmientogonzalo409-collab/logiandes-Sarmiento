@@ -1,0 +1,98 @@
+LOGIANDES - ENTREGABLE 3
+E06 - HAPROXY Y SEGURIDAD
+2026-12-05T14:47:41-05:00
+===== CONTENEDORES =====
+NAME                       IMAGE                            COMMAND                  SERVICE   CREATED             STATUS             PORTS
+logiandes-data-client-1    logiandes/postgres-patroni:1.0   "sleep infinity"         client    44 minutes ago      Up 44 minutes      5432/tcp, 8008/tcp
+logiandes-data-etcd1-1     quay.io/coreos/etcd:v3.5.21      "/usr/local/bin/etcd"    etcd1     About an hour ago   Up About an hour   2379-2380/tcp
+logiandes-data-etcd2-1     quay.io/coreos/etcd:v3.5.21      "/usr/local/bin/etcd"    etcd2     About an hour ago   Up About an hour   2379-2380/tcp
+logiandes-data-etcd3-1     quay.io/coreos/etcd:v3.5.21      "/usr/local/bin/etcd"    etcd3     About an hour ago   Up About an hour   2379-2380/tcp
+logiandes-data-haproxy-1   haproxy:3.0-alpine               "docker-entrypoint.s…"   haproxy   48 minutes ago      Up 48 minutes      
+logiandes-data-pg1-1       logiandes/postgres-patroni:1.0   "patroni /etc/patron…"   pg1       About an hour ago   Up About an hour   5432/tcp, 8008/tcp
+logiandes-data-pg2-1       logiandes/postgres-patroni:1.0   "patroni /etc/patron…"   pg2       About an hour ago   Up About an hour   5432/tcp, 8008/tcp
+logiandes-data-pg3-1       logiandes/postgres-patroni:1.0   "patroni /etc/patron…"   pg3       About an hour ago   Up About an hour   5432/tcp, 8008/tcp
+===== ESTADO PATRONI =====
++ Cluster: logiandes-pg (7715891549217206304) -----------+-----+------------+-----+
+| Member | Host | Role    | State     | TL | Receive LSN | Lag | Replay LSN | Lag |
++--------+------+---------+-----------+----+-------------+-----+------------+-----+
+| pg1    | pg1  | Replica | streaming |  1 |   0/44805D8 |   0 |  0/44805D8 |   0 |
+| pg2    | pg2  | Replica | streaming |  1 |   0/44805D8 |   0 |  0/44805D8 |   0 |
+| pg3    | pg3  | Leader  | running   |  1 |             |     |            |     |
++--------+------+---------+-----------+----+-------------+-----+------------+-----+
+===== CONEXION RW =====
+ inet_server_addr | pg_is_in_recovery | current_user 
+------------------+-------------------+--------------
+ 10.0.21.13       | f                 | logiapp
+(1 row)
+
+===== CONEXION RO =====
+ inet_server_addr | pg_is_in_recovery | current_user 
+------------------+-------------------+--------------
+ 10.0.21.11       | t                 | logiapp
+(1 row)
+
+===== VALIDACION TLS =====
+ ssl | version |         cipher         | bits 
+-----+---------+------------------------+------
+ t   | TLSv1.3 | TLS_AES_256_GCM_SHA384 |  256
+(1 row)
+
+===== RECHAZO DE CONEXION SIN TLS =====
+psql: error: connection to server at "haproxy" (10.0.11.10), port 5432 failed: FATAL:  pg_hba.conf rejects connection for host "10.0.21.10", user "logiapp", database "logi", no encryption
+===== VALIDACION SCRAM =====
+   rolname   | utiliza_scram 
+-------------+---------------
+ postgres    | t
+ replicator  | t
+ rewind_user | t
+ logiapp     | t
+(4 rows)
+
+===== REGLAS TRUST =====
+===== pg1 =====
+ reglas_trust 
+--------------
+            0
+(1 row)
+
+===== pg2 =====
+ reglas_trust 
+--------------
+            0
+(1 row)
+
+===== pg3 =====
+ reglas_trust 
+--------------
+            0
+(1 row)
+
+===== REGLAS DE AUTENTICACION =====
+ line_number |  type   |   database    |   user_name   |  address   |  auth_method  | error 
+-------------+---------+---------------+---------------+------------+---------------+-------
+           3 | local   | {all}         | {all}         |            | peer          | 
+           4 | hostssl | {all}         | {postgres}    | 127.0.0.1  | scram-sha-256 | 
+           5 | hostssl | {all}         | {postgres}    | ::1        | scram-sha-256 | 
+           6 | hostssl | {replication} | {replicator}  | 10.0.21.0  | scram-sha-256 | 
+           7 | hostssl | {all}         | {rewind_user} | 10.0.21.0  | scram-sha-256 | 
+           8 | hostssl | {all}         | {postgres}    | 10.0.21.0  | scram-sha-256 | 
+           9 | hostssl | {logi}        | {logiapp}     | 10.0.21.10 | scram-sha-256 | 
+          10 | host    | {all}         | {all}         | 0.0.0.0    | reject        | 
+          11 | host    | {all}         | {all}         | ::         | reject        | 
+(9 rows)
+
+===== ESTADO DE REPLICACION =====
+ application_name | client_addr |   state   | sync_state | bytes_pendientes 
+------------------+-------------+-----------+------------+------------------
+ pg1              | 10.0.21.11  | streaming | async      |                0
+ pg2              | 10.0.21.12  | streaming | async      |                0
+(2 rows)
+
+===== PEDIDOS REPLICADOS =====
+ id |      ref      |           creado_en           
+----+---------------+-------------------------------
+  1 | PRUEBA-HA-001 | 2026-12-05 19:04:58.557102+00
+(1 row)
+
+===== RECHAZO DE ESCRITURA EN RO =====
+ERROR:  cannot execute INSERT in a read-only transaction
