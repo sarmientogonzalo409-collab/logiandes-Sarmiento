@@ -1,0 +1,37 @@
+LOGIANDES - ENTREGABLE 3
+E04 - CLUSTER ETCD
+2026-12-05T13:33:05-05:00
+===== CONTENEDORES =====
+NAME                     IMAGE                         COMMAND                 SERVICE   CREATED              STATUS              PORTS
+logiandes-data-etcd1-1   quay.io/coreos/etcd:v3.5.21   "/usr/local/bin/etcd"   etcd1     About a minute ago   Up About a minute   2379-2380/tcp
+logiandes-data-etcd2-1   quay.io/coreos/etcd:v3.5.21   "/usr/local/bin/etcd"   etcd2     About a minute ago   Up About a minute   2379-2380/tcp
+logiandes-data-etcd3-1   quay.io/coreos/etcd:v3.5.21   "/usr/local/bin/etcd"   etcd3     About a minute ago   Up About a minute   2379-2380/tcp
+===== MIEMBROS =====
++------------------+---------+-------+-------------------+-------------------+------------+
+|        ID        | STATUS  | NAME  |    PEER ADDRS     |   CLIENT ADDRS    | IS LEARNER |
++------------------+---------+-------+-------------------+-------------------+------------+
+| 743b0a2cb2317676 | started | etcd2 | http://etcd2:2380 | http://etcd2:2379 |      false |
+| 7e7eb51aaee6b508 | started | etcd3 | http://etcd3:2380 | http://etcd3:2379 |      false |
+| f69459ae8f5aed0f | started | etcd1 | http://etcd1:2380 | http://etcd1:2379 |      false |
++------------------+---------+-------+-------------------+-------------------+------------+
+===== SALUD DEL CLUSTER =====
++-------------------+--------+------------+-------+
+|     ENDPOINT      | HEALTH |    TOOK    | ERROR |
++-------------------+--------+------------+-------+
+| http://etcd3:2379 |   true | 2.412996ms |       |
+| http://etcd2:2379 |   true | 2.499658ms |       |
+| http://etcd1:2379 |   true | 2.476349ms |       |
++-------------------+--------+------------+-------+
+===== ESTADO Y LIDER =====
++-------------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+|     ENDPOINT      |        ID        | VERSION | DB SIZE | IS LEADER | IS LEARNER | RAFT TERM | RAFT INDEX | RAFT APPLIED INDEX | ERRORS |
++-------------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+| http://etcd1:2379 | f69459ae8f5aed0f |  3.5.21 |   20 kB |     false |      false |         2 |         15 |                 15 |        |
+| http://etcd2:2379 | 743b0a2cb2317676 |  3.5.21 |   20 kB |     false |      false |         2 |         15 |                 15 |        |
+| http://etcd3:2379 | 7e7eb51aaee6b508 |  3.5.21 |   20 kB |      true |      false |         2 |         15 |                 15 |        |
++-------------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+===== VALIDACION DE CONSENSO =====
+/logiandes/test
+Consenso operativo
+/logiandes/test
+Consenso operativo
