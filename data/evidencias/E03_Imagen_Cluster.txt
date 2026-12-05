@@ -1,0 +1,11 @@
+LOGIANDES - ENTREGABLE 3
+E03 - IMAGEN BASE DEL CLUSTER
+2026-12-05T13:29:08-05:00
+IMAGE                            ID             DISK USAGE   CONTENT SIZE   EXTRA
+logiandes/postgres-patroni:1.0   3ccce4cd134d        579MB             0B        
+postgres (PostgreSQL) 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
+patroni 4.1.5
+pgBackRest 2.50
+etcdctl version: 3.4.30
+API version: 3.4
+OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)
