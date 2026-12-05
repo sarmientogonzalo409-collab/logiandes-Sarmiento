@@ -1,0 +1,54 @@
+services:
+
+  minio:
+    image: logiandes/minio:1.0
+    pull_policy: never
+    hostname: minio
+    restart: unless-stopped
+
+    command:
+      - server
+      - /data
+      - --console-address
+      - ":9001"
+      - --certs-dir
+      - /certs
+
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?required}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?required}
+
+    volumes:
+      - minio-data:/data
+      - ./tls/minio:/certs:ro
+
+    networks:
+      data-net:
+        ipv4_address: 10.0.21.30
+
+  minio-init:
+    image: logiandes/minio-mc:1.0
+    pull_policy: never
+    profiles: ["init"]
+
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?required}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?required}
+
+    volumes:
+      - ./tls/ca/ca.crt:/root/.mc/certs/CAs/logiandes-ca.crt:ro
+
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        set -e
+        mc alias set local https://minio:9000 "$${MINIO_ROOT_USER}" "$${MINIO_ROOT_PASSWORD}"
+        mc mb --ignore-existing local/logiandes-backups
+        mc ls local
+
+    networks:
+      - data-net
+
+volumes:
+  minio-data:

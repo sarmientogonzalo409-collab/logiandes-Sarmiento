@@ -1,0 +1,108 @@
+LOGIANDES - ENTREGABLE 3
+E07F - VALIDACION INTEGRAL DE RESPALDOS
+2026-12-05T16:00:59-05:00
+===== ESTADO DEL CLUSTER =====
++ Cluster: logiandes-pg (7715891549217206304) -----------+-----+------------+-----+
+| Member | Host | Role    | State     | TL | Receive LSN | Lag | Replay LSN | Lag |
++--------+------+---------+-----------+----+-------------+-----+------------+-----+
+| pg1    | pg1  | Leader  | running   |  2 |             |     |            |     |
+| pg2    | pg2  | Replica | streaming |  2 |   0/E000060 |   0 |  0/E000060 |   0 |
+| pg3    | pg3  | Replica | streaming |  2 |   0/E000060 |   0 |  0/E000060 |   0 |
++--------+------+---------+-----------+----+-------------+-----+------------+-----+
+===== RESPALDOS DISPONIBLES =====
+stanza: logiandes
+    status: ok
+    cipher: aes-256-cbc
+
+    db (current)
+        wal archive min/max (16): 000000010000000000000003/00000002000000000000000D
+
+        full backup: 20261205-205212F
+            timestamp start/stop: 2026-12-05 20:52:12+00 / 2026-12-05 20:52:18+00
+            wal start/stop: 000000020000000000000008 / 000000020000000000000008
+            database size: 29.5MB, database backup size: 29.5MB
+            repo1: backup set size: 4.3MB, backup size: 4.3MB
+
+        diff backup: 20261205-205212F_20261205-205321D
+            timestamp start/stop: 2026-12-05 20:53:21+00 / 2026-12-05 20:53:22+00
+            wal start/stop: 00000002000000000000000A / 00000002000000000000000B
+            database size: 29.7MB, database backup size: 608.3KB
+            repo1: backup set size: 4.3MB, backup size: 90.4KB
+            backup reference list: 20261205-205212F
+
+        diff backup: 20261205-205212F_20261205-205645D
+            timestamp start/stop: 2026-12-05 20:56:45+00 / 2026-12-05 20:56:46+00
+            wal start/stop: 00000002000000000000000D / 00000002000000000000000D
+            database size: 29.7MB, database backup size: 608.3KB
+            repo1: backup set size: 4.3MB, backup size: 90.4KB
+            backup reference list: 20261205-205212F
+===== ESTADISTICAS WAL =====
+ archived_count |            last_archived_wal             |      last_archived_time       | failed_count 
+----------------+------------------------------------------+-------------------------------+--------------
+             15 | 00000002000000000000000D.00000028.backup | 2026-12-05 20:56:47.006445+00 |            0
+(1 row)
+
+===== OBJETOS EN EL REPOSITORIO WAL =====
+16-1
+16-1/0000000100000000
+16-1/0000000100000000/000000010000000000000003-be10ab2347be1ece69ca39602839a37deac1df96.gz
+16-1/0000000100000000/000000010000000000000004-01bea9e81e8b360ac1fd3dca5a4148e96d3cbabb.gz
+16-1/0000000200000000
+16-1/0000000200000000/000000020000000000000004-846549abb45337db673d518bfa0c2429c915d3e2.gz
+16-1/0000000200000000/000000020000000000000005-fcdc1293a43413c3a86d79350b1e99ef575134d7.gz
+16-1/0000000200000000/000000020000000000000006-e48c390dd6341707856bc54b6c88acc63a8007c0.gz
+16-1/0000000200000000/000000020000000000000007-57fe770950903a4caa1a535662ac2d3ec10cfb2b.gz
+16-1/0000000200000000/000000020000000000000008-42ea7686cabf17063502218bcced277d20a53471.gz
+16-1/0000000200000000/000000020000000000000008.00000028.backup
+16-1/0000000200000000/000000020000000000000009-8405519739f25ed5b11eafd70751fe1b4fc72230.gz
+16-1/0000000200000000/00000002000000000000000A-a5b3de7266807258abbf79915b79a4027320e404.gz
+16-1/0000000200000000/00000002000000000000000A.00000028.backup
+16-1/0000000200000000/00000002000000000000000B-40dd8366779f4eeb427fcf620b6f36e53ecba526.gz
+16-1/0000000200000000/00000002000000000000000C-5836390f09b7cef125af023c701ce3e60dc9eb85.gz
+16-1/0000000200000000/00000002000000000000000D-27f0de32e8452655dc8b186ac67748ce1f83546b.gz
+16-1/0000000200000000/00000002000000000000000D.00000028.backup
+archive.info
+archive.info.copy
+===== PEDIDOS EN RW =====
+ count 
+-------
+  1001
+(1 row)
+
+===== PEDIDOS EN RO =====
+ count 
+-------
+  1001
+(1 row)
+
+===== TAREAS PROGRAMADAS =====
+# Edit this file to introduce tasks to be run by cron.
+# 
+# Each task to run has to be defined through a single line
+# indicating with different fields when the task will be run
+# and what command to run for the task
+# 
+# To define the time you can provide concrete values for
+# minute (m), hour (h), day of month (dom), month (mon),
+# and day of week (dow) or use '*' in these fields (for 'any').
+# 
+# Notice that tasks will be started based on the cron's system
+# daemon's notion of time and timezones.
+# 
+# Output of the crontab jobs (including errors) is sent through
+# email to the user the crontab file belongs to (unless redirected).
+# 
+# For example, you can run a backup of all your user accounts
+# at 5 a.m every week with:
+# 0 5 * * 1 tar -zcf /var/backups/home.tgz /home/
+# 
+# For more information see the manual pages of crontab(5) and cron(8)
+# 
+# m h  dom mon dow   command
+# LOGIANDES - RESPALDOS POSTGRESQL
+
+# Respaldo completo cada domingo
+0 2 * * 0 /bin/bash /home/gonzo/proyectos/logiandes-entrega/data/scripts/backup.sh full >> /home/gonzo/proyectos/logiandes-entrega/data/logs/backup-full.log 2>&1
+
+# Respaldo diferencial de lunes a sabado
+0 2 * * 1-6 /bin/bash /home/gonzo/proyectos/logiandes-entrega/data/scripts/backup.sh diff >> /home/gonzo/proyectos/logiandes-entrega/data/logs/backup-diff.log 2>&1

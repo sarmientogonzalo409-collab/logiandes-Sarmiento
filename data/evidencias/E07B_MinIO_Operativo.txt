@@ -1,0 +1,34 @@
+LOGIANDES - ENTREGABLE 3
+E07B - IMPLEMENTACION MINIO
+2026-12-05T15:22:24-05:00
+===== CONTENEDORES =====
+NAME                       IMAGE                            COMMAND                  SERVICE   CREATED             STATUS             PORTS
+logiandes-data-client-1    logiandes/postgres-patroni:1.0   "sleep infinity"         client    About an hour ago   Up About an hour   5432/tcp, 8008/tcp
+logiandes-data-etcd1-1     quay.io/coreos/etcd:v3.5.21      "/usr/local/bin/etcd"    etcd1     2 hours ago         Up 2 hours         2379-2380/tcp
+logiandes-data-etcd2-1     quay.io/coreos/etcd:v3.5.21      "/usr/local/bin/etcd"    etcd2     2 hours ago         Up 2 hours         2379-2380/tcp
+logiandes-data-etcd3-1     quay.io/coreos/etcd:v3.5.21      "/usr/local/bin/etcd"    etcd3     2 hours ago         Up 2 hours         2379-2380/tcp
+logiandes-data-haproxy-1   haproxy:3.0-alpine               "docker-entrypoint.s…"   haproxy   About an hour ago   Up About an hour   
+logiandes-data-minio-1     logiandes/minio:1.0              "/usr/local/bin/mini…"   minio     3 minutes ago       Up 3 minutes       9000-9001/tcp
+logiandes-data-pg1-1       logiandes/postgres-patroni:1.0   "patroni /etc/patron…"   pg1       2 hours ago         Up 2 hours         5432/tcp, 8008/tcp
+logiandes-data-pg2-1       logiandes/postgres-patroni:1.0   "patroni /etc/patron…"   pg2       2 hours ago         Up 2 hours         5432/tcp, 8008/tcp
+logiandes-data-pg3-1       logiandes/postgres-patroni:1.0   "patroni /etc/patron…"   pg3       2 hours ago         Up 2 hours         5432/tcp, 8008/tcp
+===== ESTADO MINIO =====
+minio-1  | INFO: Formatting 1st pool, 1 set(s), 1 drives per set.
+minio-1  | INFO: WARNING: Host local has more than 0 drives of set. A host failure will result in data becoming unavailable.
+minio-1  | MinIO Object Storage Server
+minio-1  | Copyright: 2015-2026 MinIO, Inc.
+minio-1  | License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+minio-1  | Version: DEVELOPMENT.GOGET (go1.24.13 linux/amd64)
+minio-1  | 
+minio-1  | API: https://10.0.21.30:9000  https://127.0.0.1:9000 
+minio-1  | WebUI: https://10.0.21.30:9001 https://127.0.0.1:9001  
+minio-1  | 
+minio-1  | Docs: https://docs.min.io
+===== VALIDACION HTTPS =====
+HTTP Status: 200
+===== BUCKET DE RESPALDOS =====
+Added `local` successfully.
+Bucket created successfully `local/logiandes-backups`.
+[2026-12-05 20:19:16 UTC]     0B logiandes-backups/
+===== CERTIFICADO DIGITAL =====
+tls/minio/public.crt: OK

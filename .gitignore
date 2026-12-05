@@ -58,3 +58,5 @@ data/tls/ca/
 data/tls/pg1/
 data/tls/pg2/
 data/tls/pg3/
+data/tls/minio/
+data/logs/

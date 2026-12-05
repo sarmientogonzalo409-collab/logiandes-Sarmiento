@@ -1,0 +1,29 @@
+LOGIANDES - ENTREGABLE 3
+E07A - CONSTRUCCION DE IMAGENES MINIO
+2026-12-05T15:17:36-05:00
+===== IMAGENES PERSONALIZADAS =====
+WARNING: This output is designed for human readability. For machine-readable output, please use --format.
+IMAGE                            ID             DISK USAGE   CONTENT SIZE   EXTRA
+logiandes/lab6-toolbox:1.0       3d5c143efb0b        477MB             0B        
+logiandes/minio-mc:1.0           b3795c1dd4b4        131MB             0B        
+logiandes/minio:1.0              563302425ec3        253MB             0B        
+logiandes/postgres-patroni:1.0   3ccce4cd134d        579MB             0B   U    
+===== VERSION MINIO =====
+minio version DEVELOPMENT.GOGET (commit-id=DEVELOPMENT.GOGET)
+Runtime: go1.24.13 linux/amd64
+License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+Copyright: 2015-0000 MinIO, Inc.
+===== VERSION MINIO CLIENT =====
+mc version DEVELOPMENT.GOGET (commit-id=DEVELOPMENT.GOGET)
+Runtime: go1.24.13 linux/amd64
+Copyright (c) 2015-0000 MinIO, Inc.
+License GNU AGPLv3 <https://www.gnu.org/licenses/agpl-3.0.html>
+===== VERSIONES DEL CODIGO FUENTE =====
+minio/Dockerfile:ARG MINIO_VERSION=RELEASE.2025-04-22T22-12-26Z
+minio/Dockerfile.mc:ARG MC_VERSION=RELEASE.2025-04-16T18-13-26Z
+===== RESULTADO COMPILACION MINIO =====
+Successfully built 563302425ec3
+Successfully tagged logiandes/minio:1.0
+===== RESULTADO COMPILACION MC =====
+Successfully built b3795c1dd4b4
+Successfully tagged logiandes/minio-mc:1.0

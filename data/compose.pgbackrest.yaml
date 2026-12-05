@@ -1,0 +1,38 @@
+x-pgbackrest-env: &pgbackrest-env
+  PGBACKREST_REPO1_S3_KEY: ${PGBACKREST_S3_KEY:?required}
+  PGBACKREST_REPO1_S3_KEY_SECRET: ${PGBACKREST_S3_KEY_SECRET:?required}
+  PGBACKREST_REPO1_CIPHER_PASS: ${PGBACKREST_CIPHER_PASS:?required}
+
+services:
+
+  pg1:
+    environment:
+      <<: *pgbackrest-env
+    volumes:
+      - ./pgbackrest/pgbackrest.conf:/etc/pgbackrest/pgbackrest.conf:ro
+      - pg1-spool:/var/spool/pgbackrest
+      - pg1-backup-logs:/var/log/pgbackrest
+
+  pg2:
+    environment:
+      <<: *pgbackrest-env
+    volumes:
+      - ./pgbackrest/pgbackrest.conf:/etc/pgbackrest/pgbackrest.conf:ro
+      - pg2-spool:/var/spool/pgbackrest
+      - pg2-backup-logs:/var/log/pgbackrest
+
+  pg3:
+    environment:
+      <<: *pgbackrest-env
+    volumes:
+      - ./pgbackrest/pgbackrest.conf:/etc/pgbackrest/pgbackrest.conf:ro
+      - pg3-spool:/var/spool/pgbackrest
+      - pg3-backup-logs:/var/log/pgbackrest
+
+volumes:
+  pg1-spool:
+  pg2-spool:
+  pg3-spool:
+  pg1-backup-logs:
+  pg2-backup-logs:
+  pg3-backup-logs:
