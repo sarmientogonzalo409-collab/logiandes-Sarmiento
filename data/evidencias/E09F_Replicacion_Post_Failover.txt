@@ -1,0 +1,15 @@
+ synchronous_standby_names 
+---------------------------
+ pg1
+(1 row)
+
+ synchronous_commit 
+--------------------
+ on
+(1 row)
+
+ application_name |   state   | sync_state | replay_lsn 
+------------------+-----------+------------+------------
+ pg1              | streaming | sync       | 0/25000000
+(1 row)
+

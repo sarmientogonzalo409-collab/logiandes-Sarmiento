@@ -1,0 +1,48 @@
+===== pg1 =====
+  type   |   database    |   user_name   |  address   |  auth_method  | error 
+---------+---------------+---------------+------------+---------------+-------
+ local   | {all}         | {all}         |            | peer          | 
+ hostssl | {all}         | {postgres}    | 127.0.0.1  | scram-sha-256 | 
+ hostssl | {all}         | {postgres}    | ::1        | scram-sha-256 | 
+ hostssl | {replication} | {replicator}  | 127.0.0.1  | scram-sha-256 | 
+ hostssl | {replication} | {replicator}  | ::1        | scram-sha-256 | 
+ hostssl | {replication} | {replicator}  | 10.0.21.0  | scram-sha-256 | 
+ hostssl | {all}         | {rewind_user} | 10.0.21.0  | scram-sha-256 | 
+ hostssl | {all}         | {postgres}    | 10.0.21.0  | scram-sha-256 | 
+ hostssl | {logi}        | {logiapp}     | 10.0.21.10 | scram-sha-256 | 
+ host    | {all}         | {all}         | 0.0.0.0    | reject        | 
+ host    | {all}         | {all}         | ::         | reject        | 
+(11 rows)
+
+===== pg2 =====
+  type   |   database    |   user_name   |  address   |  auth_method  | error 
+---------+---------------+---------------+------------+---------------+-------
+ local   | {all}         | {all}         |            | peer          | 
+ hostssl | {all}         | {postgres}    | 127.0.0.1  | scram-sha-256 | 
+ hostssl | {all}         | {postgres}    | ::1        | scram-sha-256 | 
+ hostssl | {replication} | {replicator}  | 127.0.0.1  | scram-sha-256 | 
+ hostssl | {replication} | {replicator}  | ::1        | scram-sha-256 | 
+ hostssl | {replication} | {replicator}  | 10.0.21.0  | scram-sha-256 | 
+ hostssl | {all}         | {rewind_user} | 10.0.21.0  | scram-sha-256 | 
+ hostssl | {all}         | {postgres}    | 10.0.21.0  | scram-sha-256 | 
+ hostssl | {logi}        | {logiapp}     | 10.0.21.10 | scram-sha-256 | 
+ host    | {all}         | {all}         | 0.0.0.0    | reject        | 
+ host    | {all}         | {all}         | ::         | reject        | 
+(11 rows)
+
+===== pg3 =====
+  type   |   database    |   user_name   |  address   |  auth_method  | error 
+---------+---------------+---------------+------------+---------------+-------
+ local   | {all}         | {all}         |            | peer          | 
+ hostssl | {all}         | {postgres}    | 127.0.0.1  | scram-sha-256 | 
+ hostssl | {all}         | {postgres}    | ::1        | scram-sha-256 | 
+ hostssl | {replication} | {replicator}  | 127.0.0.1  | scram-sha-256 | 
+ hostssl | {replication} | {replicator}  | ::1        | scram-sha-256 | 
+ hostssl | {replication} | {replicator}  | 10.0.21.0  | scram-sha-256 | 
+ hostssl | {all}         | {rewind_user} | 10.0.21.0  | scram-sha-256 | 
+ hostssl | {all}         | {postgres}    | 10.0.21.0  | scram-sha-256 | 
+ hostssl | {logi}        | {logiapp}     | 10.0.21.10 | scram-sha-256 | 
+ host    | {all}         | {all}         | 0.0.0.0    | reject        | 
+ host    | {all}         | {all}         | ::         | reject        | 
+(11 rows)
+

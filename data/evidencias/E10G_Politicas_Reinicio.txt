@@ -1,0 +1,3 @@
+/logiandes-data-pg1-1 unless-stopped
+/logiandes-data-pg2-1 unless-stopped
+/logiandes-data-pg3-1 unless-stopped

@@ -1,0 +1,22 @@
+
+===== BASELINE ASYNC =====
+Intentos: 134
+ACK: 134
+Errores: 0
+Minimo (ms): 17.052
+Promedio (ms): 25.071
+p50 (ms): 24.578
+p95 (ms): 33.076
+p99 (ms): 39.443
+Maximo (ms): 51.919
+
+===== BASELINE SYNC =====
+Intentos: 133
+ACK: 133
+Errores: 0
+Minimo (ms): 19.424
+Promedio (ms): 25.697
+p50 (ms): 24.985
+p95 (ms): 31.244
+p99 (ms): 46.929
+Maximo (ms): 60.354

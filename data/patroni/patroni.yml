@@ -43,12 +43,13 @@ bootstrap:
   pg_hba:
     - local all all peer
     - hostssl all postgres 127.0.0.1/32 scram-sha-256
+    - hostssl all postgres ::1/128 scram-sha-256
+    - hostssl replication replicator 127.0.0.1/32 scram-sha-256
+    - hostssl replication replicator ::1/128 scram-sha-256
     - hostssl replication replicator 10.0.21.0/24 scram-sha-256
     - hostssl all rewind_user 10.0.21.0/24 scram-sha-256
     - hostssl all postgres 10.0.21.0/24 scram-sha-256
-    - hostssl logi logiapp 10.0.21.0/24 scram-sha-256
-    - hostssl logi logiapp 10.0.11.0/24 scram-sha-256
-    - hostssl logi logiapp 10.0.12.0/24 scram-sha-256
+    - hostssl logi logiapp 10.0.21.10/32 scram-sha-256
     - host all all 0.0.0.0/0 reject
     - host all all ::/0 reject
 

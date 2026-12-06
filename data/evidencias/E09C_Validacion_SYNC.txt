@@ -1,0 +1,16 @@
+ synchronous_standby_names 
+---------------------------
+ pg2
+(1 row)
+
+ synchronous_commit 
+--------------------
+ on
+(1 row)
+
+ application_name |   state   | sync_state 
+------------------+-----------+------------
+ pg2              | streaming | sync
+ pg1              | streaming | async
+(2 rows)
+

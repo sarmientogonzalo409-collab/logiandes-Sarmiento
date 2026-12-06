@@ -54,6 +54,19 @@ post_failure = [
     and r["server"] == new_ip
 ]
 
+during_failure = [
+    r for r in acks
+    if failure < float(r["end_epoch"]) <= kill_completed
+    and r["server"] == old_ip
+]
+
+unclassified = [
+    r for r in acks
+    if r not in pre_failure
+    and r not in during_failure
+    and r not in post_failure
+]
+
 lost = [
     r for r in acks
     if r["reference"] not in surviving
@@ -96,7 +109,9 @@ print("Confirmadas ACK:", len(acks))
 print("Intentos con error:", len(errors))
 print("Pedidos encontrados:", len(surviving))
 print("ACK antes del fallo:", len(pre_failure))
+print("ACK durante el fallo:", len(during_failure))
 print("ACK nuevo primario:", len(post_failure))
+print("ACK sin clasificar:", len(unclassified))
 print("ACK perdidos totales:", len(lost))
 print("ACK perdidos antes del fallo:", len(lost_before))
 print("Errores con pedido existente:", len(unconfirmed_but_present))

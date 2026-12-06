@@ -1,0 +1,39 @@
+===== RESULTADOS DEL EXPERIMENTO =====
+Experimento: ASYNC-1796514425
+Antiguo primario: pg1 10.0.21.11
+Nuevo primario: 10.0.21.13
+Inicio del fallo UTC: 2026-12-05T23:47:36.273106+00:00
+SIGKILL completado UTC: 2026-12-05T23:47:36.480179+00:00
+
+===== TRANSACCIONES =====
+Intentos totales: 511
+Confirmadas ACK: 427
+Intentos con error: 84
+Pedidos encontrados: 427
+ACK antes del fallo: 132
+ACK durante el fallo: 1
+ACK nuevo primario: 294
+ACK sin clasificar: 0
+ACK perdidos totales: 0
+ACK perdidos antes del fallo: 0
+Errores con pedido existente: 0
+
+===== LATENCIAS =====
+p95 total (ms): 30.64
+p95 antes del fallo (ms): 32.637
+p95 despues del fallo (ms): 30.234
+
+===== RTO =====
+Primera escritura recuperada: ASYNC-1796514425-00000218
+Hora UTC: 2026-12-05T23:48:00.106418+00:00
+RTO segundos: 23.833
+RTO minutos: 0.3972
+Objetivo RTO <= 1800s: CUMPLE
+
+===== RPO OBSERVADO =====
+RPO observado (segundos): 0
+No se perdieron ACK previos al fallo
+Objetivo RPO <= 60s: CUMPLE
+
+===== REFERENCIAS ACK PERDIDAS =====
+===== FIN DEL ANALISIS =====

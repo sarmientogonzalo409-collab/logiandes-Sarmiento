@@ -1,0 +1,6 @@
+ application_name | client_addr |   state   | sync_state | replay_lsn | lag_bytes 
+------------------+-------------+-----------+------------+------------+-----------
+ pg1              | 10.0.21.11  | streaming | sync       | 0/27000060 |         0
+ pg3              | 10.0.21.13  | streaming | async      | 0/27000060 |         0
+(2 rows)
+
