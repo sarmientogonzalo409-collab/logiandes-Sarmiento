@@ -1,0 +1,65 @@
+LOGIANDES - FAILOVER ASINCRONO
+2026-12-05T18:55:37-05:00
+===== CONTENEDORES =====
+NAME                       IMAGE                            COMMAND                  SERVICE   CREATED       STATUS                       PORTS
+logiandes-data-client-1    logiandes/postgres-patroni:1.0   "sleep infinity"         client    5 hours ago   Up 5 hours                   5432/tcp, 8008/tcp
+logiandes-data-etcd1-1     quay.io/coreos/etcd:v3.5.21      "/usr/local/bin/etcd"    etcd1     5 hours ago   Up 5 hours                   2379-2380/tcp
+logiandes-data-etcd2-1     quay.io/coreos/etcd:v3.5.21      "/usr/local/bin/etcd"    etcd2     5 hours ago   Up 5 hours                   2379-2380/tcp
+logiandes-data-etcd3-1     quay.io/coreos/etcd:v3.5.21      "/usr/local/bin/etcd"    etcd3     5 hours ago   Up 5 hours                   2379-2380/tcp
+logiandes-data-haproxy-1   haproxy:3.0-alpine               "docker-entrypoint.s…"   haproxy   5 hours ago   Up 5 hours                   
+logiandes-data-minio-1     logiandes/minio:1.0              "/usr/local/bin/mini…"   minio     4 hours ago   Up 4 hours                   9000-9001/tcp
+logiandes-data-pg1-1       logiandes/postgres-patroni:1.0   "patroni /etc/patron…"   pg1       3 hours ago   Exited (137) 8 minutes ago   
+logiandes-data-pg2-1       logiandes/postgres-patroni:1.0   "patroni /etc/patron…"   pg2       3 hours ago   Up 3 hours                   5432/tcp, 8008/tcp
+logiandes-data-pg3-1       logiandes/postgres-patroni:1.0   "patroni /etc/patron…"   pg3       3 hours ago   Up 3 hours                   5432/tcp, 8008/tcp
+===== ESTADO PATRONI =====
++ Cluster: logiandes-pg (7715891549217206304) -----------+-----+------------+-----+
+| Member | Host | Role    | State     | TL | Receive LSN | Lag | Replay LSN | Lag |
++--------+------+---------+-----------+----+-------------+-----+------------+-----+
+| pg2    | pg2  | Replica | streaming |  3 |  0/15000060 |   0 | 0/15000060 |   0 |
+| pg3    | pg3  | Leader  | running   |  3 |             |     |            |     |
++--------+------+---------+-----------+----+-------------+-----+------------+-----+
+===== NUEVO PRIMARIO =====
+ inet_server_addr | pg_is_in_recovery 
+------------------+-------------------
+ 10.0.21.13       | f
+(1 row)
+
+===== VALIDACION WAL =====
+2026-12-05 23:55:38.604 P00   INFO: check command begin 2.50: --exec-id=12062-6cd9dc0c --log-level-console=info --log-level-file=detail --log-path=/var/log/pgbackrest --pg1-path=/var/lib/postgresql/data/pgdata --pg1-port=5432 --pg1-socket-path=/var/run/postgresql --repo1-cipher-pass=<redacted> --repo1-cipher-type=aes-256-cbc --repo1-path=/pgbackrest --repo1-s3-bucket=logiandes-backups --repo1-s3-endpoint=minio --repo1-s3-key=<redacted> --repo1-s3-key-secret=<redacted> --repo1-s3-region=us-east-1 --repo1-s3-uri-style=path --repo1-storage-ca-file=/etc/postgresql/tls/ca.crt --repo1-storage-port=9000 --repo1-storage-verify-tls --repo1-type=s3 --stanza=logiandes
+2026-12-05 23:55:39.209 P00   INFO: check repo1 configuration (primary)
+2026-12-05 23:55:39.416 P00   INFO: check repo1 archive for WAL (primary)
+2026-12-05 23:55:39.522 P00   INFO: WAL segment 000000030000000000000015 successfully archived to '/pgbackrest/archive/logiandes/16-1/0000000300000000/000000030000000000000015-ce1ea29b87556d144afc277fee5910d9ca63f4ea.gz' on repo1
+2026-12-05 23:55:39.522 P00   INFO: check command end: completed successfully (920ms)
+===== ESTADISTICAS WAL =====
+ archived_count |    last_archived_wal     | failed_count 
+----------------+--------------------------+--------------
+              7 | 000000030000000000000015 |            0
+(1 row)
+
+===== RESPALDOS =====
+stanza: logiandes
+    status: ok
+    cipher: aes-256-cbc
+
+    db (current)
+        wal archive min/max (16): 000000010000000000000003/000000030000000000000015
+
+        full backup: 20261205-205212F
+            timestamp start/stop: 2026-12-05 20:52:12+00 / 2026-12-05 20:52:18+00
+            wal start/stop: 000000020000000000000008 / 000000020000000000000008
+            database size: 29.5MB, database backup size: 29.5MB
+            repo1: backup set size: 4.3MB, backup size: 4.3MB
+
+        diff backup: 20261205-205212F_20261205-205321D
+            timestamp start/stop: 2026-12-05 20:53:21+00 / 2026-12-05 20:53:22+00
+            wal start/stop: 00000002000000000000000A / 00000002000000000000000B
+            database size: 29.7MB, database backup size: 608.3KB
+            repo1: backup set size: 4.3MB, backup size: 90.4KB
+            backup reference list: 20261205-205212F
+
+        diff backup: 20261205-205212F_20261205-205645D
+            timestamp start/stop: 2026-12-05 20:56:45+00 / 2026-12-05 20:56:46+00
+            wal start/stop: 00000002000000000000000D / 00000002000000000000000D
+            database size: 29.7MB, database backup size: 608.3KB
+            repo1: backup set size: 4.3MB, backup size: 90.4KB
+            backup reference list: 20261205-205212F
