@@ -1,0 +1,5 @@
+ total_pedidos | pedidos_pitr 
+---------------+--------------
+          2681 |            0
+(1 row)
+

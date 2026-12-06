@@ -1,0 +1,31 @@
+services:
+  pitr:
+    image: logiandes/postgres-patroni:1.0
+    hostname: pitr
+    restart: "no"
+
+    entrypoint:
+      - /bin/sh
+      - -c
+    command:
+      - "sleep infinity"
+
+    environment:
+      PGBACKREST_REPO1_S3_KEY: ${PGBACKREST_S3_KEY:?required}
+      PGBACKREST_REPO1_S3_KEY_SECRET: ${PGBACKREST_S3_KEY_SECRET:?required}
+      PGBACKREST_REPO1_CIPHER_PASS: ${PGBACKREST_CIPHER_PASS:?required}
+
+    volumes:
+      - pitr-data:/var/lib/postgresql/data
+      - ./pgbackrest/pgbackrest.conf:/etc/pgbackrest/pgbackrest.conf:ro
+      - ./tls/ca/ca.crt:/etc/postgresql/tls/ca.crt:ro
+      - pitr-spool:/var/spool/pgbackrest
+      - pitr-logs:/var/log/pgbackrest
+
+    networks:
+      - data-net
+
+volumes:
+  pitr-data:
+  pitr-spool:
+  pitr-logs:

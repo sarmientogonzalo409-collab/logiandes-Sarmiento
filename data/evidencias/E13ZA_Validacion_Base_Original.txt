@@ -1,0 +1,5 @@
+ inet_server_addr | pg_is_in_recovery | total_pedidos 
+------------------+-------------------+---------------
+ 10.0.21.11       | f                 |          2681
+(1 row)
+

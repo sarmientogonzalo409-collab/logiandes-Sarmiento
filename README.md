@@ -190,3 +190,103 @@ Desde la raiz del repositorio:
 El script realiza 240 solicitudes programadas a intervalos
 de un segundo y genera un archivo CSV de resultados.
 
+
+---
+
+# Tarea 3 - Alta disponibilidad y recuperación de datos
+
+## Objetivo
+
+Implementar y validar una arquitectura de base de datos
+transaccional con alta disponibilidad, replicación,
+respaldos cifrados y recuperación a un punto en el tiempo.
+
+## Tecnologías utilizadas
+
+- PostgreSQL 16.15.
+- Patroni 4.1.5.
+- etcd 3.5.21.
+- HAProxy 3.0.
+- pgBackRest 2.50.
+- MinIO.
+- Docker Compose.
+- WSL y Ubuntu.
+- Python 3.
+- TLS y SCRAM-SHA-256.
+
+## Arquitectura implementada
+
+- Un nodo PostgreSQL primario.
+- Dos nodos PostgreSQL secundarios.
+- Tres miembros etcd.
+- HAProxy para lectura y escritura.
+- Redes independientes de aplicaciones y datos.
+- Repositorio de respaldos compatible con S3.
+- Respaldos cifrados mediante AES-256-CBC.
+- Archivado continuo de WAL.
+- Instancia independiente para restauraciones PITR.
+
+## Resultados experimentales
+
+| Indicador | ASYNC | SYNC | QUORUM |
+|---|---:|---:|---:|
+| RTO (s) | 23.833 | 21.437 | 26.090 |
+| Transacciones confirmadas | 427 | 438 | 415 |
+| ACK perdidos | 0 | 0 | 0 |
+| p95 baseline SQL (ms) | 33.076 | 31.244 | 29.944 |
+| p95 failover SQL (ms) | 30.640 | 32.078 | 30.123 |
+
+## Restauración PITR
+
+| Indicador | Resultado |
+|---|---:|
+| Pedidos antes del borrado | 2781 |
+| Pedidos después del borrado | 2681 |
+| Pedidos restaurados | 2781 |
+| Registros recuperados | 100 de 100 |
+| Registros de prueba perdidos | 0 |
+| Recuperación de referencias | 100% |
+| Tiempo total del procedimiento | 145.604 s |
+
+El tiempo total incluye pausas manuales entre comandos.
+
+## Decisión arquitectónica
+
+Se seleccionó replicación síncrona estricta por quórum
+ANY 1, priorizando la durabilidad de los pedidos
+confirmados.
+
+Consultar:
+
+[ADR-0004 - Modo de replicación](adr/0004-modo-de-replicacion.md)
+
+## Seguridad
+
+- Comunicación PostgreSQL mediante TLS.
+- Autenticación SCRAM-SHA-256.
+- Segmentación de redes.
+- Credenciales mediante variables de entorno.
+- Respaldos cifrados.
+- Verificación TLS del repositorio S3.
+- Recuperación PITR en volúmenes independientes.
+- Sanitización de evidencias antes de su publicación.
+
+## Limitaciones
+
+- Laboratorio implementado mediante Docker sobre WSL.
+- No se validó PostgreSQL en distintas zonas de Azure.
+- Las latencias SQL no representan la latencia de API.
+- Se realizó un experimento por modo de replicación.
+- HAProxy y MinIO son puntos únicos de fallo.
+- La recuperación PITR fue validada en solo lectura.
+- El objetivo PITR fue seleccionado 71.451 segundos
+  antes del borrado, superior a la referencia de 60 segundos.
+- No se observaron pérdidas de los registros evaluados,
+  sin que ello garantice ausencia de pérdidas futuras.
+
+## Documentación técnica
+
+- [Implementación de datos](data/README.md)
+- [Decisión de replicación](adr/0004-modo-de-replicacion.md)
+- [Evidencias experimentales](data/evidencias/)
+

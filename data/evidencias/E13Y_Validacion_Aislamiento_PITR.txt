@@ -1,0 +1,30 @@
+ listen_addresses 
+------------------
+ 
+(1 row)
+
+ ssl 
+-----
+ off
+(1 row)
+
+ archive_mode 
+--------------
+ off
+(1 row)
+
+ primary_conninfo 
+------------------
+ 
+(1 row)
+
+ transaction_read_only 
+-----------------------
+ on
+(1 row)
+
+ pg_is_in_recovery | pg_get_wal_replay_pause_state 
+-------------------+-------------------------------
+ t                 | paused
+(1 row)
+

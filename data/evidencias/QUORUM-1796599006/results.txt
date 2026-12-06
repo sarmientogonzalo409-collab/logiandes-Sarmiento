@@ -1,0 +1,39 @@
+===== RESULTADOS DEL EXPERIMENTO =====
+Experimento: QUORUM-1796599006
+Antiguo primario: pg2 10.0.21.12
+Nuevo primario: 10.0.21.11
+Inicio del fallo UTC: 2026-12-06T23:17:17.622788+00:00
+SIGKILL completado UTC: 2026-12-06T23:17:17.802014+00:00
+
+===== TRANSACCIONES =====
+Intentos totales: 511
+Confirmadas ACK: 415
+Intentos con error: 96
+Pedidos encontrados: 415
+ACK antes del fallo: 132
+ACK durante el fallo: 0
+ACK nuevo primario: 283
+ACK sin clasificar: 0
+ACK perdidos totales: 0
+ACK perdidos antes del fallo: 0
+Errores con pedido existente: 0
+
+===== LATENCIAS =====
+p95 total (ms): 30.123
+p95 antes del fallo (ms): 30.613
+p95 despues del fallo (ms): 30.081
+
+===== RTO =====
+Primera escritura recuperada: QUORUM-1796599006-00000229
+Hora UTC: 2026-12-06T23:17:43.712392+00:00
+RTO segundos: 26.09
+RTO minutos: 0.4348
+Objetivo RTO <= 1800s: CUMPLE
+
+===== RPO OBSERVADO =====
+RPO observado (segundos): 0
+No se perdieron ACK previos al fallo
+Objetivo RPO <= 60s: CUMPLE
+
+===== REFERENCIAS ACK PERDIDAS =====
+===== FIN DEL ANALISIS =====

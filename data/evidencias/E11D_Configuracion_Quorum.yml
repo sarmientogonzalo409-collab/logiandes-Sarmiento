@@ -1,0 +1,37 @@
+loop_wait: 10
+maximum_lag_on_failover: 1048576
+postgresql:
+  parameters:
+    archive_command: /usr/bin/pgbackrest --stanza=logiandes archive-push %p
+    archive_mode: 'on'
+    archive_timeout: 60s
+    hot_standby: 'on'
+    max_connections: 100
+    max_replication_slots: 10
+    max_wal_senders: 10
+    password_encryption: scram-sha-256
+    shared_buffers: 128MB
+    synchronous_commit: 'on'
+    wal_keep_size: 128MB
+    wal_level: replica
+    wal_log_hints: 'on'
+  pg_hba:
+  - local all all peer
+  - hostssl all postgres 127.0.0.1/32 scram-sha-256
+  - hostssl all postgres ::1/128 scram-sha-256
+  - hostssl replication replicator 127.0.0.1/32 scram-sha-256
+  - hostssl replication replicator ::1/128 scram-sha-256
+  - hostssl replication replicator 10.0.21.0/24 scram-sha-256
+  - hostssl all rewind_user 10.0.21.0/24 scram-sha-256
+  - hostssl all postgres 10.0.21.0/24 scram-sha-256
+  - hostssl logi logiapp 10.0.21.10/32 scram-sha-256
+  - host all all 0.0.0.0/0 reject
+  - host all all ::/0 reject
+  use_pg_rewind: true
+  use_slots: true
+retry_timeout: 10
+synchronous_mode: quorum
+synchronous_mode_strict: true
+synchronous_node_count: 1
+ttl: 30
+

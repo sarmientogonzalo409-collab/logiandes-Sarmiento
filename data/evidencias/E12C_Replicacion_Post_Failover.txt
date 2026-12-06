@@ -1,0 +1,15 @@
+ synchronous_standby_names 
+---------------------------
+ ANY 1 (pg3)
+(1 row)
+
+ synchronous_commit 
+--------------------
+ on
+(1 row)
+
+ application_name |   state   | sync_state | replay_lsn 
+------------------+-----------+------------+------------
+ pg3              | streaming | quorum     | 0/30000000
+(1 row)
+

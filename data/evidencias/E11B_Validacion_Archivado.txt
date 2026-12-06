@@ -1,0 +1,5 @@
+2026-12-06 23:02:09.147 P00   INFO: check command begin 2.50: --exec-id=1594-db924c0e --log-level-console=info --log-level-file=detail --log-path=/var/log/pgbackrest --pg1-path=/var/lib/postgresql/data/pgdata --pg1-port=5432 --pg1-socket-path=/var/run/postgresql --repo1-cipher-pass=<redacted> --repo1-cipher-type=aes-256-cbc --repo1-path=/pgbackrest --repo1-s3-bucket=logiandes-backups --repo1-s3-endpoint=minio --repo1-s3-key=<redacted> --repo1-s3-key-secret=<redacted> --repo1-s3-region=us-east-1 --repo1-s3-uri-style=path --repo1-storage-ca-file=/etc/postgresql/tls/ca.crt --repo1-storage-port=9000 --repo1-storage-verify-tls --repo1-type=s3 --stanza=logiandes
+2026-12-06 23:02:09.755 P00   INFO: check repo1 configuration (primary)
+2026-12-06 23:02:09.967 P00   INFO: check repo1 archive for WAL (primary)
+2026-12-06 23:02:10.072 P00   INFO: WAL segment 000000050000000000000027 successfully archived to '/pgbackrest/archive/logiandes/16-1/0000000500000000/000000050000000000000027-dd0911ad0c182b52965848ce6a3d70f07ca0f69e.gz' on repo1
+2026-12-06 23:02:10.072 P00   INFO: check command end: completed successfully (927ms)

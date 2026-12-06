@@ -1,0 +1,8 @@
+BEGIN
+DO
+COMMIT
+  hora_posterior_borrado_utc   
+-------------------------------
+ 2026-12-06 23:32:27.087272+00
+(1 row)
+

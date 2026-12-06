@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 MODE="${1:-ASYNC}"
 
 case "$MODE" in
-  ASYNC|SYNC) ;;
+  ASYNC|SYNC|QUORUM) ;;
   *) echo "Modo no valido"; exit 1 ;;
 esac
 

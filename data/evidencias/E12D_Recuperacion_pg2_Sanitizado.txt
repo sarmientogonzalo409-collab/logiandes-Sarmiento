@@ -1,0 +1,100 @@
+  Min recovery ending loc's timeline: 7
+  Backup start location: 0/0
+  Backup end location: 0/0
+  End-of-backup record required: no
+  wal_level setting: replica
+  wal_log_hints setting: on
+  max_connections setting: 100
+  max_worker_processes setting: 8
+  max_wal_senders setting: 10
+  max_prepared_xacts setting: 0
+  max_locks_per_xact setting: 64
+  track_commit_timestamp setting: off
+  Maximum data alignment: 8
+  Database block size: 8192
+  Blocks per segment of large relation: 131072
+  WAL block size: 8192
+  Bytes per WAL segment: 16777216
+  Maximum length of identifiers: 64
+  Maximum columns in an index: 32
+  Maximum size of a TOAST chunk: 1996
+  Size of a large-object chunk: 2048
+  Date/time type storage: 64-bit integers
+  Float8 argument passing: by value
+  Data page checksum version: 1
+[REDACTED: posible informacion de autenticacion]
+
+2026-12-06 23:20:10,319 INFO: Lock owner: pg1; I am pg2
+2026-12-06 23:20:10,362 INFO: starting as a secondary
+2026-12-06 23:20:10.675 UTC [60] LOG:  starting PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit
+2026-12-06 23:20:10.676 UTC [60] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-06 23:20:10.681 UTC [60] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-06 23:20:10.689 UTC [63] LOG:  database system was interrupted while in recovery at log time 2026-12-06 23:17:44 UTC
+2026-12-06 23:20:10.689 UTC [63] HINT:  If this has occurred more than once some data might be corrupted and you might need to choose an earlier recovery target.
+2026-12-06 23:20:10,694 INFO: postmaster pid=60
+2026-12-06 23:20:10.704 UTC [65] FATAL:  the database system is starting up
+localhost:5432 - rejecting connections
+2026-12-06 23:20:10.712 UTC [67] FATAL:  the database system is starting up
+localhost:5432 - rejecting connections
+2026-12-06 23:20:10.818 UTC [63] LOG:  entering standby mode
+2026-12-06 23:20:10.818 UTC [63] LOG:  starting backup recovery with redo LSN 0/2C0000D0, checkpoint LSN 0/2C000108, on timeline ID 6
+2026-12-06 23:20:10.822 UTC [63] LOG:  redo starts at 0/2C0000D0
+2026-12-06 23:20:10.824 UTC [63] LOG:  unexpected pageaddr 0/24000000 in WAL segment 000000070000000000000030, LSN 0/30000000, offset 0
+2026-12-06 23:20:10.824 UTC [63] LOG:  unexpected pageaddr 0/24000000 in WAL segment 000000070000000000000030, LSN 0/30000000, offset 0
+2026-12-06 23:20:10.835 UTC [68] LOG:  started streaming WAL from primary at 0/30000000 on timeline 7
+2026-12-06 23:20:11,144 INFO: establishing a new patroni heartbeat connection to postgres
+2026-12-06 23:20:11.151 UTC [69] FATAL:  the database system is not yet accepting connections
+2026-12-06 23:20:11.151 UTC [69] DETAIL:  Consistent recovery state has not been yet reached.
+2026-12-06 23:20:11,246 INFO: establishing a new patroni heartbeat connection to postgres
+2026-12-06 23:20:11.259 UTC [70] FATAL:  the database system is not yet accepting connections
+2026-12-06 23:20:11.259 UTC [70] DETAIL:  Consistent recovery state has not been yet reached.
+2026-12-06 23:20:11.723 UTC [72] FATAL:  the database system is not yet accepting connections
+2026-12-06 23:20:11.723 UTC [72] DETAIL:  Consistent recovery state has not been yet reached.
+localhost:5432 - rejecting connections
+2026-12-06 23:20:12.736 UTC [74] FATAL:  the database system is not yet accepting connections
+2026-12-06 23:20:12.736 UTC [74] DETAIL:  Consistent recovery state has not been yet reached.
+localhost:5432 - rejecting connections
+2026-12-06 23:20:13,154 INFO: establishing a new patroni heartbeat connection to postgres
+2026-12-06 23:20:13.160 UTC [75] FATAL:  the database system is not yet accepting connections
+2026-12-06 23:20:13.160 UTC [75] DETAIL:  Consistent recovery state has not been yet reached.
+2026-12-06 23:20:13,266 INFO: establishing a new patroni heartbeat connection to postgres
+2026-12-06 23:20:13.271 UTC [76] FATAL:  the database system is not yet accepting connections
+2026-12-06 23:20:13.271 UTC [76] DETAIL:  Consistent recovery state has not been yet reached.
+2026-12-06 23:20:13.750 UTC [78] FATAL:  the database system is not yet accepting connections
+2026-12-06 23:20:13.750 UTC [78] DETAIL:  Consistent recovery state has not been yet reached.
+localhost:5432 - rejecting connections
+2026-12-06 23:20:14.762 UTC [80] FATAL:  the database system is not yet accepting connections
+2026-12-06 23:20:14.762 UTC [80] DETAIL:  Consistent recovery state has not been yet reached.
+localhost:5432 - rejecting connections
+2026-12-06 23:20:14,844 INFO: Lock owner: pg1; I am pg2
+2026-12-06 23:20:14,932 INFO: restarting after failure in progress
+2026-12-06 23:20:15,164 INFO: establishing a new patroni heartbeat connection to postgres
+2026-12-06 23:20:15.168 UTC [81] FATAL:  the database system is not yet accepting connections
+2026-12-06 23:20:15.168 UTC [81] DETAIL:  Consistent recovery state has not been yet reached.
+2026-12-06 23:20:15,275 INFO: establishing a new patroni heartbeat connection to postgres
+2026-12-06 23:20:15.279 UTC [82] FATAL:  the database system is not yet accepting connections
+2026-12-06 23:20:15.279 UTC [82] DETAIL:  Consistent recovery state has not been yet reached.
+2026-12-06 23:20:15.771 UTC [84] FATAL:  the database system is not yet accepting connections
+2026-12-06 23:20:15.771 UTC [84] DETAIL:  Consistent recovery state has not been yet reached.
+localhost:5432 - rejecting connections
+2026-12-06 23:20:16.786 UTC [86] FATAL:  the database system is not yet accepting connections
+2026-12-06 23:20:16.786 UTC [86] DETAIL:  Consistent recovery state has not been yet reached.
+localhost:5432 - rejecting connections
+2026-12-06 23:20:17,172 INFO: establishing a new patroni heartbeat connection to postgres
+2026-12-06 23:20:17.179 UTC [87] FATAL:  the database system is not yet accepting connections
+2026-12-06 23:20:17.179 UTC [87] DETAIL:  Consistent recovery state has not been yet reached.
+2026-12-06 23:20:17,284 INFO: establishing a new patroni heartbeat connection to postgres
+2026-12-06 23:20:17.294 UTC [88] FATAL:  the database system is not yet accepting connections
+2026-12-06 23:20:17.294 UTC [88] DETAIL:  Consistent recovery state has not been yet reached.
+2026-12-06 23:20:17.796 UTC [90] FATAL:  the database system is not yet accepting connections
+2026-12-06 23:20:17.796 UTC [90] DETAIL:  Consistent recovery state has not been yet reached.
+localhost:5432 - rejecting connections
+2026-12-06 23:20:18.811 UTC [92] FATAL:  the database system is not yet accepting connections
+2026-12-06 23:20:18.811 UTC [92] DETAIL:  Consistent recovery state has not been yet reached.
+localhost:5432 - rejecting connections
+2026-12-06 23:20:19,183 INFO: establishing a new patroni heartbeat connection to postgres
+2026-12-06 23:20:19.188 UTC [93] FATAL:  the database system is not yet accepting connections
+2026-12-06 23:20:19.188 UTC [93] DETAIL:  Consistent recovery state has not been yet reached.
+2026-12-06 23:20:19,301 INFO: establishing a new patroni heartbeat connection to postgres
+2026-12-06 23:20:19.311 UTC [94] FATAL:  the database system is not yet accepting connections
+2026-12-06 23:20:19.311 UTC [94] DETAIL:  Consistent recovery state has not been yet reached.

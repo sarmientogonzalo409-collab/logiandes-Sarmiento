@@ -1,0 +1,17 @@
+2026-12-06 23:26:17.580 P00   INFO: backup command begin 2.50: --compress-level=3 --compress-type=gz --exec-id=515-0a48373f --log-level-console=info --log-level-file=detail --log-path=/var/log/pgbackrest --pg1-path=/var/lib/postgresql/data/pgdata --pg1-port=5432 --pg1-socket-path=/var/run/postgresql --process-max=2 --repo1-cipher-pass=<redacted> --repo1-cipher-type=aes-256-cbc --repo1-path=/pgbackrest --repo1-retention-diff=7 --repo1-retention-full=2 --repo1-s3-bucket=logiandes-backups --repo1-s3-endpoint=minio --repo1-s3-key=<redacted> --repo1-s3-key-secret=<redacted> --repo1-s3-region=us-east-1 --repo1-s3-uri-style=path --repo1-storage-ca-file=/etc/postgresql/tls/ca.crt --repo1-storage-port=9000 --repo1-storage-verify-tls --repo1-type=s3 --stanza=logiandes --type=full
+2026-12-06 23:26:18.298 P00   INFO: execute non-exclusive backup start: backup begins after the next regular checkpoint completes
+2026-12-06 23:26:18.800 P00   INFO: backup start archive = 000000070000000000000036, lsn = 0/36000028
+2026-12-06 23:26:18.800 P00   INFO: check archive for prior segment 000000070000000000000035
+2026-12-06 23:26:22.848 P00   INFO: execute non-exclusive backup stop and wait for all WAL segments to archive
+2026-12-06 23:26:23.049 P00   INFO: backup stop archive = 000000070000000000000036, lsn = 0/36000100
+2026-12-06 23:26:23.057 P00   INFO: check archive for segment(s) 000000070000000000000036:000000070000000000000036
+2026-12-06 23:26:23.075 P00   INFO: new backup label = 20261206-232618F
+2026-12-06 23:26:23.142 P00   INFO: full backup size = 30.0MB, file total = 1275
+2026-12-06 23:26:23.142 P00   INFO: backup command end: completed successfully (5564ms)
+2026-12-06 23:26:23.142 P00   INFO: expire command begin 2.50: --exec-id=515-0a48373f --log-level-console=info --log-level-file=detail --log-path=/var/log/pgbackrest --repo1-cipher-pass=<redacted> --repo1-cipher-type=aes-256-cbc --repo1-path=/pgbackrest --repo1-retention-diff=7 --repo1-retention-full=2 --repo1-s3-bucket=logiandes-backups --repo1-s3-endpoint=minio --repo1-s3-key=<redacted> --repo1-s3-key-secret=<redacted> --repo1-s3-region=us-east-1 --repo1-s3-uri-style=path --repo1-storage-ca-file=/etc/postgresql/tls/ca.crt --repo1-storage-port=9000 --repo1-storage-verify-tls --repo1-type=s3 --stanza=logiandes
+2026-12-06 23:26:23.153 P00   INFO: repo1: expire full backup set 20261205-205212F, 20261205-205212F_20261205-205321D, 20261205-205212F_20261205-205645D
+2026-12-06 23:26:23.167 P00   INFO: repo1: remove expired backup 20261205-205212F_20261205-205645D
+2026-12-06 23:26:23.174 P00   INFO: repo1: remove expired backup 20261205-205212F_20261205-205321D
+2026-12-06 23:26:23.181 P00   INFO: repo1: remove expired backup 20261205-205212F
+2026-12-06 23:26:23.587 P00   INFO: repo1: 16-1 remove archive, start = 0000000200000000, stop = 000000030000000000000016
+2026-12-06 23:26:23.588 P00   INFO: expire command end: completed successfully (446ms)

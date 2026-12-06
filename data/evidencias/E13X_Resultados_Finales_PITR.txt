@@ -1,0 +1,32 @@
+===== RESULTADOS FINALES PITR =====
+Experimento: PITR-1796599846
+Backup: 20261206-232618F
+Timeline: 7
+
+===== TIEMPOS =====
+Tiempo registrado de copia (s): 17.669
+Pausa entre copia y arranque (s): 81.08
+Arranque y validacion (s): 46.855
+RTO total procedimiento (s): 145.604
+RTO total procedimiento (min): 2.4267
+
+===== RECUPERACION =====
+Pedidos antes del borrado: 2781
+Pedidos despues del borrado: 2681
+Pedidos restaurados: 2781
+Referencias esperadas: 100
+Referencias recuperadas: 100
+Referencias perdidas: 0
+Referencias adicionales: 0
+Coincidencia exacta: True
+Porcentaje recuperado: 100.0
+
+===== RPO =====
+Punto objetivo: 2026-12-06 23:31:15.628805+00:00
+Ultima transaccion reproducida: 2026-12-06 23:30:52.782434+00:00
+Confirmacion del borrado: 2026-12-06 23:32:27.079991+00:00
+Distancia ultima transaccion al objetivo (s): 22.846371
+Distancia objetivo al borrado (s): 71.451186
+Perdida observada de registros de prueba: 0
+
+===== FIN DEL EXPERIMENTO =====

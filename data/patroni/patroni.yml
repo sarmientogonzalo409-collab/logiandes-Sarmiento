@@ -17,8 +17,9 @@ bootstrap:
     retry_timeout: 10
     maximum_lag_on_failover: 1048576
 
-    synchronous_mode: "off"
-    synchronous_mode_strict: false
+    synchronous_mode: quorum
+    synchronous_mode_strict: true
+    synchronous_node_count: 1
 
     postgresql:
       use_pg_rewind: true

@@ -1,0 +1,67 @@
+2026-12-06 23:36:01.428 UTC [85] LOG:  starting PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, 64-bit
+2026-12-06 23:36:01.430 UTC [85] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-06 23:36:01.434 UTC [85] LOG:  hostssl record cannot match because SSL is disabled
+2026-12-06 23:36:01.434 UTC [85] HINT:  Set ssl = on in postgresql.conf.
+2026-12-06 23:36:01.434 UTC [85] CONTEXT:  line 4 of configuration file "/var/lib/postgresql/data/pgdata/pg_hba.conf"
+2026-12-06 23:36:01.434 UTC [85] LOG:  hostssl record cannot match because SSL is disabled
+2026-12-06 23:36:01.434 UTC [85] HINT:  Set ssl = on in postgresql.conf.
+2026-12-06 23:36:01.434 UTC [85] CONTEXT:  line 5 of configuration file "/var/lib/postgresql/data/pgdata/pg_hba.conf"
+2026-12-06 23:36:01.434 UTC [85] LOG:  hostssl record cannot match because SSL is disabled
+2026-12-06 23:36:01.434 UTC [85] HINT:  Set ssl = on in postgresql.conf.
+2026-12-06 23:36:01.434 UTC [85] CONTEXT:  line 6 of configuration file "/var/lib/postgresql/data/pgdata/pg_hba.conf"
+2026-12-06 23:36:01.434 UTC [85] LOG:  hostssl record cannot match because SSL is disabled
+2026-12-06 23:36:01.434 UTC [85] HINT:  Set ssl = on in postgresql.conf.
+2026-12-06 23:36:01.434 UTC [85] CONTEXT:  line 7 of configuration file "/var/lib/postgresql/data/pgdata/pg_hba.conf"
+2026-12-06 23:36:01.434 UTC [85] LOG:  hostssl record cannot match because SSL is disabled
+2026-12-06 23:36:01.434 UTC [85] HINT:  Set ssl = on in postgresql.conf.
+2026-12-06 23:36:01.434 UTC [85] CONTEXT:  line 8 of configuration file "/var/lib/postgresql/data/pgdata/pg_hba.conf"
+2026-12-06 23:36:01.434 UTC [85] LOG:  hostssl record cannot match because SSL is disabled
+2026-12-06 23:36:01.434 UTC [85] HINT:  Set ssl = on in postgresql.conf.
+2026-12-06 23:36:01.434 UTC [85] CONTEXT:  line 9 of configuration file "/var/lib/postgresql/data/pgdata/pg_hba.conf"
+2026-12-06 23:36:01.434 UTC [85] LOG:  hostssl record cannot match because SSL is disabled
+2026-12-06 23:36:01.434 UTC [85] HINT:  Set ssl = on in postgresql.conf.
+2026-12-06 23:36:01.434 UTC [85] CONTEXT:  line 10 of configuration file "/var/lib/postgresql/data/pgdata/pg_hba.conf"
+2026-12-06 23:36:01.434 UTC [85] LOG:  hostssl record cannot match because SSL is disabled
+2026-12-06 23:36:01.434 UTC [85] HINT:  Set ssl = on in postgresql.conf.
+2026-12-06 23:36:01.434 UTC [85] CONTEXT:  line 11 of configuration file "/var/lib/postgresql/data/pgdata/pg_hba.conf"
+2026-12-06 23:36:01.437 UTC [88] LOG:  database system was interrupted; last known up at 2026-12-06 23:26:18 UTC
+2026-12-06 23:36:01.566 P00   INFO: archive-get command begin 2.50: [00000007.history, pg_wal/RECOVERYHISTORY] --archive-async --exec-id=90-d1fecff8 --log-level-console=info --log-level-file=detail --log-path=/var/log/pgbackrest --pg1-path=/var/lib/postgresql/data/pgdata --process-max=2 --repo1-cipher-pass=<redacted> --repo1-cipher-type=aes-256-cbc --repo1-path=/pgbackrest --repo1-s3-bucket=logiandes-backups --repo1-s3-endpoint=minio --repo1-s3-key=<redacted> --repo1-s3-key-secret=<redacted> --repo1-s3-region=us-east-1 --repo1-s3-uri-style=path --repo1-storage-ca-file=/etc/postgresql/tls/ca.crt --repo1-storage-port=9000 --repo1-storage-verify-tls --repo1-type=s3 --spool-path=/var/spool/pgbackrest --stanza=logiandes
+2026-12-06 23:36:01.572 P00   INFO: found 00000007.history in the repo1: 16-1 archive
+2026-12-06 23:36:01.572 P00   INFO: archive-get command end: completed successfully (8ms)
+2026-12-06 23:36:01.573 UTC [88] LOG:  restored log file "00000007.history" from archive
+2026-12-06 23:36:01.573 UTC [88] LOG:  starting point-in-time recovery to 2026-12-06 23:31:15.628805+00
+2026-12-06 23:36:01.573 UTC [88] LOG:  starting backup recovery with redo LSN 0/36000028, checkpoint LSN 0/36000060, on timeline ID 7
+2026-12-06 23:36:01.579 P00   INFO: archive-get command begin 2.50: [00000007.history, pg_wal/RECOVERYHISTORY] --archive-async --exec-id=92-69870fd5 --log-level-console=info --log-level-file=detail --log-path=/var/log/pgbackrest --pg1-path=/var/lib/postgresql/data/pgdata --process-max=2 --repo1-cipher-pass=<redacted> --repo1-cipher-type=aes-256-cbc --repo1-path=/pgbackrest --repo1-s3-bucket=logiandes-backups --repo1-s3-endpoint=minio --repo1-s3-key=<redacted> --repo1-s3-key-secret=<redacted> --repo1-s3-region=us-east-1 --repo1-s3-uri-style=path --repo1-storage-ca-file=/etc/postgresql/tls/ca.crt --repo1-storage-port=9000 --repo1-storage-verify-tls --repo1-type=s3 --spool-path=/var/spool/pgbackrest --stanza=logiandes
+2026-12-06 23:36:01.584 P00   INFO: found 00000007.history in the repo1: 16-1 archive
+2026-12-06 23:36:01.584 P00   INFO: archive-get command end: completed successfully (7ms)
+2026-12-06 23:36:01.585 UTC [88] LOG:  restored log file "00000007.history" from archive
+2026-12-06 23:36:01.595 P00   INFO: archive-get command begin 2.50: [000000070000000000000036, pg_wal/RECOVERYXLOG] --archive-async --exec-id=94-235ceaa4 --log-level-console=info --log-level-file=detail --log-path=/var/log/pgbackrest --pg1-path=/var/lib/postgresql/data/pgdata --process-max=2 --repo1-cipher-pass=<redacted> --repo1-cipher-type=aes-256-cbc --repo1-path=/pgbackrest --repo1-s3-bucket=logiandes-backups --repo1-s3-endpoint=minio --repo1-s3-key=<redacted> --repo1-s3-key-secret=<redacted> --repo1-s3-region=us-east-1 --repo1-s3-uri-style=path --repo1-storage-ca-file=/etc/postgresql/tls/ca.crt --repo1-storage-port=9000 --repo1-storage-verify-tls --repo1-type=s3 --spool-path=/var/spool/pgbackrest --stanza=logiandes
+2026-12-06 23:36:01.711 P00   INFO: found 000000070000000000000036 in the archive asynchronously
+2026-12-06 23:36:01.711 P00   INFO: archive-get command end: completed successfully (117ms)
+2026-12-06 23:36:01.712 UTC [88] LOG:  restored log file "000000070000000000000036" from archive
+2026-12-06 23:36:01.725 UTC [88] LOG:  redo starts at 0/36000028
+2026-12-06 23:36:01.731 P00   INFO: archive-get command begin 2.50: [000000070000000000000037, pg_wal/RECOVERYXLOG] --archive-async --exec-id=100-db5d8bc0 --log-level-console=info --log-level-file=detail --log-path=/var/log/pgbackrest --pg1-path=/var/lib/postgresql/data/pgdata --process-max=2 --repo1-cipher-pass=<redacted> --repo1-cipher-type=aes-256-cbc --repo1-path=/pgbackrest --repo1-s3-bucket=logiandes-backups --repo1-s3-endpoint=minio --repo1-s3-key=<redacted> --repo1-s3-key-secret=<redacted> --repo1-s3-region=us-east-1 --repo1-s3-uri-style=path --repo1-storage-ca-file=/etc/postgresql/tls/ca.crt --repo1-storage-port=9000 --repo1-storage-verify-tls --repo1-type=s3 --spool-path=/var/spool/pgbackrest --stanza=logiandes
+2026-12-06 23:36:01.739 P00   INFO: found 000000070000000000000037 in the archive asynchronously
+2026-12-06 23:36:01.740 P00   INFO: archive-get command end: completed successfully (10ms)
+2026-12-06 23:36:01.740 UTC [88] LOG:  restored log file "000000070000000000000037" from archive
+2026-12-06 23:36:01.757 P00   INFO: archive-get command begin 2.50: [000000070000000000000038, pg_wal/RECOVERYXLOG] --archive-async --exec-id=102-e932e0d3 --log-level-console=info --log-level-file=detail --log-path=/var/log/pgbackrest --pg1-path=/var/lib/postgresql/data/pgdata --process-max=2 --repo1-cipher-pass=<redacted> --repo1-cipher-type=aes-256-cbc --repo1-path=/pgbackrest --repo1-s3-bucket=logiandes-backups --repo1-s3-endpoint=minio --repo1-s3-key=<redacted> --repo1-s3-key-secret=<redacted> --repo1-s3-region=us-east-1 --repo1-s3-uri-style=path --repo1-storage-ca-file=/etc/postgresql/tls/ca.crt --repo1-storage-port=9000 --repo1-storage-verify-tls --repo1-type=s3 --spool-path=/var/spool/pgbackrest --stanza=logiandes
+2026-12-06 23:36:01.765 P00   INFO: found 000000070000000000000038 in the archive asynchronously
+2026-12-06 23:36:01.765 P00   INFO: archive-get command end: completed successfully (9ms)
+2026-12-06 23:36:01.766 UTC [88] LOG:  restored log file "000000070000000000000038" from archive
+2026-12-06 23:36:01.777 UTC [88] LOG:  completed backup recovery with redo LSN 0/36000028 and end LSN 0/36000100
+2026-12-06 23:36:01.777 UTC [88] LOG:  consistent recovery state reached at 0/36000100
+2026-12-06 23:36:01.777 UTC [85] LOG:  database system is ready to accept read-only connections
+2026-12-06 23:36:01.783 P00   INFO: archive-get command begin 2.50: [000000070000000000000039, pg_wal/RECOVERYXLOG] --archive-async --exec-id=104-608a6c8f --log-level-console=info --log-level-file=detail --log-path=/var/log/pgbackrest --pg1-path=/var/lib/postgresql/data/pgdata --process-max=2 --repo1-cipher-pass=<redacted> --repo1-cipher-type=aes-256-cbc --repo1-path=/pgbackrest --repo1-s3-bucket=logiandes-backups --repo1-s3-endpoint=minio --repo1-s3-key=<redacted> --repo1-s3-key-secret=<redacted> --repo1-s3-region=us-east-1 --repo1-s3-uri-style=path --repo1-storage-ca-file=/etc/postgresql/tls/ca.crt --repo1-storage-port=9000 --repo1-storage-verify-tls --repo1-type=s3 --spool-path=/var/spool/pgbackrest --stanza=logiandes
+2026-12-06 23:36:01.791 P00   INFO: found 000000070000000000000039 in the archive asynchronously
+2026-12-06 23:36:01.791 P00   INFO: archive-get command end: completed successfully (9ms)
+2026-12-06 23:36:01.792 UTC [88] LOG:  restored log file "000000070000000000000039" from archive
+2026-12-06 23:36:01.806 P00   INFO: archive-get command begin 2.50: [00000007000000000000003A, pg_wal/RECOVERYXLOG] --archive-async --exec-id=106-94d7387d --log-level-console=info --log-level-file=detail --log-path=/var/log/pgbackrest --pg1-path=/var/lib/postgresql/data/pgdata --process-max=2 --repo1-cipher-pass=<redacted> --repo1-cipher-type=aes-256-cbc --repo1-path=/pgbackrest --repo1-s3-bucket=logiandes-backups --repo1-s3-endpoint=minio --repo1-s3-key=<redacted> --repo1-s3-key-secret=<redacted> --repo1-s3-region=us-east-1 --repo1-s3-uri-style=path --repo1-storage-ca-file=/etc/postgresql/tls/ca.crt --repo1-storage-port=9000 --repo1-storage-verify-tls --repo1-type=s3 --spool-path=/var/spool/pgbackrest --stanza=logiandes
+2026-12-06 23:36:01.916 P00   INFO: found 00000007000000000000003A in the archive asynchronously
+2026-12-06 23:36:01.918 P00   INFO: archive-get command end: completed successfully (114ms)
+2026-12-06 23:36:01.919 UTC [88] LOG:  restored log file "00000007000000000000003A" from archive
+2026-12-06 23:36:01.935 P00   INFO: archive-get command begin 2.50: [00000007000000000000003B, pg_wal/RECOVERYXLOG] --archive-async --exec-id=110-c4b4a03c --log-level-console=info --log-level-file=detail --log-path=/var/log/pgbackrest --pg1-path=/var/lib/postgresql/data/pgdata --process-max=2 --repo1-cipher-pass=<redacted> --repo1-cipher-type=aes-256-cbc --repo1-path=/pgbackrest --repo1-s3-bucket=logiandes-backups --repo1-s3-endpoint=minio --repo1-s3-key=<redacted> --repo1-s3-key-secret=<redacted> --repo1-s3-region=us-east-1 --repo1-s3-uri-style=path --repo1-storage-ca-file=/etc/postgresql/tls/ca.crt --repo1-storage-port=9000 --repo1-storage-verify-tls --repo1-type=s3 --spool-path=/var/spool/pgbackrest --stanza=logiandes
+2026-12-06 23:36:02.038 P00   INFO: unable to find 00000007000000000000003B in the archive asynchronously
+2026-12-06 23:36:02.038 P00   INFO: archive-get command end: completed successfully (104ms)
+2026-12-06 23:36:02.041 UTC [88] LOG:  recovery stopping before commit of transaction 2452, time 2026-12-06 23:32:27.079991+00
+2026-12-06 23:36:02.041 UTC [88] LOG:  pausing at the end of recovery
+2026-12-06 23:36:02.041 UTC [88] HINT:  Execute pg_wal_replay_resume() to promote.
