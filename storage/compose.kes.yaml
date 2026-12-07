@@ -1,0 +1,20 @@
+services:
+  kes:
+    image: logiandes/kes:2025-03-12
+    pull_policy: never
+
+    hostname: kes
+
+    restart: unless-stopped
+
+    command:
+      - server
+      - --config=/config/config.yaml
+
+    volumes:
+      - ./secrets/kes/config.yaml:/config/config.yaml:ro
+      - ./tls/kes:/certs:ro
+
+    networks:
+      data-net:
+        ipv4_address: 10.0.21.51

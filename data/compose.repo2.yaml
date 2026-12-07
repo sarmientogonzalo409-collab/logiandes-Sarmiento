@@ -1,0 +1,23 @@
+x-repo2-common: &repo2-common
+  env_file:
+    - .env.repo2
+
+services:
+
+  pg1:
+    <<: *repo2-common
+    volumes:
+      - ./pgbackrest/pgbackrest-tarea4.conf:/etc/pgbackrest/pgbackrest.conf:ro
+      - ../storage/tls/ca/ca.crt:/etc/pgbackrest/storage-ca.crt:ro
+
+  pg2:
+    <<: *repo2-common
+    volumes:
+      - ./pgbackrest/pgbackrest-tarea4.conf:/etc/pgbackrest/pgbackrest.conf:ro
+      - ../storage/tls/ca/ca.crt:/etc/pgbackrest/storage-ca.crt:ro
+
+  pg3:
+    <<: *repo2-common
+    volumes:
+      - ./pgbackrest/pgbackrest-tarea4.conf:/etc/pgbackrest/pgbackrest.conf:ro
+      - ../storage/tls/ca/ca.crt:/etc/pgbackrest/storage-ca.crt:ro

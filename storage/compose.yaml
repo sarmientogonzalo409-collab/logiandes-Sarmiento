@@ -1,0 +1,72 @@
+name: logiandes-storage
+
+x-minio-common: &minio-common
+  image: logiandes/minio:1.0
+  pull_policy: never
+  restart: unless-stopped
+
+  command:
+    - server
+    - --console-address
+    - ":9001"
+    - --certs-dir
+    - /certs
+    - "https://minio{1...4}:9000/data"
+
+  environment:
+    MINIO_ROOT_USER: ${MINIO_ROOT_USER:?required}
+    MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?required}
+    MINIO_STORAGE_CLASS_STANDARD: "EC:2"
+
+services:
+
+  minio1:
+    <<: *minio-common
+    hostname: minio1
+    volumes:
+      - minio1-data:/data
+      - ./tls/minio1:/certs:ro
+    networks:
+      data-net:
+        ipv4_address: 10.0.21.41
+
+  minio2:
+    <<: *minio-common
+    hostname: minio2
+    volumes:
+      - minio2-data:/data
+      - ./tls/minio2:/certs:ro
+    networks:
+      data-net:
+        ipv4_address: 10.0.21.42
+
+  minio3:
+    <<: *minio-common
+    hostname: minio3
+    volumes:
+      - minio3-data:/data
+      - ./tls/minio3:/certs:ro
+    networks:
+      data-net:
+        ipv4_address: 10.0.21.43
+
+  minio4:
+    <<: *minio-common
+    hostname: minio4
+    volumes:
+      - minio4-data:/data
+      - ./tls/minio4:/certs:ro
+    networks:
+      data-net:
+        ipv4_address: 10.0.21.44
+
+networks:
+  data-net:
+    external: true
+    name: logiandes-data
+
+volumes:
+  minio1-data:
+  minio2-data:
+  minio3-data:
+  minio4-data:

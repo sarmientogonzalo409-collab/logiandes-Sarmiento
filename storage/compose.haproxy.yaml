@@ -1,0 +1,13 @@
+services:
+  s3-storage:
+    image: haproxy:3.0-alpine
+    pull_policy: never
+    hostname: s3-storage
+    restart: unless-stopped
+
+    volumes:
+      - ./haproxy/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+
+    networks:
+      data-net:
+        ipv4_address: 10.0.21.45

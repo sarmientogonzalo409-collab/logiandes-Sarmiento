@@ -1,0 +1,29 @@
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Certificados y claves privadas
+tls/*
+!tls/README.md
+
+*.key
+*.pem
+*.p12
+*.pfx
+*.token
+
+# Credenciales y secretos
+secrets/
+vault-init.json
+vault-keys.json
+
+# Respaldos de Vault
+*.snap
+
+# Datos persistentes
+vault-data/
+minio-data/
+
+# Evidencias locales
+evidencias/

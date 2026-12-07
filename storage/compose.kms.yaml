@@ -1,0 +1,31 @@
+x-kms-environment: &kms-environment
+  MINIO_KMS_KES_ENDPOINT: "https://kes:7373"
+  MINIO_KMS_KES_CERT_FILE: "/kms/public.crt"
+  MINIO_KMS_KES_KEY_FILE: "/kms/private.key"
+  MINIO_KMS_KES_CAPATH: "/kms/CAs/ca.crt"
+  MINIO_KMS_KES_KEY_NAME: "clave-minio-interna-1"
+
+services:
+  minio1:
+    environment:
+      <<: *kms-environment
+    volumes:
+      - ./tls/minio-kes-client:/kms:ro
+
+  minio2:
+    environment:
+      <<: *kms-environment
+    volumes:
+      - ./tls/minio-kes-client:/kms:ro
+
+  minio3:
+    environment:
+      <<: *kms-environment
+    volumes:
+      - ./tls/minio-kes-client:/kms:ro
+
+  minio4:
+    environment:
+      <<: *kms-environment
+    volumes:
+      - ./tls/minio-kes-client:/kms:ro

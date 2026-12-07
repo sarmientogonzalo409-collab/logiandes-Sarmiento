@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+exec docker compose \
+  -f compose.yaml \
+  -f compose.restore-repo2.yaml \
+  "$@"
