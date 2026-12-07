@@ -1,0 +1,59 @@
+flowchart TD
+
+    subgraph APPNET["Red APP - 10.0.11.0/24"]
+        APP["Cliente / Generador de carga"]
+    end
+
+    HA["HAProxy 3.0<br/>10.0.21.10<br/>RW 5432 / RO 5433"]
+
+    subgraph DATANET["Red DATA - 10.0.21.0/24"]
+
+        subgraph PG["PostgreSQL 16.15 + Patroni 4.1.5"]
+            PG1["pg1 - Leader<br/>10.0.21.11"]
+            PG2["pg2 - Quorum Standby<br/>10.0.21.12"]
+            PG3["pg3 - Quorum Standby<br/>10.0.21.13"]
+
+            PG1 -->|WAL ANY 1| PG2
+            PG1 -->|WAL ANY 1| PG3
+        end
+
+        subgraph ETCD["Coordinacion distribuida etcd"]
+            E1["etcd1 - 10.0.21.21"]
+            E2["etcd2 - 10.0.21.22"]
+            E3["etcd3 - 10.0.21.23"]
+
+            E1 <--> E2
+            E2 <--> E3
+            E1 <--> E3
+        end
+
+        MINIO["MinIO - S3<br/>10.0.21.30<br/>Backups AES-256-CBC"]
+        PITR["PostgreSQL PITR<br/>Volumen independiente<br/>Solo lectura"]
+
+        PG1 -->|pgBackRest 2.50 / WAL| MINIO
+        MINIO -->|Restore / archive-get| PITR
+    end
+
+    APP -->|TLS / SCRAM| HA
+
+    HA -->|RW| PG1
+    HA -->|RO| PG2
+    HA -->|RO| PG3
+
+    PG1 -.-> ETCD
+    PG2 -.-> ETCD
+    PG3 -.-> ETCD
+
+    classDef app fill:#e2e8f0,stroke:#475569,color:#0f172a
+    classDef proxy fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef postgres fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef dcs fill:#f1f5f9,stroke:#64748b,color:#0f172a
+    classDef backup fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef restore fill:#fef3c7,stroke:#d97706,color:#78350f
+
+    class APP app
+    class HA proxy
+    class PG1,PG2,PG3 postgres
+    class E1,E2,E3 dcs
+    class MINIO backup
+    class PITR restore
