@@ -1,0 +1,20 @@
+Name      : backup.info
+Date      : 2026-12-07 02:34:19 UTC 
+Size      : 480 B  
+ETag      : 4237bf69995a1a8204aebcbd453a4144 
+VersionID : 9ba5fc1f-39f4-4ffc-9ab7-68e7d057c065 
+Type      : file 
+Encryption: SSE-KMS (arn:aws:kms:clave-pgbackups-1)
+Metadata  :
+  Content-Type: binary/octet-stream 
+
+Name      : backup.info.copy
+Date      : 2026-12-07 02:34:19 UTC 
+Size      : 480 B  
+ETag      : 6bc4ffcd4370d8a110d4acbe8b671b54 
+VersionID : b3d76744-8a42-4c3c-9666-4e05157d400c 
+Type      : file 
+Encryption: SSE-KMS (arn:aws:kms:clave-pgbackups-1)
+Metadata  :
+  Content-Type: binary/octet-stream 
+

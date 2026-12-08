@@ -1,0 +1,8 @@
+[LINEA OMITIDA POR SEGURIDAD]
+2026-12-07 02:44:23.385 P00   INFO: check repo1 configuration (primary)
+2026-12-07 02:44:23.395 P00   INFO: check repo2 configuration (primary)
+2026-12-07 02:44:23.615 P00   INFO: check repo1 archive for WAL (primary)
+2026-12-07 02:44:23.719 P00   INFO: WAL segment 000000080000000000000041 successfully archived to '/pgbackrest/archive/logiandes/16-1/0000000800000000/000000080000000000000041-23bc174adb7ffdeffa78bc127cc4aa4849e4e5d8.gz' on repo1
+2026-12-07 02:44:23.719 P00   INFO: check repo2 archive for WAL (primary)
+2026-12-07 02:44:23.722 P00   INFO: WAL segment 000000080000000000000041 successfully archived to '/pgbackrest/archive/logiandes/16-1/0000000800000000/000000080000000000000041-23bc174adb7ffdeffa78bc127cc4aa4849e4e5d8.gz' on repo2
+2026-12-07 02:44:23.723 P00   INFO: check command end: completed successfully (947ms)

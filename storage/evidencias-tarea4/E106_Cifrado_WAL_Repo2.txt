@@ -1,0 +1,10 @@
+Name      : 000000080000000000000041-23bc174adb7ffdeffa78bc127cc4aa4849e4e5d8.gz
+Date      : 2026-12-07 02:44:23 UTC 
+Size      : 72 KiB 
+ETag      : 43379e05caaac07269ab23418ef9707b 
+VersionID : 179bdca1-c18a-41fc-9983-a0300ba861c5 
+Type      : file 
+Encryption: SSE-KMS (arn:aws:kms:clave-pgbackups-1)
+Metadata  :
+  Content-Type: binary/octet-stream 
+

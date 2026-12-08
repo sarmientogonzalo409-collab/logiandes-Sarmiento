@@ -1,0 +1,2 @@
+0 2 * * 0 /bin/bash /home/gonzo/proyectos/logiandes-entrega/data/scripts/backup.sh full >> /home/gonzo/proyectos/logiandes-entrega/data/logs/backup-full.log 2>&1
+0 2 * * 1-6 /bin/bash /home/gonzo/proyectos/logiandes-entrega/data/scripts/backup.sh diff >> /home/gonzo/proyectos/logiandes-entrega/data/logs/backup-diff.log 2>&1

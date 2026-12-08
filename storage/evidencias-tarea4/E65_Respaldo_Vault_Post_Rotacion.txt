@@ -1,0 +1,2 @@
+-rw------- 1 gonzo gonzo 23K Dec  6 21:24 secrets/vault/backups/vault-post-rotacion-20261206-212402.snap
+41d4a9237e77617efd8d7dfa37103efd858d269a9807372f536aa4cc4c9e2991  secrets/vault/backups/vault-post-rotacion-20261206-212402.snap

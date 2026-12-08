@@ -1,0 +1,4 @@
+Version    2025-03-12T09-35-18Z   commit=3516828509b215fe55dde6676f219f79f101aea8
+Runtime    go1.24.1 linux/amd64   compiler=gc
+License    AGPLv3                 https://www.gnu.org/licenses/agpl-3.0.html
+Copyright  2015-2026 MinIO Inc.   https://min.io

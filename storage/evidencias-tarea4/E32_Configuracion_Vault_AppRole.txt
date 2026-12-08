@@ -1,0 +1,18 @@
+===== ESTADO DE VAULT =====
+Vault inicializado y desellado
+===== MOTOR KV =====
+Motor kes-kv creado
+===== POLITICA KES =====
+Politica kes-policy registrada
+===== AUTENTICACION APPROLE =====
+AppRole habilitado
+===== ROL KES-SERVER =====
+Rol kes-server configurado
+Credenciales AppRole generadas
+===== VALIDACION APPROLE =====
+Autenticacion AppRole: OK
+Politicas: ['default', 'kes-policy']
+Token renovable: True
+Duracion del token: 300
+Token de prueba revocado
+===== CONFIGURACION COMPLETADA =====

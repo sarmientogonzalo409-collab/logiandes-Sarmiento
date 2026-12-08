@@ -1,0 +1,6 @@
+===== pg-backups =====
+Auto encryption 'sse-kms' is enabled with KeyID: clave-pgbackups-1
+===== documentos =====
+Auto encryption 'sse-kms' is enabled with KeyID: clave-documentos-1
+===== evidencias =====
+Auto encryption 'sse-kms' is enabled with KeyID: clave-evidencias-1

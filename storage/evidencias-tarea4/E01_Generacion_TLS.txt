@@ -1,0 +1,39 @@
+===== GENERANDO AUTORIDAD CERTIFICADORA =====
+===== CERTIFICADOS MINIO =====
+Generando certificado: minio1
+Certificate request self-signature ok
+subject=C=EC, O=LogiAndes, CN=minio1
+tls/minio1/public.crt: OK
+Generando certificado: minio2
+Certificate request self-signature ok
+subject=C=EC, O=LogiAndes, CN=minio2
+tls/minio2/public.crt: OK
+Generando certificado: minio3
+Certificate request self-signature ok
+subject=C=EC, O=LogiAndes, CN=minio3
+tls/minio3/public.crt: OK
+Generando certificado: minio4
+Certificate request self-signature ok
+subject=C=EC, O=LogiAndes, CN=minio4
+tls/minio4/public.crt: OK
+===== CERTIFICADO VAULT =====
+Generando certificado: vault
+Certificate request self-signature ok
+subject=C=EC, O=LogiAndes, CN=vault
+tls/vault/public.crt: OK
+===== CERTIFICADO KES =====
+Generando certificado: kes
+Certificate request self-signature ok
+subject=C=EC, O=LogiAndes, CN=kes
+tls/kes/public.crt: OK
+===== IDENTIDAD MINIO PARA KES =====
+Generando certificado: minio-kes-client
+Certificate request self-signature ok
+subject=C=EC, O=LogiAndes, CN=minio-kes-client
+tls/minio-kes-client/public.crt: OK
+===== IDENTIDAD ADMINISTRATIVA KES =====
+Generando certificado: kes-admin
+Certificate request self-signature ok
+subject=C=EC, O=LogiAndes, CN=kes-admin
+tls/kes-admin/public.crt: OK
+===== CERTIFICADOS GENERADOS =====

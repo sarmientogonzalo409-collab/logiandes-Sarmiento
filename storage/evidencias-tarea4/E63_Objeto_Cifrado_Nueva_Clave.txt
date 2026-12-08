@@ -1,0 +1,11 @@
+Name      : documentos-v2.bin
+Date      : 2026-12-07 02:10:10 UTC 
+Size      : 1.0 MiB 
+ETag      : 55566866de6f231ca046addaaacf4013-1 
+VersionID : 7079df74-b22b-4c21-bc87-37cefc14b108 
+Type      : file 
+Checksum  : CRC32C:mjARAQ==-1
+Encryption: SSE-KMS (arn:aws:kms:clave-documentos-2)
+Metadata  :
+  Content-Type: application/octet-stream 
+

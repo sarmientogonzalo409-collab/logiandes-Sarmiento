@@ -1,0 +1,68 @@
+===== minio1 =====
+INFO: Waiting for all MinIO sub-systems to be initialize...
+INFO: Configured max API requests per node based on available memory: 942
+INFO: All MinIO sub-systems initialized successfully in 2.670049ms
+INFO: IAM load(startup) finished. (duration: 13.62783ms)
+---------------------------
+MinIO Object Storage Server
+Copyright: 2015-2026 MinIO, Inc.
+License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+Version: DEVELOPMENT.GOGET (go1.24.13 linux/amd64)
+
+API: https://10.0.21.41:9000  https://127.0.0.1:9000 
+WebUI: https://10.0.21.41:9001 https://127.0.0.1:9001  
+
+Docs: https://docs.min.io
+---------------------------
+===== minio2 =====
+INFO: Unable to use the drive https://minio4:9000/data: drive not found, will be retried
+INFO: Waiting for quorum READ healthcheck to succeed retrying in 324.954439ms.. possible cause unhealthy sets
+INFO: (Pool: 0 Set: 0 Healthy: false)
+INFO: Waiting for all MinIO sub-systems to be initialize...
+INFO: Configured max API requests per node based on available memory: 942
+INFO: All MinIO sub-systems initialized successfully in 7.037797ms
+INFO: IAM load(startup) finished. (duration: 22.914701ms)
+---------------------------
+MinIO Object Storage Server
+Copyright: 2015-2026 MinIO, Inc.
+License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+Version: DEVELOPMENT.GOGET (go1.24.13 linux/amd64)
+
+API: https://10.0.21.42:9000  https://127.0.0.1:9000 
+WebUI: https://10.0.21.42:9001 https://127.0.0.1:9001  
+
+Docs: https://docs.min.io
+---------------------------
+===== minio3 =====
+INFO: Waiting for all MinIO sub-systems to be initialize...
+INFO: Configured max API requests per node based on available memory: 942
+INFO: All MinIO sub-systems initialized successfully in 2.998866ms
+INFO: IAM load(startup) finished. (duration: 35.365228ms)
+---------------------------
+MinIO Object Storage Server
+Copyright: 2015-2026 MinIO, Inc.
+License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+Version: DEVELOPMENT.GOGET (go1.24.13 linux/amd64)
+
+API: https://10.0.21.43:9000  https://127.0.0.1:9000 
+WebUI: https://10.0.21.43:9001 https://127.0.0.1:9001  
+
+Docs: https://docs.min.io
+---------------------------
+===== minio4 =====
+INFO: Unable to use the drive https://minio2:9000/data: drive not found, will be retried
+INFO: Waiting for all MinIO sub-systems to be initialize...
+INFO: Configured max API requests per node based on available memory: 942
+INFO: All MinIO sub-systems initialized successfully in 2.005661ms
+INFO: IAM load(startup) finished. (duration: 35.597255ms)
+---------------------------
+MinIO Object Storage Server
+Copyright: 2015-2026 MinIO, Inc.
+License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+Version: DEVELOPMENT.GOGET (go1.24.13 linux/amd64)
+
+API: https://10.0.21.44:9000  https://127.0.0.1:9000 
+WebUI: https://10.0.21.44:9001 https://127.0.0.1:9001  
+
+Docs: https://docs.min.io
+---------------------------

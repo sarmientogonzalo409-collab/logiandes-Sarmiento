@@ -1,0 +1,11 @@
+[LINEA OMITIDA POR SEGURIDAD]
+WARN: backup '20261207-024625F' found in repository added to backup.info
+2026-12-07 02:49:53.182 P00   INFO: execute non-exclusive backup start: backup begins after the next regular checkpoint completes
+2026-12-07 02:49:53.683 P00   INFO: backup start archive = 000000080000000000000046, lsn = 0/46000028
+2026-12-07 02:49:53.683 P00   INFO: check archive for prior segment 000000080000000000000045
+2026-12-07 02:49:59.972 P00   INFO: execute non-exclusive backup stop and wait for all WAL segments to archive
+2026-12-07 02:50:00.172 P00   INFO: backup stop archive = 000000080000000000000046, lsn = 0/46000138
+2026-12-07 02:50:00.181 P00   INFO: check archive for segment(s) 000000080000000000000046:000000080000000000000046
+2026-12-07 02:50:00.205 P00   INFO: new backup label = 20261207-024953F
+2026-12-07 02:50:00.295 P00   INFO: full backup size = 30.0MB, file total = 1275
+2026-12-07 02:50:00.295 P00   INFO: backup command end: completed successfully (7848ms)

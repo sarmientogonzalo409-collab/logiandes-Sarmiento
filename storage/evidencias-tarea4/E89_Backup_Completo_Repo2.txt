@@ -1,0 +1,35 @@
+[LINEA OMITIDA POR SEGURIDAD]
+2026-12-07 02:46:25.707 P00   INFO: execute non-exclusive backup start: backup begins after the next regular checkpoint completes
+2026-12-07 02:46:26.209 P00   INFO: backup start archive = 000000080000000000000044, lsn = 0/44000028
+2026-12-07 02:46:26.209 P00   INFO: check archive for prior segment 000000080000000000000043
+2026-12-07 02:46:32.909 P00   INFO: execute non-exclusive backup stop and wait for all WAL segments to archive
+2026-12-07 02:46:33.109 P00   INFO: backup stop archive = 000000080000000000000044, lsn = 0/44000100
+2026-12-07 02:46:33.117 P00   INFO: check archive for segment(s) 000000080000000000000044:000000080000000000000044
+2026-12-07 02:46:33.139 P00   INFO: new backup label = 20261207-024625F
+ERROR: [039]: HTTP request failed with 403 (Forbidden):
+       *** Path/Query ***:
+       DELETE /pg-backups/pgbackrest/backup/logiandes/latest
+       *** Request Headers ***:
+[LINEA OMITIDA POR SEGURIDAD]
+       content-length: 0
+       host: s3-storage
+       x-amz-content-sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+       x-amz-date: <redacted>
+       *** Response Headers ***:
+       accept-ranges: bytes
+       content-length: 379
+       content-type: application/xml
+       date: Mon, 07 Dec 2026 02:46:33 GMT
+       server: MinIO
+       strict-transport-security: max-age=31536000; includeSubDomains
+       vary: Origin, Accept-Encoding
+       x-amz-id-2: e0c385c033c4356721cc9121d3109c9b9bfdefb22fd2747078acd22328799e36
+       x-amz-request-id: 18EED8B9A41D086E
+       x-content-type-options: nosniff
+       x-ratelimit-limit: 942
+       x-ratelimit-remaining: 942
+       x-xss-protection: 1; mode=block
+       *** Response Content ***:
+       <?xml version="1.0" encoding="UTF-8"?>
+       <Error><Code>AccessDenied</Code><Message>Access Denied.</Message><Key>pgbackrest/backup/logiandes/latest</Key><BucketName>pg-backups</BucketName><Resource>/pg-backups/pgbackrest/backup/logiandes/latest</Resource><RequestId>18EED8B9A41D086E</RequestId><HostId>e0c385c033c4356721cc9121d3109c9b9bfdefb22fd2747078acd22328799e36</HostId></Error>
+2026-12-07 02:46:33.201 P00   INFO: backup command end: aborted with exception [039]

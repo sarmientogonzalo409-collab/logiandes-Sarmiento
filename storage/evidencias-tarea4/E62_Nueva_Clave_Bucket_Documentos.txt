@@ -1,0 +1,1 @@
+Auto encryption 'sse-kms' is enabled with KeyID: clave-documentos-2

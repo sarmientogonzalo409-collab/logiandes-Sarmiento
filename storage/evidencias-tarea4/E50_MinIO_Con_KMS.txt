@@ -1,0 +1,8 @@
+NAME                             IMAGE                      COMMAND                  SERVICE      CREATED             STATUS             PORTS
+logiandes-storage-kes-1          logiandes/kes:2025-03-12   "/usr/local/bin/kes …"   kes          11 minutes ago      Up 6 minutes       7373/tcp
+logiandes-storage-minio1-1       logiandes/minio:1.0        "/usr/local/bin/mini…"   minio1       32 seconds ago      Up 31 seconds      9000-9001/tcp
+logiandes-storage-minio2-1       logiandes/minio:1.0        "/usr/local/bin/mini…"   minio2       32 seconds ago      Up 31 seconds      9000-9001/tcp
+logiandes-storage-minio3-1       logiandes/minio:1.0        "/usr/local/bin/mini…"   minio3       32 seconds ago      Up 31 seconds      9000-9001/tcp
+logiandes-storage-minio4-1       logiandes/minio:1.0        "/usr/local/bin/mini…"   minio4       32 seconds ago      Up 31 seconds      9000-9001/tcp
+logiandes-storage-s3-storage-1   haproxy:3.0-alpine         "docker-entrypoint.s…"   s3-storage   About an hour ago   Up About an hour   
+logiandes-storage-vault-1        hashicorp/vault:1.20.4     "vault server -confi…"   vault        51 minutes ago      Up 20 minutes      8200/tcp

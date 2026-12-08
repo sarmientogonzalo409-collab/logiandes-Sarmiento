@@ -1,0 +1,2 @@
+# MINIO_STORAGE_CLASS_STANDARD=EC:2
+storage_class standard= rrs=EC:1 optimize=availability 

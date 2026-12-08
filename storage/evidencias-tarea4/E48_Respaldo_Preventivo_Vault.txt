@@ -1,0 +1,2 @@
+-rw------- 1 gonzo gonzo 23K Dec  6 21:00 secrets/vault/backups/vault-raft-20261206-210057.snap
+9a39de716704a5e011fae179e28926b8e6bda6d3a954003cfa627d7e0dfb4397  secrets/vault/backups/vault-raft-20261206-210057.snap

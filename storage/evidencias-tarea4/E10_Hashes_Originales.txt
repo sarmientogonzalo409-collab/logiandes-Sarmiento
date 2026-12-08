@@ -1,0 +1,2 @@
+26a1c8fe1dc47ef05c0049b30dc33afaa961b1133caa1e39b3871b491b1ae12e  secrets/pruebas-ha/antes.bin
+7517ea35618eb5921d4f3e70316d6d3f084217c22915c7d9852d09a235bbfc4c  secrets/pruebas-ha/durante.bin

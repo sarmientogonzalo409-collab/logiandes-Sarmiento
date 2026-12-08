@@ -1,0 +1,6 @@
+ application_name |   state   | sync_state | write_lag | flush_lag | replay_lag 
+------------------+-----------+------------+-----------+-----------+------------
+ pg3              | streaming | quorum     |           |           | 
+ pg2              | streaming | quorum     |           |           | 
+(2 rows)
+

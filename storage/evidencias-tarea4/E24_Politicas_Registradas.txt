@@ -1,0 +1,9 @@
+logiandes-auditoria
+logiandes-pgbackrest
+readwrite
+consoleAdmin
+logiandes-documentos
+logiandes-evidencias
+readonly
+writeonly
+diagnostics

@@ -1,0 +1,5 @@
+NAME                         IMAGE                 COMMAND                  SERVICE   CREATED          STATUS         PORTS
+logiandes-storage-minio1-1   logiandes/minio:1.0   "/usr/local/bin/mini…"   minio1    10 seconds ago   Up 9 seconds   9000-9001/tcp
+logiandes-storage-minio2-1   logiandes/minio:1.0   "/usr/local/bin/mini…"   minio2    10 seconds ago   Up 9 seconds   9000-9001/tcp
+logiandes-storage-minio3-1   logiandes/minio:1.0   "/usr/local/bin/mini…"   minio3    10 seconds ago   Up 9 seconds   9000-9001/tcp
+logiandes-storage-minio4-1   logiandes/minio:1.0   "/usr/local/bin/mini…"   minio4    10 seconds ago   Up 9 seconds   9000-9001/tcp

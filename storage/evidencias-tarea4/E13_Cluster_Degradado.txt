@@ -1,0 +1,32 @@
+●  minio1:9000
+   Uptime: 19 minutes 
+   Version: <development>
+   Network: 3/4 OK 
+   Drives: 1/1 OK 
+   Pool: 1
+
+●  minio2:9000
+   Uptime: 19 minutes 
+   Version: <development>
+   Network: 3/4 OK 
+   Drives: 1/1 OK 
+   Pool: 1
+
+●  minio3:9000
+   Uptime: 19 minutes 
+   Version: <development>
+   Network: 3/4 OK 
+   Drives: 1/1 OK 
+   Pool: 1
+
+●  minio4:9000
+   Uptime: offline
+   Drives: 0/1 OK 
+
+┌──────┬───────────────────────┬─────────────────────┬──────────────┐
+│ Pool │ Drives Usage          │ Erasure stripe size │ Erasure sets │
+│ 1st  │ 1.2% (total: 1.9 TiB) │ 4                   │ 1            │
+└──────┴───────────────────────┴─────────────────────┴──────────────┘
+
+1.0 MiB Used, 1 Bucket, 1 Object
+1 node offline, 3 drives online, 1 drive offline, EC:2

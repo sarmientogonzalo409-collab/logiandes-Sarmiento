@@ -1,0 +1,20 @@
+Name      : backup.manifest
+Date      : 2026-12-07 02:50:00 UTC 
+Size      : 238 KiB 
+ETag      : 1f464116ac09a043a76d1ed28e591818 
+VersionID : 95b914a6-0482-4880-a799-5a06c5a40f1e 
+Type      : file 
+Encryption: SSE-KMS (arn:aws:kms:clave-pgbackups-1)
+Metadata  :
+  Content-Type: binary/octet-stream 
+
+Name      : backup.manifest.copy
+Date      : 2026-12-07 02:50:00 UTC 
+Size      : 238 KiB 
+ETag      : f7a155f2ef9fa514d079d40fe6dcff93 
+VersionID : fdb89530-7183-4cd9-9f5b-7113977c0b20 
+Type      : file 
+Encryption: SSE-KMS (arn:aws:kms:clave-pgbackups-1)
+Metadata  :
+  Content-Type: binary/octet-stream 
+

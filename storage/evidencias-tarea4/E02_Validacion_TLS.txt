@@ -1,0 +1,72 @@
+===== storage/tls/kes-admin/public.crt =====
+subject=C=EC, O=LogiAndes, CN=kes-admin
+issuer=C=EC, O=LogiAndes, CN=LogiAndes Storage CA
+notBefore=Dec  7 00:31:18 2026 GMT
+notAfter=Dec  7 00:31:18 2027 GMT
+X509v3 Extended Key Usage: 
+    TLS Web Client Authentication
+X509v3 Subject Alternative Name: 
+    DNS:kes-admin
+===== storage/tls/kes/public.crt =====
+subject=C=EC, O=LogiAndes, CN=kes
+issuer=C=EC, O=LogiAndes, CN=LogiAndes Storage CA
+notBefore=Dec  7 00:31:18 2026 GMT
+notAfter=Dec  7 00:31:18 2027 GMT
+X509v3 Extended Key Usage: 
+    TLS Web Server Authentication
+X509v3 Subject Alternative Name: 
+    DNS:kes, IP Address:10.0.21.51
+===== storage/tls/minio-kes-client/public.crt =====
+subject=C=EC, O=LogiAndes, CN=minio-kes-client
+issuer=C=EC, O=LogiAndes, CN=LogiAndes Storage CA
+notBefore=Dec  7 00:31:18 2026 GMT
+notAfter=Dec  7 00:31:18 2027 GMT
+X509v3 Extended Key Usage: 
+    TLS Web Client Authentication
+X509v3 Subject Alternative Name: 
+    DNS:minio-kes-client
+===== storage/tls/minio1/public.crt =====
+subject=C=EC, O=LogiAndes, CN=minio1
+issuer=C=EC, O=LogiAndes, CN=LogiAndes Storage CA
+notBefore=Dec  7 00:31:18 2026 GMT
+notAfter=Dec  7 00:31:18 2027 GMT
+X509v3 Extended Key Usage: 
+    TLS Web Server Authentication
+X509v3 Subject Alternative Name: 
+    DNS:minio1, DNS:s3-storage, IP Address:10.0.21.41, IP Address:10.0.21.45
+===== storage/tls/minio2/public.crt =====
+subject=C=EC, O=LogiAndes, CN=minio2
+issuer=C=EC, O=LogiAndes, CN=LogiAndes Storage CA
+notBefore=Dec  7 00:31:18 2026 GMT
+notAfter=Dec  7 00:31:18 2027 GMT
+X509v3 Extended Key Usage: 
+    TLS Web Server Authentication
+X509v3 Subject Alternative Name: 
+    DNS:minio2, DNS:s3-storage, IP Address:10.0.21.42, IP Address:10.0.21.45
+===== storage/tls/minio3/public.crt =====
+subject=C=EC, O=LogiAndes, CN=minio3
+issuer=C=EC, O=LogiAndes, CN=LogiAndes Storage CA
+notBefore=Dec  7 00:31:18 2026 GMT
+notAfter=Dec  7 00:31:18 2027 GMT
+X509v3 Extended Key Usage: 
+    TLS Web Server Authentication
+X509v3 Subject Alternative Name: 
+    DNS:minio3, DNS:s3-storage, IP Address:10.0.21.43, IP Address:10.0.21.45
+===== storage/tls/minio4/public.crt =====
+subject=C=EC, O=LogiAndes, CN=minio4
+issuer=C=EC, O=LogiAndes, CN=LogiAndes Storage CA
+notBefore=Dec  7 00:31:18 2026 GMT
+notAfter=Dec  7 00:31:18 2027 GMT
+X509v3 Extended Key Usage: 
+    TLS Web Server Authentication
+X509v3 Subject Alternative Name: 
+    DNS:minio4, DNS:s3-storage, IP Address:10.0.21.44, IP Address:10.0.21.45
+===== storage/tls/vault/public.crt =====
+subject=C=EC, O=LogiAndes, CN=vault
+issuer=C=EC, O=LogiAndes, CN=LogiAndes Storage CA
+notBefore=Dec  7 00:31:18 2026 GMT
+notAfter=Dec  7 00:31:18 2027 GMT
+X509v3 Extended Key Usage: 
+    TLS Web Server Authentication
+X509v3 Subject Alternative Name: 
+    DNS:vault, IP Address:10.0.21.50, DNS:localhost, IP Address:127.0.0.1

@@ -290,3 +290,117 @@ Consultar:
 - [Decisión de replicación](adr/0004-modo-de-replicacion.md)
 - [Evidencias experimentales](data/evidencias/)
 
+
+---
+
+# Tarea 4 - Almacenamiento distribuido y gestión de claves
+
+## Objetivo
+
+Implementar almacenamiento distribuido de objetos,
+cifrado, gestión de claves, control de acceso y
+recuperación de respaldos PostgreSQL.
+
+## Tecnologías utilizadas
+
+- MinIO distribuido.
+- HAProxy.
+- HashiCorp Vault 1.20.4.
+- MinIO KES.
+- pgBackRest 2.50.
+- PostgreSQL 16.15.
+- Patroni 4.1.5.
+- Docker Compose y WSL.
+- TLS, SSE-KMS y AES-256-CBC.
+- Cron y SHA-256.
+
+## Arquitectura implementada
+
+- Cuatro nodos MinIO con Erasure Coding EC:2.
+- HAProxy con balanceo Round Robin.
+- Vault con almacenamiento persistente Raft.
+- Sellado Shamir con umbral de 3 de 5.
+- KES integrado con Vault mediante AppRole.
+- Políticas IAM de mínimo privilegio.
+- Dos repositorios de respaldo pgBackRest.
+- Restauración PostgreSQL en instancia aislada.
+
+## Resultados experimentales
+
+| Indicador | Resultado |
+|---|---|
+| Nodos MinIO | 4 |
+| Tolerancia a la pérdida de un nodo | Validada |
+| Lectura y escritura durante el fallo | Exitosa |
+| Pruebas IAM iniciales | 18/18 |
+| Pruebas IAM posteriores al ajuste | 18/18 |
+| Buckets validados con SSE-KMS | 3/3 |
+| Objetos recuperados tras rotación | 2/2 |
+| Registros originales PostgreSQL | 2681 |
+| Registros restaurados PostgreSQL | 2681 |
+| Diferencia de registros | 0 |
+| Integridad SHA-256 | Coincidente |
+| Respaldo diferencial repo1 | 3.263 s |
+| Respaldo diferencial repo2 | 2.708 s |
+| Código de salida del respaldo | 0 |
+| Evidencias técnicas | 128 |
+
+## Buckets
+
+| Bucket | Cuota | Versionado | Clave KMS |
+|---|---|---|---|
+| pg-backups | 4.7 GiB | Sí | clave-pgbackups-1 |
+| documentos | 1.9 GiB | Sí | clave-documentos-2 |
+| evidencias | 1.9 GiB | No | clave-evidencias-1 |
+
+La clave clave-documentos-1 se conserva para
+permitir el acceso a objetos históricos.
+
+## Política de respaldos
+
+- Completo: domingo a las 02:00.
+- Diferencial: lunes a sábado a las 02:00.
+- Destinos: repo1 y repo2.
+- Retention full: 2 por repositorio.
+- Retention diff: 7 por repositorio.
+- Archivado continuo de WAL.
+
+## Residencia de datos
+
+Se propone un modelo híbrido con datos operativos
+en Ecuador y una copia externa de contingencia
+sujeta a validación técnica y legal conforme a
+la LOPDP.
+
+## Diagrama de arquitectura
+
+![Arquitectura Tarea 4](diagramas/arquitectura-storage-tarea4.svg)
+
+## Documentación técnica
+
+- [README técnico](storage/README.md)
+- [Política de retención](storage/POLITICA_RETENCION.md)
+- [ADR 0005](adr/0005-residencia-de-datos.md)
+- [Diagrama Mermaid](diagramas/arquitectura-storage-tarea4.mmd)
+- [Evidencias](storage/evidencias-tarea4/README.md)
+- [Informe académico](informe/Sarmiento_Gonzalo_Tarea4.pdf)
+
+## Limitaciones
+
+- Laboratorio ejecutado mediante Docker sobre WSL.
+- Los repositorios comparten el equipo anfitrión.
+- No se validó una separación geográfica real.
+- Vault requiere desellado después de reinicios.
+- HAProxy constituye un punto único de acceso.
+- No se evaluó la expiración en la última prueba.
+- No se midieron nuevamente los objetivos RTO/RPO.
+- La prueba de automatización se ejecutó manualmente
+  mediante el mismo script utilizado por cron.
+
+## Entrega académica
+
+- Estudiante: Gonzalo Sarmiento.
+- Fecha: 7 de diciembre de 2026.
+- Rama: tarea-4.
+- Tag de entrega: entregable-4.
+

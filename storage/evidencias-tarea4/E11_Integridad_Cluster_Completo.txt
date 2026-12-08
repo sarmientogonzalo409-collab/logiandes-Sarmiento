@@ -1,0 +1,1 @@
+OK: Integridad con cuatro nodos

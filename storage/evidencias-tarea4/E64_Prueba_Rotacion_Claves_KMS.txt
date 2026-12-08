@@ -1,0 +1,49 @@
+LOGIANDES - TAREA 4
+PRUEBA DE ROTACION DE CLAVES KMS
+2026-12-06T21:10:48-05:00
+======================================
+OBJETO: documentos.bin
+CLAVE ESPERADA: clave-documentos-1
+======================================
+Name      : documentos.bin
+Date      : 2026-12-07 02:06:06 UTC 
+Size      : 1.0 MiB 
+ETag      : a781506db1515e60888aaf38362159f5-1 
+VersionID : 88f7d7c5-e2e2-49a4-ac25-b94bbf592565 
+Type      : file 
+Checksum  : CRC32C:NRcwtw==-1
+Encryption: SSE-KMS (arn:aws:kms:clave-documentos-1)
+Metadata  :
+  Content-Type: application/octet-stream 
+OK: Clave KMS correcta
+===== VALIDACION SHA-256 =====
+f70b0448247580084f30992c8c09c62a82dbd6d6cd0a73bb59ed48b858eb2184  secrets/pruebas-sse/documentos.bin
+f70b0448247580084f30992c8c09c62a82dbd6d6cd0a73bb59ed48b858eb2184  secrets/pruebas-sse/rotacion-documentos.bin
+OK: Objeto recuperado sin alteraciones
+
+======================================
+OBJETO: documentos-v2.bin
+CLAVE ESPERADA: clave-documentos-2
+======================================
+Name      : documentos-v2.bin
+Date      : 2026-12-07 02:10:10 UTC 
+Size      : 1.0 MiB 
+ETag      : 55566866de6f231ca046addaaacf4013-1 
+VersionID : 7079df74-b22b-4c21-bc87-37cefc14b108 
+Type      : file 
+Checksum  : CRC32C:mjARAQ==-1
+Encryption: SSE-KMS (arn:aws:kms:clave-documentos-2)
+Metadata  :
+  Content-Type: application/octet-stream 
+OK: Clave KMS correcta
+===== VALIDACION SHA-256 =====
+31c64f7df9cd324ba1d541780201f3fa686b9f84c98f3e9d341b72a188d3126b  secrets/pruebas-sse/documentos-v2.bin
+31c64f7df9cd324ba1d541780201f3fa686b9f84c98f3e9d341b72a188d3126b  secrets/pruebas-sse/rotacion-documentos-v2.bin
+OK: Objeto recuperado sin alteraciones
+
+======================================
+RESULTADO: ROTACION DE CLAVES EXITOSA
+Objeto anterior recuperable: OK
+Objeto nuevo recuperable: OK
+Integridad de ambos objetos: OK
+======================================

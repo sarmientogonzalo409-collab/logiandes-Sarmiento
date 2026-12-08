@@ -1,0 +1,4 @@
+Identidad administrativa incorporada: OK
+Identidad cliente MinIO incorporada: OK
+Credenciales AppRole incorporadas: OK
+Configuracion KES generada: OK

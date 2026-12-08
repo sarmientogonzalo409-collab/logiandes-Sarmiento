@@ -1,0 +1,2 @@
+[2026-12-07 00:52:24 UTC] 1.0MiB STANDARD antes.bin
+[2026-12-07 00:53:56 UTC] 1.0MiB STANDARD durante.bin

@@ -1,0 +1,6 @@
+===== CLAVES ALMACENADAS EN VAULT =====
+clave-pgbackups-1 : OK
+clave-documentos-1 : OK
+clave-evidencias-1 : OK
+OK: Las tres claves existen en Vault
+Token de prueba revocado

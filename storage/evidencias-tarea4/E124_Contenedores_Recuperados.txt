@@ -1,0 +1,16 @@
+NAMES                            STATUS
+logiandes-data-pg1-1             Up 36 minutes
+logiandes-data-pg2-1             Up 36 minutes
+logiandes-data-pg3-1             Up 36 minutes
+logiandes-storage-minio4-1       Up 2 minutes
+logiandes-storage-minio2-1       Up 2 minutes
+logiandes-storage-minio1-1       Up 2 minutes
+logiandes-storage-minio3-1       Up 2 minutes
+logiandes-storage-kes-1          Up 3 minutes
+logiandes-storage-vault-1        Up 36 minutes
+logiandes-storage-s3-storage-1   Up 36 minutes
+logiandes-data-minio-1           Up 36 minutes
+logiandes-data-haproxy-1         Up 36 minutes
+logiandes-data-etcd1-1           Up 36 minutes
+logiandes-data-etcd3-1           Up 36 minutes
+logiandes-data-etcd2-1           Up 36 minutes

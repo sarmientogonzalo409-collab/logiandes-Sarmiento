@@ -1,0 +1,87 @@
+LOGIANDES - TAREA 4
+PRUEBAS DE MINIMO PRIVILEGIO
+2026-12-06T20:06:38-05:00
+Identificador: 20261207T010638Z
+
+===== CUENTA PG-BACKREST =====
+===== PG01 - Escritura en bucket propio =====
+ 0 B / ? 32 bytes -> `pgbackrest/pg-backups/pruebas-iam/20261207T010638Z/respaldo.txt`
+PASS: Acceso permitido
+
+===== PG02 - Lectura en bucket propio =====
+LogiAndes - Prueba de respaldos
+PASS: Acceso permitido
+
+===== PG03 - Eliminacion de respaldo de prueba =====
+mc: <ERROR> Failed to remove `pgbackrest/pg-backups/pruebas-iam/20261207T010638Z/respaldo.txt`. Access Denied.
+PASS: Acceso denegado correctamente
+
+===== PG04 - Acceso a documentos =====
+mc: <ERROR> Unable to list folder. Access Denied.
+PASS: Acceso denegado correctamente
+
+===== PG05 - Acceso a evidencias =====
+mc: <ERROR> Unable to list folder. Access Denied.
+PASS: Acceso denegado correctamente
+
+===== CUENTA DOCUMENTOS =====
+===== DOC01 - Escritura en bucket propio =====
+ 0 B / ? 33 bytes -> `documentos/documentos/pruebas-iam/20261207T010638Z/documento.txt`
+PASS: Acceso permitido
+
+===== DOC02 - Lectura en bucket propio =====
+LogiAndes - Prueba de documentos
+PASS: Acceso permitido
+
+===== DOC03 - Acceso a respaldos =====
+mc: <ERROR> Unable to list folder. Access Denied.
+PASS: Acceso denegado correctamente
+
+===== DOC04 - Acceso a evidencias =====
+mc: <ERROR> Unable to list folder. Access Denied.
+PASS: Acceso denegado correctamente
+
+===== CUENTA EVIDENCIAS =====
+===== EVI01 - Escritura en bucket propio =====
+ 0 B / ? 33 bytes -> `evidencias/evidencias/pruebas-iam/20261207T010638Z/evidencia.txt`
+PASS: Acceso permitido
+
+===== EVI02 - Lectura en bucket propio =====
+LogiAndes - Prueba de evidencias
+PASS: Acceso permitido
+
+===== EVI03 - Acceso a respaldos =====
+mc: <ERROR> Unable to list folder. Access Denied.
+PASS: Acceso denegado correctamente
+
+===== EVI04 - Acceso a documentos =====
+mc: <ERROR> Unable to list folder. Access Denied.
+PASS: Acceso denegado correctamente
+
+===== CUENTA AUDITORIA =====
+===== AUD01 - Lectura de respaldos =====
+LogiAndes - Prueba de respaldos
+PASS: Acceso permitido
+
+===== AUD02 - Lectura de documentos =====
+LogiAndes - Prueba de documentos
+PASS: Acceso permitido
+
+===== AUD03 - Lectura de evidencias =====
+LogiAndes - Prueba de evidencias
+PASS: Acceso permitido
+
+===== AUD04 - Escritura de documentos =====
+ 0 B / ? mc: <ERROR> Unable to write to one or more targets. Insufficient permissions to access this path `https://s3-storage:9000/documentos/pruebas-iam/20261207T010638Z/no-autorizado.txt`.
+PASS: Acceso denegado correctamente
+
+===== AUD05 - Eliminacion de documentos =====
+mc: <ERROR> Failed to remove `auditoria/documentos/pruebas-iam/20261207T010638Z/documento.txt`. Access Denied.
+PASS: Acceso denegado correctamente
+
+======================================
+RESULTADOS FINALES
+Pruebas exitosas: 18
+Pruebas fallidas: 0
+Total de pruebas: 18
+======================================

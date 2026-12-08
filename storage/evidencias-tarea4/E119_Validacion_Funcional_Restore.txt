@@ -1,0 +1,12 @@
+LOGIANDES - TAREA 4
+VALIDACION FUNCIONAL DE RESTAURACION
+2026-12-06T22:07:10-05:00
+
+===== BASE DE DATOS ORIGINAL =====
+public.pedidos_conf|2681
+
+===== BASE DE DATOS RESTAURADA =====
+public.pedidos_conf|2681
+
+===== COMPARACION =====
+OK: Conteo de registros coincidente

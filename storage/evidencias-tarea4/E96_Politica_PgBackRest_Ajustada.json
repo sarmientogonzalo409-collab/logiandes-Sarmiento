@@ -1,0 +1,59 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": [
+                "s3:GetBucketLocation",
+                "s3:ListBucket",
+                "s3:ListBucketMultipartUploads"
+            ],
+            "Resource": [
+                "arn:aws:s3:::pg-backups"
+            ]
+        },
+        {
+            "Effect": "Allow",
+            "Action": [
+                "s3:GetObject",
+                "s3:PutObject",
+                "s3:AbortMultipartUpload",
+                "s3:ListMultipartUploadParts"
+            ],
+            "Resource": [
+                "arn:aws:s3:::pg-backups/*"
+            ]
+        },
+        {
+            "Effect": "Allow",
+            "Action": [
+                "s3:DeleteObject"
+            ],
+            "Resource": [
+                "arn:aws:s3:::pg-backups/pgbackrest/backup/logiandes/latest"
+            ]
+        },
+        {
+            "Effect": "Deny",
+            "Action": [
+                "s3:DeleteObjectVersion"
+            ],
+            "Resource": [
+                "arn:aws:s3:::pg-backups/*"
+            ]
+        },
+        {
+            "Effect": "Deny",
+            "Action": [
+                "s3:DeleteObject"
+            ],
+            "Resource": [
+                "arn:aws:s3:::pg-backups/pgbackrest/archive/*",
+                "arn:aws:s3:::pg-backups/pgbackrest/backup/logiandes/2*",
+                "arn:aws:s3:::pg-backups/pgbackrest/backup/logiandes/backup.info*",
+                "arn:aws:s3:::pg-backups/pruebas-iam/*",
+                "arn:aws:s3:::pg-backups/pruebas-sse/*"
+            ]
+        }
+    ]
+}

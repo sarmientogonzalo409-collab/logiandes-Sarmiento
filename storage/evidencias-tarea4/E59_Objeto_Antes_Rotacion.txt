@@ -1,0 +1,11 @@
+Name      : documentos.bin
+Date      : 2026-12-07 02:06:06 UTC 
+Size      : 1.0 MiB 
+ETag      : a781506db1515e60888aaf38362159f5-1 
+VersionID : 88f7d7c5-e2e2-49a4-ac25-b94bbf592565 
+Type      : file 
+Checksum  : CRC32C:NRcwtw==-1
+Encryption: SSE-KMS (arn:aws:kms:clave-documentos-1)
+Metadata  :
+  Content-Type: application/octet-stream 
+

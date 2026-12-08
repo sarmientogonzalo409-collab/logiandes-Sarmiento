@@ -1,0 +1,6 @@
+===== PG-BACKUPS =====
+Bucket `pg-backups` has hard quota of 4.7 GiB
+===== DOCUMENTOS =====
+Bucket `documentos` has hard quota of 1.9 GiB
+===== EVIDENCIAS =====
+Bucket `evidencias` has hard quota of 1.9 GiB

@@ -1,0 +1,82 @@
+========================================
+LOGIANDES - TAREA 4
+Fecha: 2026-12-07T22:38:14-05:00
+Primario: pg2
+Tipo de respaldo: diff
+========================================
+===== RESPALDO REPO1 =====
+2026-12-08 03:38:14.907 P00   INFO: backup command begin 2.50: --compress-level=3 --compress-type=gz --exec-id=268-80fe9969 --no-expire-auto --log-level-console=info --log-level-file=detail --log-path=/var/log/pgbackrest --pg1-path=/var/lib/postgresql/data/pgdata --pg1-port=5432 --pg1-socket-path=/var/run/postgresql --process-max=2 --repo=1 --repo1-cipher-pass=<redacted> --repo2-cipher-pass=<redacted> --repo1-cipher-type=aes-256-cbc --repo2-cipher-type=aes-256-cbc --repo1-path=/pgbackrest --repo2-path=/pgbackrest --repo1-retention-diff=7 --repo2-retention-diff=7 --repo1-retention-full=2 --repo2-retention-full=2 --repo1-s3-bucket=logiandes-backups --repo2-s3-bucket=pg-backups --repo1-s3-endpoint=minio --repo2-s3-endpoint=s3-storage --repo1-s3-key=<redacted> --repo2-s3-key=<redacted> --repo1-s3-key-secret=<redacted> --repo2-s3-key-secret=<redacted> --repo1-s3-region=us-east-1 --repo2-s3-region=us-east-1 --repo1-s3-uri-style=path --repo2-s3-uri-style=path --repo1-storage-ca-file=/etc/postgresql/tls/ca.crt --repo2-storage-ca-file=/etc/pgbackrest/storage-ca.crt --repo1-storage-port=9000 --repo2-storage-port=9000 --repo1-storage-verify-tls --repo2-storage-verify-tls --repo1-type=s3 --repo2-type=s3 --stanza=logiandes --start-fast --type=diff
+2026-12-08 03:38:15.636 P00   INFO: last backup label = 20261206-232618F, version = 2.50
+2026-12-08 03:38:15.636 P00   INFO: execute non-exclusive backup start: backup begins after the requested immediate checkpoint completes
+2026-12-08 03:38:16.137 P00   INFO: backup start archive = 000000090000000000000050, lsn = 0/50000028
+2026-12-08 03:38:16.138 P00   INFO: check archive for prior segment 00000009000000000000004F
+WARN: a timeline switch has occurred since the 20261206-232618F backup, enabling delta checksum
+      HINT: this is normal after restoring from backup or promoting a standby.
+2026-12-08 03:38:17.864 P00   INFO: execute non-exclusive backup stop and wait for all WAL segments to archive
+2026-12-08 03:38:18.064 P00   INFO: backup stop archive = 000000090000000000000050, lsn = 0/50000138
+2026-12-08 03:38:18.075 P00   INFO: check archive for segment(s) 000000090000000000000050:000000090000000000000050
+2026-12-08 03:38:18.094 P00   INFO: new backup label = 20261206-232618F_20261208-033815D
+2026-12-08 03:38:18.169 P00   INFO: diff backup size = 938.6KB, file total = 1275
+2026-12-08 03:38:18.169 P00   INFO: backup command end: completed successfully (3263ms)
+OK: Respaldo repo1 completado
+===== RESPALDO REPO2 =====
+2026-12-08 03:38:18.413 P00   INFO: backup command begin 2.50: --compress-level=3 --compress-type=gz --exec-id=292-4a26ec9a --no-expire-auto --log-level-console=info --log-level-file=detail --log-path=/var/log/pgbackrest --pg1-path=/var/lib/postgresql/data/pgdata --pg1-port=5432 --pg1-socket-path=/var/run/postgresql --process-max=2 --repo=2 --repo1-cipher-pass=<redacted> --repo2-cipher-pass=<redacted> --repo1-cipher-type=aes-256-cbc --repo2-cipher-type=aes-256-cbc --repo1-path=/pgbackrest --repo2-path=/pgbackrest --repo1-retention-diff=7 --repo2-retention-diff=7 --repo1-retention-full=2 --repo2-retention-full=2 --repo1-s3-bucket=logiandes-backups --repo2-s3-bucket=pg-backups --repo1-s3-endpoint=minio --repo2-s3-endpoint=s3-storage --repo1-s3-key=<redacted> --repo2-s3-key=<redacted> --repo1-s3-key-secret=<redacted> --repo2-s3-key-secret=<redacted> --repo1-s3-region=us-east-1 --repo2-s3-region=us-east-1 --repo1-s3-uri-style=path --repo2-s3-uri-style=path --repo1-storage-ca-file=/etc/postgresql/tls/ca.crt --repo2-storage-ca-file=/etc/pgbackrest/storage-ca.crt --repo1-storage-port=9000 --repo2-storage-port=9000 --repo1-storage-verify-tls --repo2-storage-verify-tls --repo1-type=s3 --repo2-type=s3 --stanza=logiandes --start-fast --type=diff
+2026-12-08 03:38:19.178 P00   INFO: last backup label = 20261207-024953F, version = 2.50
+2026-12-08 03:38:19.178 P00   INFO: execute non-exclusive backup start: backup begins after the requested immediate checkpoint completes
+2026-12-08 03:38:19.880 P00   INFO: backup start archive = 000000090000000000000051, lsn = 0/51000028
+2026-12-08 03:38:19.880 P00   INFO: check archive for segment 000000090000000000000051
+WARN: a timeline switch has occurred since the 20261207-024953F backup, enabling delta checksum
+      HINT: this is normal after restoring from backup or promoting a standby.
+2026-12-08 03:38:20.775 P00   INFO: execute non-exclusive backup stop and wait for all WAL segments to archive
+2026-12-08 03:38:20.976 P00   INFO: backup stop archive = 000000090000000000000052, lsn = 0/52000050
+2026-12-08 03:38:20.985 P00   INFO: check archive for segment(s) 000000090000000000000051:000000090000000000000052
+2026-12-08 03:38:21.009 P00   INFO: new backup label = 20261207-024953F_20261208-033819D
+2026-12-08 03:38:21.119 P00   INFO: diff backup size = 554.6KB, file total = 1275
+2026-12-08 03:38:21.119 P00   INFO: backup command end: completed successfully (2708ms)
+OK: Respaldo repo2 completado
+===== ESTADO DE LOS REPOSITORIOS =====
+stanza: logiandes
+    status: ok
+    cipher: aes-256-cbc
+
+    db (current)
+        wal archive min/max (16): 000000030000000000000017/000000090000000000000052
+
+        full backup: 20261206-070002F
+            timestamp start/stop: 2026-12-06 07:00:02+00 / 2026-12-06 07:00:07+00
+            wal start/stop: 000000030000000000000017 / 000000030000000000000018
+            database size: 29.8MB, database backup size: 29.8MB
+            repo1: backup set size: 4.4MB, backup size: 4.4MB
+
+        full backup: 20261206-232618F
+            timestamp start/stop: 2026-12-06 23:26:18+00 / 2026-12-06 23:26:22+00
+            wal start/stop: 000000070000000000000036 / 000000070000000000000036
+            database size: 30.0MB, database backup size: 30.0MB
+            repo1: backup set size: 4.4MB, backup size: 4.4MB
+
+        full backup: 20261207-024625F
+            timestamp start/stop: 2026-12-07 02:46:25+00 / 2026-12-07 02:46:33+00
+            wal start/stop: 000000080000000000000044 / 000000080000000000000044
+            database size: 30.0MB, database backup size: 30.0MB
+            repo2: backup set size: 4.4MB, backup size: 4.4MB
+
+        full backup: 20261207-024953F
+            timestamp start/stop: 2026-12-07 02:49:53+00 / 2026-12-07 02:50:00+00
+            wal start/stop: 000000080000000000000046 / 000000080000000000000046
+            database size: 30.0MB, database backup size: 30.0MB
+            repo2: backup set size: 4.4MB, backup size: 4.4MB
+
+        diff backup: 20261206-232618F_20261208-033815D
+            timestamp start/stop: 2026-12-08 03:38:15+00 / 2026-12-08 03:38:17+00
+            wal start/stop: 000000090000000000000050 / 000000090000000000000050
+            database size: 30.0MB, database backup size: 938.6KB
+            repo1: backup set size: 4.4MB, backup size: 175.9KB
+            backup reference list: 20261206-232618F
+
+        diff backup: 20261207-024953F_20261208-033819D
+            timestamp start/stop: 2026-12-08 03:38:19+00 / 2026-12-08 03:38:20+00
+            wal start/stop: 000000090000000000000051 / 000000090000000000000052
+            database size: 30.0MB, database backup size: 554.6KB
+            repo2: backup set size: 4.4MB, backup size: 119KB
+            backup reference list: 20261207-024953F
+OK: Respaldos completados en ambos repositorios

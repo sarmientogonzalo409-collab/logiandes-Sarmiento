@@ -1,0 +1,16 @@
+[
+    {
+        "CreatedAt": "2026-12-06T20:10:30-05:00",
+        "Driver": "local",
+        "Labels": {
+            "com.docker.compose.config-hash": "c41fceca6c43c92e6a461e4009a57b15a9bda567c7006a1df69d0237584fba06",
+            "com.docker.compose.project": "logiandes-storage",
+            "com.docker.compose.version": "2.40.3",
+            "com.docker.compose.volume": "vault-data"
+        },
+        "Mountpoint": "/var/lib/docker/volumes/logiandes-storage_vault-data/_data",
+        "Name": "logiandes-storage_vault-data",
+        "Options": null,
+        "Scope": "local"
+    }
+]

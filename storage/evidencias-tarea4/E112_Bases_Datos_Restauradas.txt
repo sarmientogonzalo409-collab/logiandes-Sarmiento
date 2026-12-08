@@ -1,0 +1,6 @@
+ datname  | tamano  
+----------+---------
+ logi     | 7969 kB
+ postgres | 7503 kB
+(2 rows)
+

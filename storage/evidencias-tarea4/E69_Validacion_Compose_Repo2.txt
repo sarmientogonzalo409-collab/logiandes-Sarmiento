@@ -1,0 +1,48 @@
+===== pg1 =====
+PGBACKREST_REPO1_S3_KEY: "[REDACTED]"
+PGBACKREST_REPO1_S3_KEY_SECRET: "[REDACTED]"
+[LINEA OMITIDA POR SEGURIDAD]
+PGBACKREST_REPO2_S3_KEY: "[REDACTED]"
+PGBACKREST_REPO2_S3_KEY_SECRET: "[REDACTED]"
+[LINEA OMITIDA POR SEGURIDAD]
+Volumenes:
+pg1-data -> /var/lib/postgresql/data
+/home/gonzo/proyectos/logiandes-entrega/data/patroni/patroni.yml -> /etc/patroni/patroni.yml
+/home/gonzo/proyectos/logiandes-entrega/data/tls/pg1 -> /etc/postgresql/tls
+/home/gonzo/proyectos/logiandes-entrega/data/pgbackrest/pgbackrest-tarea4.conf -> /etc/pgbackrest/pgbackrest.conf
+pg1-spool -> /var/spool/pgbackrest
+pg1-backup-logs -> /var/log/pgbackrest
+/home/gonzo/proyectos/logiandes-entrega/storage/tls/ca/ca.crt -> /etc/pgbackrest/storage-ca.crt
+
+===== pg2 =====
+PGBACKREST_REPO1_S3_KEY: "[REDACTED]"
+PGBACKREST_REPO1_S3_KEY_SECRET: "[REDACTED]"
+[LINEA OMITIDA POR SEGURIDAD]
+PGBACKREST_REPO2_S3_KEY: "[REDACTED]"
+PGBACKREST_REPO2_S3_KEY_SECRET: "[REDACTED]"
+[LINEA OMITIDA POR SEGURIDAD]
+Volumenes:
+pg2-data -> /var/lib/postgresql/data
+/home/gonzo/proyectos/logiandes-entrega/data/patroni/patroni.yml -> /etc/patroni/patroni.yml
+/home/gonzo/proyectos/logiandes-entrega/data/tls/pg2 -> /etc/postgresql/tls
+/home/gonzo/proyectos/logiandes-entrega/data/pgbackrest/pgbackrest-tarea4.conf -> /etc/pgbackrest/pgbackrest.conf
+pg2-spool -> /var/spool/pgbackrest
+pg2-backup-logs -> /var/log/pgbackrest
+/home/gonzo/proyectos/logiandes-entrega/storage/tls/ca/ca.crt -> /etc/pgbackrest/storage-ca.crt
+
+===== pg3 =====
+PGBACKREST_REPO1_S3_KEY: "[REDACTED]"
+PGBACKREST_REPO1_S3_KEY_SECRET: "[REDACTED]"
+[LINEA OMITIDA POR SEGURIDAD]
+PGBACKREST_REPO2_S3_KEY: "[REDACTED]"
+PGBACKREST_REPO2_S3_KEY_SECRET: "[REDACTED]"
+[LINEA OMITIDA POR SEGURIDAD]
+Volumenes:
+pg3-data -> /var/lib/postgresql/data
+/home/gonzo/proyectos/logiandes-entrega/data/patroni/patroni.yml -> /etc/patroni/patroni.yml
+/home/gonzo/proyectos/logiandes-entrega/data/tls/pg3 -> /etc/postgresql/tls
+/home/gonzo/proyectos/logiandes-entrega/data/pgbackrest/pgbackrest-tarea4.conf -> /etc/pgbackrest/pgbackrest.conf
+pg3-spool -> /var/spool/pgbackrest
+pg3-backup-logs -> /var/log/pgbackrest
+/home/gonzo/proyectos/logiandes-entrega/storage/tls/ca/ca.crt -> /etc/pgbackrest/storage-ca.crt
+

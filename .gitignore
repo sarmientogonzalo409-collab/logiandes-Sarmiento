@@ -60,3 +60,4 @@ data/tls/pg2/
 data/tls/pg3/
 data/tls/minio/
 data/logs/
+*:Zone.Identifier

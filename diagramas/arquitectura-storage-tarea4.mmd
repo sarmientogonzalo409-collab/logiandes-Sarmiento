@@ -1,0 +1,127 @@
+flowchart TD
+
+    subgraph APPNET["Red APP - 10.0.11.0/24"]
+        APP["Cliente / Aplicacion LogiAndes"]
+    end
+
+    subgraph DATANET["Red DATA - 10.0.21.0/24"]
+
+        HA["HAProxy PostgreSQL 3.0<br/>10.0.21.10<br/>RW 5432 / RO 5433"]
+
+        subgraph PG["PostgreSQL 16.15 + Patroni 4.1.5"]
+            PG1["pg1 - Quorum Standby<br/>10.0.21.11"]
+            PG2["pg2 - Leader<br/>10.0.21.12"]
+            PG3["pg3 - Quorum Standby<br/>10.0.21.13"]
+
+            PG2 -->|WAL ANY 1| PG1
+            PG2 -->|WAL ANY 1| PG3
+        end
+
+        subgraph ETCD["Coordinacion distribuida etcd"]
+            E1["etcd1<br/>10.0.21.21"]
+            E2["etcd2<br/>10.0.21.22"]
+            E3["etcd3<br/>10.0.21.23"]
+
+            E1 <--> E2
+            E2 <--> E3
+            E1 <--> E3
+        end
+
+        CRON["Cron - 02:00<br/>Full domingo<br/>Diff lunes a sabado"]
+
+        BACKUP["pgBackRest 2.50<br/>Deteccion automatica del primario<br/>AES-256-CBC / WAL"]
+
+        REPO1["repo1 - MinIO original<br/>10.0.21.30<br/>Bucket logiandes-backups"]
+
+        subgraph STORAGE["Almacenamiento distribuido - Tarea 4"]
+
+            S3["HAProxy - s3-storage<br/>TCP 9000 / Round Robin<br/>Health check TCP 2s"]
+
+            subgraph MINIO["Cluster MinIO - 4 nodos - EC:2"]
+                M1["minio1<br/>10.0.21.41:9000"]
+                M2["minio2<br/>10.0.21.42:9000"]
+                M3["minio3<br/>10.0.21.43:9000"]
+                M4["minio4<br/>10.0.21.44:9000"]
+
+                M1 <--> M2
+                M2 <--> M3
+                M3 <--> M4
+                M4 <--> M1
+            end
+
+            subgraph BUCKETS["Buckets y control de acceso IAM"]
+                B1["pg-backups<br/>4.7 GiB<br/>Versionado activo"]
+                B2["documentos<br/>1.9 GiB<br/>Versionado activo"]
+                B3["evidencias<br/>1.9 GiB<br/>Sin versionado"]
+                B4["pruebas-ha"]
+            end
+
+            S3 --> M1
+            S3 --> M2
+            S3 --> M3
+            S3 --> M4
+
+            MINIO --> BUCKETS
+
+        end
+
+        subgraph KMS["Gestion criptografica"]
+            KES["KES<br/>Servicio KMS"]
+            VAULT["Vault 1.20.4<br/>Raft persistente<br/>Shamir 3 de 5"]
+
+            KES <-->|TLS / AppRole| VAULT
+        end
+
+        RESTORE["PostgreSQL restaurado<br/>Instancia aislada<br/>Volumen independiente"]
+
+        VERIFY["Validacion funcional<br/>public.pedidos_conf<br/>2681 registros<br/>SHA-256 coincidente"]
+
+        HA -->|RW| PG2
+        HA -->|RO| PG1
+        HA -->|RO| PG3
+
+        PG1 -.-> ETCD
+        PG2 -.-> ETCD
+        PG3 -.-> ETCD
+
+        CRON --> BACKUP
+        PG -->|Respaldo fisico y WAL| BACKUP
+
+        BACKUP -->|TLS / repo1| REPO1
+        BACKUP -->|TLS / repo2| S3
+
+        MINIO <-->|SSE-KMS / TLS| KES
+
+        S3 -->|Restore desde repo2| RESTORE
+        RESTORE --> VERIFY
+
+        RET["Politica de retencion<br/>2 Full / 7 Diff<br/>Por repositorio"]
+
+        RET -.-> BACKUP
+
+    end
+
+    APP -->|TLS / SCRAM| HA
+
+    classDef app fill:#e2e8f0,stroke:#475569,color:#0f172a
+    classDef proxy fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef postgres fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef dcs fill:#f1f5f9,stroke:#64748b,color:#0f172a
+    classDef backup fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef storage fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+    classDef kms fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
+    classDef bucket fill:#f0fdfa,stroke:#0d9488,color:#134e4a
+    classDef restore fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef validation fill:#dcfce7,stroke:#16a34a,color:#14532d
+
+    class APP app
+    class HA,S3 proxy
+    class PG1,PG2,PG3 postgres
+    class E1,E2,E3 dcs
+    class BACKUP,REPO1,CRON,RET backup
+    class M1,M2,M3,M4 storage
+    class B1,B2,B3,B4 bucket
+    class KES,VAULT kms
+    class RESTORE restore
+    class VERIFY validation
+

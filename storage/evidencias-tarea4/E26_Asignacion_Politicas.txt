@@ -1,0 +1,20 @@
+===== svc-pgbackrest =====
+[LINEA OMITIDA POR SEGURIDAD]
+Status: enabled
+PolicyName: logiandes-pgbackrest
+MemberOf: []
+===== svc-documentos =====
+[LINEA OMITIDA POR SEGURIDAD]
+Status: enabled
+PolicyName: logiandes-documentos
+MemberOf: []
+===== svc-evidencias =====
+[LINEA OMITIDA POR SEGURIDAD]
+Status: enabled
+PolicyName: logiandes-evidencias
+MemberOf: []
+===== svc-auditoria =====
+[LINEA OMITIDA POR SEGURIDAD]
+Status: enabled
+PolicyName: logiandes-auditoria
+MemberOf: []

@@ -1,0 +1,5 @@
+[LINEA OMITIDA POR SEGURIDAD]
+2026-12-07 02:34:18.988 P00   INFO: stanza-create for stanza 'logiandes' on repo1
+2026-12-07 02:34:18.998 P00   INFO: stanza 'logiandes' already exists on repo1 and is valid
+2026-12-07 02:34:18.998 P00   INFO: stanza-create for stanza 'logiandes' on repo2
+2026-12-07 02:34:19.058 P00   INFO: stanza-create command end: completed successfully (677ms)

@@ -1,0 +1,6 @@
+===== PG-BACKUPS =====
+storage/pg-backups versioning is enabled
+===== DOCUMENTOS =====
+storage/documentos versioning is enabled
+===== EVIDENCIAS =====
+storage/evidencias is un-versioned

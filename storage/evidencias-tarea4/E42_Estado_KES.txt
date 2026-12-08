@@ -1,0 +1,9 @@
+● 10.0.21.51:7373
+  Version  2025-03-12T09-35-18Z
+  Uptime   4 minutes
+  Latency  18ms
+  OS       linux
+  CPUs     8 amd64
+  Memory  
+  · Heap   4.0MB
+  · Stack  1.0MB

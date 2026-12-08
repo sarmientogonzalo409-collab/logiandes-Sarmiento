@@ -1,0 +1,15 @@
+ transaction_read_only 
+-----------------------
+ on
+(1 row)
+
+ archive_mode 
+--------------
+ off
+(1 row)
+
+ listen_addresses 
+------------------
+ 
+(1 row)
+

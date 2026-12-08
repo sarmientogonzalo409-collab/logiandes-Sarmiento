@@ -1,0 +1,6 @@
+[LINEA OMITIDA POR SEGURIDAD]
+2026-12-07 03:03:05.214 P00   INFO: repo2: restore backup set 20261207-024953F, recovery will start at 2026-12-07 02:49:53
+2026-12-07 03:03:08.899 P00   INFO: write updated /var/lib/postgresql/data/pgdata/postgresql.auto.conf
+2026-12-07 03:03:08.911 P00   INFO: restore global/pg_control (performed last to ensure aborted restores cannot be started)
+2026-12-07 03:03:08.913 P00   INFO: restore size = 30.0MB, file total = 1275
+2026-12-07 03:03:08.914 P00   INFO: restore command end: completed successfully (3725ms)

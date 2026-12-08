@@ -1,0 +1,16 @@
+===== clave-minio-interna-1 =====
+Key: clave-minio-interna-1
+   - Encryption ✔
+   - Decryption ✔
+===== clave-pgbackups-1 =====
+Key: clave-pgbackups-1
+   - Encryption ✔
+   - Decryption ✔
+===== clave-documentos-1 =====
+Key: clave-documentos-1
+   - Encryption ✔
+   - Decryption ✔
+===== clave-evidencias-1 =====
+Key: clave-evidencias-1
+   - Encryption ✔
+   - Decryption ✔

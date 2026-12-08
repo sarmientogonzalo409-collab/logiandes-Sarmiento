@@ -1,0 +1,10 @@
+Name      : PG_VERSION.gz
+Date      : 2026-12-07 02:49:58 UTC 
+Size      : 48 B   
+ETag      : e0400017b89f9b35a386d31c08686436 
+VersionID : a566183f-faf4-4fe2-9b7c-d5ec8b43cac3 
+Type      : file 
+Encryption: SSE-KMS (arn:aws:kms:clave-pgbackups-1)
+Metadata  :
+  Content-Type: binary/octet-stream 
+

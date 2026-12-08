@@ -1,0 +1,6 @@
+            List of relations
+ Schema |     Name     | Type  |  Owner  
+--------+--------------+-------+---------
+ public | pedidos_conf | table | logiapp
+(1 row)
+

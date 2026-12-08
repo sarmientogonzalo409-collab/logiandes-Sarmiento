@@ -1,0 +1,8 @@
+===== policies/auditoria.json =====
+JSON valido
+===== policies/documentos.json =====
+JSON valido
+===== policies/evidencias.json =====
+JSON valido
+===== policies/pgbackrest.json =====
+JSON valido

@@ -1,0 +1,21 @@
+===== clave-minio-interna-1 =====
+Generacion DEK: OK
+Descifrado DEK: OK
+Integridad criptografica: OK
+
+===== clave-pgbackups-1 =====
+Generacion DEK: OK
+Descifrado DEK: OK
+Integridad criptografica: OK
+
+===== clave-documentos-1 =====
+Generacion DEK: OK
+Descifrado DEK: OK
+Integridad criptografica: OK
+
+===== clave-evidencias-1 =====
+Generacion DEK: OK
+Descifrado DEK: OK
+Integridad criptografica: OK
+
+RESULTADO: 4/4 claves validadas

@@ -1,0 +1,4 @@
+enabled    svc-evidencias        logiandes-evidencias
+enabled    svc-pgbackrest        logiandes-pgbackrest
+enabled    svc-auditoria         logiandes-auditoria 
+enabled    svc-documentos        logiandes-documentos
