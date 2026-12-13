@@ -1,0 +1,99 @@
+===== FECHA =====
+2026-12-13T15:46:14-05:00
+===== CONFIGURACION HAPROXY =====
+global
+    log stdout format raw local0
+    maxconn 200
+
+defaults
+    log global
+    mode tcp
+    option tcplog
+    timeout connect 3s
+    timeout client 60s
+    timeout server 60s
+    timeout check 3s
+
+listen postgres_rw
+    bind *:5432
+    timeout client 30m
+    timeout server 30m
+    option httpchk GET /primary
+    http-check expect status 200
+    default-server inter 2s fall 2 rise 1 on-marked-down shutdown-sessions
+
+    server pg1 10.0.21.11:5432 check port 8008
+    server pg2 10.0.21.12:5432 check port 8008
+    server pg3 10.0.21.13:5432 check port 8008
+
+listen postgres_ro
+    bind *:5433
+    balance roundrobin
+    option httpchk GET /replica
+    http-check expect status 200
+    default-server inter 2s fall 2 rise 1 on-marked-down shutdown-sessions
+
+    server pg1 10.0.21.11:5432 check port 8008
+    server pg2 10.0.21.12:5432 check port 8008
+    server pg3 10.0.21.13:5432 check port 8008
+===== CONFIGURACION POOL JDBC =====
+            - name: KC_DB_POOL_INITIAL_SIZE
+              value: "2"
+--
+            - name: KC_DB_POOL_MIN_SIZE
+              value: "2"
+--
+            - name: KC_DB_POOL_MAX_SIZE
+              value: "10"
+--
+            - name: KC_DB_POOL_MAX_LIFETIME
+              value: "25m"
+===== REALMS DISPONIBLES =====
+[ {
+  "realm" : "logiandes",
+  "enabled" : true
+}, {
+  "realm" : "master",
+  "enabled" : true
+} ]
+===== ESTADO KUBERNETES =====
+NAME                             READY   STATUS    RESTARTS   AGE
+credito-7dc5d7d94c-rndbt         2/2     Running   0          41m
+despacho-5c769b8bf7-mpw4w        2/2     Running   0          41m
+facturacion-845d79b8d8-k9rds     3/3     Running   0          27m
+gateway-55bd45db6f-2mknv         2/2     Running   0          35m
+keycloak-75ddfb86fd-h9kgj        2/2     Running   0          3m41s
+logiandes-rabbitmq-server-0      1/1     Running   0          6h41m
+logiandes-rabbitmq-server-1      1/1     Running   0          8h
+logiandes-rabbitmq-server-2      1/1     Running   0          8h
+notificaciones-7ccc67c97-czzj7   2/2     Running   0          41m
+orquestador-546c47c557-8kt2z     2/2     Running   0          41m
+outbox-944ff9676-9pkm8           2/2     Running   0          41m
+pedidos-777c8698bd-9c6n7         2/2     Running   0          27m
+rastreo-7b998d4b79-tz6jd         2/2     Running   0          41m
+===== REGISTROS KEYCLOAK =====
+Changes detected in configuration. Updating the server image.
+Updating the configuration and installing your custom providers, if any. Please wait.
+2026-12-13 20:42:44,443 WARN  [org.keycloak.common.Profile] (build-8) Deprecated features identity-brokering-api:v1, twitter-broker:v1 enabled by default. Check the upgrading guide for steps to use later versions if available.
+2026-12-13 20:42:56,674 INFO  [io.quarkus.deployment.QuarkusAugmentor] (main) Quarkus augmentation completed in 16720ms
+Server configuration updated and persisted. Run the following command to review the configuration:
+
+	kc.sh show-config
+
+Next time you run the server, just add --optimized to the command to ensure this build is used.
+2026-12-13 20:42:59,692 WARN  [org.keycloak.models.sessions.infinispan.InfinispanStickySessionEncoderProviderFactory] (main) The option `shouldAttachRoute` is deprecated and will be removed in a future release. Disable it by setting `spi-sticky-session-encoder--infinispan--should-attach-route` to `false`
+2026-12-13 20:43:01,438 INFO  [org.infinispan.CONTAINER] (main) ISPN000974: Virtual threads support: disabled
+2026-12-13 20:43:03,237 INFO  [org.hibernate.orm.jdbc.batch] (JPA Startup Thread) HHH100501: Automatic JDBC statement batching enabled (maximum batch size 32)
+2026-12-13 20:43:03,293 WARNING [io.opentelemetry.usage] (main) OpenTelemetry API usage issue detected. To see more details, enable FINEST logging for io.opentelemetry.usage. Stacktraces are includes to identify the offending call site.
+2026-12-13 20:43:03,401 WARN  [org.keycloak.common.Profile] (executor-thread-1) Deprecated features identity-brokering-api:v1, twitter-broker:v1 enabled by default. Check the upgrading guide for steps to use later versions if available.
+2026-12-13 20:43:03,564 INFO  [io.quarkus] (main) Keycloak 26.8.2 on JVM (powered by Quarkus 3.40.1.1) started in 6.719s. Listening on: http://0.0.0.0:8080. Management interface listening on http://0.0.0.0:9000.
+2026-12-13 20:43:03,564 INFO  [io.quarkus] (main) Profile prod activated. 
+2026-12-13 20:43:03,564 INFO  [io.quarkus] (main) Installed features: [agroal, cdi, hibernate-orm, jdbc-postgresql, keycloak, micrometer, narayana-jta, opentelemetry, rest, rest-jackson, smallrye-context-propagation, smallrye-health, vertx]
+2026-12-13 20:43:04,736 INFO  [org.infinispan.CONTAINER] (db-index-checker) ISPN000556: Starting user marshaller 'org.infinispan.commons.marshall.ImmutableProtoStreamMarshaller'
+2026-12-13 20:43:05,147 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak database connections async health check","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"}]}
+2026-12-13 20:43:05,330 INFO  [org.keycloak.connections.infinispan.DefaultInfinispanConnectionProviderFactory] (db-index-checker) Node name: node_764656, Site name: null, Cluster name: ISPN
+2026-12-13 20:43:05,461 INFO  [org.keycloak.models.workflow.WorkflowsEventListenerFactory] (executor-thread-1) Workflow runner task scheduled: next execution at 08:43:05, then every PT12H
+2026-12-13 20:43:06,896 INFO  [org.keycloak.services.resources.KeycloakApplication] (executor-thread-1) Bootstrap completed in 3.493000 seconds
+===== DISPONIBILIDAD GATEWAY =====
+{"status":"UP"}
+HTTP: 200

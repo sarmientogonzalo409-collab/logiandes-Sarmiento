@@ -1,0 +1,30 @@
+===== FECHA =====
+2026-12-13T10:06:02-05:00
+===== REDES KUBERNETES =====
+kind: 172.21.0.2
+logiandes-app01: 10.0.11.2
+
+===== RUTAS =====
+default via 172.21.0.1 dev eth0 
+10.0.11.0/24 dev eth1 proto kernel scope link src 10.0.11.2 
+10.244.0.2 dev vethd2e55803 scope host 
+10.244.0.3 dev vethd69b25f6 scope host 
+10.244.0.4 dev veth416f68be scope host 
+10.244.0.5 dev vethf5709ff0 scope host 
+10.244.0.6 dev vethf4b2de95 scope host 
+10.244.0.7 dev veth505a08f4 scope host 
+10.244.0.8 dev vethf16d2c9d scope host 
+10.244.0.15 dev veth0237a8af scope host 
+10.244.0.16 dev veth114fc181 scope host 
+10.244.0.18 dev veth899ee0f6 scope host 
+172.21.0.0/16 dev eth0 proto kernel scope link src 172.21.0.2 
+===== CONECTIVIDAD POSTGRESQL =====
+POSTGRESQL ACCESIBLE
+===== ESTADO KUBERNETES =====
+NAME                      STATUS   ROLES           AGE    VERSION
+logiandes-control-plane   Ready    control-plane   156m   v1.37.0
+===== ESTADO RABBITMQ =====
+NAME                          READY   STATUS    RESTARTS   AGE
+logiandes-rabbitmq-server-0   1/1     Running   0          61m
+logiandes-rabbitmq-server-1   1/1     Running   0          145m
+logiandes-rabbitmq-server-2   1/1     Running   0          146m

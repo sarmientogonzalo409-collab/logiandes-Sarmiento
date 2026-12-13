@@ -1,0 +1,147 @@
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon   72.7kB
+Step 1/11 : FROM python:3.14-slim
+3.14-slim: Pulling from library/python
+40748add9f4f: Already exists
+fbad06553ea4: Pulling fs layer
+a5a6967a7392: Pulling fs layer
+7e02df976815: Pulling fs layer
+7e02df976815: Download complete
+fbad06553ea4: Verifying Checksum
+fbad06553ea4: Download complete
+fbad06553ea4: Pull complete
+a5a6967a7392: Verifying Checksum
+a5a6967a7392: Download complete
+a5a6967a7392: Pull complete
+7e02df976815: Pull complete
+Digest: sha256:03d49e06b761277805c529646a538515c22d7b1e2240fc62b704b0e027a2ae2e
+Status: Downloaded newer image for python:3.14-slim
+ ---> 4b302a36e2e5
+Step 2/11 : ENV PYTHONUNBUFFERED=1
+ ---> Running in 93c967ca407a
+ ---> Removed intermediate container 93c967ca407a
+ ---> 26e602c16a1e
+Step 3/11 : ENV PYTHONDONTWRITEBYTECODE=1
+ ---> Running in 158b50c00647
+ ---> Removed intermediate container 158b50c00647
+ ---> 0a156a40629d
+Step 4/11 : WORKDIR /app
+ ---> Running in ef9eeb0b6640
+ ---> Removed intermediate container ef9eeb0b6640
+ ---> ab6e8a2b0943
+Step 5/11 : COPY services/requirements.txt /app/requirements.txt
+ ---> 981854cc6b2a
+Step 6/11 : RUN pip install --no-cache-dir     -r /app/requirements.txt
+ ---> Running in 5c7850250bd4
+Collecting annotated-doc==0.0.7 (from -r /app/requirements.txt (line 1))
+  Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+Collecting annotated-types==0.8.0 (from -r /app/requirements.txt (line 2))
+  Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting anyio==4.16.0 (from -r /app/requirements.txt (line 3))
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting attrs==26.1.0 (from -r /app/requirements.txt (line 4))
+  Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting certifi==2026.11.20 (from -r /app/requirements.txt (line 5))
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting charset-normalizer==3.5.3 (from -r /app/requirements.txt (line 6))
+  Downloading charset_normalizer-3.5.3-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Collecting click==8.5.1 (from -r /app/requirements.txt (line 7))
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting fastapi==0.168.0 (from -r /app/requirements.txt (line 8))
+  Downloading fastapi-0.168.0-py3-none-any.whl.metadata (27 kB)
+Collecting h11==0.16.0 (from -r /app/requirements.txt (line 9))
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting idna==3.22 (from -r /app/requirements.txt (line 10))
+  Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+Collecting jsonschema==4.26.0 (from -r /app/requirements.txt (line 11))
+  Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+Collecting jsonschema-specifications==2025.9.1 (from -r /app/requirements.txt (line 12))
+  Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+Collecting opentelemetry-api==1.46.1 (from -r /app/requirements.txt (line 13))
+  Downloading opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
+Collecting pika==1.5.1 (from -r /app/requirements.txt (line 14))
+  Downloading pika-1.5.1-py3-none-any.whl.metadata (14 kB)
+Collecting psycopg==3.3.10 (from -r /app/requirements.txt (line 15))
+  Downloading psycopg-3.3.10-py3-none-any.whl.metadata (4.3 kB)
+Collecting psycopg-binary==3.3.10 (from -r /app/requirements.txt (line 16))
+  Downloading psycopg_binary-3.3.10-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.7 kB)
+Collecting pydantic==2.14.4 (from -r /app/requirements.txt (line 17))
+  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Collecting pydantic_core==2.50.5 (from -r /app/requirements.txt (line 18))
+  Downloading pydantic_core-2.50.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+Collecting referencing==0.37.0 (from -r /app/requirements.txt (line 19))
+  Downloading referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+Collecting requests==2.34.2 (from -r /app/requirements.txt (line 20))
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting rpds-py==2026.9.1 (from -r /app/requirements.txt (line 21))
+  Downloading rpds_py-2026.9.1-cp314-cp314-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+Collecting starlette==1.10.0 (from -r /app/requirements.txt (line 22))
+  Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting typing-inspection==0.4.5 (from -r /app/requirements.txt (line 23))
+  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting typing_extensions==4.16.0 (from -r /app/requirements.txt (line 24))
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting urllib3==2.8.0 (from -r /app/requirements.txt (line 25))
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting uvicorn==0.56.0 (from -r /app/requirements.txt (line 26))
+  Downloading uvicorn-0.56.0-py3-none-any.whl.metadata (6.8 kB)
+Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading charset_normalizer-3.5.3-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Downloading fastapi-0.168.0-py3-none-any.whl (162 kB)
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading idna-3.22-py3-none-any.whl (70 kB)
+Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+Downloading opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+Downloading pika-1.5.1-py3-none-any.whl (217 kB)
+Downloading psycopg-3.3.10-py3-none-any.whl (228 kB)
+Downloading psycopg_binary-3.3.10-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.9/3.9 MB 55.1 MB/s  0:00:00
+Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+Downloading pydantic_core-2.50.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 36.6 MB/s  0:00:00
+Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+Downloading rpds_py-2026.9.1-cp314-cp314-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (371 kB)
+Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading uvicorn-0.56.0-py3-none-any.whl (88 kB)
+Installing collected packages: urllib3, typing_extensions, rpds-py, psycopg-binary, psycopg, pika, idna, h11, click, charset-normalizer, certifi, attrs, annotated-types, annotated-doc, uvicorn, typing-inspection, requests, referencing, pydantic_core, opentelemetry-api, anyio, starlette, pydantic, jsonschema-specifications, jsonschema, fastapi
+
+Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 attrs-26.1.0 certifi-2026.11.20 charset-normalizer-3.5.3 click-8.5.1 fastapi-0.168.0 h11-0.16.0 idna-3.22 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 opentelemetry-api-1.46.1 pika-1.5.1 psycopg-3.3.10 psycopg-binary-3.3.10 pydantic-2.14.4 pydantic_core-2.50.5 referencing-0.37.0 requests-2.34.2 rpds-py-2026.9.1 starlette-1.10.0 typing-inspection-0.4.5 typing_extensions-4.16.0 urllib3-2.8.0 uvicorn-0.56.0
+[91mWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[0m[91m
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+[0m ---> Removed intermediate container 5c7850250bd4
+ ---> dab597c22c1c
+Step 7/11 : RUN groupadd --gid 10001 logiandes     && useradd --uid 10001        --gid 10001        --create-home logiandes
+ ---> Running in 9cd26bb2e46e
+ ---> Removed intermediate container 9cd26bb2e46e
+ ---> 3a0cc94f66e2
+Step 8/11 : COPY --chown=10001:10001 services/ /app/services/
+ ---> 9776e76bcc48
+Step 9/11 : USER 10001:10001
+ ---> Running in 314f6b1062e3
+ ---> Removed intermediate container 314f6b1062e3
+ ---> ab47a57bffb9
+Step 10/11 : EXPOSE 8050
+ ---> Running in d482d8653121
+ ---> Removed intermediate container d482d8653121
+ ---> f77305708fa6
+Step 11/11 : CMD ["uvicorn", "services.pedidos.app:app", "--host", "0.0.0.0", "--port", "8050"]
+ ---> Running in 3c8239624e65
+ ---> Removed intermediate container 3c8239624e65
+ ---> f473a8cfa63f
+Successfully built f473a8cfa63f
+Successfully tagged logiandes-services:6.0.0

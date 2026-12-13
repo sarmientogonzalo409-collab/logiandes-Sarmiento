@@ -1,0 +1,83 @@
+flowchart TB
+
+    U["Cliente / Portal / Integraciones"]
+
+    subgraph K8S["Kubernetes - Namespace LogiAndes"]
+
+        subgraph MESH["Istio - mTLS STRICT"]
+
+            subgraph EDGE["Borde de seguridad"]
+                GW["Nginx Gateway HTTPS"]
+                WAF["ModSecurity - OWASP CRS PL1"]
+                RL["Rate Limit 50 req/s por IP"]
+
+                GW --- WAF
+                GW --- RL
+            end
+
+            KC["Keycloak OIDC / OAuth2"]
+
+            P["Pedidos - JWT RS256 + RBAC"]
+            O["Outbox Relay"]
+            S["Orquestador SAGA"]
+            C["Credito"]
+            D["Despacho"]
+            F["Facturacion Worker + API"]
+            R["Rastreo"]
+            N["Notificaciones"]
+
+        end
+
+        MQ["RabbitMQ - 3 brokers - TLS"]
+
+    end
+
+    subgraph DATA["Red privada de datos"]
+
+        HA["HAProxy"]
+        PG["PostgreSQL Patroni - 3 nodos"]
+        DB1["BD LogiAndes"]
+        DB2["BD Keycloak"]
+
+        HA -->|"TCP TLS passthrough"| PG
+
+        PG --- DB1
+        PG --- DB2
+
+    end
+
+    U -->|"HTTPS TLS 1.2 / 1.3"| GW
+
+    GW -->|"OIDC + mTLS"| KC
+    GW -->|"Bearer JWT + mTLS"| P
+
+    P -->|"JWKS + mTLS"| KC
+    P -->|"API Facturas + mTLS + RBAC servicio"| F
+
+    P -->|"PostgreSQL TLS"| HA
+    KC -->|"JDBC TLS verify-full"| HA
+
+    O -->|"TLS"| HA
+    O -->|"AMQPS"| MQ
+
+    MQ <-->|"AMQPS"| S
+    MQ <-->|"AMQPS"| C
+    MQ <-->|"AMQPS"| D
+    MQ <-->|"AMQPS"| F
+    MQ <-->|"AMQPS"| R
+    MQ <-->|"AMQPS"| N
+
+    S -->|"TLS"| HA
+    C -->|"TLS"| HA
+    D -->|"TLS"| HA
+    F -->|"TLS"| HA
+    R -->|"TLS"| HA
+    N -->|"TLS"| HA
+
+    classDef security fill:#dcfce7,stroke:#15803d,color:#14532d
+    classDef service fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    classDef data fill:#fef3c7,stroke:#d97706,color:#78350f
+
+    class GW,WAF,RL,KC security
+    class P,O,S,C,D,F,R,N service
+    class MQ,HA,PG,DB1,DB2 data

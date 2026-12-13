@@ -1,0 +1,19 @@
+===== FECHA =====
+2026-12-13T10:08:48-05:00
+===== POD DE VALIDACION =====
+NAME                READY   STATUS    RESTARTS   AGE   IP            NODE                      NOMINATED NODE   READINESS GATES
+connectivity-test   1/1     Running   0          22s   10.244.0.19   logiandes-control-plane   <none>           <none>
+===== USUARIO DEL CONTENEDOR =====
+uid=10001(logiandes) gid=10001(logiandes) groups=10001(logiandes)
+===== POSTGRESQL TLS =====
+(True, 'TLSv1.3', 'TLS_AES_256_GCM_SHA384')
+Pedidos Tarea 5: 15104
+Registros Tarea 3: 2681
+===== RABBITMQ TLS =====
+Conexion abierta: True
+Traceback (most recent call last):
+  File "<string>", line 5, in <module>
+    print("TLS configurado:", conn.params.ssl_options is not None)
+                              ^^^^^^^^^^^
+AttributeError: 'BlockingConnection' object has no attribute 'params'
+command terminated with exit code 1

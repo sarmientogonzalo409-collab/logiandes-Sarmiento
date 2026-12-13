@@ -1,0 +1,42 @@
+===== FECHA =====
+2026-12-13T15:03:35-05:00
+===== VERSION ISTIO =====
+client version: 1.32.0
+control plane version: 1.32.0
+data plane version: 1.32.0 (2 proxies)
+===== ESTADO MICROSERVICIOS =====
+NAME                             READY   STATUS    RESTARTS   AGE
+credito-6c4744b8bb-z57vf         1/1     Running   0          4h46m
+despacho-cc5bb7564-9v8bv         1/1     Running   0          4h46m
+facturacion-948c7d95d-bkqs2      1/1     Running   0          4h46m
+gateway-b8988cc95-m2vfl          2/2     Running   0          76s
+logiandes-rabbitmq-server-0      1/1     Running   0          5h59m
+logiandes-rabbitmq-server-1      1/1     Running   0          7h22m
+logiandes-rabbitmq-server-2      1/1     Running   0          7h23m
+notificaciones-c8f58656b-b6qvg   1/1     Running   0          4h46m
+orquestador-77d6859b8b-h85tj     1/1     Running   0          4h46m
+outbox-555fbb99b7-vj4zq          1/1     Running   0          4h46m
+pedidos-7f49bdb8f7-plq6b         2/2     Running   0          117s
+rastreo-74d7d9998b-2z6l5         1/1     Running   0          4h46m
+===== ESTADO PROXIES ENVOY =====
+NAME                                   CLUSTER        ISTIOD                     VERSION     SUBSCRIBED TYPES
+gateway-b8988cc95-m2vfl.logiandes      Kubernetes     istiod-888bf84c4-vkt7z     1.32.0      4 (CDS,LDS,EDS,RDS)
+pedidos-7f49bdb8f7-plq6b.logiandes     Kubernetes     istiod-888bf84c4-vkt7z     1.32.0      4 (CDS,LDS,EDS,RDS)
+===== CERTIFICADOS PEDIDOS =====
+RESOURCE NAME     TYPE           STATUS     VALID CERT     SERIAL NUMBER                        NOT AFTER                NOT BEFORE
+default           Cert Chain     ACTIVE     true           e98ebd7e0aa8aa12f5cd66a51eaeb889     2026-12-14T20:01:45Z     2026-12-13T19:59:45Z
+ROOTCA            CA             ACTIVE     true           689ece11aa39668cbeaaa5c2787e10e4     2036-12-10T20:00:51Z     2026-12-13T20:00:51Z
+===== CERTIFICADOS GATEWAY =====
+RESOURCE NAME     TYPE           STATUS     VALID CERT     SERIAL NUMBER                        NOT AFTER                NOT BEFORE
+default           Cert Chain     ACTIVE     true           eb8bd5501ae0a9282d63d9f277e56d05     2026-12-14T20:02:21Z     2026-12-13T20:00:21Z
+ROOTCA            CA             ACTIVE     true           689ece11aa39668cbeaaa5c2787e10e4     2036-12-10T20:00:51Z     2026-12-13T20:00:51Z
+===== DISPONIBILIDAD HTTPS =====
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100     15 100     15   0      0    559      0                              0100     15 100     15   0      0    557      0                              0100     15 100     15   0      0    557      0                              0
+{"status":"UP"}
+HTTP: 200
+===== MEMORIA =====
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       3.4Gi       142Mi       454Mi       4.7Gi       4.2Gi
+Swap:          2.0Gi        75Mi       1.9Gi

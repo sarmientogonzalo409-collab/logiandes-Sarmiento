@@ -1,0 +1,74 @@
+===== FECHA =====
+2026-12-13T10:18:17-05:00
+===== DEPLOYMENTS =====
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+credito          1/1     1            1           101s
+despacho         1/1     1            1           101s
+facturacion      1/1     1            1           101s
+notificaciones   1/1     1            1           101s
+orquestador      1/1     1            1           101s
+outbox           1/1     1            1           101s
+pedidos          1/1     1            1           101s
+rastreo          1/1     1            1           101s
+===== PODS =====
+NAME                             READY   STATUS    RESTARTS   AGE    IP            NODE                      NOMINATED NODE   READINESS GATES
+credito-6c4744b8bb-z57vf         1/1     Running   0          101s   10.244.0.20   logiandes-control-plane   <none>           <none>
+despacho-cc5bb7564-9v8bv         1/1     Running   0          101s   10.244.0.21   logiandes-control-plane   <none>           <none>
+facturacion-948c7d95d-bkqs2      1/1     Running   0          101s   10.244.0.23   logiandes-control-plane   <none>           <none>
+logiandes-rabbitmq-server-0      1/1     Running   0          73m    10.244.0.18   logiandes-control-plane   <none>           <none>
+logiandes-rabbitmq-server-1      1/1     Running   0          157m   10.244.0.16   logiandes-control-plane   <none>           <none>
+logiandes-rabbitmq-server-2      1/1     Running   0          158m   10.244.0.15   logiandes-control-plane   <none>           <none>
+notificaciones-c8f58656b-b6qvg   1/1     Running   0          101s   10.244.0.22   logiandes-control-plane   <none>           <none>
+orquestador-77d6859b8b-h85tj     1/1     Running   0          101s   10.244.0.24   logiandes-control-plane   <none>           <none>
+outbox-555fbb99b7-vj4zq          1/1     Running   0          101s   10.244.0.25   logiandes-control-plane   <none>           <none>
+pedidos-c5d4f69f6-wgdhw          1/1     Running   0          101s   10.244.0.26   logiandes-control-plane   <none>           <none>
+rastreo-74d7d9998b-2z6l5         1/1     Running   0          101s   10.244.0.27   logiandes-control-plane   <none>           <none>
+===== LOGS DE MICROSERVICIOS =====
+===== pedidos =====
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8050 (Press CTRL+C to quit)
+INFO:     10.244.0.1:43084 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.0.1:56036 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.0.1:45378 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.0.1:58136 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.0.1:39836 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.0.1:56028 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.0.1:52510 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.0.1:45586 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.0.1:46604 - "GET /health HTTP/1.1" 200 OK
+INFO:     10.244.0.1:14285 - "GET /health HTTP/1.1" 200 OK
+===== outbox =====
+2026-12-13 15:16:39,051 INFO INICIANDO OUTBOX RELAY
+2026-12-13 15:16:39,322 INFO PUBLISHER CONFIRMS HABILITADOS
+===== rastreo =====
+2026-12-13 15:16:39,457 INFO CONSUMIDOR ACTIVO cola=rastreo.q prefetch=20 ACK=manual
+===== facturacion =====
+2026-12-13 15:16:39,351 INFO CONSUMIDOR ACTIVO cola=facturacion.q prefetch=20 ACK=manual
+===== notificaciones =====
+2026-12-13 15:16:39,346 INFO CONSUMIDOR ACTIVO cola=notificaciones.q prefetch=20 ACK=manual
+===== orquestador =====
+2026-12-13 15:16:39,350 INFO CONSUMIDOR ACTIVO cola=orquestador.q prefetch=20 ACK=manual
+===== credito =====
+2026-12-13 15:16:39,347 INFO CONSUMIDOR ACTIVO cola=credito.q prefetch=20 ACK=manual
+===== despacho =====
+2026-12-13 15:16:39,349 INFO CONSUMIDOR ACTIVO cola=despacho.q prefetch=20 ACK=manual
+===== CONEXIONES RABBITMQ =====
+Defaulted container "rabbitmq" out of: rabbitmq, setup-container (init)
+Listing connections ...
+name	user	vhost	ssl	ssl_protocol	ssl_cipher
+10.244.0.25:38582 -> 10.244.0.18:5671	svc_outbox	logiandes	true	tlsv1.3	aes_256_gcm
+10.244.0.27:42668 -> 10.244.0.18:5671	svc_rastreo	logiandes	true	tlsv1.3	aes_256_gcm
+10.244.0.20:37420 -> 10.244.0.16:5671	svc_credito	logiandes	true	tlsv1.3	aes_256_gcm
+10.244.0.23:42966 -> 10.244.0.16:5671	svc_facturacion	logiandes	true	tlsv1.3	aes_256_gcm
+10.244.0.22:45504 -> 10.244.0.15:5671	svc_notificaciones	logiandes	true	tlsv1.3	aes_256_gcm
+10.244.0.21:40246 -> 10.244.0.15:5671	svc_despacho	logiandes	true	tlsv1.3	aes_256_gcm
+10.244.0.24:60544 -> 10.244.0.15:5671	svc_orquestador	logiandes	true	tlsv1.3	aes_256_gcm
+===== HEALTH API PEDIDOS =====
+HTTP STATUS: 200
+RESPUESTA: {"status":"UP"}
+===== MEMORIA DISPONIBLE =====
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       3.2Gi       139Mi       462Mi       4.9Gi       4.4Gi
+Swap:          2.0Gi        39Mi       2.0Gi

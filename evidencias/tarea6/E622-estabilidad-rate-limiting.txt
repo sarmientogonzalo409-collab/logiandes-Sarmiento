@@ -1,0 +1,47 @@
+===== FECHA =====
+2026-12-13T14:58:19-05:00
+===== DISPONIBILIDAD POSTERIOR =====
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100     15 100     15   0      0    731      0                              0100     15 100     15   0      0    730      0                              0100     15 100     15   0      0    729      0                              0
+{"status":"UP"}
+HTTP: 200
+===== ESTADO DE LOS PODS =====
+NAME                             READY   STATUS    RESTARTS   AGE
+credito-6c4744b8bb-z57vf         1/1     Running   0          4h41m
+despacho-cc5bb7564-9v8bv         1/1     Running   0          4h41m
+facturacion-948c7d95d-bkqs2      1/1     Running   0          4h41m
+gateway-775685cd94-g9f47         1/1     Running   0          8m26s
+logiandes-rabbitmq-server-0      1/1     Running   0          5h53m
+logiandes-rabbitmq-server-1      1/1     Running   0          7h17m
+logiandes-rabbitmq-server-2      1/1     Running   0          7h18m
+notificaciones-c8f58656b-b6qvg   1/1     Running   0          4h41m
+orquestador-77d6859b8b-h85tj     1/1     Running   0          4h41m
+outbox-555fbb99b7-vj4zq          1/1     Running   0          4h41m
+pedidos-c5d4f69f6-wgdhw          1/1     Running   0          4h41m
+rastreo-74d7d9998b-2z6l5         1/1     Running   0          4h41m
+===== MEMORIA =====
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       3.2Gi       163Mi       459Mi       4.9Gi       4.4Gi
+Swap:          2.0Gi        53Mi       1.9Gi
+===== REGISTROS RATE LIMITING =====
+2026/12/13 19:58:08 [warn] 604#604: *134 limiting requests, excess: 20.250 by zone "logiandes_limit", client: 127.0.0.1, server: api.logiandes.local, request: "GET /api/health HTTP/2.0", host: "localhost:8443"
+2026/12/13 19:58:08 [warn] 605#605: *206 limiting requests, excess: 20.650 by zone "logiandes_limit", client: 127.0.0.1, server: api.logiandes.local, request: "GET /api/health HTTP/2.0", host: "localhost:8443"
+2026/12/13 19:58:08 [warn] 604#604: *155 limiting requests, excess: 20.500 by zone "logiandes_limit", client: 127.0.0.1, server: api.logiandes.local, request: "GET /api/health HTTP/2.0", host: "localhost:8443"
+2026/12/13 19:58:08 [warn] 605#605: *195 limiting requests, excess: 20.250 by zone "logiandes_limit", client: 127.0.0.1, server: api.logiandes.local, request: "GET /api/health HTTP/2.0", host: "localhost:8443"
+2026/12/13 19:58:08 [warn] 604#604: *204 limiting requests, excess: 20.750 by zone "logiandes_limit", client: 127.0.0.1, server: api.logiandes.local, request: "GET /api/health HTTP/2.0", host: "localhost:8443"
+2026/12/13 19:58:08 [warn] 605#605: *210 limiting requests, excess: 20.450 by zone "logiandes_limit", client: 127.0.0.1, server: api.logiandes.local, request: "GET /api/health HTTP/2.0", host: "localhost:8443"
+2026/12/13 19:58:08 [warn] 605#605: *152 limiting requests, excess: 20.250 by zone "logiandes_limit", client: 127.0.0.1, server: api.logiandes.local, request: "GET /api/health HTTP/2.0", host: "localhost:8443"
+2026/12/13 19:58:08 [warn] 604#604: *191 limiting requests, excess: 20.700 by zone "logiandes_limit", client: 127.0.0.1, server: api.logiandes.local, request: "GET /api/health HTTP/2.0", host: "localhost:8443"
+2026/12/13 19:58:08 [warn] 604#604: *147 limiting requests, excess: 20.550 by zone "logiandes_limit", client: 127.0.0.1, server: api.logiandes.local, request: "GET /api/health HTTP/2.0", host: "localhost:8443"
+2026/12/13 19:58:08 [warn] 605#605: *175 limiting requests, excess: 20.250 by zone "logiandes_limit", client: 127.0.0.1, server: api.logiandes.local, request: "GET /api/health HTTP/2.0", host: "localhost:8443"
+2026/12/13 19:58:08 [warn] 604#604: *187 limiting requests, excess: 20.800 by zone "logiandes_limit", client: 127.0.0.1, server: api.logiandes.local, request: "GET /api/health HTTP/2.0", host: "localhost:8443"
+2026/12/13 19:58:08 [warn] 604#604: *205 limiting requests, excess: 20.500 by zone "logiandes_limit", client: 127.0.0.1, server: api.logiandes.local, request: "GET /api/health HTTP/2.0", host: "localhost:8443"
+2026/12/13 19:58:08 [warn] 605#605: *169 limiting requests, excess: 20.300 by zone "logiandes_limit", client: 127.0.0.1, server: api.logiandes.local, request: "GET /api/health HTTP/2.0", host: "localhost:8443"
+2026/12/13 19:58:08 [warn] 605#605: *173 limiting requests, excess: 20.750 by zone "logiandes_limit", client: 127.0.0.1, server: api.logiandes.local, request: "GET /api/health HTTP/2.0", host: "localhost:8443"
+2026/12/13 19:58:08 [warn] 605#605: *190 limiting requests, excess: 20.500 by zone "logiandes_limit", client: 127.0.0.1, server: api.logiandes.local, request: "GET /api/health HTTP/2.0", host: "localhost:8443"
+2026/12/13 19:58:08 [warn] 605#605: *184 limiting requests, excess: 20.250 by zone "logiandes_limit", client: 127.0.0.1, server: api.logiandes.local, request: "GET /api/health HTTP/2.0", host: "localhost:8443"
+2026/12/13 19:58:08 [warn] 604#604: *194 limiting requests, excess: 20.050 by zone "logiandes_limit", client: 127.0.0.1, server: api.logiandes.local, request: "GET /api/health HTTP/2.0", host: "localhost:8443"
+2026/12/13 19:58:08 [warn] 604#604: *197 limiting requests, excess: 20.400 by zone "logiandes_limit", client: 127.0.0.1, server: api.logiandes.local, request: "GET /api/health HTTP/2.0", host: "localhost:8443"
+2026/12/13 19:58:08 [warn] 604#604: *202 limiting requests, excess: 20.100 by zone "logiandes_limit", client: 127.0.0.1, server: api.logiandes.local, request: "GET /api/health HTTP/2.0", host: "localhost:8443"
+2026/12/13 19:58:08 [warn] 605#605: *164 limiting requests, excess: 20.050 by zone "logiandes_limit", client: 127.0.0.1, server: api.logiandes.local, request: "GET /api/health HTTP/2.0", host: "localhost:8443"

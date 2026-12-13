@@ -1,14 +1,16 @@
 import uuid
+import requests
 
 from decimal import Decimal
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Depends
 from pydantic import BaseModel, Field
 from psycopg.errors import UniqueViolation
 
 from services.common.db import get_connection
 from services.common.messages import add_outbox
+from services.common.auth import require_roles
 
 app = FastAPI(
     title="LogiAndes - Servicio de Pedidos",
@@ -38,7 +40,13 @@ def health():
     return {"status": "UP"}
 
 
-@app.post("/pedidos", status_code=201)
+@app.post(
+    "/pedidos",
+    status_code=201,
+    dependencies=[
+        Depends(require_roles("cliente-corporativo"))
+    ]
+)
 def crear_pedido(request: PedidoRequest):
 
     pedido_id = str(uuid.uuid4())
@@ -93,7 +101,16 @@ def crear_pedido(request: PedidoRequest):
     }
 
 
-@app.get("/pedidos/{pedido_id}")
+@app.get(
+    "/pedidos/{pedido_id}",
+    dependencies=[
+        Depends(require_roles(
+            "cliente-corporativo",
+            "despachador",
+            "auditor"
+        ))
+    ]
+)
 def consultar_pedido(pedido_id: uuid.UUID):
 
     with get_connection() as conn:
@@ -121,3 +138,43 @@ def consultar_pedido(pedido_id: uuid.UUID):
         "monto": str(row[3]),
         "estado": row[4]
     }
+
+
+@app.get(
+    "/pedidos/{pedido_id}/factura",
+    dependencies=[
+        Depends(require_roles(
+            "cliente-corporativo",
+            "auditor"
+        ))
+    ]
+)
+def consultar_factura_pedido(pedido_id: uuid.UUID):
+
+    url = (
+        "http://facturacion.logiandes.svc.cluster.local:8051"
+        f"/facturas/{pedido_id}"
+    )
+
+    try:
+        response = requests.get(url, timeout=10)
+
+    except requests.RequestException:
+        raise HTTPException(
+            status_code=503,
+            detail="Servicio de facturacion no disponible"
+        )
+
+    if response.status_code == 404:
+        raise HTTPException(
+            status_code=404,
+            detail="Factura no encontrada"
+        )
+
+    if response.status_code != 200:
+        raise HTTPException(
+            status_code=502,
+            detail="Error en servicio de facturacion"
+        )
+
+    return response.json()

@@ -1,0 +1,8 @@
+===== FECHA =====
+2026-12-13T16:18:18-05:00
+===== VALIDACION INTEGRIDAD POSTGRESQL =====
+ pedidos_creados_por_auditor 
+-----------------------------
+                           0
+(1 row)
+

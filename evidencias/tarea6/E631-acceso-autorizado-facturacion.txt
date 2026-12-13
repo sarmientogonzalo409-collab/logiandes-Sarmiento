@@ -1,0 +1,5 @@
+ORIGEN: pedidos
+DESTINO: facturacion
+HTTP: 200
+RESPUESTA: {"pedido_id":"05c3a4a0-ac4d-4ed5-84bc-e431bcf44d1f","monto":"150.00"}
+RESULTADO: ACCESO AUTORIZADO

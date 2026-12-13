@@ -1,0 +1,31 @@
+===== FECHA =====
+2026-12-13T15:54:58-05:00
+===== GATEWAY =====
+NAME                     READY   STATUS    RESTARTS   AGE
+gateway-c7d7ffc8-mspj2   2/2     Running   0          3m56s
+===== ESTADO WAF =====
+On
+===== VALIDACION NGINX =====
+2026/12/13 20:54:59 [notice] 630#630: ModSecurity-nginx v1.0.4 (rules loaded inline/local/remote: 0/864/0)
+2026/12/13 20:54:59 [notice] 630#630: libmodsecurity3 version 3.0.17
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+===== DESCUBRIMIENTO OIDC =====
+issuer : https://api.logiandes.local:8443/realms/logiandes
+authorization_endpoint : https://api.logiandes.local:8443/realms/logiandes/protocol/openid-connect/auth
+token_endpoint : https://api.logiandes.local:8443/realms/logiandes/protocol/openid-connect/token
+jwks_uri : https://api.logiandes.local:8443/realms/logiandes/protocol/openid-connect/certs
+code_challenge_methods_supported : ['plain', 'S256']
+===== RESTRICCIONES DE ACCESO =====
+RUTA: /api/health
+HTTP: 200
+RUTA: /realms/logiandes/.well-known/openid-configuration
+HTTP: 200
+RUTA: /realms/master/.well-known/openid-configuration
+HTTP: 404
+RUTA: /admin/
+HTTP: 404
+RUTA: /metrics
+HTTP: 404
+RUTA: /health
+HTTP: 404

@@ -1,0 +1,149 @@
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "pedidos",
+    "namespace": "logiandes"
+  },
+  "spec": {
+    "replicas": 1,
+    "selector": {
+      "matchLabels": {
+        "app": "pedidos"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "pedidos",
+          "sidecar.istio.io/inject": "true"
+        }
+      },
+      "spec": {
+        "serviceAccountName": "pedidos",
+        "automountServiceAccountToken": false,
+        "securityContext": {
+          "runAsNonRoot": true,
+          "runAsUser": 10001,
+          "runAsGroup": 10001,
+          "seccompProfile": {
+            "type": "RuntimeDefault"
+          }
+        },
+        "containers": [
+          {
+            "name": "pedidos",
+            "image": "logiandes-services:6.0.2",
+            "imagePullPolicy": "Never",
+            "command": [
+              "uvicorn",
+              "services.pedidos.app:app",
+              "--host",
+              "0.0.0.0",
+              "--port",
+              "8050"
+            ],
+            "env": [
+              {
+                "name": "PGHOST",
+                "value": "haproxy"
+              },
+              {
+                "name": "PGHOSTADDR",
+                "value": "10.0.11.10"
+              },
+              {
+                "name": "PGPORT",
+                "value": "5432"
+              },
+              {
+                "name": "PGDATABASE",
+                "value": "logi"
+              },
+              {
+                "name": "PGUSER",
+                "value": "logiapp"
+              },
+              {
+                "name": "APP_PASSWORD",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "postgres-credentials",
+                    "key": "APP_PASSWORD"
+                  }
+                }
+              },
+              {
+                "name": "JWT_ISSUER",
+                "value": "https://api.logiandes.local:8443/realms/logiandes"
+              },
+              {
+                "name": "JWT_AUDIENCE",
+                "value": "logiandes-api"
+              },
+              {
+                "name": "JWT_JWKS_URL",
+                "value": "http://keycloak.logiandes.svc.cluster.local:8080/realms/logiandes/protocol/openid-connect/certs"
+              }
+            ],
+            "volumeMounts": [
+              {
+                "name": "postgres-ca",
+                "mountPath": "/app/data/tls/ca",
+                "readOnly": true
+              }
+            ],
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              }
+            },
+            "resources": {
+              "requests": {
+                "cpu": "50m",
+                "memory": "64Mi"
+              },
+              "limits": {
+                "cpu": "500m",
+                "memory": "256Mi"
+              }
+            },
+            "ports": [
+              {
+                "name": "http",
+                "containerPort": 8050
+              }
+            ],
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/health",
+                "port": 8050
+              },
+              "initialDelaySeconds": 5,
+              "periodSeconds": 10,
+              "timeoutSeconds": 6
+            },
+            "livenessProbe": {
+              "tcpSocket": {
+                "port": 8050
+              },
+              "initialDelaySeconds": 15,
+              "periodSeconds": 15
+            }
+          }
+        ],
+        "volumes": [
+          {
+            "name": "postgres-ca",
+            "configMap": {
+              "name": "postgres-ca"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

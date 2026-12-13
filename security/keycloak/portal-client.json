@@ -1,0 +1,20 @@
+{
+  "clientId": "portal",
+  "name": "Portal LogiAndes",
+  "enabled": true,
+  "protocol": "openid-connect",
+  "publicClient": true,
+  "standardFlowEnabled": true,
+  "implicitFlowEnabled": false,
+  "directAccessGrantsEnabled": false,
+  "serviceAccountsEnabled": false,
+  "redirectUris": [
+    "http://localhost:8765/callback"
+  ],
+  "webOrigins": [
+    "http://localhost:8765"
+  ],
+  "attributes": {
+    "pkce.code.challenge.method": "S256"
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "outbox",
+    "namespace": "logiandes"
+  },
+  "spec": {
+    "replicas": 1,
+    "selector": {
+      "matchLabels": {
+        "app": "outbox"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "outbox",
+          "sidecar.istio.io/inject": "true"
+        }
+      },
+      "spec": {
+        "serviceAccountName": "outbox",
+        "automountServiceAccountToken": false,
+        "securityContext": {
+          "runAsNonRoot": true,
+          "runAsUser": 10001,
+          "runAsGroup": 10001,
+          "seccompProfile": {
+            "type": "RuntimeDefault"
+          }
+        },
+        "containers": [
+          {
+            "name": "outbox",
+            "image": "logiandes-services:6.0.2",
+            "imagePullPolicy": "Never",
+            "command": [
+              "python",
+              "-u",
+              "-m",
+              "services.outbox.relay"
+            ],
+            "env": [
+              {
+                "name": "PGHOST",
+                "value": "haproxy"
+              },
+              {
+                "name": "PGHOSTADDR",
+                "value": "10.0.11.10"
+              },
+              {
+                "name": "PGPORT",
+                "value": "5432"
+              },
+              {
+                "name": "PGDATABASE",
+                "value": "logi"
+              },
+              {
+                "name": "PGUSER",
+                "value": "logiapp"
+              },
+              {
+                "name": "APP_PASSWORD",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "postgres-credentials",
+                    "key": "APP_PASSWORD"
+                  }
+                }
+              },
+              {
+                "name": "RABBITMQ_HOST",
+                "value": "logiandes-rabbitmq.logiandes.svc.cluster.local"
+              },
+              {
+                "name": "RABBITMQ_PORT",
+                "value": "5671"
+              }
+            ],
+            "volumeMounts": [
+              {
+                "name": "postgres-ca",
+                "mountPath": "/app/data/tls/ca",
+                "readOnly": true
+              },
+              {
+                "name": "rabbitmq-ca",
+                "mountPath": "/app/messaging/tls",
+                "readOnly": true
+              },
+              {
+                "name": "rabbitmq-credentials",
+                "mountPath": "/app/messaging/secrets",
+                "readOnly": true
+              }
+            ],
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              }
+            },
+            "resources": {
+              "requests": {
+                "cpu": "50m",
+                "memory": "64Mi"
+              },
+              "limits": {
+                "cpu": "500m",
+                "memory": "256Mi"
+              }
+            }
+          }
+        ],
+        "volumes": [
+          {
+            "name": "postgres-ca",
+            "configMap": {
+              "name": "postgres-ca"
+            }
+          },
+          {
+            "name": "rabbitmq-ca",
+            "configMap": {
+              "name": "rabbitmq-ca"
+            }
+          },
+          {
+            "name": "rabbitmq-credentials",
+            "secret": {
+              "secretName": "rabbitmq-outbox"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

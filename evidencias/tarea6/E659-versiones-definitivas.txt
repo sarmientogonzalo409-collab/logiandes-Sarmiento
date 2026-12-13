@@ -1,0 +1,37 @@
+===== FECHA =====
+2026-12-13T16:25:22-05:00
+===== VERSIONES DEFINITIVAS =====
+SERVICIO         IMAGENES
+credito          logiandes-services:6.0.2
+despacho         logiandes-services:6.0.2
+facturacion      logiandes-services:6.0.2,logiandes-services:6.0.2
+gateway          owasp/modsecurity-crs:nginx
+keycloak         quay.io/keycloak/keycloak:26.8.2
+notificaciones   logiandes-services:6.0.2
+orquestador      logiandes-services:6.0.2
+outbox           logiandes-services:6.0.2
+pedidos          logiandes-services:6.0.2
+rastreo          logiandes-services:6.0.2
+===== ESTADO PODS =====
+NAME                             READY   STATUS        RESTARTS   AGE
+credito-79778768f7-lzw9r         2/2     Running       0          51s
+despacho-ccbb645b7-rl5d4         2/2     Running       0          48s
+facturacion-845d79b8d8-k9rds     2/3     Terminating   0          67m
+facturacion-cc8655c96-6p7r5      3/3     Running       0          45s
+gateway-56479b7df-4r6wp          2/2     Running       0          9m9s
+keycloak-75ddfb86fd-h9kgj        2/2     Running       0          42m
+logiandes-rabbitmq-server-0      1/1     Running       0          7h20m
+logiandes-rabbitmq-server-1      1/1     Running       0          8h
+logiandes-rabbitmq-server-2      1/1     Running       0          8h
+notificaciones-7ccc67c97-czzj7   2/2     Terminating   0          80m
+notificaciones-d564bddc-7zbmr    2/2     Running       0          30s
+orquestador-546c47c557-8kt2z     2/2     Terminating   0          80m
+orquestador-65c5d9588c-6sw5b     2/2     Running       0          27s
+outbox-84d89595cd-t4q6c          2/2     Running       0          25s
+outbox-944ff9676-9pkm8           2/2     Terminating   0          80m
+pedidos-6768668898-6lx4r         2/2     Running       0          20m
+rastreo-597d9447d5-cz42d         2/2     Running       0          22s
+rastreo-7b998d4b79-tz6jd         2/2     Terminating   0          80m
+===== DISPONIBILIDAD =====
+{"status":"UP"}
+HTTP: 200

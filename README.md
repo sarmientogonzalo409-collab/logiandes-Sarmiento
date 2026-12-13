@@ -590,3 +590,152 @@ y DLQ finalizaron sin mensajes pendientes.
 
 ![Secuencia SAGA](diagramas/secuencia-saga-tarea5.svg)
 
+
+
+# Tarea 6 - Seguridad de microservicios y Zero Trust
+
+## Objetivo
+
+Implementar controles de defensa en profundidad
+sobre la arquitectura distribuida de LogiAndes,
+incorporando autenticacion, autorizacion,
+proteccion perimetral y seguridad de las
+comunicaciones entre microservicios.
+
+## Tecnologias utilizadas
+
+| Tecnologia | Version o configuracion |
+|---|---|
+| Kubernetes Kind | Kubernetes 1.37.0 |
+| Microservicios LogiAndes | 6.0.2 |
+| Python | 3.14 |
+| Istio | 1.32.0 |
+| Keycloak | 26.8.2 |
+| ModSecurity | 3.0.17 |
+| OWASP CRS | 4.31.0, PL1 |
+| PyJWT | 2.15.1 |
+| Cryptography | 51.0.1 |
+| Grafana k6 | 2.4.0 |
+| PostgreSQL | 16 |
+| RabbitMQ | Cluster de tres brokers |
+
+## Arquitectura implementada
+
+- Ocho microservicios desplegados en Kubernetes.
+- ServiceAccounts independientes.
+- Nginx Gateway con HTTPS.
+- ModSecurity y OWASP CRS en modo bloqueo.
+- Rate limiting de 50 solicitudes/s por IP.
+- Istio con mTLS STRICT.
+- Autorizacion por identidad de servicio.
+- Keycloak con PostgreSQL persistente.
+- Authorization Code con PKCE S256.
+- Client Credentials para integraciones.
+- Validacion JWT RS256 mediante JWKS.
+- Autorizacion RBAC.
+- RabbitMQ mediante AMQPS.
+- PostgreSQL mediante TLS.
+- Contenedores no root y limites de recursos.
+
+## Arquitectura de seguridad
+
+[Diagrama de arquitectura](diagramas/arquitectura-seguridad-tarea6.mmd)
+
+## Matriz de autorizacion
+
+| Operacion | Cliente corporativo | Despachador | Auditor |
+|---|---|---|---|
+| Consultar health | Si | Si | Si |
+| Crear pedido | Si | No | No |
+| Consultar pedido | Si | Si | Si |
+| Consultar factura | Si | No | Si |
+
+El endpoint health no requiere JWT.
+
+La matriz controla operaciones por rol.
+La autorizacion individual por propietario
+del pedido permanece como riesgo residual.
+
+## Resultados de seguridad
+
+| Escenario | Resultado | Evidencia |
+|---|---|---|
+| SQL Injection | HTTP 403 | E655 |
+| XSS | HTTP 403 | E655 |
+| Rate Limiting | HTTP 429 | E658 |
+| JWT ausente o invalido | HTTP 401 | E645 |
+| JWT expirado | HTTP 401 | E648 |
+| Auditor ejecutando escritura | HTTP 403 | E651 |
+| Conexion sin mTLS | Rechazada | E633 |
+| Servicio no autorizado | HTTP 403 | E632 |
+
+Los siete escenarios obligatorios fueron
+superados. La prueba JWT incluye variantes
+de ausencia, invalidez y expiracion.
+
+## Resultados de carga
+
+- Tasa objetivo: 200 solicitudes/s.
+- Duracion: 30 segundos.
+- Solicitudes procesadas: 6001.
+- HTTP 200: 1520.
+- HTTP 429: 4481.
+- Respuestas inesperadas: 0.
+- Iteraciones descartadas: 0.
+- Latencia p95 general: 283.11 ms.
+- Latencia p95 aceptadas: 559.52 ms.
+
+Evidencia definitiva: E658.
+
+## Regresion SAGA
+
+| Escenario | Estado final |
+|---|---|
+| Normal | CONFIRMADO |
+| Sin credito | CANCELADO |
+| Sin vehiculo | CANCELADO |
+| Fallo de confirmacion | CANCELADO |
+
+Las cuatro pruebas finalizaron correctamente
+con autenticacion JWT habilitada.
+
+Evidencias: E654 y E660.
+
+## Documentacion tecnica
+
+- [STRIDE inicial](security/stride/STRIDE-INICIAL.md)
+- [STRIDE final](security/stride/STRIDE-FINAL.md)
+- [ADR 007 - Malla](adr/0007-malla-de-servicios.md)
+- [ADR 008 - JWT](adr/0008-validacion-jwt.md)
+- [ADR 009 - WAF](adr/0009-nivel-paranoia-waf.md)
+- [Analisis WAF](security/stride/ANALISIS-WAF.md)
+- [Rate Limiting](security/stride/ANALISIS-RATE-LIMITING.md)
+- [Analisis mTLS](security/stride/ANALISIS-MTLS.md)
+- [Well-Architected](security/stride/WELL-ARCHITECTED-SEGURIDAD.md)
+- [Indice de evidencias](security/INDICE-EVIDENCIAS.md)
+- [Evidencias experimentales](evidencias/tarea6/)
+- [Integridad SHA256](evidencias/tarea6/SHA256SUMS)
+- [Guia de reproduccion](security/REPRODUCIBILIDAD.md)
+
+## Limitaciones
+
+- Kubernetes Kind de un unico nodo.
+- Keycloak con una sola replica.
+- Cuenta PostgreSQL compartida por microservicios.
+- Autorizacion por objeto pendiente.
+- Cifrado de Secrets en reposo no verificado.
+- Ausencia de SIEM centralizado.
+- Pruebas de carga desde una sola IP.
+- RabbitMQ conserva TLS y autenticacion propios.
+- Arquitectura evaluada con datos simulados.
+
+La implementacion corresponde a un laboratorio
+academico y no constituye una certificacion
+de seguridad para produccion.
+
+## Entrega academica
+
+- Estudiante: Gonzalo Sarmiento.
+- Fecha: 13 de diciembre de 2026.
+- Rama: tarea-6.
+- Tag previsto: entregable-6.

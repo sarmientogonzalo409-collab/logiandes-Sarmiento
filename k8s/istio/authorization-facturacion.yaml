@@ -1,0 +1,23 @@
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: facturacion-only-pedidos
+  namespace: logiandes
+spec:
+  selector:
+    matchLabels:
+      app: facturacion
+  action: ALLOW
+  rules:
+    - from:
+        - source:
+            principals:
+              - "cluster.local/ns/logiandes/sa/pedidos"
+      to:
+        - operation:
+            ports:
+              - "8051"
+            methods:
+              - "GET"
+            paths:
+              - "/facturas/*"

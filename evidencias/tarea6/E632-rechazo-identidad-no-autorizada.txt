@@ -1,0 +1,5 @@
+ORIGEN: notificaciones
+DESTINO: facturacion
+HTTP: 403
+RESPUESTA: RBAC: access denied
+RESULTADO: ACCESO DENEGADO CORRECTAMENTE

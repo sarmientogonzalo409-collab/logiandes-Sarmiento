@@ -1,0 +1,162 @@
+===== FECHA =====
+2026-12-13T10:20:48-05:00
+===== MODELO STRIDE INICIAL =====
+# Modelo de amenazas STRIDE inicial
+## LogiAndes - Tarea 6
+
+## 1. Alcance
+
+El modelo analiza la arquitectura de LogiAndes
+desplegada en Kubernetes Kind, incluyendo:
+
+- API de Pedidos.
+- Transactional Outbox.
+- Orquestador SAGA.
+- Servicios de credito y despacho.
+- Rastreo, facturacion y notificaciones.
+- RabbitMQ.
+- PostgreSQL, Patroni y HAProxy.
+- Futuro API Gateway y WAF.
+- Futuro proveedor OIDC Keycloak.
+- Futura malla de servicios Istio.
+
+## 2. Estado inicial
+
+Los ocho componentes de aplicacion se encuentran
+desplegados en Kubernetes con ServiceAccounts
+independientes.
+
+PostgreSQL y RabbitMQ utilizan TLS 1.3.
+
+Las credenciales se almacenan mediante Kubernetes
+Secrets y los certificados CA mediante ConfigMaps.
+
+La API interna todavia utiliza HTTP sin autenticacion
+JWT. No se han implementado WAF, rate limiting,
+mTLS de Istio ni politicas de autorizacion por identidad.
+
+Evidencias de referencia: E604, E605, E606,
+E607, E608, E609 y E610.
+
+## 3. Limites de confianza
+
+- LT01: Cliente externo hacia API Gateway.
+- LT02: API Gateway hacia servicios internos.
+- LT03: Comunicacion entre microservicios.
+- LT04: Microservicios hacia RabbitMQ.
+- LT05: Microservicios hacia PostgreSQL.
+- LT06: Usuarios y servicios hacia Keycloak.
+- LT07: Administracion del cluster Kubernetes.
+
+## 4. Matriz inicial de amenazas
+
+| ID | STRIDE | Amenaza | Riesgo inicial | Control previsto |
+|---|---|---|---|---|
+| S01 | Spoofing | Suplantacion de usuario | Alto | Keycloak y JWT |
+| S02 | Spoofing | Suplantacion de microservicio | Alto | Istio mTLS STRICT |
+| S03 | Spoofing | Uso de token alterado o expirado | Alto | Firma JWKS y validacion JWT |
+| T01 | Tampering | Inyeccion SQL en solicitudes | Alto | OWASP CRS y consultas parametrizadas |
+| T02 | Tampering | Inyeccion XSS | Alto | OWASP CRS |
+| T03 | Tampering | Manipulacion de trafico interno | Alto | mTLS |
+| T04 | Tampering | Alteracion de eventos RabbitMQ | Medio | TLS y permisos por servicio |
+| R01 | Repudiation | Negacion de operaciones | Medio | Auditoria y registros |
+| R02 | Repudiation | Falta de trazabilidad de eventos | Medio | Outbox, Inbox y message_id |
+| I01 | Information Disclosure | Intercepcion de trafico | Alto | TLS y mTLS |
+| I02 | Information Disclosure | Exposicion de credenciales | Alto | Secrets y control de acceso |
+| I03 | Information Disclosure | Consulta de datos no autorizados | Alto | JWT y autorizacion |
+| D01 | Denial of Service | Rafagas HTTP desde una IP | Alto | Rate limiting HTTP 429 |
+| D02 | Denial of Service | Agotamiento de recursos | Alto | Limites CPU y memoria |
+| E01 | Elevation of Privilege | Auditor ejecutando escritura | Alto | RBAC mediante roles JWT |
+| E02 | Elevation of Privilege | Servicio invocando otro sin permiso | Alto | Istio AuthorizationPolicy |
+| E03 | Elevation of Privilege | Acceso directo evitando el gateway | Alto | mTLS y autorizacion |
+| E04 | Elevation of Privilege | Contenedor con privilegios excesivos | Medio | Usuario no root y capabilities |
+
+## 5. Metodologia
+
+La valoracion inicial es cualitativa.
+
+- Alto: impacto significativo y posibilidad de explotacion.
+- Medio: impacto relevante con controles parciales.
+- Bajo: exposicion limitada y controles efectivos.
+
+Los riesgos residuales se determinaran despues de
+ejecutar las pruebas de seguridad.
+
+## 6. Limitaciones
+
+- Kubernetes Kind utiliza un unico nodo.
+- PostgreSQL se encuentra fuera de Kubernetes.
+- Los servicios comparten una cuenta de aplicacion
+  de PostgreSQL.
+- Los Secrets no garantizan por si solos cifrado
+  en reposo.
+- RabbitMQ mantiene autenticacion y TLS propios.
+- El WAF y la malla de servicios aun no estan activos.
+- Existe un NodePort de RabbitMQ heredado de Tarea 5,
+  cuya necesidad debe revisarse.
+
+===== DIAGRAMA DE SEGURIDAD =====
+flowchart TB
+
+    U["Cliente / Portal"]
+
+    subgraph EDGE["Limite de confianza: Borde"]
+        GW["Nginx API Gateway"]
+        WAF["ModSecurity + OWASP CRS"]
+        RL["Rate Limit por IP"]
+        GW --- WAF
+        GW --- RL
+    end
+
+    subgraph K8S["Kubernetes - LogiAndes"]
+        subgraph MESH["Malla Istio - mTLS STRICT"]
+            P["Pedidos"]
+            O["Outbox Relay"]
+            S["Orquestador SAGA"]
+            C["Credito"]
+            D["Despacho"]
+            F["Facturacion"]
+            R["Rastreo"]
+            N["Notificaciones"]
+        end
+
+        KC["Keycloak OIDC"]
+        MQ["RabbitMQ - 3 brokers"]
+    end
+
+    subgraph DATA["Red privada de datos"]
+        HA["HAProxy"]
+        PG["PostgreSQL Patroni"]
+        HA --> PG
+    end
+
+    U -->|"HTTPS"| GW
+    U -->|"OIDC mediante gateway"| GW
+    GW -->|"OIDC"| KC
+    GW -->|"JWT + mTLS"| P
+    GW -.->|"JWKS"| KC
+
+    P -->|"TLS"| HA
+    O -->|"TLS"| HA
+    O -->|"AMQPS"| MQ
+
+    MQ <-->|"AMQPS"| S
+    MQ <-->|"AMQPS"| C
+    MQ <-->|"AMQPS"| D
+    MQ <-->|"AMQPS"| F
+    MQ <-->|"AMQPS"| R
+    MQ <-->|"AMQPS"| N
+
+    S -->|"TLS"| HA
+    C -->|"TLS"| HA
+    D -->|"TLS"| HA
+    F -->|"TLS"| HA
+    R -->|"TLS"| HA
+    N -->|"TLS"| HA
+
+    P -.->|"API interna mTLS prevista"| F
+    KC -->|"BD persistente prevista"| HA
+===== ARCHIVOS GENERADOS =====
+total 4.0K
+-rw-r--r-- 1 gonzo gonzo 3.7K Dec 13 10:20 STRIDE-INICIAL.md
+-rw-r--r-- 1 gonzo gonzo 1.3K Dec 13 10:20 diagramas/arquitectura-seguridad-tarea6.mmd

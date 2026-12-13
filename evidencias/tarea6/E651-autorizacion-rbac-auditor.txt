@@ -1,0 +1,36 @@
+===== FECHA =====
+2026-12-13T16:18:03-05:00
+===== PRUEBAS RBAC AUDITOR =====
+==================================================
+PRUEBA: AUDITOR CONSULTA PEDIDO
+HTTP ESPERADO: 200
+HTTP OBTENIDO: 200
+RESPUESTA: {"pedido_id":"05c3a4a0-ac4d-4ed5-84bc-e431bcf44d1f","referencia":"T6-ISTIO-add016d4-NORMAL","cliente":"Cliente prueba Tarea 6","monto":"150.00","estado":"CONFIRMADO"}
+RESULTADO: PASS
+==================================================
+PRUEBA: AUDITOR CONSULTA FACTURA
+HTTP ESPERADO: 200
+HTTP OBTENIDO: 200
+RESPUESTA: {"pedido_id":"05c3a4a0-ac4d-4ed5-84bc-e431bcf44d1f","monto":"150.00"}
+RESULTADO: PASS
+==================================================
+PRUEBA: AUDITOR INTENTA CREAR PEDIDO
+HTTP ESPERADO: 403
+HTTP OBTENIDO: 403
+RESPUESTA: {"detail":"Permisos insuficientes"}
+RESULTADO: PASS
+==================================================
+REFERENCIA PRUEBA: T6-RBAC-AUDITOR-8867d94a
+PRUEBAS EXITOSAS: 3/3
+===== REGISTROS DE AUTORIZACION =====
+INFO:     AUTHZ_ALLOWED sub=7b461f11-3b76-417c-bc28-89b52837f0d3
+INFO:     AUTHZ_ALLOWED sub=7b461f11-3b76-417c-bc28-89b52837f0d3
+INFO:     AUTHZ_ALLOWED sub=7b461f11-3b76-417c-bc28-89b52837f0d3
+INFO:     AUTHZ_ALLOWED sub=1d22651c-29be-4ddc-8de9-da01f785a0b7
+INFO:     AUTHZ_ALLOWED sub=1d22651c-29be-4ddc-8de9-da01f785a0b7
+WARNING:  AUTHZ_DENIED reason=insufficient_role sub=1d22651c-29be-4ddc-8de9-da01f785a0b7
+INFO:     127.0.0.6:57684 - "POST /pedidos HTTP/1.1" 403 Forbidden
+INFO:     AUTHZ_ALLOWED sub=1d22651c-29be-4ddc-8de9-da01f785a0b7
+INFO:     AUTHZ_ALLOWED sub=1d22651c-29be-4ddc-8de9-da01f785a0b7
+WARNING:  AUTHZ_DENIED reason=insufficient_role sub=1d22651c-29be-4ddc-8de9-da01f785a0b7
+INFO:     127.0.0.6:55878 - "POST /pedidos HTTP/1.1" 403 Forbidden

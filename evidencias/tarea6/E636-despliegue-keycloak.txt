@@ -1,0 +1,61 @@
+===== FECHA =====
+2026-12-13T15:36:47-05:00
+===== DESPLIEGUE KEYCLOAK =====
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+keycloak   1/1     1            1           110s
+===== POD KEYCLOAK =====
+NAME                        READY   STATUS    RESTARTS   AGE
+keycloak-57d7597d56-k9rx2   2/2     Running   0          110s
+===== REGISTROS DE INICIALIZACION =====
+Changes detected in configuration. Updating the server image.
+Updating the configuration and installing your custom providers, if any. Please wait.
+2026-12-13 20:35:07,473 WARN  [org.keycloak.common.Profile] (build-2) Deprecated features identity-brokering-api:v1, twitter-broker:v1 enabled by default. Check the upgrading guide for steps to use later versions if available.
+2026-12-13 20:35:18,364 INFO  [io.quarkus.deployment.QuarkusAugmentor] (main) Quarkus augmentation completed in 15086ms
+Server configuration updated and persisted. Run the following command to review the configuration:
+
+	kc.sh show-config
+
+Next time you run the server, just add --optimized to the command to ensure this build is used.
+2026-12-13 20:35:20,293 WARN  [org.keycloak.models.sessions.infinispan.InfinispanStickySessionEncoderProviderFactory] (main) The option `shouldAttachRoute` is deprecated and will be removed in a future release. Disable it by setting `spi-sticky-session-encoder--infinispan--should-attach-route` to `false`
+2026-12-13 20:35:22,503 INFO  [org.infinispan.CONTAINER] (main) ISPN000974: Virtual threads support: disabled
+2026-12-13 20:35:24,189 INFO  [org.hibernate.orm.jdbc.batch] (JPA Startup Thread) HHH100501: Automatic JDBC statement batching enabled (maximum batch size 32)
+2026-12-13 20:35:24,241 WARNING [io.opentelemetry.usage] (main) OpenTelemetry API usage issue detected. To see more details, enable FINEST logging for io.opentelemetry.usage. Stacktraces are includes to identify the offending call site.
+2026-12-13 20:35:24,337 WARN  [org.keycloak.common.Profile] (executor-thread-1) Deprecated features identity-brokering-api:v1, twitter-broker:v1 enabled by default. Check the upgrading guide for steps to use later versions if available.
+2026-12-13 20:35:24,515 INFO  [io.quarkus] (main) Keycloak 26.8.2 on JVM (powered by Quarkus 3.40.1.1) started in 5.933s. Listening on: http://0.0.0.0:8080. Management interface listening on http://0.0.0.0:9000.
+2026-12-13 20:35:24,515 INFO  [io.quarkus] (main) Profile prod activated. 
+2026-12-13 20:35:24,516 INFO  [io.quarkus] (main) Installed features: [agroal, cdi, hibernate-orm, jdbc-postgresql, keycloak, micrometer, narayana-jta, opentelemetry, rest, rest-jackson, smallrye-context-propagation, smallrye-health, vertx]
+2026-12-13 20:35:25,795 INFO  [org.keycloak.quarkus.runtime.storage.database.liquibase.QuarkusJpaUpdaterProvider] (executor-thread-1) Initializing database schema. Using changelog META-INF/jpa-changelog-master.xml
+2026-12-13 20:35:28,376 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"},{"name":"Keycloak database connections async health check","status":"UP"}]}
+2026-12-13 20:35:38,323 INFO  [io.smallrye.health] (vert.x-eventloop-thread-0) SRHCK01001: Reporting health down status: {"status":"DOWN","checks":[{"name":"Graceful Shutdown","status":"UP"},{"name":"Keycloak Initialized","status":"DOWN"},{"name":"Keycloak database connections async health check","status":"UP"}]}
+2026-12-13 20:35:39,797 INFO  [org.infinispan.CONTAINER] (executor-thread-1) ISPN000556: Starting user marshaller 'org.infinispan.commons.marshall.ImmutableProtoStreamMarshaller'
+2026-12-13 20:35:40,271 INFO  [org.keycloak.connections.infinispan.DefaultInfinispanConnectionProviderFactory] (executor-thread-1) Node name: node_273463, Site name: null, Cluster name: ISPN
+2026-12-13 20:35:40,537 INFO  [org.keycloak.models.workflow.WorkflowsEventListenerFactory] (executor-thread-1) Workflow runner task scheduled: next execution at 08:35:40, then every PT12H
+2026-12-13 20:35:40,704 INFO  [org.keycloak.services] (executor-thread-1) KC-SERVICES0050: Initializing master realm
+2026-12-13 20:35:43,381 INFO  [org.keycloak.services] (executor-thread-1) KC-SERVICES0077: Created temporary admin user with username admin
+2026-12-13 20:35:43,550 INFO  [org.keycloak.services.resources.KeycloakApplication] (executor-thread-1) Bootstrap completed in 19.211000 seconds
+===== CERTIFICADOS ISTIO =====
+RESOURCE NAME     TYPE           STATUS     VALID CERT     SERIAL NUMBER                        NOT AFTER                NOT BEFORE
+default           Cert Chain     ACTIVE     true           e5a9e972cee565fe7ed8abc0cfdccead     2026-12-14T20:34:59Z     2026-12-13T20:32:59Z
+ROOTCA            CA             ACTIVE     true           689ece11aa39668cbeaaa5c2787e10e4     2036-12-10T20:00:51Z     2026-12-13T20:00:51Z
+===== PROXIES ENVOY =====
+NAME                                         CLUSTER        ISTIOD                     VERSION     SUBSCRIBED TYPES
+credito-7dc5d7d94c-rndbt.logiandes           Kubernetes     istiod-888bf84c4-vkt7z     1.32.0      4 (CDS,LDS,EDS,RDS)
+despacho-5c769b8bf7-mpw4w.logiandes          Kubernetes     istiod-888bf84c4-vkt7z     1.32.0      4 (CDS,LDS,EDS,RDS)
+facturacion-845d79b8d8-k9rds.logiandes       Kubernetes     istiod-888bf84c4-vkt7z     1.32.0      4 (CDS,LDS,EDS,RDS)
+gateway-55bd45db6f-2mknv.logiandes           Kubernetes     istiod-888bf84c4-vkt7z     1.32.0      4 (CDS,LDS,EDS,RDS)
+keycloak-57d7597d56-k9rx2.logiandes          Kubernetes     istiod-888bf84c4-vkt7z     1.32.0      4 (CDS,LDS,EDS,RDS)
+notificaciones-7ccc67c97-czzj7.logiandes     Kubernetes     istiod-888bf84c4-vkt7z     1.32.0      4 (CDS,LDS,EDS,RDS)
+orquestador-546c47c557-8kt2z.logiandes       Kubernetes     istiod-888bf84c4-vkt7z     1.32.0      4 (CDS,LDS,EDS,RDS)
+outbox-944ff9676-9pkm8.logiandes             Kubernetes     istiod-888bf84c4-vkt7z     1.32.0      4 (CDS,LDS,EDS,RDS)
+pedidos-777c8698bd-9c6n7.logiandes           Kubernetes     istiod-888bf84c4-vkt7z     1.32.0      4 (CDS,LDS,EDS,RDS)
+rastreo-7b998d4b79-tz6jd.logiandes           Kubernetes     istiod-888bf84c4-vkt7z     1.32.0      4 (CDS,LDS,EDS,RDS)
+===== CONEXIONES POSTGRESQL KEYCLOAK =====
+ usename  | datname  | ssl | version |         cipher         
+----------+----------+-----+---------+------------------------
+ keycloak | keycloak | t   | TLSv1.3 | TLS_AES_256_GCM_SHA384
+(1 row)
+
+===== MEMORIA =====
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       4.2Gi       106Mi       445Mi       4.0Gi       3.4Gi
+Swap:          2.0Gi       240Mi       1.8Gi

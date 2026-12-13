@@ -1,0 +1,85 @@
+===== FECHA =====
+2026-12-13T16:20:03-05:00
+===== REGRESION WAF =====
+FECHA: 2026-12-13T16:20:03.458247-05:00
+
+===== PRUEBA: CONTROL LEGITIMO =====
+SOLICITUD: https://localhost:8443/api/health
+HTTP RECIBIDO: 200
+HTTP ESPERADO: 200
+RESPUESTA: {"status":"UP"}
+RESULTADO: OK
+
+===== PRUEBA: SQL INJECTION =====
+SOLICITUD: https://localhost:8443/api/pedidos?id=1%27+OR+%271%27%3D%271
+HTTP RECIBIDO: 403
+HTTP ESPERADO: 403
+RESPUESTA: <html>
+<head><title>403 Forbidden</title></head>
+<body>
+<center><h1>403 Forbidden</h1></center>
+<hr><center>nginx</center>
+</body>
+</html>
+
+RESULTADO: OK
+
+===== PRUEBA: XSS =====
+SOLICITUD: https://localhost:8443/api/pedidos?consulta=%3Cscript%3Ealert%281%29%3C%2Fscript%3E
+HTTP RECIBIDO: 403
+HTTP ESPERADO: 403
+RESPUESTA: <html>
+<head><title>403 Forbidden</title></head>
+<body>
+<center><h1>403 Forbidden</h1></center>
+<hr><center>nginx</center>
+</body>
+</html>
+
+RESULTADO: OK
+
+===== PRUEBA: CONTROL POSTERIOR =====
+SOLICITUD: https://localhost:8443/api/health
+HTTP RECIBIDO: 200
+HTTP ESPERADO: 200
+RESPUESTA: {"status":"UP"}
+RESULTADO: OK
+
+TOTAL EXITOSAS: 4 / 4
+===== ESTADO MODSECURITY =====
+On
+===== REGLAS DE BLOQUEO =====
+RUTA: /api/pedidos
+RUTA: /api/pedidos
+RUTA: /api/pedidos
+REGLA: 942100
+MENSAJE: SQL Injection Attack Detected via libinjection
+REGLA: 949110
+MENSAJE: Inbound Anomaly Score Exceeded (Total Score: 5)
+RUTA: /api/pedidos
+REGLA: 941100
+MENSAJE: XSS Attack Detected via libinjection
+REGLA: 941110
+MENSAJE: XSS Filter - Category 1: Script Tag Vector
+REGLA: 941160
+MENSAJE: NoScript XSS InjectionChecker: HTML Injection
+REGLA: 941390
+MENSAJE: Javascript method detected
+REGLA: 949110
+MENSAJE: Inbound Anomaly Score Exceeded (Total Score: 20)
+RUTA: /api/pedidos
+REGLA: 942100
+MENSAJE: SQL Injection Attack Detected via libinjection
+REGLA: 949110
+MENSAJE: Inbound Anomaly Score Exceeded (Total Score: 5)
+RUTA: /api/pedidos
+REGLA: 941100
+MENSAJE: XSS Attack Detected via libinjection
+REGLA: 941110
+MENSAJE: XSS Filter - Category 1: Script Tag Vector
+REGLA: 941160
+MENSAJE: NoScript XSS InjectionChecker: HTML Injection
+REGLA: 941390
+MENSAJE: Javascript method detected
+REGLA: 949110
+MENSAJE: Inbound Anomaly Score Exceeded (Total Score: 20)

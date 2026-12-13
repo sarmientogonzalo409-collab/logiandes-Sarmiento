@@ -1,0 +1,38 @@
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: keycloak-authorized-services
+  namespace: logiandes
+spec:
+  selector:
+    matchLabels:
+      app: keycloak
+
+  action: ALLOW
+
+  rules:
+    - from:
+        - source:
+            principals:
+              - "cluster.local/ns/logiandes/sa/gateway"
+      to:
+        - operation:
+            ports:
+              - "8080"
+            paths:
+              - "/realms/logiandes/*"
+              - "/resources/*"
+
+    - from:
+        - source:
+            principals:
+              - "cluster.local/ns/logiandes/sa/pedidos"
+      to:
+        - operation:
+            ports:
+              - "8080"
+            methods:
+              - "GET"
+            paths:
+              - "/realms/logiandes/protocol/openid-connect/certs"
+              - "/realms/logiandes/.well-known/openid-configuration"

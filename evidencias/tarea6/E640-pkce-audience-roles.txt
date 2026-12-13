@@ -1,0 +1,163 @@
+===== FECHA =====
+2026-12-13T15:49:41-05:00
+===== CONFIGURACION PKCE =====
+
+Cliente: portal
+PKCE: S256
+Redirect URIs: ['http://localhost:8765/callback']
+===== AUDIENCE MAPPERS =====
+[ {
+  "id" : "cea93bb2-4a28-471a-b7fb-5d991fdf2637",
+  "name" : "logiandes-api-audience",
+  "protocol" : "openid-connect",
+  "protocolMapper" : "oidc-audience-mapper",
+  "consentRequired" : false,
+  "config" : {
+    "id.token.claim" : "false",
+    "access.token.claim" : "true",
+    "introspection.token.claim" : "true",
+    "included.custom.audience" : "logiandes-api",
+    "userinfo.token.claim" : "false"
+  }
+} ]
+[ {
+  "id" : "6fcb8029-a6f9-4913-b63a-e17fe8bc41df",
+  "name" : "logiandes-api-audience",
+  "protocol" : "openid-connect",
+  "protocolMapper" : "oidc-audience-mapper",
+  "consentRequired" : false,
+  "config" : {
+    "id.token.claim" : "false",
+    "access.token.claim" : "true",
+    "introspection.token.claim" : "true",
+    "included.custom.audience" : "logiandes-api",
+    "userinfo.token.claim" : "false"
+  }
+} ]
+===== USUARIOS Y ROLES =====
+USUARIO: cliente1
+[ {
+  "id" : "b900d881-aa84-48d3-bfee-faca09e4b65d",
+  "name" : "offline_access",
+  "description" : "${role_offline-access}",
+  "composite" : false,
+  "clientRole" : false,
+  "containerId" : "a31d9afb-63b9-497d-93a0-2622296ddb05"
+}, {
+  "id" : "0b6009fa-3658-4fec-bd95-e5f0c8318c84",
+  "name" : "uma_authorization",
+  "description" : "${role_uma_authorization}",
+  "composite" : false,
+  "clientRole" : false,
+  "containerId" : "a31d9afb-63b9-497d-93a0-2622296ddb05"
+}, {
+  "id" : "96212c02-5e3d-4975-8325-c6ea51b2df14",
+  "name" : "cliente-corporativo",
+  "composite" : false,
+  "clientRole" : false,
+  "containerId" : "a31d9afb-63b9-497d-93a0-2622296ddb05"
+}, {
+  "id" : "afa46f8a-fc4b-456c-af69-51347dd8f8d5",
+  "name" : "default-roles-logiandes",
+  "description" : "${role_default-roles}",
+  "composite" : true,
+  "clientRole" : false,
+  "containerId" : "a31d9afb-63b9-497d-93a0-2622296ddb05"
+} ]
+USUARIO: despachador1
+[ {
+  "id" : "b900d881-aa84-48d3-bfee-faca09e4b65d",
+  "name" : "offline_access",
+  "description" : "${role_offline-access}",
+  "composite" : false,
+  "clientRole" : false,
+  "containerId" : "a31d9afb-63b9-497d-93a0-2622296ddb05"
+}, {
+  "id" : "0b6009fa-3658-4fec-bd95-e5f0c8318c84",
+  "name" : "uma_authorization",
+  "description" : "${role_uma_authorization}",
+  "composite" : false,
+  "clientRole" : false,
+  "containerId" : "a31d9afb-63b9-497d-93a0-2622296ddb05"
+}, {
+  "id" : "1e2f4dbe-01c6-4310-8add-c08572fdb9b6",
+  "name" : "despachador",
+  "composite" : false,
+  "clientRole" : false,
+  "containerId" : "a31d9afb-63b9-497d-93a0-2622296ddb05"
+}, {
+  "id" : "afa46f8a-fc4b-456c-af69-51347dd8f8d5",
+  "name" : "default-roles-logiandes",
+  "description" : "${role_default-roles}",
+  "composite" : true,
+  "clientRole" : false,
+  "containerId" : "a31d9afb-63b9-497d-93a0-2622296ddb05"
+} ]
+USUARIO: auditor1
+[ {
+  "id" : "b900d881-aa84-48d3-bfee-faca09e4b65d",
+  "name" : "offline_access",
+  "description" : "${role_offline-access}",
+  "composite" : false,
+  "clientRole" : false,
+  "containerId" : "a31d9afb-63b9-497d-93a0-2622296ddb05"
+}, {
+  "id" : "0b6009fa-3658-4fec-bd95-e5f0c8318c84",
+  "name" : "uma_authorization",
+  "description" : "${role_uma_authorization}",
+  "composite" : false,
+  "clientRole" : false,
+  "containerId" : "a31d9afb-63b9-497d-93a0-2622296ddb05"
+}, {
+  "id" : "afa46f8a-fc4b-456c-af69-51347dd8f8d5",
+  "name" : "default-roles-logiandes",
+  "description" : "${role_default-roles}",
+  "composite" : true,
+  "clientRole" : false,
+  "containerId" : "a31d9afb-63b9-497d-93a0-2622296ddb05"
+}, {
+  "id" : "4cbf5dbc-5c84-4a31-8113-2fde31ba0c03",
+  "name" : "auditor",
+  "composite" : false,
+  "clientRole" : false,
+  "containerId" : "a31d9afb-63b9-497d-93a0-2622296ddb05"
+} ]
+USUARIO: service-account-integraciones
+[ {
+  "id" : "b900d881-aa84-48d3-bfee-faca09e4b65d",
+  "name" : "offline_access",
+  "description" : "${role_offline-access}",
+  "composite" : false,
+  "clientRole" : false,
+  "containerId" : "a31d9afb-63b9-497d-93a0-2622296ddb05"
+}, {
+  "id" : "0b6009fa-3658-4fec-bd95-e5f0c8318c84",
+  "name" : "uma_authorization",
+  "description" : "${role_uma_authorization}",
+  "composite" : false,
+  "clientRole" : false,
+  "containerId" : "a31d9afb-63b9-497d-93a0-2622296ddb05"
+}, {
+  "id" : "96212c02-5e3d-4975-8325-c6ea51b2df14",
+  "name" : "cliente-corporativo",
+  "composite" : false,
+  "clientRole" : false,
+  "containerId" : "a31d9afb-63b9-497d-93a0-2622296ddb05"
+}, {
+  "id" : "afa46f8a-fc4b-456c-af69-51347dd8f8d5",
+  "name" : "default-roles-logiandes",
+  "description" : "${role_default-roles}",
+  "composite" : true,
+  "clientRole" : false,
+  "containerId" : "a31d9afb-63b9-497d-93a0-2622296ddb05"
+} ]
+===== SCOPE INTEGRACIONES =====
+[ {
+  "name" : "cliente-corporativo"
+} ]
+===== PROTECCION CREDENCIALES =====
+security/keycloak/secrets/admin.password
+security/keycloak/secrets/auditor1.password
+security/keycloak/secrets/cliente1.password
+security/keycloak/secrets/db.password
+security/keycloak/secrets/despachador1.password

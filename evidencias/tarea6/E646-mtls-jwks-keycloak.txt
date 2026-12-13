@@ -1,0 +1,47 @@
+===== FECHA =====
+2026-12-13T16:07:27-05:00
+===== POLITICA MTLS =====
+apiVersion: v1
+items:
+- apiVersion: security.istio.io/v1
+  kind: PeerAuthentication
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"security.istio.io/v1","kind":"PeerAuthentication","metadata":{"annotations":{},"name":"default","namespace":"logiandes"},"spec":{"mtls":{"mode":"STRICT"}}}
+    creationTimestamp: "2026-12-13T20:06:39Z"
+    generation: 1
+    name: default
+    namespace: logiandes
+    resourceVersion: "33933"
+    uid: 0652ac3f-a925-43c5-9168-c289f5a8bbe8
+  spec:
+    mtls:
+      mode: STRICT
+- apiVersion: security.istio.io/v1
+  kind: PeerAuthentication
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"security.istio.io/v1","kind":"PeerAuthentication","metadata":{"annotations":{},"name":"gateway-edge","namespace":"logiandes"},"spec":{"mtls":{"mode":"STRICT"},"portLevelMtls":{"8443":{"mode":"DISABLE"}},"selector":{"matchLabels":{"app":"gateway"}}}}
+    creationTimestamp: "2026-12-13T20:06:39Z"
+    generation: 1
+    name: gateway-edge
+    namespace: logiandes
+    resourceVersion: "33932"
+    uid: f98363f3-5f55-4d0b-9846-a30ed5e75376
+  spec:
+    mtls:
+      mode: STRICT
+    portLevelMtls:
+      "8443":
+        mode: DISABLE
+    selector:
+      matchLabels:
+        app: gateway
+kind: List
+metadata:
+  resourceVersion: ""
+===== COMUNICACION PEDIDOS KEYCLOAK =====
+2026/12/13 21:07:27 INFO GOMEMLIMIT is already set, skipping package=github.com/KimMachineGun/automemlimit/memlimit GOMEMLIMIT=268435456
+istio_requests_total{reporter="destination",source_workload="pedidos",source_canonical_service="pedidos",source_canonical_revision="latest",source_workload_namespace="logiandes",source_principal="spiffe://cluster.local/ns/logiandes/sa/pedidos",source_app="pedidos",source_version="unknown",source_cluster="Kubernetes",destination_workload="keycloak",destination_workload_namespace="logiandes",destination_principal="spiffe://cluster.local/ns/logiandes/sa/keycloak",destination_app="keycloak",destination_version="",destination_service="keycloak.logiandes.svc.cluster.local",destination_canonical_service="keycloak",destination_canonical_revision="latest",destination_service_name="keycloak",destination_service_namespace="logiandes",destination_cluster="Kubernetes",request_protocol="http",response_code="200",grpc_response_status="",response_flags="-",connection_security_policy="mutual_tls"} 1

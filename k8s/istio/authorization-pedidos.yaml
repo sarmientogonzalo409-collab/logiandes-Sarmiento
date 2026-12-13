@@ -1,0 +1,19 @@
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: pedidos-only-gateway
+  namespace: logiandes
+spec:
+  selector:
+    matchLabels:
+      app: pedidos
+  action: ALLOW
+  rules:
+    - from:
+        - source:
+            principals:
+              - "cluster.local/ns/logiandes/sa/gateway"
+      to:
+        - operation:
+            ports:
+              - "8050"

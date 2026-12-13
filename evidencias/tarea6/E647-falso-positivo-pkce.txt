@@ -1,0 +1,11 @@
+===== FECHA =====
+2026-12-13T16:09:34-05:00
+===== FALSO POSITIVO OAUTH2 PKCE =====
+RUTA: /realms/logiandes/protocol/openid-connect/auth
+HTTP: 403
+REGLA: 934110
+MENSAJE: Possible Server Side Request Forgery (SSRF) Attack: Cloud provider metadata URL in Parameter
+REGLA: 949110
+MENSAJE: Inbound Anomaly Score Exceeded (Total Score: 5)
+===== ESTADO MODSECURITY =====
+On

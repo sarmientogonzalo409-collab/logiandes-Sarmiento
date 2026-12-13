@@ -1,0 +1,41 @@
+===== FECHA =====
+2026-12-13T15:47:05-05:00
+===== REALM LOGIANDES =====
+{
+  "realm" : "logiandes",
+  "accessTokenLifespan" : 300,
+  "enabled" : true,
+  "sslRequired" : "external",
+  "bruteForceProtected" : true
+}
+===== ROLES =====
+[ {
+  "name" : "offline_access"
+}, {
+  "name" : "uma_authorization"
+}, {
+  "name" : "cliente-corporativo"
+}, {
+  "name" : "despachador"
+}, {
+  "name" : "default-roles-logiandes"
+}, {
+  "name" : "auditor"
+} ]
+===== CLIENTES OAUTH2 =====
+[ {
+  "clientId" : "portal",
+  "standardFlowEnabled" : true,
+  "directAccessGrantsEnabled" : false,
+  "serviceAccountsEnabled" : false,
+  "publicClient" : true,
+  "attributes" : { }
+} ]
+[ {
+  "clientId" : "integraciones",
+  "standardFlowEnabled" : false,
+  "directAccessGrantsEnabled" : false,
+  "serviceAccountsEnabled" : true,
+  "publicClient" : false,
+  "attributes" : { }
+} ]

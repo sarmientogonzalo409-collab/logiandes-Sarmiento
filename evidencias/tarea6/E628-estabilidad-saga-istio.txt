@@ -1,0 +1,34 @@
+===== FECHA =====
+2026-12-13T15:14:13-05:00
+===== ESTADO PODS =====
+NAME                             READY   STATUS    RESTARTS   AGE
+credito-7dc5d7d94c-rndbt         2/2     Running   0          9m53s
+despacho-5c769b8bf7-mpw4w        2/2     Running   0          9m49s
+facturacion-65d754576f-jsd98     2/2     Running   0          9m45s
+gateway-55bd45db6f-2mknv         2/2     Running   0          3m4s
+logiandes-rabbitmq-server-0      1/1     Running   0          6h9m
+logiandes-rabbitmq-server-1      1/1     Running   0          7h33m
+logiandes-rabbitmq-server-2      1/1     Running   0          7h34m
+notificaciones-7ccc67c97-czzj7   2/2     Running   0          9m41s
+orquestador-546c47c557-8kt2z     2/2     Running   0          9m37s
+outbox-944ff9676-9pkm8           2/2     Running   0          9m33s
+pedidos-7f49bdb8f7-plq6b         2/2     Running   0          12m
+rastreo-7b998d4b79-tz6jd         2/2     Running   0          9m29s
+===== CONEXIONES RABBITMQ =====
+Defaulted container "rabbitmq" out of: rabbitmq, setup-container (init)
+Listing connections ...
+user	ssl	ssl_protocol	ssl_cipher
+svc_credito	true	tlsv1.3	aes_256_gcm
+svc_facturacion	true	tlsv1.3	aes_256_gcm
+svc_rastreo	true	tlsv1.3	aes_256_gcm
+svc_despacho	true	tlsv1.3	aes_256_gcm
+svc_notificaciones	true	tlsv1.3	aes_256_gcm
+svc_orquestador	true	tlsv1.3	aes_256_gcm
+svc_outbox	true	tlsv1.3	aes_256_gcm
+===== METRICAS MTLS =====
+istio_requests_total{reporter="destination",source_workload="gateway",source_canonical_service="gateway",source_canonical_revision="latest",source_workload_namespace="logiandes",source_principal="spiffe://cluster.local/ns/logiandes/sa/gateway",source_app="gateway",source_version="unknown",source_cluster="Kubernetes",destination_workload="pedidos",destination_workload_namespace="logiandes",destination_principal="spiffe://cluster.local/ns/logiandes/sa/pedidos",destination_app="pedidos",destination_version="",destination_service="pedidos.logiandes.svc.cluster.local",destination_canonical_service="pedidos",destination_canonical_revision="latest",destination_service_name="pedidos",destination_service_namespace="logiandes",destination_cluster="Kubernetes",request_protocol="http",response_code="200",grpc_response_status="",response_flags="-",connection_security_policy="mutual_tls"} 11
+istio_requests_total{reporter="destination",source_workload="gateway",source_canonical_service="gateway",source_canonical_revision="latest",source_workload_namespace="logiandes",source_principal="spiffe://cluster.local/ns/logiandes/sa/gateway",source_app="gateway",source_version="unknown",source_cluster="Kubernetes",destination_workload="pedidos",destination_workload_namespace="logiandes",destination_principal="spiffe://cluster.local/ns/logiandes/sa/pedidos",destination_app="pedidos",destination_version="",destination_service="pedidos.logiandes.svc.cluster.local",destination_canonical_service="pedidos",destination_canonical_revision="latest",destination_service_name="pedidos",destination_service_namespace="logiandes",destination_cluster="Kubernetes",request_protocol="http",response_code="201",grpc_response_status="",response_flags="-",connection_security_policy="mutual_tls"} 4
+===== MEMORIA =====
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       3.7Gi       153Mi       448Mi       4.4Gi       3.9Gi
+Swap:          2.0Gi       107Mi       1.9Gi

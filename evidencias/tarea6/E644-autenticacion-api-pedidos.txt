@@ -1,0 +1,33 @@
+===== FECHA =====
+2026-12-13T16:05:44-05:00
+===== DESPLIEGUE PEDIDOS =====
+NAME                       READY   STATUS    RESTARTS   AGE
+pedidos-6768668898-6lx4r   2/2     Running   0          78s
+===== IMAGEN DESPLEGADA =====
+logiandes-services:6.0.2
+===== DISPONIBILIDAD =====
+{"status":"UP"}
+HTTP: 200
+===== CONSULTA SIN JWT =====
+{"detail":"Token ausente, invalido o expirado"}
+HTTP: 401
+===== REGISTROS DE SEGURIDAD =====
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8050 (Press CTRL+C to quit)
+INFO:     127.0.0.6:51211 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.6:57525 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.6:46766 - "GET /health HTTP/1.1" 200 OK
+WARNING:  AUTHN_DENIED reason=missing_token
+INFO:     127.0.0.6:46778 - "GET /pedidos/05c3a4a0-ac4d-4ed5-84bc-e431bcf44d1f HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.6:46943 - "GET /health HTTP/1.1" 200 OK
+INFO:     AUTHZ_ALLOWED sub=7b461f11-3b76-417c-bc28-89b52837f0d3
+INFO:     127.0.0.6:44892 - "GET /pedidos/05c3a4a0-ac4d-4ed5-84bc-e431bcf44d1f HTTP/1.1" 200 OK
+INFO:     127.0.0.6:58277 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.6:32793 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.6:45995 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.6:33429 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.6:42224 - "GET /health HTTP/1.1" 200 OK
+WARNING:  AUTHN_DENIED reason=missing_token
+INFO:     127.0.0.6:42224 - "GET /pedidos/05c3a4a0-ac4d-4ed5-84bc-e431bcf44d1f HTTP/1.1" 401 Unauthorized

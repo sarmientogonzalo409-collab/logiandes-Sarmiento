@@ -1,0 +1,148 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: keycloak
+  namespace: logiandes
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: keycloak
+
+  template:
+    metadata:
+      labels:
+        app: keycloak
+        sidecar.istio.io/inject: "true"
+
+    spec:
+      serviceAccountName: keycloak
+      automountServiceAccountToken: false
+
+      hostAliases:
+        - ip: "10.0.11.10"
+          hostnames:
+            - "haproxy"
+
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
+
+      containers:
+        - name: keycloak
+          image: quay.io/keycloak/keycloak:26.8.2
+          imagePullPolicy: Never
+
+          args:
+            - start
+
+          env:
+            - name: KC_DB
+              value: postgres
+
+            - name: KC_DB_URL
+              value: "jdbc:postgresql://haproxy:5432/keycloak?sslmode=verify-full&sslrootcert=/postgres-ca/ca.crt"
+
+            - name: KC_DB_USERNAME
+              value: keycloak
+
+            - name: KC_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: keycloak-db-credentials
+                  key: password
+
+            - name: KC_BOOTSTRAP_ADMIN_USERNAME
+              value: admin
+
+            - name: KC_BOOTSTRAP_ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: keycloak-admin-credentials
+                  key: password
+
+            - name: KC_HOSTNAME
+              value: "https://api.logiandes.local:8443"
+
+            - name: KC_HTTP_ENABLED
+              value: "true"
+
+            - name: KC_PROXY_HEADERS
+              value: xforwarded
+
+            - name: KC_HEALTH_ENABLED
+              value: "true"
+
+            - name: KC_METRICS_ENABLED
+              value: "true"
+
+            - name: KC_CACHE
+              value: local
+
+            - name: KC_DB_POOL_INITIAL_SIZE
+              value: "2"
+
+            - name: KC_DB_POOL_MIN_SIZE
+              value: "2"
+
+            - name: KC_DB_POOL_MAX_SIZE
+              value: "10"
+
+            - name: KC_DB_POOL_MAX_LIFETIME
+              value: "25m"
+
+          ports:
+            - name: http
+              containerPort: 8080
+
+            - name: http-management
+              containerPort: 9000
+
+          startupProbe:
+            httpGet:
+              path: /health/started
+              port: 9000
+            periodSeconds: 5
+            failureThreshold: 60
+
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: 9000
+            periodSeconds: 10
+            timeoutSeconds: 5
+
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: 9000
+            periodSeconds: 15
+            timeoutSeconds: 5
+
+          volumeMounts:
+            - name: postgres-ca
+              mountPath: /postgres-ca
+              readOnly: true
+
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: "2"
+              memory: 1536Mi
+
+      volumes:
+        - name: postgres-ca
+          configMap:
+            name: postgres-ca

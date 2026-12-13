@@ -1,0 +1,36 @@
+===== FECHA =====
+2026-12-13T16:20:45-05:00
+===== ESTADO PODS =====
+NAME                             READY   STATUS    RESTARTS   AGE
+credito-7dc5d7d94c-rndbt         2/2     Running   0          76m
+despacho-5c769b8bf7-mpw4w        2/2     Running   0          76m
+facturacion-845d79b8d8-k9rds     3/3     Running   0          62m
+gateway-56479b7df-4r6wp          2/2     Running   0          4m32s
+keycloak-75ddfb86fd-h9kgj        2/2     Running   0          38m
+logiandes-rabbitmq-server-0      1/1     Running   0          7h16m
+logiandes-rabbitmq-server-1      1/1     Running   0          8h
+logiandes-rabbitmq-server-2      1/1     Running   0          8h
+notificaciones-7ccc67c97-czzj7   2/2     Running   0          76m
+orquestador-546c47c557-8kt2z     2/2     Running   0          76m
+outbox-944ff9676-9pkm8           2/2     Running   0          76m
+pedidos-6768668898-6lx4r         2/2     Running   0          16m
+rastreo-7b998d4b79-tz6jd         2/2     Running   0          76m
+===== ESTADO DEPLOYMENTS =====
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+credito          1/1     1            1           6h4m
+despacho         1/1     1            1           6h4m
+facturacion      1/1     1            1           6h4m
+gateway          1/1     1            1           5h54m
+keycloak         1/1     1            1           45m
+notificaciones   1/1     1            1           6h4m
+orquestador      1/1     1            1           6h4m
+outbox           1/1     1            1           6h4m
+pedidos          1/1     1            1           6h4m
+rastreo          1/1     1            1           6h4m
+===== DISPONIBILIDAD API =====
+{"status":"UP"}
+HTTP: 200
+===== MEMORIA =====
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       4.1Gi       163Mi       367Mi       3.9Gi       3.5Gi
+Swap:          2.0Gi       401Mi       1.6Gi

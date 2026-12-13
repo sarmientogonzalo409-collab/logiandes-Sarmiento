@@ -1,0 +1,44 @@
+===== FECHA =====
+2026-12-13T15:34:18-05:00
+===== IMAGEN KEYCLOAK =====
+quay.io/keycloak/keycloak                       26.8.2               606f606a94c01       477MB
+===== ESTADO PATRONI =====
++ Cluster: logiandes-pg (7715891549217206304) ----+-------------+-----+------------+-----+
+| Member | Host | Role           | State     | TL | Receive LSN | Lag | Replay LSN | Lag |
++--------+------+----------------+-----------+----+-------------+-----+------------+-----+
+| pg1    | pg1  | Quorum Standby | streaming | 12 |  0/A3000000 |   0 | 0/A3000000 |   0 |
+| pg2    | pg2  | Leader         | running   | 12 |             |     |            |     |
+| pg3    | pg3  | Quorum Standby | streaming | 12 |  0/A3000000 |   0 | 0/A3000000 |   0 |
++--------+------+----------------+-----------+----+-------------+-----+------------+-----+
+===== REGLAS HBA =====
+NODO: pg1
+  type   |  database  | user_name  |  address   |  auth_method  | error 
+---------+------------+------------+------------+---------------+-------
+ hostssl | {keycloak} | {keycloak} | 10.0.21.10 | scram-sha-256 | 
+(1 row)
+
+NODO: pg2
+  type   |  database  | user_name  |  address   |  auth_method  | error 
+---------+------------+------------+------------+---------------+-------
+ hostssl | {keycloak} | {keycloak} | 10.0.21.10 | scram-sha-256 | 
+(1 row)
+
+NODO: pg3
+  type   |  database  | user_name  |  address   |  auth_method  | error 
+---------+------------+------------+------------+---------------+-------
+ hostssl | {keycloak} | {keycloak} | 10.0.21.10 | scram-sha-256 | 
+(1 row)
+
+===== CONEXION POSTGRESQL TLS =====
+CONEXION: ('keycloak', 'keycloak', False)
+TLS: (True, 'TLSv1.3', 'TLS_AES_256_GCM_SHA384')
+RESULTADO: CONEXION EXITOSA
+===== SERVICE ACCOUNT =====
+NAME       AGE
+keycloak   5m8s
+===== SECRETS =====
+keycloak-admin-credentials         Opaque              1      5m24s
+keycloak-db-credentials            Opaque              1      5m29s
+===== DISPONIBILIDAD LOGIANDES =====
+{"status":"UP"}
+HTTP: 200

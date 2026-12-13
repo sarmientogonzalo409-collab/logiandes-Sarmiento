@@ -1,0 +1,33 @@
+apiVersion: v1
+data:
+  default.conf.template: "server_tokens off;\n\nlimit_req_zone $binary_remote_addr
+    zone=logiandes_limit:10m rate=50r/s;\n\nserver {\n    listen 8080;\n    server_name
+    api.logiandes.local;\n\n    return 308 https://api.logiandes.local:8443$request_uri;\n}\n\nserver
+    {\n    listen 8443 ssl;\n    server_name api.logiandes.local;\n\n    ssl_certificate
+    /etc/gateway-tls/tls.crt;\n    ssl_certificate_key /etc/gateway-tls/tls.key;\n\n
+    \   ssl_protocols TLSv1.2 TLSv1.3;\n    ssl_session_tickets off;\n\n    client_max_body_size
+    1m;\n\n    limit_req_status 429;\n    limit_req_log_level warn;\n\n    location
+    /api/ {\n        limit_req zone=logiandes_limit burst=20 nodelay;\n\n        proxy_pass
+    http://pedidos.logiandes.svc.cluster.local:8050/;\n\n        proxy_set_header
+    Host pedidos.logiandes.svc.cluster.local:8050;\n        proxy_set_header X-Real-IP
+    $remote_addr;\n        proxy_set_header X-Forwarded-For $remote_addr;\n        proxy_set_header
+    X-Forwarded-Proto https;\n\n        proxy_connect_timeout 5s;\n        proxy_read_timeout
+    30s;\n    }\n\n    \n    location /realms/logiandes/ {\n        limit_req zone=logiandes_limit
+    burst=20 nodelay;\n\n        proxy_pass http://keycloak.logiandes.svc.cluster.local:8080;\n\n
+    \       proxy_set_header Host keycloak.logiandes.svc.cluster.local:8080;\n        proxy_set_header
+    X-Forwarded-Host api.logiandes.local:8443;\n        proxy_set_header X-Forwarded-Port
+    8443;\n        proxy_set_header X-Forwarded-Proto https;\n        proxy_set_header
+    X-Forwarded-For $remote_addr;\n        proxy_set_header X-Real-IP $remote_addr;\n
+    \       proxy_set_header X-Forwarded-Prefix \"\";\n        proxy_set_header Forwarded
+    \"\";\n\n        proxy_connect_timeout 5s;\n        proxy_read_timeout 30s;\n
+    \   }\n\n    location /resources/ {\n        proxy_pass http://keycloak.logiandes.svc.cluster.local:8080;\n\n
+    \       proxy_set_header Host keycloak.logiandes.svc.cluster.local:8080;\n        proxy_set_header
+    X-Forwarded-Host api.logiandes.local:8443;\n        proxy_set_header X-Forwarded-Port
+    8443;\n        proxy_set_header X-Forwarded-Proto https;\n        proxy_set_header
+    X-Forwarded-For $remote_addr;\n        proxy_set_header X-Forwarded-Prefix \"\";\n
+    \       proxy_set_header Forwarded \"\";\n    }\n\n    location / {\n\n        return
+    404;\n    }\n}\n"
+kind: ConfigMap
+metadata:
+  name: gateway-nginx
+  namespace: logiandes

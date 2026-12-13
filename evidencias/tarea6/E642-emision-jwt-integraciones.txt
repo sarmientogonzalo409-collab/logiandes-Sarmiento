@@ -1,0 +1,17 @@
+===== FECHA =====
+2026-12-13T15:57:50-05:00
+===== OAUTH2 CLIENT CREDENTIALS =====
+HTTP: 200
+ALGORITMO: RS256
+KEY ID: qXtyjAUA0BtcToyeRhn4ya2adm4dawqlchnxAkYYoxo
+ISSUER: https://api.logiandes.local:8443/realms/logiandes
+AUDIENCE: logiandes-api
+CLIENTE: integraciones
+USUARIO: service-account-integraciones
+ROLES: ['cliente-corporativo']
+VIGENCIA: 300 segundos
+RESULTADO: TOKEN EMITIDO CON CLAIMS ESPERADOS
+NOTA: FIRMA CRIPTOGRAFICA PENDIENTE DE VALIDAR
+===== PROTECCION CREDENCIALES =====
+security/keycloak/secrets/integraciones.secret
+security/keycloak/secrets/integraciones.jwt

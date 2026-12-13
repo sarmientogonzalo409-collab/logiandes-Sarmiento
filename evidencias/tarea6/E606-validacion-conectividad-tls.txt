@@ -1,0 +1,27 @@
+===== FECHA =====
+2026-12-13T10:14:15-05:00
+===== POD DE VALIDACION =====
+NAME                READY   STATUS    RESTARTS   AGE     IP            NODE                      NOMINATED NODE   READINESS GATES
+connectivity-test   1/1     Running   0          5m49s   10.244.0.19   logiandes-control-plane   <none>           <none>
+===== USUARIO DEL CONTENEDOR =====
+uid=10001(logiandes) gid=10001(logiandes) groups=10001(logiandes)
+===== POSTGRESQL TLS =====
+TLS: (True, 'TLSv1.3', 'TLS_AES_256_GCM_SHA384')
+Pedidos Tarea 5: 15104
+Registros Tarea 3: 2681
+===== RABBITMQ TLS =====
+===== BROKER 0 =====
+Defaulted container "rabbitmq" out of: rabbitmq, setup-container (init)
+Listing connections ...
+name	user	vhost	ssl	ssl_protocol	ssl_cipher
+10.244.0.19:60916 -> 10.244.0.15:5671	svc_outbox	logiandes	true	tlsv1.3	aes_256_gcm
+===== BROKER 1 =====
+Defaulted container "rabbitmq" out of: rabbitmq, setup-container (init)
+Listing connections ...
+name	user	vhost	ssl	ssl_protocol	ssl_cipher
+10.244.0.19:60916 -> 10.244.0.15:5671	svc_outbox	logiandes	true	tlsv1.3	aes_256_gcm
+===== BROKER 2 =====
+Defaulted container "rabbitmq" out of: rabbitmq, setup-container (init)
+Listing connections ...
+name	user	vhost	ssl	ssl_protocol	ssl_cipher
+10.244.0.19:60916 -> 10.244.0.15:5671	svc_outbox	logiandes	true	tlsv1.3	aes_256_gcm

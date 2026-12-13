@@ -1,0 +1,52 @@
+===== FECHA =====
+2026-12-13T15:41:27-05:00
+===== CONFIGURACION HAPROXY =====
+global
+    log stdout format raw local0
+    maxconn 200
+
+defaults
+    log global
+    mode tcp
+    option tcplog
+    timeout connect 3s
+    timeout client 60s
+    timeout server 60s
+    timeout check 3s
+
+listen postgres_rw
+    bind *:5432
+    option httpchk GET /primary
+    http-check expect status 200
+    default-server inter 2s fall 2 rise 1 on-marked-down shutdown-sessions
+
+    server pg1 10.0.21.11:5432 check port 8008
+    server pg2 10.0.21.12:5432 check port 8008
+    server pg3 10.0.21.13:5432 check port 8008
+
+listen postgres_ro
+    bind *:5433
+    balance roundrobin
+    option httpchk GET /replica
+    http-check expect status 200
+    default-server inter 2s fall 2 rise 1 on-marked-down shutdown-sessions
+
+    server pg1 10.0.21.11:5432 check port 8008
+    server pg2 10.0.21.12:5432 check port 8008
+    server pg3 10.0.21.13:5432 check port 8008
+===== ERRORES JDBC KEYCLOAK =====
+2026-12-13 20:37:13,327 ERROR [org.keycloak.services.error.KeycloakErrorHandler] (executor-thread-1) Uncaught server error: org.hibernate.exception.JDBCConnectionException: JDBC exception executing SQL [An I/O error occurred while sending to the backend.] [select re1_0.ID from KEYCLOAK_ROLE re1_0 where re1_0.CLIENT_ROLE=false and re1_0.NAME=? and re1_0.REALM_ID=?]
+Caused by: java.io.EOFException
+2026-12-13 20:37:13,331 WARN  [com.arjuna.ats.jta] (executor-thread-1) ARJUNA016045: attempted rollback of < formatId=131077, gtrid_length=35, bqual_length=36, tx_uid=0:ffff0af4002f:96a5:6b1f018a:3b, node_name=quarkus, branch_uid=0:ffff0af4002f:96a5:6b1f018a:3e, subordinatenodename=null, eis_name=0 > (io.agroal.narayana.LocalXAResource@655f11cf) failed with exception code XAException.XAER_RMERR: javax.transaction.xa.XAException: Error trying to transactionRollback local transaction: This connection has been closed.
+Caused by: org.postgresql.util.PSQLException: This connection has been closed.
+2026-12-13 20:37:13,332 WARN  [io.agroal.pool] (executor-thread-1) Datasource '<default>': This connection has been closed.
+2026-12-13 20:38:40,574 WARN  [com.arjuna.ats.jta] (user-session-purge-expired) ARJUNA016045: attempted rollback of < formatId=131077, gtrid_length=35, bqual_length=36, tx_uid=0:ffff0af4002f:96a5:6b1f018a:79, node_name=quarkus, branch_uid=0:ffff0af4002f:96a5:6b1f018a:7c, subordinatenodename=null, eis_name=0 > (io.agroal.narayana.LocalXAResource@11ec9dea) failed with exception code XAException.XAER_RMERR: javax.transaction.xa.XAException: Error trying to transactionRollback local transaction: This connection has been closed.
+Caused by: org.postgresql.util.PSQLException: This connection has been closed.
+2026-12-13 20:38:40,575 WARN  [io.agroal.pool] (user-session-purge-expired) Datasource '<default>': This connection has been closed.
+2026-12-13 20:38:40,577 ERROR [org.keycloak.models.sessions.infinispan.expiration.BaseExpirationTask] (user-session-purge-expired) Unexpected error while removing expired entries from database: org.hibernate.exception.JDBCConnectionException: JDBC exception executing SQL [An I/O error occurred while sending to the backend.] [select puse1_0.USER_SESSION_ID,puse1_0.USER_ID,puse1_0.LAST_SESSION_REFRESH from OFFLINE_USER_SESSION puse1_0 where puse1_0.REALM_ID=? and puse1_0.OFFLINE_FLAG='1' and puse1_0.SESSION_BUCKET=? and puse1_0.LAST_SESSION_REFRESH_COARSE<? fetch first ? rows only]
+Caused by: java.io.EOFException
+===== TIMEOUT HAPROXY =====
+10.0.11.2:44096 [13/Dec/2026:20:35:22.793] postgres_rw postgres_rw/pg2 1/0/80600 53895 cD 3/3/2/2/0 0/0
+10.0.11.2:44126 [13/Dec/2026:20:35:22.800] postgres_rw postgres_rw/pg2 1/0/80751 70713 cD 2/2/1/1/0 0/0
+10.0.11.2:59462 [13/Dec/2026:20:37:22.872] postgres_rw postgres_rw/pg2 1/0/60045 3958 cD 2/2/1/1/0 0/0
+10.0.11.2:59480 [13/Dec/2026:20:37:22.912] postgres_rw postgres_rw/pg2 1/0/179857 10126 cD 2/2/1/1/0 0/0

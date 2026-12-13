@@ -1,0 +1,16 @@
+**
+!services/
+!services/**
+!Dockerfile
+
+services/.venv/
+services/runtime/
+services/**/__pycache__/
+services/**/*.pyc
+services/tests/
+services/scripts/
+services/sql/
+services/**/.env*
+services/**/*.password
+services/**/*.key
+services/**/*.pem

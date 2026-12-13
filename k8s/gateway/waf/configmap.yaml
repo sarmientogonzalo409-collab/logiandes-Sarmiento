@@ -1,0 +1,40 @@
+apiVersion: v1
+data:
+  REQUEST-900-LOGIANDES.conf: |
+    # LogiAndes Tarea 6
+    # Falso positivo OAuth2 PKCE
+    # Evidencia E647
+
+    SecRule REQUEST_FILENAME "@streq /realms/logiandes/protocol/openid-connect/auth" \
+        "id:10001,phase:1,pass,nolog,t:none,chain"
+        SecRule REQUEST_METHOD "@streq GET" \
+            "t:none,chain"
+            SecRule ARGS:client_id "@streq portal" \
+                "t:none,chain"
+                SecRule &ARGS:redirect_uri "@eq 1" \
+                    "t:none,chain"
+                    SecRule ARGS:redirect_uri "@streq http://localhost:8765/callback" \
+                        "t:none,ctl:ruleRemoveTargetById=934110;ARGS:redirect_uri"
+
+    # Exclusión específica para intercambio Authorization Code PKCE
+
+    SecRule REQUEST_FILENAME "@streq /realms/logiandes/protocol/openid-connect/token" \
+        "id:10002,phase:2,pass,nolog,t:none,chain"
+        SecRule REQUEST_METHOD "@streq POST" \
+            "t:none,chain"
+            SecRule &ARGS:client_id "@eq 1" \
+                "t:none,chain"
+                SecRule ARGS:client_id "@streq portal" \
+                    "t:none,chain"
+                    SecRule &ARGS:grant_type "@eq 1" \
+                        "t:none,chain"
+                        SecRule ARGS:grant_type "@streq authorization_code" \
+                            "t:none,chain"
+                            SecRule &ARGS:redirect_uri "@eq 1" \
+                                "t:none,chain"
+                                SecRule ARGS:redirect_uri "@streq http://localhost:8765/callback" \
+                                    "t:none,ctl:ruleRemoveTargetById=934110;ARGS:redirect_uri"
+kind: ConfigMap
+metadata:
+  name: gateway-waf-exclusions
+  namespace: logiandes

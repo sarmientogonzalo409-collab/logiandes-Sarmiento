@@ -1,0 +1,76 @@
+server_tokens off;
+
+limit_req_zone $binary_remote_addr zone=logiandes_limit:10m rate=50r/s;
+
+server {
+    listen 8080;
+    server_name api.logiandes.local;
+
+    return 308 https://api.logiandes.local:8443$request_uri;
+}
+
+server {
+    listen 8443 ssl;
+    server_name api.logiandes.local;
+
+    ssl_certificate /etc/gateway-tls/tls.crt;
+    ssl_certificate_key /etc/gateway-tls/tls.key;
+
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_session_tickets off;
+
+    client_max_body_size 1m;
+
+    limit_req_status 429;
+    limit_req_log_level warn;
+
+    location /api/ {
+        limit_req zone=logiandes_limit burst=20 nodelay;
+
+        proxy_pass http://pedidos.logiandes.svc.cluster.local:8050/;
+
+        proxy_set_header Host pedidos.logiandes.svc.cluster.local:8050;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto https;
+
+        proxy_connect_timeout 5s;
+        proxy_read_timeout 30s;
+    }
+
+    
+    location /realms/logiandes/ {
+        limit_req zone=logiandes_limit burst=20 nodelay;
+
+        proxy_pass http://keycloak.logiandes.svc.cluster.local:8080;
+
+        proxy_set_header Host keycloak.logiandes.svc.cluster.local:8080;
+        proxy_set_header X-Forwarded-Host api.logiandes.local:8443;
+        proxy_set_header X-Forwarded-Port 8443;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-Prefix "";
+        proxy_set_header Forwarded "";
+
+        proxy_connect_timeout 5s;
+        proxy_read_timeout 30s;
+    }
+
+    location /resources/ {
+        proxy_pass http://keycloak.logiandes.svc.cluster.local:8080;
+
+        proxy_set_header Host keycloak.logiandes.svc.cluster.local:8080;
+        proxy_set_header X-Forwarded-Host api.logiandes.local:8443;
+        proxy_set_header X-Forwarded-Port 8443;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Prefix "";
+        proxy_set_header Forwarded "";
+    }
+
+    location / {
+
+        return 404;
+    }
+}

@@ -1,0 +1,9 @@
+===== FECHA =====
+2026-12-13T15:20:18-05:00
+===== POD SIN MALLA =====
+NAME              READY   STATUS    RESTARTS   AGE
+prueba-sin-mtls   1/1     Running   0          13s
+===== INTENTO DE CONEXION =====
+ERROR: ConnectionError
+DETALLE: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+RESULTADO: CONEXION RECHAZADA O FALLIDA

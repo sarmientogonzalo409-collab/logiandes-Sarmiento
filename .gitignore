@@ -81,3 +81,14 @@ __pycache__/
 !/evidencias/tarea5/
 !/evidencias/tarea5/E*.txt
 !/evidencias/tarea5/SHA256SUMS.txt
+
+/security/tls/gateway/
+
+# Evidencias Tarea 6
+!/evidencias/
+!/evidencias/tarea6/
+!/evidencias/tarea6/E*.txt
+!/evidencias/tarea6/SHA256SUMS
+
+# Credenciales privadas Keycloak
+/security/keycloak/secrets/

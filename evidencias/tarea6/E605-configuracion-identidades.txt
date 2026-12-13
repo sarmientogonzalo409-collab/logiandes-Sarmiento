@@ -1,0 +1,48 @@
+===== FECHA =====
+2026-12-13T10:07:24-05:00
+===== CONFIGMAPS =====
+NAME                              DATA   AGE
+kube-root-ca.crt                  1      153m
+logiandes-rabbitmq-plugins-conf   1      152m
+logiandes-rabbitmq-server-conf    2      152m
+postgres-ca                       1      39s
+rabbitmq-ca                       1      34s
+===== SECRETS =====
+NAME                               TYPE                DATA   AGE
+logiandes-ca                       kubernetes.io/tls   3      148m
+logiandes-rabbitmq-default-user    Opaque              8      152m
+logiandes-rabbitmq-erlang-cookie   Opaque              1      152m
+postgres-credentials               Opaque              1      23s
+rabbitmq-credito                   Opaque              1      17s
+rabbitmq-despacho                  Opaque              1      17s
+rabbitmq-facturacion               Opaque              1      17s
+rabbitmq-notificaciones            Opaque              1      17s
+rabbitmq-orquestador               Opaque              1      17s
+rabbitmq-outbox                    Opaque              1      18s
+rabbitmq-pedidos                   Opaque              1      17s
+rabbitmq-rastreo                   Opaque              1      18s
+rabbitmq-tls                       kubernetes.io/tls   3      148m
+===== SERVICE ACCOUNTS =====
+NAME                        AGE
+credito                     5s
+default                     153m
+despacho                    5s
+facturacion                 5s
+logiandes-rabbitmq-server   152m
+notificaciones              5s
+orquestador                 5s
+outbox                      5s
+pedidos                     5s
+rastreo                     5s
+===== MANIFIESTOS VERSIONADOS =====
+total 40K
+-rw-r--r-- 1 gonzo gonzo 2.0K Dec 13 10:06 postgres-ca.yaml
+-rw-r--r-- 1 gonzo gonzo 1.3K Dec 13 10:06 rabbitmq-ca.yaml
+-rw-r--r-- 1 gonzo gonzo   85 Dec 13 10:07 sa-credito.yaml
+-rw-r--r-- 1 gonzo gonzo   86 Dec 13 10:07 sa-despacho.yaml
+-rw-r--r-- 1 gonzo gonzo   89 Dec 13 10:07 sa-facturacion.yaml
+-rw-r--r-- 1 gonzo gonzo   92 Dec 13 10:07 sa-notificaciones.yaml
+-rw-r--r-- 1 gonzo gonzo   89 Dec 13 10:07 sa-orquestador.yaml
+-rw-r--r-- 1 gonzo gonzo   84 Dec 13 10:07 sa-outbox.yaml
+-rw-r--r-- 1 gonzo gonzo   85 Dec 13 10:07 sa-pedidos.yaml
+-rw-r--r-- 1 gonzo gonzo   85 Dec 13 10:07 sa-rastreo.yaml

@@ -1,0 +1,45 @@
+FECHA: 2026-12-13T14:54:32.117671-05:00
+
+===== PRUEBA: CONTROL LEGITIMO =====
+SOLICITUD: https://localhost:8443/api/health
+HTTP RECIBIDO: 200
+HTTP ESPERADO: 200
+RESPUESTA: {"status":"UP"}
+RESULTADO: OK
+
+===== PRUEBA: SQL INJECTION =====
+SOLICITUD: https://localhost:8443/api/pedidos?id=1%27+OR+%271%27%3D%271
+HTTP RECIBIDO: 403
+HTTP ESPERADO: 403
+RESPUESTA: <html>
+<head><title>403 Forbidden</title></head>
+<body>
+<center><h1>403 Forbidden</h1></center>
+<hr><center>nginx</center>
+</body>
+</html>
+
+RESULTADO: OK
+
+===== PRUEBA: XSS =====
+SOLICITUD: https://localhost:8443/api/pedidos?consulta=%3Cscript%3Ealert%281%29%3C%2Fscript%3E
+HTTP RECIBIDO: 403
+HTTP ESPERADO: 403
+RESPUESTA: <html>
+<head><title>403 Forbidden</title></head>
+<body>
+<center><h1>403 Forbidden</h1></center>
+<hr><center>nginx</center>
+</body>
+</html>
+
+RESULTADO: OK
+
+===== PRUEBA: CONTROL POSTERIOR =====
+SOLICITUD: https://localhost:8443/api/health
+HTTP RECIBIDO: 200
+HTTP ESPERADO: 200
+RESPUESTA: {"status":"UP"}
+RESULTADO: OK
+
+TOTAL EXITOSAS: 4 / 4

@@ -1,0 +1,46 @@
+===== FECHA =====
+2026-12-13T09:59:07-05:00
+===== GIT =====
+tarea-6
+5a3b30d Entrega Tarea 5 - RabbitMQ, Transactional Outbox y SAGA
+===== KUBERNETES =====
+NAME                      STATUS   ROLES           AGE    VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION                              CONTAINER-RUNTIME
+logiandes-control-plane   Ready    control-plane   149m   v1.37.0   172.21.0.2    <none>        Debian GNU/Linux 13 (trixie)   6.18.58.1-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+===== PODS =====
+NAMESPACE            NAME                                              READY   STATUS    RESTARTS   AGE
+cert-manager         cert-manager-64497b768f-jmjcv                     1/1     Running   0          146m
+cert-manager         cert-manager-cainjector-b7d8cdb95-x4qms           1/1     Running   0          146m
+cert-manager         cert-manager-webhook-58fc97f776-qgwhn             1/1     Running   0          146m
+kube-system          coredns-559f6c778d-b4l4z                          1/1     Running   0          148m
+kube-system          coredns-559f6c778d-hp524                          1/1     Running   0          148m
+kube-system          etcd-logiandes-control-plane                      1/1     Running   0          149m
+kube-system          kindnet-vwdl5                                     1/1     Running   0          148m
+kube-system          kube-apiserver-logiandes-control-plane            1/1     Running   0          149m
+kube-system          kube-controller-manager-logiandes-control-plane   1/1     Running   0          149m
+kube-system          kube-proxy-hpvs8                                  1/1     Running   0          148m
+kube-system          kube-scheduler-logiandes-control-plane            1/1     Running   0          149m
+local-path-storage   local-path-provisioner-75f7fc7dc5-pck4f           1/1     Running   0          148m
+logiandes            logiandes-rabbitmq-server-0                       1/1     Running   0          54m
+logiandes            logiandes-rabbitmq-server-1                       1/1     Running   0          138m
+logiandes            logiandes-rabbitmq-server-2                       1/1     Running   0          139m
+rabbitmq-system      rabbitmq-cluster-operator-584fbcbffc-c2hdj        1/1     Running   0          145m
+===== MEMORIA =====
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       2.8Gi       493Mi       462Mi       5.0Gi       4.8Gi
+Swap:          2.0Gi        34Mi       2.0Gi
+===== CPU =====
+8
+===== ALMACENAMIENTO =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G   20G  936G   3% /
+===== CONTENEDORES DOCKER =====
+NAMES                      STATUS
+logiandes-control-plane    Up 2 hours
+logiandes-data-pg1-1       Up 3 hours
+logiandes-data-pg2-1       Up 3 hours
+logiandes-data-pg3-1       Up 3 hours
+logiandes-data-minio-1     Up 3 hours
+logiandes-data-haproxy-1   Up 3 hours
+logiandes-data-etcd1-1     Up 3 hours
+logiandes-data-etcd3-1     Up 3 hours
+logiandes-data-etcd2-1     Up 3 hours

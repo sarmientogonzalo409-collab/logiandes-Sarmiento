@@ -1,0 +1,73 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: keycloak-db-test
+  namespace: logiandes
+  labels:
+    sidecar.istio.io/inject: "false"
+spec:
+  serviceAccountName: keycloak
+  automountServiceAccountToken: false
+  restartPolicy: Never
+
+  containers:
+    - name: test
+      image: logiandes-services:6.0.1
+      imagePullPolicy: Never
+
+      command:
+        - python
+        - -c
+        - |
+          import psycopg
+          from pathlib import Path
+
+          password = Path(
+              "/credentials/password"
+          ).read_text().strip()
+
+          with psycopg.connect(
+              host="haproxy",
+              hostaddr="10.0.11.10",
+              port=5432,
+              dbname="keycloak",
+              user="keycloak",
+              password=password,
+              sslmode="verify-full",
+              sslrootcert="/postgres-ca/ca.crt",
+              connect_timeout=10
+          ) as conn:
+              with conn.cursor() as cur:
+                  cur.execute("""
+                      SELECT current_user,
+                             current_database(),
+                             pg_is_in_recovery()
+                  """)
+                  print("CONEXION:", cur.fetchone())
+
+                  cur.execute("""
+                      SELECT ssl, version, cipher
+                      FROM pg_stat_ssl
+                      WHERE pid = pg_backend_pid()
+                  """)
+                  print("TLS:", cur.fetchone())
+
+          print("RESULTADO: CONEXION EXITOSA")
+
+      volumeMounts:
+        - name: credentials
+          mountPath: /credentials
+          readOnly: true
+
+        - name: postgres-ca
+          mountPath: /postgres-ca
+          readOnly: true
+
+  volumes:
+    - name: credentials
+      secret:
+        secretName: keycloak-db-credentials
+
+    - name: postgres-ca
+      configMap:
+        name: postgres-ca

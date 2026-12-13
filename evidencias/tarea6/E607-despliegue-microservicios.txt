@@ -1,0 +1,52 @@
+===== FECHA =====
+2026-12-13T10:16:45-05:00
+===== DEPLOYMENTS =====
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+credito          1/1     1            1           9s
+despacho         1/1     1            1           9s
+facturacion      1/1     1            1           9s
+notificaciones   1/1     1            1           9s
+orquestador      1/1     1            1           9s
+outbox           1/1     1            1           9s
+pedidos          0/1     1            0           9s
+rastreo          1/1     1            1           9s
+===== PODS =====
+NAME                             READY   STATUS    RESTARTS   AGE    IP            NODE                      NOMINATED NODE   READINESS GATES
+credito-6c4744b8bb-z57vf         1/1     Running   0          9s     10.244.0.20   logiandes-control-plane   <none>           <none>
+despacho-cc5bb7564-9v8bv         1/1     Running   0          9s     10.244.0.21   logiandes-control-plane   <none>           <none>
+facturacion-948c7d95d-bkqs2      1/1     Running   0          9s     10.244.0.23   logiandes-control-plane   <none>           <none>
+logiandes-rabbitmq-server-0      1/1     Running   0          72m    10.244.0.18   logiandes-control-plane   <none>           <none>
+logiandes-rabbitmq-server-1      1/1     Running   0          155m   10.244.0.16   logiandes-control-plane   <none>           <none>
+logiandes-rabbitmq-server-2      1/1     Running   0          156m   10.244.0.15   logiandes-control-plane   <none>           <none>
+notificaciones-c8f58656b-b6qvg   1/1     Running   0          9s     10.244.0.22   logiandes-control-plane   <none>           <none>
+orquestador-77d6859b8b-h85tj     1/1     Running   0          9s     10.244.0.24   logiandes-control-plane   <none>           <none>
+outbox-555fbb99b7-vj4zq          1/1     Running   0          9s     10.244.0.25   logiandes-control-plane   <none>           <none>
+pedidos-c5d4f69f6-wgdhw          0/1     Running   0          9s     10.244.0.26   logiandes-control-plane   <none>           <none>
+rastreo-74d7d9998b-2z6l5         1/1     Running   0          9s     10.244.0.27   logiandes-control-plane   <none>           <none>
+===== SERVICIOS =====
+NAME                       TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)                        AGE
+logiandes-rabbitmq         ClusterIP   10.96.115.115   <none>        15691/TCP,5671/TCP,15671/TCP   162m
+logiandes-rabbitmq-nodes   ClusterIP   None            <none>        4369/TCP,25672/TCP             162m
+pedidos                    ClusterIP   10.96.201.170   <none>        8050/TCP                       9s
+rabbitmq-amqps-nodeport    NodePort    10.96.99.182    <none>        5671:30671/TCP                 112m
+===== IDENTIDADES =====
+DEPLOYMENT       IDENTIDAD
+credito          credito
+despacho         despacho
+facturacion      facturacion
+notificaciones   notificaciones
+orquestador      orquestador
+outbox           outbox
+pedidos          pedidos
+rastreo          rastreo
+===== MANIFIESTOS =====
+total 36K
+-rw-r--r-- 1 gonzo gonzo 3.5K Dec 13 10:16 credito-deployment.json
+-rw-r--r-- 1 gonzo gonzo 3.5K Dec 13 10:16 despacho-deployment.json
+-rw-r--r-- 1 gonzo gonzo 3.5K Dec 13 10:16 facturacion-deployment.json
+-rw-r--r-- 1 gonzo gonzo 3.5K Dec 13 10:16 notificaciones-deployment.json
+-rw-r--r-- 1 gonzo gonzo 3.5K Dec 13 10:16 orquestador-deployment.json
+-rw-r--r-- 1 gonzo gonzo 3.5K Dec 13 10:16 outbox-deployment.json
+-rw-r--r-- 1 gonzo gonzo 3.3K Dec 13 10:16 pedidos-deployment.json
+-rw-r--r-- 1 gonzo gonzo  217 Dec 13 10:16 pedidos-service.yaml
+-rw-r--r-- 1 gonzo gonzo 3.5K Dec 13 10:16 rastreo-deployment.json

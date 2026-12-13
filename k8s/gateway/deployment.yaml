@@ -1,0 +1,126 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gateway
+  namespace: logiandes
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gateway
+  template:
+    metadata:
+      labels:
+        app: gateway
+        sidecar.istio.io/inject: "true"
+    spec:
+      serviceAccountName: gateway
+      automountServiceAccountToken: false
+
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+        runAsGroup: 101
+        fsGroup: 101
+        seccompProfile:
+          type: RuntimeDefault
+
+      containers:
+        - name: nginx
+          image: owasp/modsecurity-crs:nginx
+          imagePullPolicy: Never
+
+          ports:
+            - name: https
+              containerPort: 8443
+
+          env:
+            - name: BACKEND
+              value: "http://pedidos.logiandes.svc.cluster.local:8050"
+
+            - name: MODSEC_RULE_ENGINE
+              value: "On"
+
+            - name: BLOCKING_PARANOIA
+              value: "1"
+
+            - name: ANOMALY_INBOUND
+              value: "5"
+
+            - name: ANOMALY_OUTBOUND
+              value: "4"
+
+            - name: MODSEC_AUDIT_ENGINE
+              value: "RelevantOnly"
+
+            - name: MODSEC_AUDIT_LOG
+              value: "/dev/stdout"
+
+            - name: MODSEC_AUDIT_LOG_FORMAT
+              value: "JSON"
+
+            - name: MODSEC_AUDIT_LOG_PARTS
+              value: "AHZ"
+
+            - name: SSL_CERT_FILE
+              value: "/etc/gateway-tls/tls.crt"
+
+            - name: SSL_CERT_KEY_FILE
+              value: "/etc/gateway-tls/tls.key"
+
+            - name: NGINX_WORKER_PROCESSES
+              value: "2"
+
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+
+          volumeMounts:
+            - name: nginx-template
+              mountPath: /etc/nginx/templates/conf.d/default.conf.template
+              subPath: default.conf.template
+              readOnly: true
+
+            - name: gateway-tls
+              mountPath: /etc/gateway-tls
+              readOnly: true
+
+            - name: gateway-waf-exclusions
+              mountPath: /etc/modsecurity.d/owasp-crs/rules/REQUEST-900-LOGIANDES.conf
+              subPath: REQUEST-900-LOGIANDES.conf
+              readOnly: true
+
+          readinessProbe:
+            tcpSocket:
+              port: 8443
+            initialDelaySeconds: 10
+            periodSeconds: 5
+
+          livenessProbe:
+            tcpSocket:
+              port: 8443
+            initialDelaySeconds: 20
+            periodSeconds: 15
+
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "1000m"
+              memory: "512Mi"
+
+      volumes:
+        - name: gateway-waf-exclusions
+          configMap:
+            name: gateway-waf-exclusions
+
+        - name: nginx-template
+          configMap:
+            name: gateway-nginx
+
+        - name: gateway-tls
+          secret:
+            secretName: gateway-tls
+            defaultMode: 0440

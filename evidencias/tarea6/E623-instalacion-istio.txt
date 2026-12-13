@@ -1,0 +1,47 @@
+===== FECHA =====
+2026-12-13T15:01:03-05:00
+===== VERSION ISTIO =====
+client version: 1.32.0
+control plane version: 1.32.0
+data plane version: none
+===== PLANO DE CONTROL =====
+NAME                     READY   STATUS    RESTARTS   AGE   IP            NODE                      NOMINATED NODE   READINESS GATES
+istiod-888bf84c4-vkt7z   1/1     Running   0          24s   10.244.0.31   logiandes-control-plane   <none>           <none>
+===== SERVICIOS ISTIO =====
+NAME                          TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)                                 AGE
+istiod                        ClusterIP   10.96.65.216   <none>        15010/TCP,15012/TCP,443/TCP,15014/TCP   24s
+istiod-revision-tag-default   ClusterIP   10.96.73.31    <none>        15010/TCP,15012/TCP,443/TCP,15014/TCP   10s
+===== CRD ISTIO =====
+authorizationpolicies.security.istio.io    Namespaced   v1(storage),v1beta1            2026-12-13T20:00:39Z
+destinationrules.networking.istio.io       Namespaced   v1(storage),v1alpha3,v1beta1   2026-12-13T20:00:38Z
+envoyfilters.networking.istio.io           Namespaced   v1alpha3(storage)              2026-12-13T20:00:38Z
+gateways.networking.istio.io               Namespaced   v1(storage),v1alpha3,v1beta1   2026-12-13T20:00:38Z
+peerauthentications.security.istio.io      Namespaced   v1(storage),v1beta1            2026-12-13T20:00:39Z
+proxyconfigs.networking.istio.io           Namespaced   v1beta1(storage)               2026-12-13T20:00:38Z
+requestauthentications.security.istio.io   Namespaced   v1(storage),v1beta1            2026-12-13T20:00:39Z
+serviceentries.networking.istio.io         Namespaced   v1(storage),v1alpha3,v1beta1   2026-12-13T20:00:38Z
+sidecars.networking.istio.io               Namespaced   v1(storage),v1alpha3,v1beta1   2026-12-13T20:00:39Z
+telemetries.telemetry.istio.io             Namespaced   v1,v1alpha1(storage)           2026-12-13T20:00:39Z
+trafficextensions.extensions.istio.io      Namespaced   v1alpha1(storage)              2026-12-13T20:00:38Z
+virtualservices.networking.istio.io        Namespaced   v1(storage),v1alpha3,v1beta1   2026-12-13T20:00:39Z
+wasmplugins.extensions.istio.io            Namespaced   v1alpha1(storage)              2026-12-13T20:00:38Z
+workloadentries.networking.istio.io        Namespaced   v1(storage),v1alpha3,v1beta1   2026-12-13T20:00:39Z
+workloadgroups.networking.istio.io         Namespaced   v1(storage),v1alpha3,v1beta1   2026-12-13T20:00:39Z
+===== MICROSERVICIOS LOGIANDES =====
+NAME                             READY   STATUS    RESTARTS   AGE
+credito-6c4744b8bb-z57vf         1/1     Running   0          4h44m
+despacho-cc5bb7564-9v8bv         1/1     Running   0          4h44m
+facturacion-948c7d95d-bkqs2      1/1     Running   0          4h44m
+gateway-775685cd94-g9f47         1/1     Running   0          11m
+logiandes-rabbitmq-server-0      1/1     Running   0          5h56m
+logiandes-rabbitmq-server-1      1/1     Running   0          7h20m
+logiandes-rabbitmq-server-2      1/1     Running   0          7h21m
+notificaciones-c8f58656b-b6qvg   1/1     Running   0          4h44m
+orquestador-77d6859b8b-h85tj     1/1     Running   0          4h44m
+outbox-555fbb99b7-vj4zq          1/1     Running   0          4h44m
+pedidos-c5d4f69f6-wgdhw          1/1     Running   0          4h44m
+rastreo-74d7d9998b-2z6l5         1/1     Running   0          4h44m
+===== MEMORIA =====
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       3.3Gi        91Mi       456Mi       4.8Gi       4.3Gi
+Swap:          2.0Gi        67Mi       1.9Gi

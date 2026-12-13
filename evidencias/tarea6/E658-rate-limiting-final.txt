@@ -1,0 +1,161 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: security/tests/test_rate_limit_final.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 200 max VUs, 40s max duration (incl. graceful stop):
+              * rate_limit_test: 200.00 iterations/s for 30s (maxVUs: 120-200, gracefulStop: 10s)
+
+
+running (01.0s), 037/120 VUs, 158 complete and 0 interrupted iterations
+rate_limit_test   [   3% ] 037/120 VUs  01.0s/30s  200.00 iters/s
+
+running (02.0s), 029/120 VUs, 366 complete and 0 interrupted iterations
+rate_limit_test   [   7% ] 029/120 VUs  02.0s/30s  200.00 iters/s
+
+running (03.0s), 026/120 VUs, 569 complete and 0 interrupted iterations
+rate_limit_test   [  10% ] 026/120 VUs  03.0s/30s  200.00 iters/s
+
+running (04.0s), 021/120 VUs, 774 complete and 0 interrupted iterations
+rate_limit_test   [  13% ] 021/120 VUs  04.0s/30s  200.00 iters/s
+
+running (05.0s), 018/120 VUs, 977 complete and 0 interrupted iterations
+rate_limit_test   [  17% ] 018/120 VUs  05.0s/30s  200.00 iters/s
+
+running (06.0s), 016/120 VUs, 1179 complete and 0 interrupted iterations
+rate_limit_test   [  20% ] 016/120 VUs  06.0s/30s  200.00 iters/s
+
+running (07.0s), 009/120 VUs, 1386 complete and 0 interrupted iterations
+rate_limit_test   [  23% ] 009/120 VUs  07.0s/30s  200.00 iters/s
+
+running (08.0s), 007/120 VUs, 1588 complete and 0 interrupted iterations
+rate_limit_test   [  27% ] 007/120 VUs  08.0s/30s  200.00 iters/s
+
+running (09.0s), 008/120 VUs, 1787 complete and 0 interrupted iterations
+rate_limit_test   [  30% ] 008/120 VUs  09.0s/30s  200.00 iters/s
+
+running (10.0s), 006/120 VUs, 1989 complete and 0 interrupted iterations
+rate_limit_test   [  33% ] 006/120 VUs  10.0s/30s  200.00 iters/s
+
+running (11.0s), 016/120 VUs, 2179 complete and 0 interrupted iterations
+rate_limit_test   [  37% ] 016/120 VUs  11.0s/30s  200.00 iters/s
+
+running (12.0s), 001/120 VUs, 2394 complete and 0 interrupted iterations
+rate_limit_test   [  40% ] 001/120 VUs  12.0s/30s  200.00 iters/s
+
+running (13.0s), 001/120 VUs, 2594 complete and 0 interrupted iterations
+rate_limit_test   [  43% ] 001/120 VUs  13.0s/30s  200.00 iters/s
+
+running (14.0s), 001/120 VUs, 2794 complete and 0 interrupted iterations
+rate_limit_test   [  47% ] 001/120 VUs  14.0s/30s  200.00 iters/s
+
+running (15.0s), 001/120 VUs, 2994 complete and 0 interrupted iterations
+rate_limit_test   [  50% ] 001/120 VUs  15.0s/30s  200.00 iters/s
+
+running (16.0s), 001/120 VUs, 3194 complete and 0 interrupted iterations
+rate_limit_test   [  53% ] 001/120 VUs  16.0s/30s  200.00 iters/s
+
+running (17.0s), 001/120 VUs, 3394 complete and 0 interrupted iterations
+rate_limit_test   [  57% ] 001/120 VUs  17.0s/30s  200.00 iters/s
+
+running (18.0s), 001/120 VUs, 3594 complete and 0 interrupted iterations
+rate_limit_test   [  60% ] 001/120 VUs  18.0s/30s  200.00 iters/s
+
+running (19.0s), 001/120 VUs, 3794 complete and 0 interrupted iterations
+rate_limit_test   [  63% ] 001/120 VUs  19.0s/30s  200.00 iters/s
+
+running (20.0s), 001/120 VUs, 3994 complete and 0 interrupted iterations
+rate_limit_test   [  67% ] 001/120 VUs  20.0s/30s  200.00 iters/s
+
+running (21.0s), 005/120 VUs, 4189 complete and 0 interrupted iterations
+rate_limit_test   [  70% ] 005/120 VUs  21.0s/30s  200.00 iters/s
+
+running (22.0s), 008/120 VUs, 4387 complete and 0 interrupted iterations
+rate_limit_test   [  73% ] 008/120 VUs  22.0s/30s  200.00 iters/s
+
+running (23.0s), 001/120 VUs, 4594 complete and 0 interrupted iterations
+rate_limit_test   [  77% ] 001/120 VUs  23.0s/30s  200.00 iters/s
+
+running (24.0s), 001/120 VUs, 4794 complete and 0 interrupted iterations
+rate_limit_test   [  80% ] 001/120 VUs  24.0s/30s  200.00 iters/s
+
+running (25.0s), 001/120 VUs, 4994 complete and 0 interrupted iterations
+rate_limit_test   [  83% ] 001/120 VUs  25.0s/30s  200.00 iters/s
+
+running (26.0s), 001/120 VUs, 5194 complete and 0 interrupted iterations
+rate_limit_test   [  87% ] 001/120 VUs  26.0s/30s  200.00 iters/s
+
+running (27.0s), 001/120 VUs, 5394 complete and 0 interrupted iterations
+rate_limit_test   [  90% ] 001/120 VUs  27.0s/30s  200.00 iters/s
+
+running (28.0s), 001/120 VUs, 5594 complete and 0 interrupted iterations
+rate_limit_test   [  93% ] 001/120 VUs  28.0s/30s  200.00 iters/s
+
+running (29.0s), 001/120 VUs, 5794 complete and 0 interrupted iterations
+rate_limit_test   [  97% ] 001/120 VUs  29.0s/30s  200.00 iters/s
+
+running (30.0s), 002/120 VUs, 5993 complete and 0 interrupted iterations
+rate_limit_test   [ 100% ] 002/120 VUs  30.0s/30s  200.00 iters/s
+
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate==1' rate=100.00%
+
+    dropped_iterations
+    ✓ 'count==0' count=0
+
+    http_200
+    ✓ 'count>0' count=1520
+
+    http_429
+    ✓ 'count>0' count=4481
+
+    http_unexpected
+    ✓ 'count==0' count=0
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 6001    199.941524/s
+    checks_succeeded...: 100.00% 6001 out of 6001
+    checks_failed......: 0.00%   0 out of 6001
+
+    ✓ HTTP 200 o 429
+
+    CUSTOM
+    accepted_latency...............: avg=143.37ms min=15.62ms med=20.48ms max=1.04s p(90)=456.03ms p(95)=559.52ms
+    http_200.......................: 1520   50.643412/s
+    http_429.......................: 4481   149.298112/s
+    http_unexpected................: 0      0/s
+
+    HTTP
+    http_req_duration..............: avg=39.28ms  min=1.96ms  med=3.3ms   max=1.04s p(90)=106.47ms p(95)=283.11ms
+      { expected_response:true }...: avg=39.28ms  min=1.96ms  med=3.3ms   max=1.04s p(90)=106.47ms p(95)=283.11ms
+    http_req_failed................: 0.00%  0 out of 6001
+    http_reqs......................: 6001   199.941524/s
+
+    EXECUTION
+    dropped_iterations.............: 0      0/s
+    iteration_duration.............: avg=39.7ms   min=2.08ms  med=3.53ms  max=1.06s p(90)=106.71ms p(95)=287.13ms
+    iterations.....................: 6001   199.941524/s
+    vus............................: 2      min=1         max=37 
+    vus_max........................: 120    min=120       max=120
+
+    NETWORK
+    data_received..................: 1.7 MB 56 kB/s
+    data_sent......................: 429 kB 14 kB/s
+
+
+
+
+running (30.0s), 000/120 VUs, 6001 complete and 0 interrupted iterations
+rate_limit_test ✓ [ 100% ] 000/120 VUs  30s  200.00 iters/s

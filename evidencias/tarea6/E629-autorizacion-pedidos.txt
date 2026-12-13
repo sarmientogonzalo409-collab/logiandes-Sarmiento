@@ -1,0 +1,55 @@
+===== FECHA =====
+2026-12-13T15:15:25-05:00
+===== POLITICAS AUTORIZACION =====
+apiVersion: v1
+items:
+- apiVersion: security.istio.io/v1
+  kind: AuthorizationPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"security.istio.io/v1","kind":"AuthorizationPolicy","metadata":{"annotations":{},"name":"pedidos-only-gateway","namespace":"logiandes"},"spec":{"action":"ALLOW","rules":[{"from":[{"source":{"principals":["cluster.local/ns/logiandes/sa/gateway"]}}],"to":[{"operation":{"ports":["8050"]}}]}],"selector":{"matchLabels":{"app":"pedidos"}}}}
+    creationTimestamp: "2026-12-13T20:15:03Z"
+    generation: 1
+    name: pedidos-only-gateway
+    namespace: logiandes
+    resourceVersion: "35355"
+    uid: e5a8921e-bd42-4280-869c-69fab01cc0a2
+  spec:
+    action: ALLOW
+    rules:
+    - from:
+      - source:
+          principals:
+          - cluster.local/ns/logiandes/sa/gateway
+      to:
+      - operation:
+          ports:
+          - "8050"
+    selector:
+      matchLabels:
+        app: pedidos
+kind: List
+metadata:
+  resourceVersion: ""
+===== POLITICAS MTLS =====
+NAME           MODE     AGE
+default        STRICT   8m46s
+gateway-edge   STRICT   8m46s
+===== ACCESO AUTORIZADO GATEWAY =====
+{"status":"UP"}
+HTTP: 200
+===== ESTADO MICROSERVICIOS =====
+NAME                             READY   STATUS    RESTARTS   AGE
+credito-7dc5d7d94c-rndbt         2/2     Running   0          11m
+despacho-5c769b8bf7-mpw4w        2/2     Running   0          11m
+facturacion-65d754576f-jsd98     2/2     Running   0          10m
+gateway-55bd45db6f-2mknv         2/2     Running   0          4m16s
+logiandes-rabbitmq-server-0      1/1     Running   0          6h10m
+logiandes-rabbitmq-server-1      1/1     Running   0          7h34m
+logiandes-rabbitmq-server-2      1/1     Running   0          7h35m
+notificaciones-7ccc67c97-czzj7   2/2     Running   0          10m
+orquestador-546c47c557-8kt2z     2/2     Running   0          10m
+outbox-944ff9676-9pkm8           2/2     Running   0          10m
+pedidos-7f49bdb8f7-plq6b         2/2     Running   0          13m
+rastreo-7b998d4b79-tz6jd         2/2     Running   0          10m

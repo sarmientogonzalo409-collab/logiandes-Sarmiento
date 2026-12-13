@@ -1,0 +1,45 @@
+===== FECHA =====
+2026-12-13T16:18:23-05:00
+===== EXCLUSIONES DEFINITIVAS =====
+# LogiAndes Tarea 6
+# Falso positivo OAuth2 PKCE
+# Evidencia E647
+
+SecRule REQUEST_FILENAME "@streq /realms/logiandes/protocol/openid-connect/auth" \
+    "id:10001,phase:1,pass,nolog,t:none,chain"
+    SecRule REQUEST_METHOD "@streq GET" \
+        "t:none,chain"
+        SecRule ARGS:client_id "@streq portal" \
+            "t:none,chain"
+            SecRule &ARGS:redirect_uri "@eq 1" \
+                "t:none,chain"
+                SecRule ARGS:redirect_uri "@streq http://localhost:8765/callback" \
+                    "t:none,ctl:ruleRemoveTargetById=934110;ARGS:redirect_uri"
+
+# Exclusión específica para intercambio Authorization Code PKCE
+
+SecRule REQUEST_FILENAME "@streq /realms/logiandes/protocol/openid-connect/token" \
+    "id:10002,phase:2,pass,nolog,t:none,chain"
+    SecRule REQUEST_METHOD "@streq POST" \
+        "t:none,chain"
+        SecRule &ARGS:client_id "@eq 1" \
+            "t:none,chain"
+            SecRule ARGS:client_id "@streq portal" \
+                "t:none,chain"
+                SecRule &ARGS:grant_type "@eq 1" \
+                    "t:none,chain"
+                    SecRule ARGS:grant_type "@streq authorization_code" \
+                        "t:none,chain"
+                        SecRule &ARGS:redirect_uri "@eq 1" \
+                            "t:none,chain"
+                            SecRule ARGS:redirect_uri "@streq http://localhost:8765/callback" \
+                                "t:none,ctl:ruleRemoveTargetById=934110;ARGS:redirect_uri"
+===== VALIDACION NGINX =====
+2026/12/13 21:18:24 [notice] 618#618: ModSecurity-nginx v1.0.4 (rules loaded inline/local/remote: 0/866/0)
+2026/12/13 21:18:24 [notice] 618#618: libmodsecurity3 version 3.0.17
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+===== CONFIGURACION DE SEGURIDAD =====
+On
+1
+5

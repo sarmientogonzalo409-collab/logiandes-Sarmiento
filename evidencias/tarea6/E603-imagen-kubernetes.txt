@@ -1,0 +1,6 @@
+===== FECHA =====
+2026-12-13T10:04:37-05:00
+===== IMAGEN DOCKER =====
+ID=sha256:f473a8cfa63fed7b1fa8a90db401bfb5d35fc8de943ce29e07198d3d15e12357 USER=10001:10001 SIZE=182924156
+===== IMAGEN EN KUBERNETES =====
+docker.io/library/logiandes-services            6.0.0                f473a8cfa63fe       189MB

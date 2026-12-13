@@ -1,0 +1,15 @@
+===== FECHA =====
+2026-12-13T10:22:57-05:00
+===== IMAGEN OWASP =====
+ID=sha256:f72d5dd42849d94a9071ef4f0f4be0d875458cb879967f50362e7df939ce6acb DIGEST=["owasp/modsecurity-crs@sha256:bdad4d1d1c2b25da84e35f2896d84dc178095a49e0e862e4860a51d2ff551c42"]
+===== IMAGEN EN KUBERNETES =====
+docker.io/owasp/modsecurity-crs                 nginx                f72d5dd42849d       249MB
+===== CERTIFICADO TLS =====
+subject=CN=api.logiandes.local
+issuer=CN=LogiAndes Gateway CA
+notBefore=Dec 13 15:22:44 2026 GMT
+notAfter=Dec 13 15:22:44 2027 GMT
+X509v3 Subject Alternative Name: 
+    DNS:api.logiandes.local, DNS:localhost, IP Address:127.0.0.1
+===== VALIDACION CERTIFICADO =====
+security/tls/gateway/server.crt: OK

@@ -1,0 +1,75 @@
+===== FECHA =====
+2026-12-13T16:38:07-05:00
+===== SERVICIOS KUBERNETES =====
+NAME                       TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)                        AGE
+facturacion                ClusterIP   10.96.211.221   <none>        8051/TCP                       80m
+gateway                    ClusterIP   10.96.167.150   <none>        8443/TCP                       6h12m
+keycloak                   ClusterIP   10.96.207.148   <none>        8080/TCP                       63m
+logiandes-rabbitmq         ClusterIP   10.96.115.115   <none>        15691/TCP,5671/TCP,15671/TCP   9h
+logiandes-rabbitmq-nodes   ClusterIP   None            <none>        4369/TCP,25672/TCP             9h
+pedidos                    ClusterIP   10.96.201.170   <none>        8050/TCP                       6h21m
+===== CONEXIONES RABBITMQ =====
+Defaulted container "rabbitmq" out of: rabbitmq, setup-container (init)
+Listing connections ...
+user	peer_host	ssl	ssl_protocol
+svc_credito	10.244.0.53	true	tlsv1.3
+svc_despacho	10.244.0.54	true	tlsv1.3
+svc_rastreo	10.244.0.59	true	tlsv1.3
+svc_notificaciones	10.244.0.56	true	tlsv1.3
+svc_orquestador	10.244.0.57	true	tlsv1.3
+svc_outbox	10.244.0.58	true	tlsv1.3
+svc_facturacion	10.244.0.55	true	tlsv1.3
+===== REGRESION SAGA =====
+HTTP: 200
+ALGORITMO: RS256
+KEY ID: qXtyjAUA0BtcToyeRhn4ya2adm4dawqlchnxAkYYoxo
+ISSUER: https://api.logiandes.local:8443/realms/logiandes
+AUDIENCE: logiandes-api
+CLIENTE: integraciones
+USUARIO: service-account-integraciones
+ROLES: ['cliente-corporativo']
+VIGENCIA: 300 segundos
+RESULTADO: TOKEN EMITIDO CON CLAIMS ESPERADOS
+NOTA: FIRMA CRIPTOGRAFICA PENDIENTE DE VALIDAR
+AUTENTICACION JWT: HABILITADA
+PREFIJO DE PRUEBA: T6-JWT-405a9672
+
+ESCENARIO: NORMAL
+HTTP: 201
+RESPUESTA: {"pedido_id":"02976afb-ae2b-4800-9ea4-f1ced4ba9198","message_id":"b57bda49-ef75-4623-8de9-bfa3ff9b132a","estado":"PENDIENTE","referencia":"T6-JWT-405a9672-NORMAL"}
+
+ESCENARIO: SIN_CREDITO
+HTTP: 201
+RESPUESTA: {"pedido_id":"705c9870-0c62-494d-93d4-1f77b5150c40","message_id":"6a2f2539-e03d-49bf-a04f-314041339f16","estado":"PENDIENTE","referencia":"T6-JWT-405a9672-SIN_CREDITO"}
+
+ESCENARIO: SIN_VEHICULO
+HTTP: 201
+RESPUESTA: {"pedido_id":"c9288b6a-d9ca-46ec-8baf-ef2199394d8c","message_id":"3490bb66-c616-407e-9b5c-f0b33f1a176d","estado":"PENDIENTE","referencia":"T6-JWT-405a9672-SIN_VEHICULO"}
+
+ESCENARIO: FALLO_CONFIRMACION
+HTTP: 201
+RESPUESTA: {"pedido_id":"f00b6807-8ed5-4690-bd0d-2b4e16dc8e7a","message_id":"ebc1f366-62f9-4485-8522-cd620f354198","estado":"PENDIENTE","referencia":"T6-JWT-405a9672-FALLO_CONFIRMACION"}
+
+===== VALIDACION ESTADOS FINALES =====
+ESCENARIO=NORMAL PEDIDO=02976afb-ae2b-4800-9ea4-f1ced4ba9198 ESTADO=CONFIRMADO ESPERADO=CONFIRMADO
+ESCENARIO=SIN_CREDITO PEDIDO=705c9870-0c62-494d-93d4-1f77b5150c40 ESTADO=CANCELADO ESPERADO=CANCELADO
+ESCENARIO=SIN_VEHICULO PEDIDO=c9288b6a-d9ca-46ec-8baf-ef2199394d8c ESTADO=CANCELADO ESPERADO=CANCELADO
+ESCENARIO=FALLO_CONFIRMACION PEDIDO=f00b6807-8ed5-4690-bd0d-2b4e16dc8e7a ESTADO=CANCELADO ESPERADO=CANCELADO
+
+RESULTADO: 4 DE 4 PRUEBAS EXITOSAS
+PREFIJO: T6-JWT-405a9672
+===== ESTADO PODS =====
+NAME                            READY   STATUS    RESTARTS   AGE
+credito-79778768f7-lzw9r        2/2     Running   0          13m
+despacho-ccbb645b7-rl5d4        2/2     Running   0          13m
+facturacion-cc8655c96-6p7r5     3/3     Running   0          13m
+gateway-56479b7df-4r6wp         2/2     Running   0          21m
+keycloak-75ddfb86fd-h9kgj       2/2     Running   0          55m
+logiandes-rabbitmq-server-0     1/1     Running   0          7h33m
+logiandes-rabbitmq-server-1     1/1     Running   0          8h
+logiandes-rabbitmq-server-2     1/1     Running   0          8h
+notificaciones-d564bddc-7zbmr   2/2     Running   0          13m
+orquestador-65c5d9588c-6sw5b    2/2     Running   0          13m
+outbox-84d89595cd-t4q6c         2/2     Running   0          13m
+pedidos-6768668898-6lx4r        2/2     Running   0          33m
+rastreo-597d9447d5-cz42d        2/2     Running   0          13m

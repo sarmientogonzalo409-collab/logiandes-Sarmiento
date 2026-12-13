@@ -1,0 +1,159 @@
+===== FECHA =====
+2026-12-13T15:20:25-05:00
+===== POLITICAS DE AUTORIZACION =====
+apiVersion: v1
+items:
+- apiVersion: security.istio.io/v1
+  kind: AuthorizationPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"security.istio.io/v1","kind":"AuthorizationPolicy","metadata":{"annotations":{},"name":"facturacion-only-pedidos","namespace":"logiandes"},"spec":{"action":"ALLOW","rules":[{"from":[{"source":{"principals":["cluster.local/ns/logiandes/sa/pedidos"]}}],"to":[{"operation":{"methods":["GET"],"paths":["/facturas/*"],"ports":["8051"]}}]}],"selector":{"matchLabels":{"app":"facturacion"}}}}
+    creationTimestamp: "2026-12-13T20:17:33Z"
+    generation: 1
+    name: facturacion-only-pedidos
+    namespace: logiandes
+    resourceVersion: "35761"
+    uid: 29c10868-fe6b-4886-a243-234271e721e1
+  spec:
+    action: ALLOW
+    rules:
+    - from:
+      - source:
+          principals:
+          - cluster.local/ns/logiandes/sa/pedidos
+      to:
+      - operation:
+          methods:
+          - GET
+          paths:
+          - /facturas/*
+          ports:
+          - "8051"
+    selector:
+      matchLabels:
+        app: facturacion
+- apiVersion: security.istio.io/v1
+  kind: AuthorizationPolicy
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"security.istio.io/v1","kind":"AuthorizationPolicy","metadata":{"annotations":{},"name":"pedidos-only-gateway","namespace":"logiandes"},"spec":{"action":"ALLOW","rules":[{"from":[{"source":{"principals":["cluster.local/ns/logiandes/sa/gateway"]}}],"to":[{"operation":{"ports":["8050"]}}]}],"selector":{"matchLabels":{"app":"pedidos"}}}}
+    creationTimestamp: "2026-12-13T20:15:03Z"
+    generation: 1
+    name: pedidos-only-gateway
+    namespace: logiandes
+    resourceVersion: "35355"
+    uid: e5a8921e-bd42-4280-869c-69fab01cc0a2
+  spec:
+    action: ALLOW
+    rules:
+    - from:
+      - source:
+          principals:
+          - cluster.local/ns/logiandes/sa/gateway
+      to:
+      - operation:
+          ports:
+          - "8050"
+    selector:
+      matchLabels:
+        app: pedidos
+kind: List
+metadata:
+  resourceVersion: ""
+===== REGISTROS ENVOY FACTURACION =====
+2026/12/13 20:18:17 INFO GOMEMLIMIT is already set, skipping package=github.com/KimMachineGun/automemlimit/memlimit GOMEMLIMIT=268435456
+2026-12-13T20:18:18.006462Z	info	FLAG: --concurrency="0"
+2026-12-13T20:18:18.006515Z	info	FLAG: --domain="logiandes.svc.cluster.local"
+2026-12-13T20:18:18.006521Z	info	FLAG: --help="false"
+2026-12-13T20:18:18.006524Z	info	FLAG: --log_as_json="false"
+2026-12-13T20:18:18.006526Z	info	FLAG: --log_caller=""
+2026-12-13T20:18:18.006528Z	info	FLAG: --log_output_level="default:info"
+2026-12-13T20:18:18.006530Z	info	FLAG: --log_stacktrace_level="default:none"
+2026-12-13T20:18:18.006539Z	info	FLAG: --log_target="[stdout]"
+2026-12-13T20:18:18.006542Z	info	FLAG: --meshConfig="./etc/istio/config/mesh"
+2026-12-13T20:18:18.006544Z	info	FLAG: --outlierLogPath=""
+2026-12-13T20:18:18.006547Z	info	FLAG: --profiling="true"
+2026-12-13T20:18:18.006549Z	info	FLAG: --proxyComponentLogLevel="misc:error"
+2026-12-13T20:18:18.006552Z	info	FLAG: --proxyLogLevel="warning"
+2026-12-13T20:18:18.006555Z	info	FLAG: --serviceCluster="istio-proxy"
+2026-12-13T20:18:18.006557Z	info	FLAG: --stsPort="0"
+2026-12-13T20:18:18.006559Z	info	FLAG: --templateFile=""
+2026-12-13T20:18:18.006561Z	info	FLAG: --tokenManagerPlugin=""
+2026-12-13T20:18:18.006564Z	info	FLAG: --vklog="0"
+2026-12-13T20:18:18.006568Z	info	Version 1.32.0-19cc19624069db78ce5c6940b7be94c540eecfb0-Clean
+2026-12-13T20:18:18.006860Z	info	Proxy role	ips=[10.244.0.42] type=sidecar id=facturacion-845d79b8d8-k9rds.logiandes domain=logiandes.svc.cluster.local
+2026-12-13T20:18:18.007005Z	info	Apply proxy config from env {}
+
+2026-12-13T20:18:18.008516Z	info	cpu limit detected as 1, setting concurrency
+2026-12-13T20:18:18.008876Z	info	Effective config: binaryPath: /usr/local/bin/envoy
+concurrency: 1
+configPath: ./etc/istio/proxy
+controlPlaneAuthPolicy: MUTUAL_TLS
+discoveryAddress: istiod.istio-system.svc:15012
+drainDuration: 45s
+proxyAdminPort: 15000
+serviceCluster: istio-proxy
+statNameLength: 189
+statusPort: 15020
+terminationDrainDuration: 5s
+
+2026-12-13T20:18:18.008903Z	info	JWT policy is third-party-jwt
+2026-12-13T20:18:18.008907Z	info	using credential fetcher of JWT type in cluster.local trust domain
+2026-12-13T20:18:18.210666Z	info	Opening status port 15020
+2026-12-13T20:18:18.210687Z	info	Starting default Istio SDS Server
+2026-12-13T20:18:18.211270Z	info	CA Endpoint istiod.istio-system.svc:15012, provider Citadel
+2026-12-13T20:18:18.211293Z	info	Using CA istiod.istio-system.svc:15012 cert with certs: var/run/secrets/istio/root-cert.pem
+2026-12-13T20:18:18.211797Z	info	xdsproxy	Initializing with upstream address "istiod.istio-system.svc:15012" and cluster "Kubernetes"
+2026-12-13T20:18:18.213274Z	info	Pilot SAN: [istiod.istio-system.svc]
+2026-12-13T20:18:18.214103Z	info	Starting proxy agent
+2026-12-13T20:18:18.214154Z	info	Envoy command: [-c etc/istio/proxy/envoy-rev.json --drain-time-s 45 --drain-strategy immediate --local-address-ip-version v4 --file-flush-interval-msec 1000 --disable-hot-restart --allow-unknown-static-fields -l warning --component-log-level misc:error --skip-deprecated-logs --concurrency 1]
+2026-12-13T20:18:18.217242Z	info	sds	Starting SDS grpc server
+2026-12-13T20:18:18.217283Z	info	sds	Starting SDS server for workload certificates, will listen on "var/run/secrets/workload-spiffe-uds/socket"
+2026-12-13T20:18:18.425928Z	info	cache	generated new workload certificate	resourceName=default latency=212.455841ms ttl=23h59m59.57407707s
+2026-12-13T20:18:18.426006Z	info	cache	Root cert has changed, start rotating root cert
+2026-12-13T20:18:18.426046Z	info	cache	returned workload trust anchor from cache	ttl=23h59m59.573954966s
+2026-12-13T20:18:18.507829Z	info	xdsproxy	connected to delta upstream XDS server: istiod.istio-system.svc:15012	id=1
+2026-12-13T20:18:18.524325Z	info	ads	ADS: new connection for node:1
+2026-12-13T20:18:18.524408Z	info	cache	returned workload certificate from cache	ttl=23h59m59.47559399s
+2026-12-13T20:18:18.524435Z	info	ads	ADS: new connection for node:2
+2026-12-13T20:18:18.524521Z	info	cache	returned workload trust anchor from cache	ttl=23h59m59.475480341s
+2026-12-13T20:18:19.428856Z	info	Readiness succeeded in 1.460632526s
+2026-12-13T20:18:19.429120Z	info	Envoy proxy is ready
+[2026-12-13T20:18:30.878Z] "- - -" 0 - - - "-" 2577 4064 21 - "-" "-" "-" "-" "10.0.11.10:5432" PassthroughCluster 10.244.0.42:60630 10.0.11.10:5432 10.244.0.42:60626 - -
+[2026-12-13T20:18:40.867Z] "- - -" 0 - - - "-" 2577 4064 15 - "-" "-" "-" "-" "10.0.11.10:5432" PassthroughCluster 10.244.0.42:37212 10.0.11.10:5432 10.244.0.42:37202 - -
+[2026-12-13T20:18:50.864Z] "- - -" 0 - - - "-" 2577 4064 13 - "-" "-" "-" "-" "10.0.11.10:5432" PassthroughCluster 10.244.0.42:57896 10.0.11.10:5432 10.244.0.42:57890 - -
+[2026-12-13T20:19:00.863Z] "- - -" 0 - - - "-" 2577 4064 13 - "-" "-" "-" "-" "10.0.11.10:5432" PassthroughCluster 10.244.0.42:37172 10.0.11.10:5432 10.244.0.42:37156 - -
+[2026-12-13T20:19:05.727Z] "GET /facturas/05c3a4a0-ac4d-4ed5-84bc-e431bcf44d1f HTTP/1.1" 200 - via_upstream - "-" 0 69 14 14 "-" "python-requests/2.34.2" "ec83d2d3-37fe-44c4-be49-2caa1970b09c" "facturacion.logiandes.svc.cluster.local:8051" "10.244.0.42:8051" inbound|8051|| 127.0.0.6:39038 10.244.0.42:8051 10.244.0.43:50610 outbound_.8051_._.facturacion.logiandes.svc.cluster.local default
+[2026-12-13T20:19:05.729Z] "- - -" 0 - - - "-" 2762 4144 15 - "-" "-" "-" "-" "10.0.11.10:5432" PassthroughCluster 10.244.0.42:37178 10.0.11.10:5432 10.244.0.42:37174 - -
+[2026-12-13T20:19:10.864Z] "- - -" 0 - - - "-" 2577 4064 13 - "-" "-" "-" "-" "10.0.11.10:5432" PassthroughCluster 10.244.0.42:38372 10.0.11.10:5432 10.244.0.42:38368 - -
+[2026-12-13T20:19:20.863Z] "- - -" 0 - - - "-" 2577 4064 13 - "-" "-" "-" "-" "10.0.11.10:5432" PassthroughCluster 10.244.0.42:43760 10.0.11.10:5432 10.244.0.42:43746 - -
+[2026-12-13T20:19:30.870Z] "- - -" 0 - - - "-" 2577 4064 18 - "-" "-" "-" "-" "10.0.11.10:5432" PassthroughCluster 10.244.0.42:38932 10.0.11.10:5432 10.244.0.42:38918 - -
+[2026-12-13T20:19:40.864Z] "- - -" 0 - - - "-" 2577 4064 23 - "-" "-" "-" "-" "10.0.11.10:5432" PassthroughCluster 10.244.0.42:49346 10.0.11.10:5432 10.244.0.42:49332 - -
+[2026-12-13T20:19:46.530Z] "GET /facturas/05c3a4a0-ac4d-4ed5-84bc-e431bcf44d1f HTTP/1.1" 200 - via_upstream - "-" 0 69 20 19 "-" "python-requests/2.34.2" "1468ddf1-e19b-4650-a77f-0a3ea9956877" "facturacion.logiandes.svc.cluster.local:8051" "10.244.0.42:8051" inbound|8051|| 127.0.0.6:58120 10.244.0.42:8051 10.244.0.43:50610 outbound_.8051_._.facturacion.logiandes.svc.cluster.local default
+[2026-12-13T20:19:46.533Z] "- - -" 0 - - - "-" 2762 4144 19 - "-" "-" "-" "-" "10.0.11.10:5432" PassthroughCluster 10.244.0.42:49366 10.0.11.10:5432 10.244.0.42:49356 - -
+[2026-12-13T20:19:50.863Z] "- - -" 0 - - - "-" 2577 4064 13 - "-" "-" "-" "-" "10.0.11.10:5432" PassthroughCluster 10.244.0.42:45750 10.0.11.10:5432 10.244.0.42:45742 - -
+[2026-12-13T20:19:54.769Z] "GET /facturas/05c3a4a0-ac4d-4ed5-84bc-e431bcf44d1f HTTP/1.1" 403 - rbac_access_denied_matched_policy[none] - "-" 0 19 0 - "-" "python-requests/2.34.2" "fd7b4ba0-77f3-402a-a26e-93fe3290a9c6" "facturacion.logiandes.svc.cluster.local:8051" "-" inbound|8051|| - 10.244.0.42:8051 10.244.0.37:51092 outbound_.8051_._.facturacion.logiandes.svc.cluster.local default
+[2026-12-13T20:20:00.864Z] "- - -" 0 - - - "-" 2577 4064 12 - "-" "-" "-" "-" "10.0.11.10:5432" PassthroughCluster 10.244.0.42:54252 10.0.11.10:5432 10.244.0.42:54248 - -
+[2026-12-13T20:20:10.865Z] "- - -" 0 - - - "-" 2577 4064 14 - "-" "-" "-" "-" "10.0.11.10:5432" PassthroughCluster 10.244.0.42:41058 10.0.11.10:5432 10.244.0.42:41044 - -
+[2026-12-13T20:20:19.305Z] "- - -" 0 NR filter_chain_not_found - "-" 0 0 0 - "-" "-" "-" "-" "-" - - 10.244.0.42:8051 10.244.0.44:54666 - -
+[2026-12-13T20:20:20.863Z] "- - -" 0 - - - "-" 2577 4064 12 - "-" "-" "-" "-" "10.0.11.10:5432" PassthroughCluster 10.244.0.42:35736 10.0.11.10:5432 10.244.0.42:35734 - -
+===== METRICAS FACTURACION =====
+istio_requests_total{reporter="destination",source_workload="notificaciones",source_canonical_service="notificaciones",source_canonical_revision="latest",source_workload_namespace="logiandes",source_principal="spiffe://cluster.local/ns/logiandes/sa/notificaciones",source_app="notificaciones",source_version="unknown",source_cluster="Kubernetes",destination_workload="facturacion",destination_workload_namespace="logiandes",destination_principal="spiffe://cluster.local/ns/logiandes/sa/facturacion",destination_app="facturacion",destination_version="",destination_service="facturacion.logiandes.svc.cluster.local",destination_canonical_service="facturacion",destination_canonical_revision="latest",destination_service_name="facturacion",destination_service_namespace="logiandes",destination_cluster="Kubernetes",request_protocol="http",response_code="403",grpc_response_status="",response_flags="-",connection_security_policy="mutual_tls"} 1
+istio_requests_total{reporter="destination",source_workload="pedidos",source_canonical_service="pedidos",source_canonical_revision="latest",source_workload_namespace="logiandes",source_principal="spiffe://cluster.local/ns/logiandes/sa/pedidos",source_app="pedidos",source_version="unknown",source_cluster="Kubernetes",destination_workload="facturacion",destination_workload_namespace="logiandes",destination_principal="spiffe://cluster.local/ns/logiandes/sa/facturacion",destination_app="facturacion",destination_version="",destination_service="facturacion.logiandes.svc.cluster.local",destination_canonical_service="facturacion",destination_canonical_revision="latest",destination_service_name="facturacion",destination_service_namespace="logiandes",destination_cluster="Kubernetes",request_protocol="http",response_code="200",grpc_response_status="",response_flags="-",connection_security_policy="mutual_tls"} 2
+===== ESTADO PODS =====
+NAME                             READY   STATUS    RESTARTS   AGE
+credito-7dc5d7d94c-rndbt         2/2     Running   0          16m
+despacho-5c769b8bf7-mpw4w        2/2     Running   0          16m
+facturacion-845d79b8d8-k9rds     3/3     Running   0          2m9s
+gateway-55bd45db6f-2mknv         2/2     Running   0          9m17s
+logiandes-rabbitmq-server-0      1/1     Running   0          6h15m
+logiandes-rabbitmq-server-1      1/1     Running   0          7h39m
+logiandes-rabbitmq-server-2      1/1     Running   0          7h40m
+notificaciones-7ccc67c97-czzj7   2/2     Running   0          15m
+orquestador-546c47c557-8kt2z     2/2     Running   0          15m
+outbox-944ff9676-9pkm8           2/2     Running   0          15m
+pedidos-777c8698bd-9c6n7         2/2     Running   0          99s
+prueba-sin-mtls                  1/1     Running   0          21s
+rastreo-7b998d4b79-tz6jd         2/2     Running   0          15m

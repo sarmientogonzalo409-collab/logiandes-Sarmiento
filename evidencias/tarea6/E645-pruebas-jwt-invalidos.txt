@@ -1,0 +1,57 @@
+===== FECHA =====
+2026-12-13T16:06:14-05:00
+===== EMISION JWT =====
+HTTP: 200
+ALGORITMO: RS256
+KEY ID: qXtyjAUA0BtcToyeRhn4ya2adm4dawqlchnxAkYYoxo
+ISSUER: https://api.logiandes.local:8443/realms/logiandes
+AUDIENCE: logiandes-api
+CLIENTE: integraciones
+USUARIO: service-account-integraciones
+ROLES: ['cliente-corporativo']
+VIGENCIA: 300 segundos
+RESULTADO: TOKEN EMITIDO CON CLAIMS ESPERADOS
+NOTA: FIRMA CRIPTOGRAFICA PENDIENTE DE VALIDAR
+===== PRUEBAS DE AUTENTICACION =====
+==================================================
+PRUEBA: SIN TOKEN
+HTTP ESPERADO: 401
+HTTP OBTENIDO: 401
+RESULTADO: PASS
+==================================================
+PRUEBA: TOKEN INVALIDO
+HTTP ESPERADO: 401
+HTTP OBTENIDO: 401
+RESULTADO: PASS
+==================================================
+PRUEBA: FIRMA MANIPULADA
+HTTP ESPERADO: 401
+HTTP OBTENIDO: 401
+RESULTADO: PASS
+==================================================
+PRUEBA: TOKEN VALIDO
+HTTP ESPERADO: 200
+HTTP OBTENIDO: 200
+RESULTADO: PASS
+==================================================
+PRUEBAS EXITOSAS: 4/4
+===== REGISTROS DE SEGURIDAD =====
+WARNING:  AUTHN_DENIED reason=missing_token
+INFO:     127.0.0.6:46778 - "GET /pedidos/05c3a4a0-ac4d-4ed5-84bc-e431bcf44d1f HTTP/1.1" 401 Unauthorized
+INFO:     AUTHZ_ALLOWED sub=7b461f11-3b76-417c-bc28-89b52837f0d3
+WARNING:  AUTHN_DENIED reason=missing_token
+INFO:     127.0.0.6:42224 - "GET /pedidos/05c3a4a0-ac4d-4ed5-84bc-e431bcf44d1f HTTP/1.1" 401 Unauthorized
+WARNING:  AUTHN_DENIED reason=missing_token
+INFO:     127.0.0.6:55822 - "GET /pedidos/05c3a4a0-ac4d-4ed5-84bc-e431bcf44d1f HTTP/1.1" 401 Unauthorized
+WARNING:  AUTHN_DENIED reason=invalid_token
+INFO:     127.0.0.6:55822 - "GET /pedidos/05c3a4a0-ac4d-4ed5-84bc-e431bcf44d1f HTTP/1.1" 401 Unauthorized
+WARNING:  AUTHN_DENIED reason=invalid_token
+INFO:     127.0.0.6:55822 - "GET /pedidos/05c3a4a0-ac4d-4ed5-84bc-e431bcf44d1f HTTP/1.1" 401 Unauthorized
+INFO:     AUTHZ_ALLOWED sub=7b461f11-3b76-417c-bc28-89b52837f0d3
+WARNING:  AUTHN_DENIED reason=missing_token
+INFO:     127.0.0.6:43344 - "GET /pedidos/05c3a4a0-ac4d-4ed5-84bc-e431bcf44d1f HTTP/1.1" 401 Unauthorized
+WARNING:  AUTHN_DENIED reason=invalid_token
+INFO:     127.0.0.6:43344 - "GET /pedidos/05c3a4a0-ac4d-4ed5-84bc-e431bcf44d1f HTTP/1.1" 401 Unauthorized
+WARNING:  AUTHN_DENIED reason=invalid_token
+INFO:     127.0.0.6:43344 - "GET /pedidos/05c3a4a0-ac4d-4ed5-84bc-e431bcf44d1f HTTP/1.1" 401 Unauthorized
+INFO:     AUTHZ_ALLOWED sub=7b461f11-3b76-417c-bc28-89b52837f0d3
