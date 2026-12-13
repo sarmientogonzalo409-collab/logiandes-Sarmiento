@@ -1,0 +1,114 @@
+import json
+import time
+import logging
+import pika
+
+from services.common.db import get_connection
+from services.common.rabbitmq import get_rabbit_connection
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s %(message)s"
+)
+
+logger = logging.getLogger("outbox")
+logging.getLogger("pika").setLevel(logging.WARNING)
+
+
+def publish_pending(channel):
+
+    with get_connection() as conn:
+        with conn.cursor() as cur:
+
+            cur.execute("""
+                SELECT message_id,
+                       exchange,
+                       routing_key,
+                       payload
+                FROM tarea5.outbox
+                WHERE publicado_en IS NULL
+                ORDER BY creado_en, message_id
+                LIMIT 100
+                FOR UPDATE SKIP LOCKED
+            """)
+
+            rows = cur.fetchall()
+
+            for message_id, exchange, routing_key, payload in rows:
+
+                channel.basic_publish(
+                    exchange=exchange,
+                    routing_key=routing_key,
+                    body=json.dumps(payload).encode("utf-8"),
+                    properties=pika.BasicProperties(
+                        message_id=str(message_id),
+                        content_type="application/json",
+                        delivery_mode=2,
+                        type=routing_key,
+                        correlation_id=payload["pedido_id"]
+                    ),
+                    mandatory=True
+                )
+
+                cur.execute("""
+                    UPDATE tarea5.outbox
+                    SET publicado_en = clock_timestamp(),
+                        intentos = intentos + 1
+                    WHERE message_id = %s
+                """, (message_id,))
+
+                logger.info(
+                    "BROKER CONFIRM message_id=%s tipo=%s",
+                    message_id,
+                    routing_key
+                )
+
+    return len(rows)
+
+
+def main():
+
+    logger.info("INICIANDO OUTBOX RELAY")
+
+    while True:
+
+        connection = None
+
+        try:
+            connection = get_rabbit_connection("outbox")
+
+            channel = connection.channel()
+            channel.confirm_delivery()
+
+            logger.info("PUBLISHER CONFIRMS HABILITADOS")
+
+            while True:
+
+                total = publish_pending(channel)
+
+                if total:
+                    logger.info(
+                        "TRANSACCION CONFIRMADA: %s mensajes",
+                        total
+                    )
+                else:
+                    connection.sleep(0.2)
+
+        except KeyboardInterrupt:
+            logger.info("OUTBOX RELAY DETENIDO")
+            return
+
+        except Exception as exc:
+            logger.error("ERROR OUTBOX: %s", exc)
+            time.sleep(3)
+
+        finally:
+            if connection and connection.is_open:
+                try:
+                    connection.close()
+                except Exception:
+                    pass
+
+
+if __name__ == "__main__":
+    main()

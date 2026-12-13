@@ -1,0 +1,11 @@
+FECHA: 2026-12-13T09:36:10-05:00
+COLA: despacho.dlq MENSAJES: 0
+COLA: rastreo.dlq MENSAJES: 1
+ALERTA: rastreo.dlq contiene mensajes no procesables
+COLA: notificaciones.dlq MENSAJES: 0
+COLA: credito.dlq MENSAJES: 0
+COLA: facturacion.dlq MENSAJES: 0
+COLA: orquestador.dlq MENSAJES: 0
+DLQ MONITOREADAS: 6
+TOTAL MENSAJES DLQ: 1
+TOTAL ALERTAS: 1

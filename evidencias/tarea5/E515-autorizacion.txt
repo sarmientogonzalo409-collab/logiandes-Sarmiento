@@ -1,0 +1,16 @@
+rastreo: Acceso a cola propia | PERMITIDO | OK
+rastreo: Acceso a cola ajena | DENEGADO | OK
+facturacion: Acceso a cola propia | PERMITIDO | OK
+facturacion: Acceso a cola ajena | DENEGADO | OK
+notificaciones: Acceso a cola propia | PERMITIDO | OK
+notificaciones: Acceso a cola ajena | DENEGADO | OK
+credito: Acceso a cola propia | PERMITIDO | OK
+credito: Acceso a cola ajena | DENEGADO | OK
+despacho: Acceso a cola propia | PERMITIDO | OK
+despacho: Acceso a cola ajena | DENEGADO | OK
+orquestador: Acceso a cola propia | PERMITIDO | OK
+orquestador: Acceso a cola ajena | DENEGADO | OK
+outbox: Consumo no autorizado | DENEGADO | OK
+rastreo: Creacion de cola no autorizada | DENEGADO | OK
+pedidos: Publicacion directa no autorizada | DENEGADO | OK
+PRUEBAS CORRECTAS: 15/15

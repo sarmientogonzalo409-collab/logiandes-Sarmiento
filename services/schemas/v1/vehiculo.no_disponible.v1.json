@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "vehiculo.no_disponible.v1",
+  "type": "object",
+  "required": [
+    "message_id",
+    "pedido_id",
+    "type",
+    "version",
+    "source",
+    "timestamp",
+    "data"
+  ],
+  "properties": {
+    "message_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "pedido_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "type": {
+      "const": "vehiculo.no_disponible.v1"
+    },
+    "version": {
+      "const": 1
+    },
+    "source": {
+      "const": "despacho"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "motivo": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "motivo"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

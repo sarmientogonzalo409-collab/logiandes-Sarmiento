@@ -1,0 +1,63 @@
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: logiandes-selfsigned
+  namespace: logiandes
+spec:
+  selfSigned: {}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: logiandes-ca
+  namespace: logiandes
+spec:
+  isCA: true
+  commonName: LogiAndes-CA
+  secretName: logiandes-ca
+  duration: 8760h
+  privateKey:
+    algorithm: RSA
+    size: 2048
+  issuerRef:
+    name: logiandes-selfsigned
+    kind: Issuer
+---
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: logiandes-ca-issuer
+  namespace: logiandes
+spec:
+  ca:
+    secretName: logiandes-ca
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: rabbitmq-tls
+  namespace: logiandes
+spec:
+  secretName: rabbitmq-tls
+  duration: 2160h
+  renewBefore: 360h
+  commonName: logiandes-rabbitmq
+  privateKey:
+    algorithm: RSA
+    size: 2048
+  dnsNames:
+    - localhost
+    - logiandes-rabbitmq
+    - logiandes-rabbitmq.logiandes
+    - logiandes-rabbitmq.logiandes.svc
+    - logiandes-rabbitmq.logiandes.svc.cluster.local
+    - "*.logiandes-rabbitmq-nodes.logiandes"
+    - "*.logiandes-rabbitmq-nodes.logiandes.svc"
+    - "*.logiandes-rabbitmq-nodes.logiandes.svc.cluster.local"
+  ipAddresses:
+    - 127.0.0.1
+  usages:
+    - server auth
+  issuerRef:
+    name: logiandes-ca-issuer
+    kind: Issuer

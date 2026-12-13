@@ -404,3 +404,189 @@ la LOPDP.
 - Rama: tarea-4.
 - Tag de entrega: entregable-4.
 
+
+---
+
+# Tarea 5 - Mensajería distribuida y coordinación SAGA
+
+## Objetivo
+
+Implementar una arquitectura de mensajería
+distribuida para coordinar el procesamiento de
+pedidos, garantizar la consistencia eventual,
+gestionar fallos y ejecutar acciones compensatorias.
+
+## Tecnologías utilizadas
+
+- RabbitMQ 4.2.9.
+- Kubernetes Kind.
+- RabbitMQ Cluster Operator.
+- Cert-manager.
+- PostgreSQL con Patroni y HAProxy.
+- Python y FastAPI.
+- Pika y Psycopg.
+- JSON Schema Draft 2020-12.
+- TLS.
+- Transactional Outbox.
+- Inbox e idempotencia.
+- Patrón SAGA mediante orquestación.
+
+## Arquitectura implementada
+
+- Tres brokers RabbitMQ.
+- Cinco exchanges de aplicación.
+- Treinta quorum queues.
+- Usuarios independientes por servicio.
+- Comunicación AMQP mediante TLS.
+- Ocho componentes de aplicación.
+- Trece instancias de consumidores.
+- Publisher Confirms.
+- ACK manual posterior al commit.
+- Reintentos de 5, 30 y 120 segundos.
+- Dead Letter Queue por dominio.
+- Persistencia de estados y compensaciones SAGA.
+- Trece contratos JSON versionados.
+
+## Resultados experimentales
+
+| Indicador | Resultado |
+|---|---:|
+| Brokers RabbitMQ | 3 |
+| Quorum queues | 30 |
+| Contratos JSON | 13 |
+| Pedidos de prueba piloto | 100 |
+| Pedidos de carga definitiva | 15000 |
+| Solicitudes HTTP exitosas | 15000 |
+| Tasa efectiva de aceptación HTTP | 49.99 pedidos/s |
+| Duración de generación de carga | 300.08 s |
+| Latencia media HTTP | 81.22 ms |
+| Latencia p95 HTTP | 230.22 ms |
+| Pedidos confirmados | 12750 |
+| Pedidos cancelados | 2250 |
+| Pedidos pendientes | 0 |
+| Eventos y comandos Outbox | 93000 |
+| Outbox pendientes | 0 |
+| Entregas esperadas | 135750 |
+| Entregas procesadas | 135750 |
+| Entregas faltantes | 0 |
+| Entregas inesperadas | 0 |
+| Efectos duplicados detectados | 0 |
+| Facturas generadas | 12750 |
+| Notificaciones registradas | 15000 |
+| Registros de rastreo | 30000 |
+| Compensaciones ejecutadas | 2250 |
+| Liberaciones de crédito | 1500 |
+| Liberaciones de vehículos | 750 |
+| Mensajes JSON validados | 93648 |
+| Mensajes JSON inválidos | 0 |
+| Errores de conciliación | 0 |
+| Registros conservados de Tarea 3 | 2681 |
+
+## Coordinación SAGA
+
+Se seleccionó una arquitectura de orquestación
+asíncrona con consistencia eventual.
+
+El orquestador coordina:
+
+1. Creación del pedido.
+2. Reserva de crédito.
+3. Asignación de vehículo.
+4. Confirmación del pedido.
+5. Rastreo, facturación y notificaciones.
+
+En escenarios de fallo se ejecutan compensaciones
+para liberar recursos previamente asignados.
+
+## Pruebas de resiliencia
+
+Durante la carga definitiva se realizaron:
+
+- Interrupción del consumidor de facturación
+  durante aproximadamente 65 segundos.
+- Eliminación y recreación de un broker RabbitMQ.
+- Escalamiento horizontal de consumidores.
+- Conciliación de pedidos, Outbox e Inbox.
+
+La conciliación definitiva no detectó pérdidas
+de entregas ni efectos duplicados en el conjunto
+evaluado.
+
+## Escalamiento horizontal
+
+| Consumidor | Instancias finales |
+|---|---:|
+| Orquestador | 4 |
+| Despacho | 3 |
+| Crédito | 2 |
+| Rastreo | 2 |
+| Facturación | 1 |
+| Notificaciones | 1 |
+| Total | 13 |
+
+## Gestión de errores
+
+Se validaron reintentos mediante colas con TTL
+de 5, 30 y 120 segundos.
+
+Un mensaje defectuoso generado intencionalmente
+permaneció en rastreo.dlq como evidencia de prueba.
+
+Las demás colas principales, de reintento
+y DLQ finalizaron sin mensajes pendientes.
+
+## Documentación técnica
+
+- [ADR 0006](adr/0006-coordinacion-saga.md)
+- [Catálogo de eventos](messaging/CATALOGO_EVENTOS.md)
+- [Contratos JSON](services/schemas/v1/)
+- [Topología RabbitMQ](messaging/definitions/definitions.json)
+- [Arquitectura de mensajería](diagramas/arquitectura-mensajeria-tarea5.mmd)
+- [Diagrama C4](diagramas/contenedores-tarea5.mmd)
+- [Secuencia SAGA](diagramas/secuencia-saga-tarea5.mmd)
+- [Evaluación Well-Architected](informe/WELL_ARCHITECTED_TAREA5.md)
+- [Evidencias experimentales](evidencias/tarea5/)
+- [Conciliación definitiva](evidencias/tarea5/E529-conciliacion-definitiva.txt)
+- [Validación JSON](evidencias/tarea5/E531-validacion-final-contratos.txt)
+
+## Limitaciones
+
+- Laboratorio ejecutado sobre WSL y Kubernetes Kind.
+- Los brokers comparten un nodo Kubernetes.
+- No existe separación física de dominios de fallo.
+- Los servicios utilizan una base de datos compartida.
+- Las operaciones empresariales son simuladas.
+- La tasa de aceptación HTTP no equivale a la
+  tasa de finalización de la SAGA.
+- Se observó acumulación de mensajes durante
+  la prueba de carga.
+- Se recomienda reutilizar conexiones PostgreSQL.
+- No se midió nuevamente el RTO y RPO global.
+- No se determinó el tiempo exacto de recuperación
+  del broker.
+- Los contratos específicos se validan mediante
+  una prueba independiente.
+- Se recomienda implementar monitoreo automatizado.
+
+## Entrega académica
+
+- Estudiante: Gonzalo Sarmiento.
+- Fecha: 13 de diciembre de 2026.
+- Rama: tarea-5.
+- Tag previsto de entrega: entregable-5.
+
+
+## Diagramas de arquitectura - Tarea 5
+
+### Arquitectura de mensajería
+
+![Arquitectura RabbitMQ](diagramas/arquitectura-mensajeria-tarea5.svg)
+
+### C4 - Diagrama de contenedores
+
+![Contenedores LogiAndes](diagramas/contenedores-tarea5.svg)
+
+### Secuencia de coordinación SAGA
+
+![Secuencia SAGA](diagramas/secuencia-saga-tarea5.svg)
+

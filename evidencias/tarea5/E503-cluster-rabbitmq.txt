@@ -1,0 +1,119 @@
+Sun Dec 13 07:36:31 -05 2026
+===== CERT-MANAGER =====
+NAME                                      READY   STATUS    RESTARTS   AGE
+cert-manager-64497b768f-jmjcv             1/1     Running   0          3m57s
+cert-manager-cainjector-b7d8cdb95-x4qms   1/1     Running   0          3m57s
+cert-manager-webhook-58fc97f776-qgwhn     1/1     Running   0          3m57s
+===== OPERATOR =====
+NAME                                         READY   STATUS    RESTARTS   AGE
+rabbitmq-cluster-operator-584fbcbffc-c2hdj   1/1     Running   0          3m
+===== RABBITMQ CLUSTER =====
+NAME                 ALLREPLICASREADY   RECONCILESUCCESS   AGE
+logiandes-rabbitmq   True               True               113s
+===== PODS =====
+NAME                          READY   STATUS    RESTARTS   AGE    IP            NODE                      NOMINATED NODE   READINESS GATES
+logiandes-rabbitmq-server-0   1/1     Running   0          112s   10.244.0.12   logiandes-control-plane   <none>           <none>
+logiandes-rabbitmq-server-1   1/1     Running   0          112s   10.244.0.13   logiandes-control-plane   <none>           <none>
+logiandes-rabbitmq-server-2   1/1     Running   0          112s   10.244.0.14   logiandes-control-plane   <none>           <none>
+===== ALMACENAMIENTO =====
+NAME                                      STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistence-logiandes-rabbitmq-server-0   Bound    pvc-7100444d-7326-424d-957d-0ddae0a6f7ef   5Gi        RWO            standard       <unset>                 112s
+persistence-logiandes-rabbitmq-server-1   Bound    pvc-f2871ceb-1a8c-480f-bdbb-429865eed6ec   5Gi        RWO            standard       <unset>                 112s
+persistence-logiandes-rabbitmq-server-2   Bound    pvc-70172c9a-781a-4f33-93b8-ee231a0d9546   5Gi        RWO            standard       <unset>                 112s
+===== VERSION =====
+Asking node rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes for its RabbitMQ version...
+4.2.9
+===== CLUSTER STATUS =====
+Cluster status of node rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes ...
+Basics
+
+Cluster name: logiandes-rabbitmq
+Total CPU cores available cluster-wide: 24
+
+Cluster Tags
+
+(none)
+
+Disk Nodes
+
+rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes
+rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes
+rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes
+
+Running Nodes
+
+rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes
+rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes
+rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes
+
+Versions
+
+rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes: RabbitMQ 4.2.9 on Erlang 27.3.4.20
+rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes: RabbitMQ 4.2.9 on Erlang 27.3.4.20
+rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes: RabbitMQ 4.2.9 on Erlang 27.3.4.20
+
+CPU Cores
+
+Node: rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, available CPU cores: 8
+Node: rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, available CPU cores: 8
+Node: rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes, available CPU cores: 8
+
+Maintenance status
+
+Node: rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, status: not under maintenance
+Node: rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, status: not under maintenance
+Node: rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes, status: not under maintenance
+
+Alarms
+
+(none)
+
+Network Partitions
+
+(none)
+
+Listeners
+
+Node: rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 15672, protocol: http, purpose: HTTP API
+Node: rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 15692, protocol: http/prometheus, purpose: Prometheus exporter API over HTTP
+Node: rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 25672, protocol: clustering, purpose: inter-node and CLI tool communication
+Node: rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 5672, protocol: amqp, purpose: AMQP 0-9-1 and AMQP 1.0
+Node: rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 15672, protocol: http, purpose: HTTP API
+Node: rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 15692, protocol: http/prometheus, purpose: Prometheus exporter API over HTTP
+Node: rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 25672, protocol: clustering, purpose: inter-node and CLI tool communication
+Node: rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 5672, protocol: amqp, purpose: AMQP 0-9-1 and AMQP 1.0
+Node: rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 15672, protocol: http, purpose: HTTP API
+Node: rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 15692, protocol: http/prometheus, purpose: Prometheus exporter API over HTTP
+Node: rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 25672, protocol: clustering, purpose: inter-node and CLI tool communication
+Node: rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 5672, protocol: amqp, purpose: AMQP 0-9-1 and AMQP 1.0
+
+Feature flags
+
+Flag: classic_mirrored_queue_version, state: enabled
+Flag: classic_queue_type_delivery_support, state: enabled
+Flag: detailed_queues_endpoint, state: enabled
+Flag: direct_exchange_routing_v2, state: enabled
+Flag: drop_unroutable_metric, state: enabled
+Flag: empty_basic_get_metric, state: enabled
+Flag: feature_flags_v2, state: enabled
+Flag: implicit_default_bindings, state: enabled
+Flag: khepri_db, state: enabled
+Flag: listener_records_in_ets, state: enabled
+Flag: maintenance_mode_status, state: enabled
+Flag: message_containers, state: enabled
+Flag: message_containers_deaths_v2, state: enabled
+Flag: quorum_queue, state: enabled
+Flag: quorum_queue_non_voters, state: enabled
+Flag: rabbit_exchange_type_local_random, state: enabled
+Flag: rabbitmq_4.0.0, state: enabled
+Flag: rabbitmq_4.1.0, state: enabled
+Flag: rabbitmq_4.2.0, state: enabled
+Flag: restart_streams, state: enabled
+Flag: stream_filtering, state: enabled
+Flag: stream_queue, state: enabled
+Flag: stream_sac_coordinator_unblock_group, state: enabled
+Flag: stream_single_active_consumer, state: enabled
+Flag: stream_update_config_command, state: enabled
+Flag: tracking_records_in_ets, state: enabled
+Flag: user_limits, state: enabled
+Flag: virtual_host_metadata, state: enabled

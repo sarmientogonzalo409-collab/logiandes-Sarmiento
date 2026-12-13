@@ -1,0 +1,66 @@
+flowchart TB
+
+    USER["Persona: Cliente LogiAndes"]
+
+    subgraph SYS["Sistema LogiAndes"]
+
+        API["Contenedor: Pedidos API
+        Python - FastAPI"]
+
+        RELAY["Contenedor: Outbox Relay
+        Python - Pika"]
+
+        ORQ["Contenedor: Orquestador SAGA
+        Python"]
+
+        CRED["Contenedor: Credito
+        Python"]
+
+        DESP["Contenedor: Despacho
+        Python"]
+
+        RAST["Contenedor: Rastreo
+        Python"]
+
+        FACT["Contenedor: Facturacion
+        Python"]
+
+        NOTI["Contenedor: Notificaciones
+        Python"]
+
+        MQ["Contenedor: RabbitMQ
+        Quorum Queues - TLS"]
+
+        DB[("Contenedor: PostgreSQL
+        Patroni - HAProxy")]
+
+        API -->|Transaccion local| DB
+
+        RELAY -->|Consulta Outbox| DB
+
+        RELAY -->|AMQP TLS y Publisher Confirms| MQ
+
+        MQ -->|Eventos| ORQ
+        MQ -->|Comandos| CRED
+        MQ -->|Comandos| DESP
+        MQ -->|Eventos| RAST
+        MQ -->|Eventos| FACT
+        MQ -->|Eventos| NOTI
+
+        ORQ -->|Estado SAGA e Inbox y Outbox| DB
+        CRED -->|Reserva y compensacion| DB
+        DESP -->|Asignacion y compensacion| DB
+        RAST -->|Estados de seguimiento| DB
+        FACT -->|Registro de factura| DB
+        NOTI -->|Registro de notificacion| DB
+
+    end
+
+    USER -->|HTTP REST| API
+
+    style USER fill:#08427b,color:#ffffff
+    style MQ fill:#fef3c7,stroke:#d97706
+    style DB fill:#dcfce7,stroke:#16a34a
+    style API fill:#1168bd,color:#ffffff
+    style ORQ fill:#1168bd,color:#ffffff
+

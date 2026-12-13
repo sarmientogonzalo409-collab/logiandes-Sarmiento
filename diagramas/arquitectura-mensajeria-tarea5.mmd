@@ -1,0 +1,83 @@
+flowchart TD
+
+    CLIENTE[Cliente LogiAndes]
+    API[API Pedidos]
+    RELAY[Transactional Outbox Relay]
+
+    subgraph DATA["Arquitectura de datos - Tarea 3"]
+        HA[HAProxy TLS]
+        PG[(PostgreSQL Patroni)]
+        TABLAS["Pedidos - Outbox - Inbox - SAGA"]
+        HA --> PG
+        PG --- TABLAS
+    end
+
+    subgraph K8S["Kubernetes Kind - Nodo unico"]
+
+        subgraph CLUSTER["RabbitMQ 4.2.9"]
+            B0[Broker 0]
+            B1[Broker 1]
+            B2[Broker 2]
+
+            B0 --- B1
+            B1 --- B2
+            B2 --- B0
+        end
+
+        TLS[Endpoint AMQP TLS]
+
+        EVENTS[logiandes.events]
+        COMMANDS[logiandes.commands]
+        RETRY[logiandes.retry]
+        RESUME[logiandes.resume]
+        DLX[logiandes.dlx]
+
+        TLS --> EVENTS
+        TLS --> COMMANDS
+
+        EVENTS --> QR[rastreo.q]
+        EVENTS --> QF[facturacion.q]
+        EVENTS --> QN[notificaciones.q]
+        EVENTS --> QO[orquestador.q]
+
+        COMMANDS --> QC[credito.q]
+        COMMANDS --> QD[despacho.q]
+
+        RETRY --> T5[Retry 5 segundos]
+        RETRY --> T30[Retry 30 segundos]
+        RETRY --> T120[Retry 120 segundos]
+
+        T5 --> RESUME
+        T30 --> RESUME
+        T120 --> RESUME
+
+        RESUME --> MAIN[Retorno a cola del dominio]
+
+        DLX --> DLQ[DLQ por dominio]
+
+    end
+
+    CLIENTE --> API
+    API --> HA
+    RELAY --> HA
+    RELAY -->|Publisher Confirms| TLS
+
+    QR --> R[Rastreo x2]
+    QF --> F[Facturacion x1]
+    QN --> N[Notificaciones x1]
+    QO --> O[Orquestador x4]
+    QC --> C[Credito x2]
+    QD --> D[Despacho x3]
+
+    R --> HA
+    F --> HA
+    N --> HA
+    O --> HA
+    C --> HA
+    D --> HA
+
+    style CLUSTER fill:#dbeafe,stroke:#2563eb
+    style DATA fill:#dcfce7,stroke:#16a34a
+    style DLQ fill:#fee2e2,stroke:#dc2626
+    style RETRY fill:#fef3c7,stroke:#d97706
+

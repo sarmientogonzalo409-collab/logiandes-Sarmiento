@@ -1,0 +1,105 @@
+sequenceDiagram
+
+    actor Cliente
+    participant API as Pedidos API
+    participant DB as PostgreSQL
+    participant O as Outbox Relay
+    participant MQ as RabbitMQ
+    participant S as Orquestador SAGA
+    participant C as Credito
+    participant D as Despacho
+    participant R as Rastreo
+    participant F as Facturacion
+    participant N as Notificaciones
+
+    Cliente->>API: Crear pedido
+    API->>DB: Pedido PENDIENTE + Outbox
+    DB-->>API: Commit
+    API-->>Cliente: HTTP 201
+
+    O->>DB: Consultar Outbox
+    O->>MQ: pedido.creado.v1
+    MQ-->>O: Publisher Confirm
+    MQ->>R: pedido.creado.v1
+    MQ->>S: pedido.creado.v1
+
+    S->>DB: Estado SAGA + comando
+    O->>MQ: credito.reservar.v1
+    MQ->>C: Reservar credito
+
+    alt Credito insuficiente
+
+        C->>DB: Evento credito.rechazado
+        O->>MQ: credito.rechazado.v1
+        MQ->>S: Credito rechazado
+        S->>DB: Cancelar pedido
+
+    else Credito reservado
+
+        C->>DB: Reserva + Outbox
+        O->>MQ: credito.reservado.v1
+        MQ->>S: Credito reservado
+
+        S->>DB: Solicitar vehiculo
+        O->>MQ: vehiculo.asignar.v1
+        MQ->>D: Asignar vehiculo
+
+        alt Vehiculo no disponible
+
+            D->>DB: Evento de rechazo
+            O->>MQ: vehiculo.no_disponible.v1
+            MQ->>S: Vehiculo no disponible
+
+            S->>DB: Comando liberar credito
+            O->>MQ: credito.liberar.v1
+            MQ->>C: Liberar credito
+            C->>DB: Compensacion
+            O->>MQ: credito.liberado.v1
+            MQ->>S: Credito liberado
+            S->>DB: Cancelar pedido
+
+        else Vehiculo asignado
+
+            D->>DB: Asignacion + Outbox
+            O->>MQ: vehiculo.asignado.v1
+            MQ->>S: Vehiculo asignado
+
+            alt Fallo de confirmacion
+
+                S->>DB: Comando liberar vehiculo
+                O->>MQ: vehiculo.liberar.v1
+                MQ->>D: Liberar vehiculo
+                D->>DB: Compensacion vehiculo
+                O->>MQ: vehiculo.liberado.v1
+                MQ->>S: Vehiculo liberado
+
+                S->>DB: Comando liberar credito
+                O->>MQ: credito.liberar.v1
+                MQ->>C: Liberar credito
+                C->>DB: Compensacion credito
+                O->>MQ: credito.liberado.v1
+                MQ->>S: Credito liberado
+                S->>DB: Cancelar pedido
+
+            else Confirmacion exitosa
+
+                S->>DB: Confirmar pedido + Outbox
+                O->>MQ: pedido.confirmado.v1
+                MQ->>R: Actualizar rastreo
+                MQ->>F: Generar factura
+                MQ->>N: Registrar notificacion
+
+            end
+
+        end
+
+    end
+
+    opt Pedido cancelado
+
+        O->>MQ: pedido.cancelado.v1
+        MQ->>R: Actualizar rastreo
+        MQ->>N: Registrar cancelacion
+
+    end
+

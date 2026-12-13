@@ -1,0 +1,43 @@
+Sun Dec 13 08:09:13 -05 2026
+===== USUARIOS RABBITMQ =====
+Listing users ...
+user	tags
+default_user_vunbjE0VnI4ZW42OWgk	[administrator]
+svc_credito	[]
+svc_despacho	[]
+svc_facturacion	[]
+svc_notificaciones	[]
+svc_orquestador	[]
+svc_outbox	[]
+svc_pedidos	[]
+svc_rastreo	[]
+===== PERMISOS POR SERVICIO =====
+Listing permissions for vhost "logiandes" ...
+user	configure	write	read
+svc_credito	^$	^logiandes\.(retry|dlx)$	^credito\.q$
+svc_despacho	^$	^logiandes\.(retry|dlx)$	^despacho\.q$
+svc_facturacion	^$	^logiandes\.(retry|dlx)$	^facturacion\.q$
+svc_notificaciones	^$	^logiandes\.(retry|dlx)$	^notificaciones\.q$
+svc_orquestador	^$	^logiandes\.(retry|dlx)$	^orquestador\.q$
+svc_outbox	^$	^logiandes\.(events|commands)$	^$
+svc_pedidos	^$	^$	^$
+svc_rastreo	^$	^logiandes\.(retry|dlx)$	^rastreo\.q$
+===== PROTECCION DE CREDENCIALES =====
+drwx------ 2 gonzo gonzo 4096 Dec 13 08:06 messaging/secrets
+total 32
+-rw------- 1 gonzo gonzo 49 Dec 13 08:06 credito.password
+-rw------- 1 gonzo gonzo 49 Dec 13 08:06 despacho.password
+-rw------- 1 gonzo gonzo 49 Dec 13 08:06 facturacion.password
+-rw------- 1 gonzo gonzo 49 Dec 13 08:06 notificaciones.password
+-rw------- 1 gonzo gonzo 49 Dec 13 08:06 orquestador.password
+-rw------- 1 gonzo gonzo 49 Dec 13 08:06 outbox.password
+-rw------- 1 gonzo gonzo 49 Dec 13 08:06 pedidos.password
+-rw------- 1 gonzo gonzo 49 Dec 13 08:06 rastreo.password
+messaging/secrets/credito.password
+messaging/secrets/despacho.password
+messaging/secrets/facturacion.password
+messaging/secrets/notificaciones.password
+messaging/secrets/orquestador.password
+messaging/secrets/outbox.password
+messaging/secrets/pedidos.password
+messaging/secrets/rastreo.password

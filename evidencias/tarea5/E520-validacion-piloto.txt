@@ -1,0 +1,59 @@
+FECHA: 2026-12-13 08:59:01.091835-05:00
+
+===== ESTADOS DE PEDIDOS =====
+CANCELADO 15
+CONFIRMADO 85
+
+===== ESTADOS POR ESCENARIO =====
+EXITOSO CONFIRMADO 85
+FALLO_CONFIRMACION CANCELADO 5
+SIN_CREDITO CANCELADO 5
+SIN_VEHICULO CANCELADO 5
+
+===== REGISTROS POR TABLA =====
+SAGA_STATE 100
+CREDITOS 95
+VEHICULOS 90
+RASTREO 200
+FACTURAS 85
+NOTIFICACIONES 100
+COMPENSACIONES 15
+OUTBOX 620
+INBOX 905
+
+OUTBOX PENDIENTES: 0
+PEDIDOS PENDIENTES: 0
+REGISTROS TAREA 3: 2681
+Timeout: 30.0 seconds ...
+Listing queues for vhost logiandes ...
+name	messages_ready	messages_unacknowledged
+despacho.retry.120s	0	0
+despacho.retry.5s	0	0
+despacho.dlq	0	0
+orquestador.q	0	0
+facturacion.q	0	0
+rastreo.dlq	1	0
+rastreo.retry.120s	0	0
+rastreo.retry.30s	0	0
+notificaciones.q	0	0
+rastreo.q	0	0
+notificaciones.retry.30s	0	0
+despacho.retry.30s	0	0
+notificaciones.dlq	0	0
+credito.retry.5s	0	0
+facturacion.dlq	0	0
+despacho.q	0	0
+credito.retry.120s	0	0
+facturacion.retry.5s	0	0
+notificaciones.retry.5s	0	0
+notificaciones.retry.120s	0	0
+credito.retry.30s	0	0
+credito.q	0	0
+orquestador.retry.5s	0	0
+facturacion.retry.120s	0	0
+orquestador.retry.120s	0	0
+facturacion.retry.30s	0	0
+rastreo.retry.5s	0	0
+orquestador.retry.30s	0	0
+credito.dlq	0	0
+orquestador.dlq	0	0

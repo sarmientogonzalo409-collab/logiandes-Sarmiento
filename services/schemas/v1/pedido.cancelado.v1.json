@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "pedido.cancelado.v1",
+  "type": "object",
+  "required": [
+    "message_id",
+    "pedido_id",
+    "type",
+    "version",
+    "source",
+    "timestamp",
+    "data"
+  ],
+  "properties": {
+    "message_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "pedido_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "type": {
+      "const": "pedido.cancelado.v1"
+    },
+    "version": {
+      "const": 1
+    },
+    "source": {
+      "const": "orquestador"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "estado": {
+          "const": "CANCELADO"
+        },
+        "motivo": {
+          "enum": [
+            "SIN_CREDITO",
+            "SIN_VEHICULO",
+            "FALLO_CONFIRMACION"
+          ]
+        }
+      },
+      "required": [
+        "estado",
+        "motivo"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

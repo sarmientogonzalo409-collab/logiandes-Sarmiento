@@ -1,0 +1,38 @@
+Fecha: 2026-12-13 08:30:10.648572-05:00
+===== OUTBOX =====
+d4614127-844c-45a7-aea6-d26d6e0af786 pedido.creado.v1 2026-12-13 13:27:35.032808+00:00 1
+EVENTOS PUBLICADOS: 1
+EVENTOS PENDIENTES: 0
+Timeout: 120.0 seconds ...
+Listing queues for vhost logiandes ...
+name	messages_ready	messages_unacknowledged	consumers
+despacho.retry.120s	0	0	0
+despacho.retry.5s	0	0	0
+despacho.dlq	0	0	0
+orquestador.q	1	0	0
+facturacion.q	0	0	0
+rastreo.dlq	0	0	0
+rastreo.retry.120s	0	0	0
+rastreo.retry.30s	0	0	0
+notificaciones.q	0	0	0
+rastreo.q	1	0	0
+notificaciones.retry.30s	0	0	0
+despacho.retry.30s	0	0	0
+notificaciones.dlq	0	0	0
+credito.retry.5s	0	0	0
+facturacion.dlq	0	0	0
+despacho.q	0	0	0
+credito.retry.120s	0	0	0
+facturacion.retry.5s	0	0	0
+notificaciones.retry.5s	0	0	0
+notificaciones.retry.120s	0	0	0
+credito.retry.30s	0	0	0
+credito.q	0	0	0
+orquestador.retry.5s	0	0	0
+facturacion.retry.120s	0	0	0
+orquestador.retry.120s	0	0	0
+facturacion.retry.30s	0	0	0
+rastreo.retry.5s	0	0	0
+orquestador.retry.30s	0	0	0
+credito.dlq	0	0	0
+orquestador.dlq	0	0	0

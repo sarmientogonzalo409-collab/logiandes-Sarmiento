@@ -1,0 +1,47 @@
+FECHA: 2026-12-13 09:08:06.661119-05:00
+
+===== PEDIDOS DE CARGA =====
+CANCELADO 97
+CONFIRMADO 439
+PENDIENTE 14464
+
+===== OUTBOX =====
+TOTAL: 30903
+PUBLICADOS: 30899
+PENDIENTES: 4
+
+===== FACTURAS =====
+FACTURAS GENERADAS: 439
+Timeout: 30.0 seconds ...
+Listing queues for vhost logiandes ...
+name	messages_ready	messages_unacknowledged
+despacho.retry.120s	0	0
+despacho.retry.5s	0	0
+despacho.dlq	0	0
+orquestador.q	13898	20
+facturacion.q	0	0
+rastreo.dlq	1	0
+rastreo.retry.120s	0	0
+rastreo.retry.30s	0	0
+notificaciones.retry.30s	0	0
+notificaciones.dlq	0	0
+credito.retry.5s	0	0
+despacho.q	0	0
+credito.retry.120s	0	0
+notificaciones.retry.120s	0	0
+credito.q	549	20
+facturacion.retry.120s	0	0
+facturacion.retry.30s	0	0
+rastreo.retry.5s	0	0
+orquestador.retry.30s	0	0
+credito.dlq	0	0
+notificaciones.q	0	0
+rastreo.q	4959	20
+despacho.retry.30s	0	0
+facturacion.dlq	0	0
+facturacion.retry.5s	0	0
+notificaciones.retry.5s	0	0
+credito.retry.30s	0	0
+orquestador.retry.5s	0	0
+orquestador.retry.120s	0	0
+orquestador.dlq	0	0

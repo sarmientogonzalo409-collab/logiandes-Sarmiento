@@ -1,0 +1,22 @@
+Sun Dec 13 07:28:50 -05 2026
+===== GIT =====
+On branch tarea-5
+nothing to commit, working tree clean
+48fb0cb Tarea 4: documentacion final, residencia de datos, evidencias y validacion de respaldos distribuidos
+148116b Tarea 4: almacenamiento distribuido MinIO, KES, Vault e integracion pgBackRest
+b5483e1 Tarea 3: informe final y diagrama de arquitectura
+===== PATRONI =====
++ Cluster: logiandes-pg (7715891549217206304) ----+-------------+-----+------------+-----+
+| Member | Host | Role           | State     | TL | Receive LSN | Lag | Replay LSN | Lag |
++--------+------+----------------+-----------+----+-------------+-----+------------+-----+
+| pg1    | pg1  | Quorum Standby | streaming | 12 |  0/5A000000 |   0 | 0/5A000000 |   0 |
+| pg2    | pg2  | Leader         | running   | 12 |             |     |            |     |
+| pg3    | pg3  | Quorum Standby | streaming | 12 |  0/5A000000 |   0 | 0/5A000000 |   0 |
++--------+------+----------------+-----------+----+-------------+-----+------------+-----+
+===== RECURSOS =====
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       1.1Gi       4.9Gi        45Mi       1.8Gi       6.5Gi
+Swap:          2.0Gi          0B       2.0Gi
+8
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G   15G  942G   2% /

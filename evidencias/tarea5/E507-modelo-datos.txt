@@ -1,0 +1,108 @@
+Fecha: 2026-12-13 08:17:21.017648-05:00
+
+===== CONEXION POSTGRESQL =====
+('logi', 'logiapp', IPv4Address('10.0.21.12'), False)
+
+===== SEGURIDAD TLS =====
+(True, 'TLSv1.3', 'TLS_AES_256_GCM_SHA384')
+
+===== TABLAS TAREA 5 =====
+compensaciones
+creditos
+facturas
+inbox
+notificaciones
+outbox
+pedidos
+rastreo
+saga_state
+vehiculos
+TOTAL TABLAS: 10
+
+===== INTEGRIDAD TAREA 3 =====
+REGISTROS TAREA 3: 2681
+
+===== RESTRICCIONES =====
+compensaciones 16401_16520_3_not_null CHECK
+compensaciones 16401_16520_2_not_null CHECK
+compensaciones 16401_16520_1_not_null CHECK
+compensaciones 16401_16520_4_not_null CHECK
+compensaciones 16401_16520_5_not_null CHECK
+compensaciones compensaciones_pedido_id_fkey FOREIGN KEY
+compensaciones compensaciones_pkey PRIMARY KEY
+compensaciones compensaciones_message_id_key UNIQUE
+compensaciones compensaciones_pedido_id_accion_key UNIQUE
+creditos creditos_estado_check CHECK
+creditos 16401_16449_4_not_null CHECK
+creditos 16401_16449_3_not_null CHECK
+creditos 16401_16449_2_not_null CHECK
+creditos 16401_16449_1_not_null CHECK
+creditos creditos_pedido_id_fkey FOREIGN KEY
+creditos creditos_pkey PRIMARY KEY
+facturas 16401_16488_3_not_null CHECK
+facturas 16401_16488_4_not_null CHECK
+facturas 16401_16488_5_not_null CHECK
+facturas 16401_16488_2_not_null CHECK
+facturas 16401_16488_1_not_null CHECK
+facturas facturas_pedido_id_fkey FOREIGN KEY
+facturas facturas_pkey PRIMARY KEY
+facturas facturas_message_id_key UNIQUE
+facturas facturas_pedido_id_key UNIQUE
+inbox 16401_16429_1_not_null CHECK
+inbox 16401_16429_5_not_null CHECK
+inbox 16401_16429_4_not_null CHECK
+inbox 16401_16429_3_not_null CHECK
+inbox 16401_16429_2_not_null CHECK
+inbox inbox_pkey PRIMARY KEY
+notificaciones 16401_16504_3_not_null CHECK
+notificaciones 16401_16504_2_not_null CHECK
+notificaciones 16401_16504_1_not_null CHECK
+notificaciones 16401_16504_5_not_null CHECK
+notificaciones 16401_16504_4_not_null CHECK
+notificaciones notificaciones_pedido_id_fkey FOREIGN KEY
+notificaciones notificaciones_pkey PRIMARY KEY
+notificaciones notificaciones_message_id_key UNIQUE
+notificaciones notificaciones_pedido_id_tipo_key UNIQUE
+outbox 16401_16414_4_not_null CHECK
+outbox 16401_16414_5_not_null CHECK
+outbox 16401_16414_6_not_null CHECK
+outbox 16401_16414_8_not_null CHECK
+outbox 16401_16414_1_not_null CHECK
+outbox 16401_16414_2_not_null CHECK
+outbox 16401_16414_3_not_null CHECK
+outbox outbox_pedido_id_fkey FOREIGN KEY
+outbox outbox_pkey PRIMARY KEY
+pedidos pedidos_estado_check CHECK
+pedidos pedidos_monto_check CHECK
+pedidos 16401_16402_1_not_null CHECK
+pedidos 16401_16402_2_not_null CHECK
+pedidos 16401_16402_3_not_null CHECK
+pedidos 16401_16402_4_not_null CHECK
+pedidos 16401_16402_5_not_null CHECK
+pedidos 16401_16402_7_not_null CHECK
+pedidos 16401_16402_8_not_null CHECK
+pedidos pedidos_pkey PRIMARY KEY
+pedidos pedidos_referencia_key UNIQUE
+rastreo 16401_16474_2_not_null CHECK
+rastreo 16401_16474_3_not_null CHECK
+rastreo 16401_16474_4_not_null CHECK
+rastreo 16401_16474_5_not_null CHECK
+rastreo 16401_16474_1_not_null CHECK
+rastreo rastreo_pedido_id_fkey FOREIGN KEY
+rastreo rastreo_pkey PRIMARY KEY
+rastreo rastreo_message_id_key UNIQUE
+saga_state 16401_16435_2_not_null CHECK
+saga_state 16401_16435_4_not_null CHECK
+saga_state 16401_16435_5_not_null CHECK
+saga_state 16401_16435_1_not_null CHECK
+saga_state saga_state_pedido_id_fkey FOREIGN KEY
+saga_state saga_state_pkey PRIMARY KEY
+vehiculos vehiculos_estado_check CHECK
+vehiculos 16401_16461_1_not_null CHECK
+vehiculos 16401_16461_2_not_null CHECK
+vehiculos 16401_16461_4_not_null CHECK
+vehiculos 16401_16461_3_not_null CHECK
+vehiculos vehiculos_pedido_id_fkey FOREIGN KEY
+vehiculos vehiculos_pkey PRIMARY KEY
+
+VALIDACION FINALIZADA

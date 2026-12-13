@@ -1,0 +1,30 @@
+MENSAJE DE PRUEBA PUBLICADO
+MESSAGE_ID: a3abebb2-3de9-4ba6-8b00-31c54cd5bffd
+DESTINO: rastreo.retry.5s
+RESULTADO FINAL ESPERADO: rastreo.dlq
+2026-12-13 08:52:11,354 ERROR ERROR PROCESAMIENTO id=a3abebb2-3de9-4ba6-8b00-31c54cd5bffd error='prueba.error.v1'
+2026-12-13 08:52:11,367 WARNING RETRY 5s id=a3abebb2-3de9-4ba6-8b00-31c54cd5bffd intento=1
+2026-12-13 08:52:16,386 ERROR ERROR PROCESAMIENTO id=a3abebb2-3de9-4ba6-8b00-31c54cd5bffd error='prueba.error.v1'
+2026-12-13 08:52:16,398 WARNING RETRY 30s id=a3abebb2-3de9-4ba6-8b00-31c54cd5bffd intento=2
+2026-12-13 08:52:46,416 ERROR ERROR PROCESAMIENTO id=a3abebb2-3de9-4ba6-8b00-31c54cd5bffd error='prueba.error.v1'
+2026-12-13 08:52:46,425 WARNING RETRY 120s id=a3abebb2-3de9-4ba6-8b00-31c54cd5bffd intento=3
+rastreo.dlq	0	0
+rastreo.retry.120s	1	0
+rastreo.retry.30s	0	0
+rastreo.q	0	0
+rastreo.retry.5s	0	0
+===== RESULTADO FINAL DLQ =====
+Sun Dec 13 08:56:26 -05 2026
+2026-12-13 08:52:11,354 ERROR ERROR PROCESAMIENTO id=a3abebb2-3de9-4ba6-8b00-31c54cd5bffd error='prueba.error.v1'
+2026-12-13 08:52:11,367 WARNING RETRY 5s id=a3abebb2-3de9-4ba6-8b00-31c54cd5bffd intento=1
+2026-12-13 08:52:16,386 ERROR ERROR PROCESAMIENTO id=a3abebb2-3de9-4ba6-8b00-31c54cd5bffd error='prueba.error.v1'
+2026-12-13 08:52:16,398 WARNING RETRY 30s id=a3abebb2-3de9-4ba6-8b00-31c54cd5bffd intento=2
+2026-12-13 08:52:46,416 ERROR ERROR PROCESAMIENTO id=a3abebb2-3de9-4ba6-8b00-31c54cd5bffd error='prueba.error.v1'
+2026-12-13 08:52:46,425 WARNING RETRY 120s id=a3abebb2-3de9-4ba6-8b00-31c54cd5bffd intento=3
+2026-12-13 08:54:46,450 ERROR ERROR PROCESAMIENTO id=a3abebb2-3de9-4ba6-8b00-31c54cd5bffd error='prueba.error.v1'
+2026-12-13 08:54:46,450 ERROR DLQ id=a3abebb2-3de9-4ba6-8b00-31c54cd5bffd reintentos agotados
+rastreo.dlq	1	0
+rastreo.retry.120s	0	0
+rastreo.retry.30s	0	0
+rastreo.q	0	0
+rastreo.retry.5s	0	0

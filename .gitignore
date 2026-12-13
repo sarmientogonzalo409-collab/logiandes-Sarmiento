@@ -61,3 +61,23 @@ data/tls/pg3/
 data/tls/minio/
 data/logs/
 *:Zone.Identifier
+
+# Tarea 5 - Credenciales y claves privadas
+/messaging/secrets/
+*.key
+.env
+.env.*
+!.env.example
+/services/.venv/
+
+# Tarea 5 - Archivos de ejecucion
+/services/runtime/
+__pycache__/
+*.pyc
+
+# Tarea 5 - Evidencias academicas autorizadas
+!/evidencias/
+/evidencias/*
+!/evidencias/tarea5/
+!/evidencias/tarea5/E*.txt
+!/evidencias/tarea5/SHA256SUMS.txt

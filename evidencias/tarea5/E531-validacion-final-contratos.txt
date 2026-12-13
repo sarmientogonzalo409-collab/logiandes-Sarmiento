@@ -1,0 +1,20 @@
+
+===== VALIDACION DE CONTRATOS =====
+credito.liberado.v1 VALIDOS: 1512 INVALIDOS: 0
+credito.liberar.v1 VALIDOS: 1512 INVALIDOS: 0
+credito.rechazado.v1 VALIDOS: 756 INVALIDOS: 0
+credito.reservado.v1 VALIDOS: 14348 INVALIDOS: 0
+credito.reservar.v1 VALIDOS: 15104 INVALIDOS: 0
+pedido.cancelado.v1 VALIDOS: 2268 INVALIDOS: 0
+pedido.confirmado.v1 VALIDOS: 12836 INVALIDOS: 0
+pedido.creado.v1 VALIDOS: 15104 INVALIDOS: 0
+vehiculo.asignado.v1 VALIDOS: 13592 INVALIDOS: 0
+vehiculo.asignar.v1 VALIDOS: 14348 INVALIDOS: 0
+vehiculo.liberado.v1 VALIDOS: 756 INVALIDOS: 0
+vehiculo.liberar.v1 VALIDOS: 756 INVALIDOS: 0
+vehiculo.no_disponible.v1 VALIDOS: 756 INVALIDOS: 0
+
+CONTRATOS: 13
+MENSAJES VALIDOS: 93648
+MENSAJES INVALIDOS: 0
+VALIDACION EXITOSA

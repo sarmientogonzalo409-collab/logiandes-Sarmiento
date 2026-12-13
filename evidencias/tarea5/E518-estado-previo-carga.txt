@@ -1,0 +1,66 @@
+===== ESTADO PREVIO A PRUEBA DE CARGA =====
+Sun Dec 13 08:57:35 -05 2026
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       2.8Gi       211Mi       190Mi       5.0Gi       4.8Gi
+Swap:          2.0Gi       5.7Mi       2.0Gi
+8
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G   18G  939G   2% /
+CONTAINER ID   NAME                             CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+adb8269c2d58   logiandes-control-plane          17.71%    1.566GiB / 7.613GiB   20.58%    222MB / 11.6MB    19.7MB / 1.7GB    538
+adc648be451e   lab2-zero-trust-pedidos-api-1    0.01%     18.2MiB / 7.613GiB    0.23%     1.98kB / 126B     19.3MB / 0B       1
+892822e5eb8e   lab1-eventos-saga-despacho-1     0.00%     0B / 0B               0.00%     0B / 0B           0B / 0B           0
+fabc29c34a50   lab1-eventos-saga-inventario-1   0.00%     0B / 0B               0.00%     0B / 0B           0B / 0B           0
+abae981e3d15   lab1-eventos-saga-pedidos-1      0.01%     13.94MiB / 7.613GiB   0.18%     10.4kB / 126B     799kB / 0B        1
+ec95391e213e   logiandes-data-pg1-1             0.03%     123.8MiB / 7.613GiB   1.59%     390MB / 6.26MB    51.8MB / 440MB    25
+4c08d6955e41   logiandes-data-pg2-1             4.49%     631.4MiB / 7.613GiB   8.10%     34.8MB / 822MB    196MB / 660MB     32
+a5121775a663   logiandes-data-pg3-1             0.13%     106.5MiB / 7.613GiB   1.37%     391MB / 6.32MB    11.7MB / 457MB    25
+2fe8f2f14db3   logiandes-storage-minio4-1       0.00%     0B / 0B               0.00%     0B / 0B           0B / 0B           0
+0666ac26b93b   logiandes-storage-minio2-1       0.00%     0B / 0B               0.00%     0B / 0B           0B / 0B           0
+fcc3d47c235b   logiandes-storage-minio1-1       0.00%     0B / 0B               0.00%     0B / 0B           0B / 0B           0
+c8dce6ed2d3b   logiandes-storage-minio3-1       0.00%     0B / 0B               0.00%     0B / 0B           0B / 0B           0
+4f2dbf90e454   logiandes-storage-kes-1          0.00%     0B / 0B               0.00%     0B / 0B           0B / 0B           0
+accf9d4226f8   logiandes-storage-vault-1        0.03%     42.7MiB / 7.613GiB    0.55%     1.63MB / 1.1MB    309MB / 8.19kB    10
+20a08fefb50c   logiandes-storage-s3-storage-1   0.03%     18.46MiB / 7.613GiB   0.24%     977kB / 1.05MB    25.8MB / 385kB    9
+0ef43fcfe9e7   logiandes-data-minio-1           0.00%     142.7MiB / 7.613GiB   1.83%     2.86MB / 742kB    28.2MB / 8.4MB    14
+aa55fc20e43f   logiandes-data-haproxy-1         0.96%     12.44MiB / 7.613GiB   0.16%     85.1MB / 72.4MB   508kB / 397kB     9
+56f1aeb8c93e   logiandes-data-etcd1-1           1.08%     20.78MiB / 7.613GiB   0.27%     18.8MB / 18.3MB   741kB / 3.15MB    11
+4667e4ab5817   logiandes-data-etcd3-1           1.23%     21.04MiB / 7.613GiB   0.27%     19.2MB / 19MB     745kB / 3.11MB    12
+56526d396afb   logiandes-data-etcd2-1           1.22%     35.16MiB / 7.613GiB   0.45%     30MB / 29.2MB     24.9MB / 3.16MB   12
+NAME                          READY   STATUS    RESTARTS   AGE   IP            NODE                      NOMINATED NODE   READINESS GATES
+logiandes-rabbitmq-server-0   1/1     Running   0          75m   10.244.0.17   logiandes-control-plane   <none>           <none>
+logiandes-rabbitmq-server-1   1/1     Running   0          76m   10.244.0.16   logiandes-control-plane   <none>           <none>
+logiandes-rabbitmq-server-2   1/1     Running   0          77m   10.244.0.15   logiandes-control-plane   <none>           <none>
+Timeout: 30.0 seconds ...
+Listing queues for vhost logiandes ...
+name	messages_ready	messages_unacknowledged
+despacho.retry.120s	0	0
+despacho.retry.5s	0	0
+despacho.dlq	0	0
+orquestador.q	0	0
+facturacion.q	0	0
+rastreo.dlq	1	0
+rastreo.retry.120s	0	0
+rastreo.retry.30s	0	0
+notificaciones.q	0	0
+rastreo.q	0	0
+notificaciones.retry.30s	0	0
+despacho.retry.30s	0	0
+notificaciones.dlq	0	0
+credito.retry.5s	0	0
+facturacion.dlq	0	0
+despacho.q	0	0
+credito.retry.120s	0	0
+facturacion.retry.5s	0	0
+notificaciones.retry.5s	0	0
+notificaciones.retry.120s	0	0
+credito.retry.30s	0	0
+credito.q	0	0
+orquestador.retry.5s	0	0
+facturacion.retry.120s	0	0
+orquestador.retry.120s	0	0
+facturacion.retry.30s	0	0
+rastreo.retry.5s	0	0
+orquestador.retry.30s	0	0
+credito.dlq	0	0
+orquestador.dlq	0	0

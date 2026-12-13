@@ -1,0 +1,41 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/gonzo/proyectos/logiandes-entrega/services/tests/reconcile_load.py", line 115, in <module>
+    cur.execute("""
+    ~~~~~~~~~~~^^^^
+        SELECT count(*)
+        ^^^^^^^^^^^^^^^
+    ...<8 lines>...
+          ) <> 1
+          ^^^^^^
+    """, (prefix,))
+    ^^^^^^^^^^^^^^^
+  File "/home/gonzo/proyectos/logiandes-entrega/services/.venv/lib/python3.14/site-packages/psycopg/cursor.py", line 117, in execute
+    raise ex.with_traceback(None)
+psycopg.OperationalError: consuming input failed: SSL error: unexpected eof while reading
+FECHA: 2026-12-13 09:27:47.977315-05:00
+PREFIJO: T5-LOAD-20261213090123-%
+
+===== CONCILIACION DE TABLAS =====
+PEDIDOS: esperado=15000 actual=15000 resultado=OK
+SAGA_STATE: esperado=15000 actual=15000 resultado=OK
+CREDITOS: esperado=14250 actual=14250 resultado=OK
+VEHICULOS: esperado=13500 actual=13500 resultado=OK
+RASTREO: esperado=30000 actual=30000 resultado=OK
+FACTURAS: esperado=12750 actual=12750 resultado=OK
+NOTIFICACIONES: esperado=15000 actual=14291 resultado=ERROR
+COMPENSACIONES: esperado=2250 actual=2250 resultado=OK
+OUTBOX: esperado=93000 actual=93000 resultado=OK
+INBOX: esperado=135750 actual=135041 resultado=ERROR
+
+===== ESTADOS FINALES =====
+CONFIRMADO: esperado=12750 actual=12750 resultado=OK
+CANCELADO: esperado=2250 actual=2250 resultado=OK
+PENDIENTE: esperado=0 actual=0 resultado=OK
+
+===== CONSISTENCIA DE ESCENARIOS =====
+ESTADOS INCORRECTOS: esperado=0 actual=0 resultado=OK
+
+===== OUTBOX =====
+OUTBOX PENDIENTES: esperado=0 actual=0 resultado=OK
