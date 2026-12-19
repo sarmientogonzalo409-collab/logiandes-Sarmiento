@@ -1,0 +1,8 @@
+spec:
+  template:
+    spec:
+      containers:
+        - name: operator
+          resources:
+            requests:
+              memory: 128Mi

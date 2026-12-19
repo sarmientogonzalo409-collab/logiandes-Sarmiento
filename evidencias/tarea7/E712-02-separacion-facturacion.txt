@@ -1,0 +1,33 @@
+=== E712-02 SEPARACION DE FACTURACION ===
+2026-12-19T00:03:16-05:00
+
+=== DEPLOYMENTS ===
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+facturacion          1/1     1            1           5d13h
+facturacion-worker   1/1     1            1           2m4s
+
+=== CONTENEDORES E IMAGENES ===
+DEPLOYMENT           CONTAINERS        IMAGE
+facturacion          facturacion-api   logiandes-services:7.0.0
+facturacion-worker   facturacion       logiandes-services:7.0.0
+
+=== PODS ===
+NAME                                  READY   STATUS    RESTARTS   AGE
+facturacion-74b46cb67-jsdm2           2/2     Running   0          88s
+facturacion-worker-76659c4b96-hc96q   2/2     Running   0          2m4s
+
+=== POLITICA DE SEGURIDAD ===
+NAME                               ACTION   AGE
+facturacion-worker-allow-nothing   ALLOW    2m13s
+
+=== COLA FACTURACION ===
+facturacion.q	0	0	1
+
+=== HEALTH API ===
+/health/live 200
+/health 200
+
+=== HEALTH WORKER ===
+startup 200
+ready 200
+live 200

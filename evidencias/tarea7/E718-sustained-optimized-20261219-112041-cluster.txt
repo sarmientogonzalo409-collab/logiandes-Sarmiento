@@ -1,0 +1,100 @@
+
+========================================
+TIMESTAMP: 2026-12-19T11:20:47-05:00
+========================================
+=== REPLICAS ===
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              2/2     2            2           6d1h
+facturacion          1/1     1            1           6d1h
+facturacion-worker   0/0     0            0           11h
+notificaciones       0/0     0            0           6d1h
+rastreo              1/1     1            1           6d1h
+=== HPA ===
+NAME                                 REFERENCE                       TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+api-pedidos                          Deployment/pedidos              cpu: 27%/60%, 0/2    2         3         2          11h
+keda-hpa-facturacion-worker-scaler   Deployment/facturacion-worker   <unknown>/20 (avg)   1         2         0          11h
+keda-hpa-notificaciones-scaler       Deployment/notificaciones       <unknown>/20 (avg)   1         2         0          11h
+keda-hpa-rastreo-scaler              Deployment/rastreo              0/20 (avg)           1         2         1          11h
+=== KEDA ===
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   11h
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   11h
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   11h
+=== CPU Y MEMORIA POR CONTENEDOR ===
+POD                            NAME              CPU(cores)   MEMORY(bytes)   
+credito-b88dc888f-gpfgp        credito           62m          36Mi            
+credito-b88dc888f-gpfgp        istio-proxy       3m           33Mi            
+despacho-547df9dfbf-xdgkm      despacho          59m          35Mi            
+despacho-547df9dfbf-xdgkm      istio-proxy       3m           32Mi            
+facturacion-74b46cb67-jsdm2    facturacion-api   44m          46Mi            
+facturacion-74b46cb67-jsdm2    istio-proxy       3m           35Mi            
+gateway-56479b7df-4r6wp        istio-proxy       3m           49Mi            
+gateway-56479b7df-4r6wp        nginx             1m           44Mi            
+keycloak-579587f56-dwpsd       istio-proxy       8m           54Mi            
+keycloak-579587f56-dwpsd       keycloak          3m           528Mi           
+logiandes-rabbitmq-server-0    rabbitmq          9m           135Mi           
+logiandes-rabbitmq-server-1    rabbitmq          10m          137Mi           
+logiandes-rabbitmq-server-2    rabbitmq          8m           129Mi           
+orquestador-7464c66fbb-vnpgm   istio-proxy       2m           32Mi            
+orquestador-7464c66fbb-vnpgm   orquestador       84m          41Mi            
+outbox-5879b9b58-95qcc         istio-proxy       14m          32Mi            
+outbox-5879b9b58-95qcc         outbox            86m          32Mi            
+pedidos-7cfbbc586-2mh7p        istio-proxy       3m           30Mi            
+pedidos-7cfbbc586-2mh7p        pedidos           53m          58Mi            
+pedidos-7cfbbc586-xqzmx        istio-proxy       3m           32Mi            
+pedidos-7cfbbc586-xqzmx        pedidos           39m          59Mi            
+rastreo-7ffbd56f7f-bk89n       istio-proxy       2m           32Mi            
+rastreo-7ffbd56f7f-bk89n       rastreo           78m          36Mi            
+=== RECURSOS DEL NODO ===
+NAME                      CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+logiandes-control-plane   1083m        13%      5690Mi          72%         
+
+========================================
+TIMESTAMP: 2026-12-19T11:21:02-05:00
+========================================
+=== REPLICAS ===
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              2/2     2            2           6d1h
+facturacion          1/1     1            1           6d1h
+facturacion-worker   0/0     0            0           11h
+notificaciones       0/0     0            0           6d1h
+rastreo              1/1     1            1           6d1h
+=== HPA ===
+NAME                                 REFERENCE                       TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+api-pedidos                          Deployment/pedidos              cpu: 23%/60%, 0/2    2         3         2          11h
+keda-hpa-facturacion-worker-scaler   Deployment/facturacion-worker   <unknown>/20 (avg)   1         2         0          11h
+keda-hpa-notificaciones-scaler       Deployment/notificaciones       <unknown>/20 (avg)   1         2         0          11h
+keda-hpa-rastreo-scaler              Deployment/rastreo              0/20 (avg)           1         2         1          11h
+=== KEDA ===
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   11h
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   11h
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   11h
+=== CPU Y MEMORIA POR CONTENEDOR ===
+POD                            NAME              CPU(cores)   MEMORY(bytes)   
+credito-b88dc888f-gpfgp        credito           61m          36Mi            
+credito-b88dc888f-gpfgp        istio-proxy       2m           33Mi            
+despacho-547df9dfbf-xdgkm      despacho          60m          46Mi            
+despacho-547df9dfbf-xdgkm      istio-proxy       3m           32Mi            
+facturacion-74b46cb67-jsdm2    facturacion-api   70m          46Mi            
+facturacion-74b46cb67-jsdm2    istio-proxy       2m           35Mi            
+gateway-56479b7df-4r6wp        istio-proxy       3m           48Mi            
+gateway-56479b7df-4r6wp        nginx             1m           44Mi            
+keycloak-579587f56-dwpsd       istio-proxy       3m           54Mi            
+keycloak-579587f56-dwpsd       keycloak          2m           528Mi           
+logiandes-rabbitmq-server-0    rabbitmq          8m           135Mi           
+logiandes-rabbitmq-server-1    rabbitmq          10m          137Mi           
+logiandes-rabbitmq-server-2    rabbitmq          8m           129Mi           
+orquestador-7464c66fbb-vnpgm   istio-proxy       2m           32Mi            
+orquestador-7464c66fbb-vnpgm   orquestador       43m          41Mi            
+outbox-5879b9b58-95qcc         istio-proxy       14m          33Mi            
+outbox-5879b9b58-95qcc         outbox            103m         32Mi            
+pedidos-7cfbbc586-2mh7p        istio-proxy       3m           30Mi            
+pedidos-7cfbbc586-2mh7p        pedidos           82m          73Mi            
+pedidos-7cfbbc586-xqzmx        istio-proxy       3m           33Mi            
+pedidos-7cfbbc586-xqzmx        pedidos           81m          68Mi            
+rastreo-7ffbd56f7f-bk89n       istio-proxy       3m           32Mi            
+rastreo-7ffbd56f7f-bk89n       rastreo           38m          36Mi            
+=== RECURSOS DEL NODO ===
+NAME                      CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+logiandes-control-plane   992m         12%      5641Mi          72%         

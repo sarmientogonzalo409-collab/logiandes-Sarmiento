@@ -1,0 +1,22 @@
+apiVersion: keda.sh/v1alpha1
+kind: TriggerAuthentication
+metadata:
+  name: rabbitmq-tls-auth
+  namespace: logiandes
+spec:
+  secretTargetRef:
+    - parameter: username
+      name: keda-rabbitmq-auth
+      key: username
+
+    - parameter: password
+      name: keda-rabbitmq-auth
+      key: password
+
+    - parameter: tls
+      name: keda-rabbitmq-auth
+      key: tls
+
+    - parameter: ca
+      name: keda-rabbitmq-auth
+      key: ca

@@ -1,0 +1,46 @@
+=== VALIDACION FINAL GATEWAY ===
+2026-12-19T12:05:18-05:00
+NAME      READY   UP-TO-DATE   AVAILABLE   AGE
+gateway   1/1     1            1           6d1h
+CONTENEDOR: nginx
+RECURSOS: {'limits': {'cpu': '1', 'memory': '512Mi'}, 'requests': {'cpu': '100m', 'memory': '128Mi'}}
+startupProbe {
+  "failureThreshold": 12,
+  "initialDelaySeconds": 5,
+  "periodSeconds": 5,
+  "successThreshold": 1,
+  "tcpSocket": {
+    "port": 8443
+  },
+  "timeoutSeconds": 2
+}
+readinessProbe {
+  "failureThreshold": 3,
+  "initialDelaySeconds": 10,
+  "periodSeconds": 5,
+  "successThreshold": 1,
+  "tcpSocket": {
+    "port": 8443
+  },
+  "timeoutSeconds": 1
+}
+livenessProbe {
+  "failureThreshold": 3,
+  "initialDelaySeconds": 20,
+  "periodSeconds": 15,
+  "successThreshold": 1,
+  "tcpSocket": {
+    "port": 8443
+  },
+  "timeoutSeconds": 1
+}
+=== VALIDACION HTTPS ===
+HTTP: 000
+TLS: 0
+
+=== RECUPERACION DEL PORT-FORWARD ===
+2026-12-19T12:06:32-05:00
+NAME      READY   UP-TO-DATE   AVAILABLE   AGE
+gateway   1/1     1            1           6d1h
+HTTP: 200
+TLS: 0

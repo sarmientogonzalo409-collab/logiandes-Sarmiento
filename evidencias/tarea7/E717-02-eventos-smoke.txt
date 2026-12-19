@@ -1,0 +1,53 @@
+=== E717-02 EVENTOS SMOKE TEST ===
+2026-12-19T00:37:14-05:00
+29m         Normal    SuccessfulRescale            horizontalpodautoscaler/api-pedidos                      New size: 2; reason: Current number of replicas below Spec.MinReplicas
+29m         Normal    SuccessfulRescale            horizontalpodautoscaler/api-pedidos                      New size: 3; reason: cpu container resource utilization (percentage of request) above target
+21m         Normal    KEDAScaleTargetDeactivated   scaledobject/notificaciones-scaler                       Deactivated apps/v1.Deployment logiandes/notificaciones from 1 to 0
+20m         Normal    KEDAScaleTargetDeactivated   scaledobject/facturacion-worker-scaler                   Deactivated apps/v1.Deployment logiandes/facturacion-worker from 1 to 0
+17m         Normal    KEDAScaleTargetActivated     scaledobject/notificaciones-scaler                       Scaled apps/v1.Deployment logiandes/notificaciones from 0 to 1, triggered by s0-rabbitmq-notificaciones-q
+17m         Normal    KEDAScaleTargetActivated     scaledobject/facturacion-worker-scaler                   Scaled apps/v1.Deployment logiandes/facturacion-worker from 0 to 1, triggered by s0-rabbitmq-facturacion-q
+15m         Normal    KEDAScaleTargetDeactivated   scaledobject/notificaciones-scaler                       Deactivated apps/v1.Deployment logiandes/notificaciones from 1 to 0
+15m         Normal    KEDAScaleTargetDeactivated   scaledobject/facturacion-worker-scaler                   Deactivated apps/v1.Deployment logiandes/facturacion-worker from 1 to 0
+2m58s       Normal    KEDAScaleTargetActivated     scaledobject/notificaciones-scaler                       Scaled apps/v1.Deployment logiandes/notificaciones from 0 to 1, triggered by s0-rabbitmq-notificaciones-q
+2m58s       Normal    KEDAScaleTargetActivated     scaledobject/facturacion-worker-scaler                   Scaled apps/v1.Deployment logiandes/facturacion-worker from 0 to 1, triggered by s0-rabbitmq-facturacion-q
+2m48s       Normal    SuccessfulRescale            horizontalpodautoscaler/keda-hpa-notificaciones-scaler   New size: 2; reason: external metric s0-rabbitmq-notificaciones-q(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: notificaciones-scaler,},MatchExpressions:[]LabelSelectorRequirement{},}) above target
+108s        Normal    KEDAScaleTargetDeactivated   scaledobject/notificaciones-scaler                       Deactivated apps/v1.Deployment logiandes/notificaciones from 2 to 0
+108s        Normal    KEDAScaleTargetDeactivated   scaledobject/facturacion-worker-scaler                   Deactivated apps/v1.Deployment logiandes/facturacion-worker from 1 to 0
+
+Name:                                                     keda-hpa-notificaciones-scaler
+Namespace:                                                logiandes
+Labels:                                                   app.kubernetes.io/managed-by=keda-operator
+                                                          app.kubernetes.io/name=keda-hpa-notificaciones-scaler
+                                                          app.kubernetes.io/part-of=notificaciones-scaler
+                                                          app.kubernetes.io/version=2.21.2
+                                                          scaledobject.keda.sh/name=notificaciones-scaler
+Annotations:                                              <none>
+CreationTimestamp:                                        Sat, 19 Dec 2026 00:15:39 -0500
+Reference:                                                Deployment/notificaciones
+Metrics:                                                  ( current / target )
+  "s0-rabbitmq-notificaciones-q" (target average value):  <unknown> / 20
+Min replicas:                                             1
+Max replicas:                                             2
+Behavior:
+  Scale Up:
+    Stabilization Window: 0 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods  Value: 1  Period: 15 seconds
+  Scale Down:
+    Stabilization Window: 60 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods  Value: 1  Period: 30 seconds
+Deployment pods:    0 current / 0 desired
+Conditions:
+  Type            Status  Reason              Message
+  ----            ------  ------              -------
+  AbleToScale     True    SucceededGetScale   the HPA controller was able to get the target's current scale
+  ScalingActive   False   ScalingDisabled     scaling is disabled since the replica count of the target is zero
+  ScalingLimited  False   DesiredWithinRange  the desired count is within the acceptable range
+  ScaledToZero    False   NotScaledToZero     the HPA controller did not scale the workload to zero
+Events:
+  Type    Reason             Age    From                       Message
+  ----    ------             ----   ----                       -------
+  Normal  SuccessfulRescale  2m49s  horizontal-pod-autoscaler  New size: 2; reason: external metric s0-rabbitmq-notificaciones-q(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: notificaciones-scaler,},MatchExpressions:[]LabelSelectorRequirement{},}) above target

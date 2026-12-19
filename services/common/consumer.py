@@ -50,7 +50,12 @@ def process_message(service, message, handler):
     return True
 
 
+from services.common.worker_health import WorkerHealth
+
+
 def run_consumer(service, handler):
+    health = WorkerHealth()
+    health.start()
 
     logger = logging.getLogger(service)
 
@@ -167,17 +172,22 @@ def run_consumer(service, handler):
                 service
             )
 
+            health.set_ready(True)
             channel.start_consuming()
+            health.set_ready(False)
 
         except KeyboardInterrupt:
+            health.set_ready(False)
             logger.info("CONSUMIDOR DETENIDO")
             return
 
         except Exception as exc:
             logger.error("ERROR CONSUMIDOR: %s", exc)
+            health.set_ready(False)
             time.sleep(3)
 
         finally:
+            health.set_ready(False)
             if connection and connection.is_open:
                 try:
                     connection.close()

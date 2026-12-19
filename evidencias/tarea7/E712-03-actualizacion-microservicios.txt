@@ -1,0 +1,80 @@
+
+======================================
+ACTUALIZANDO: credito
+======================================
+2026-12-19T00:03:27-05:00
+deployment.apps/credito configured
+Waiting for deployment "credito" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "credito" rollout to finish: 1 old replicas are pending termination...
+deployment "credito" successfully rolled out
+NAME      READY   UP-TO-DATE   AVAILABLE   AGE
+credito   1/1     1            1           5d13h
+logiandes-services:7.0.0
+ACTUALIZACION CORRECTA: credito
+
+======================================
+ACTUALIZANDO: despacho
+======================================
+2026-12-19T00:03:39-05:00
+deployment.apps/despacho configured
+Waiting for deployment "despacho" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "despacho" rollout to finish: 1 old replicas are pending termination...
+deployment "despacho" successfully rolled out
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+despacho   1/1     1            1           5d13h
+logiandes-services:7.0.0
+ACTUALIZACION CORRECTA: despacho
+
+======================================
+ACTUALIZANDO: orquestador
+======================================
+2026-12-19T00:03:47-05:00
+deployment.apps/orquestador configured
+Waiting for deployment "orquestador" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "orquestador" rollout to finish: 1 old replicas are pending termination...
+deployment "orquestador" successfully rolled out
+NAME          READY   UP-TO-DATE   AVAILABLE   AGE
+orquestador   1/1     1            1           5d13h
+logiandes-services:7.0.0
+ACTUALIZACION CORRECTA: orquestador
+
+======================================
+ACTUALIZANDO: outbox
+======================================
+2026-12-19T00:03:54-05:00
+deployment.apps/outbox configured
+Waiting for deployment "outbox" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "outbox" rollout to finish: 1 old replicas are pending termination...
+deployment "outbox" successfully rolled out
+NAME     READY   UP-TO-DATE   AVAILABLE   AGE
+outbox   1/1     1            1           5d13h
+logiandes-services:7.0.0
+ACTUALIZACION CORRECTA: outbox
+
+======================================
+ACTUALIZANDO: rastreo
+======================================
+2026-12-19T00:04:01-05:00
+deployment.apps/rastreo configured
+Waiting for deployment "rastreo" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "rastreo" rollout to finish: 1 old replicas are pending termination...
+deployment "rastreo" successfully rolled out
+NAME      READY   UP-TO-DATE   AVAILABLE   AGE
+rastreo   1/1     1            1           5d13h
+logiandes-services:7.0.0
+ACTUALIZACION CORRECTA: rastreo
+
+======================================
+ACTUALIZANDO: pedidos
+======================================
+2026-12-19T00:04:08-05:00
+deployment.apps/pedidos configured
+Waiting for deployment "pedidos" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "pedidos" rollout to finish: 1 old replicas are pending termination...
+deployment "pedidos" successfully rolled out
+NAME      READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos   1/1     1            1           5d13h
+logiandes-services:7.0.0
+ACTUALIZACION CORRECTA: pedidos
+
+RESULTADO: TODOS LOS MICROSERVICIOS ACTUALIZADOS

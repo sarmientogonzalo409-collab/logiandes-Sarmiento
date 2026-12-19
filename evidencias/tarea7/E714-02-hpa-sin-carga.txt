@@ -1,0 +1,88 @@
+
+2026-12-19T00:12:50-05:00
+POD                       NAME          CPU(cores)   MEMORY(bytes)   
+pedidos-74f556b88-74vf8   istio-proxy   3m           31Mi            
+pedidos-74f556b88-74vf8   pedidos       96m          58Mi            
+pedidos-74f556b88-8tp4w   istio-proxy   3m           36Mi            
+pedidos-74f556b88-8tp4w   pedidos       85m          72Mi            
+pedidos-74f556b88-f5b2t   istio-proxy   3m           31Mi            
+pedidos-74f556b88-f5b2t   pedidos       56m          59Mi            
+NAME          REFERENCE            TARGETS             MINPODS   MAXPODS   REPLICAS   AGE
+api-pedidos   Deployment/pedidos   cpu: 52%/60%, 0/2   2         3         3          5m21s
+
+2026-12-19T00:13:06-05:00
+POD                       NAME          CPU(cores)   MEMORY(bytes)   
+pedidos-74f556b88-74vf8   istio-proxy   3m           31Mi            
+pedidos-74f556b88-74vf8   pedidos       56m          72Mi            
+pedidos-74f556b88-8tp4w   istio-proxy   4m           35Mi            
+pedidos-74f556b88-8tp4w   pedidos       62m          60Mi            
+pedidos-74f556b88-f5b2t   istio-proxy   2m           31Mi            
+pedidos-74f556b88-f5b2t   pedidos       69m          59Mi            
+NAME          REFERENCE            TARGETS             MINPODS   MAXPODS   REPLICAS   AGE
+api-pedidos   Deployment/pedidos   cpu: 79%/60%, 0/2   2         3         3          5m37s
+
+2026-12-19T00:13:21-05:00
+POD                       NAME          CPU(cores)   MEMORY(bytes)   
+pedidos-74f556b88-74vf8   istio-proxy   2m           31Mi            
+pedidos-74f556b88-74vf8   pedidos       53m          58Mi            
+pedidos-74f556b88-8tp4w   istio-proxy   4m           35Mi            
+pedidos-74f556b88-8tp4w   pedidos       66m          60Mi            
+pedidos-74f556b88-f5b2t   istio-proxy   2m           31Mi            
+pedidos-74f556b88-f5b2t   pedidos       69m          59Mi            
+NAME          REFERENCE            TARGETS             MINPODS   MAXPODS   REPLICAS   AGE
+api-pedidos   Deployment/pedidos   cpu: 62%/60%, 0/2   2         3         3          5m52s
+
+2026-12-19T00:13:36-05:00
+POD                       NAME          CPU(cores)   MEMORY(bytes)   
+pedidos-74f556b88-74vf8   istio-proxy   2m           31Mi            
+pedidos-74f556b88-74vf8   pedidos       72m          58Mi            
+pedidos-74f556b88-8tp4w   istio-proxy   2m           35Mi            
+pedidos-74f556b88-8tp4w   pedidos       47m          60Mi            
+pedidos-74f556b88-f5b2t   istio-proxy   3m           31Mi            
+pedidos-74f556b88-f5b2t   pedidos       53m          59Mi            
+NAME          REFERENCE            TARGETS             MINPODS   MAXPODS   REPLICAS   AGE
+api-pedidos   Deployment/pedidos   cpu: 62%/60%, 0/2   2         3         3          6m7s
+
+2026-12-19T00:13:51-05:00
+POD                       NAME          CPU(cores)   MEMORY(bytes)   
+pedidos-74f556b88-74vf8   istio-proxy   3m           31Mi            
+pedidos-74f556b88-74vf8   pedidos       45m          58Mi            
+pedidos-74f556b88-8tp4w   istio-proxy   3m           35Mi            
+pedidos-74f556b88-8tp4w   pedidos       47m          60Mi            
+pedidos-74f556b88-f5b2t   istio-proxy   3m           31Mi            
+pedidos-74f556b88-f5b2t   pedidos       53m          59Mi            
+NAME          REFERENCE            TARGETS             MINPODS   MAXPODS   REPLICAS   AGE
+api-pedidos   Deployment/pedidos   cpu: 57%/60%, 0/2   2         3         3          6m23s
+
+2026-12-19T00:14:07-05:00
+POD                       NAME          CPU(cores)   MEMORY(bytes)   
+pedidos-74f556b88-74vf8   istio-proxy   3m           30Mi            
+pedidos-74f556b88-74vf8   pedidos       36m          58Mi            
+pedidos-74f556b88-8tp4w   istio-proxy   3m           35Mi            
+pedidos-74f556b88-8tp4w   pedidos       58m          59Mi            
+pedidos-74f556b88-f5b2t   istio-proxy   4m           31Mi            
+pedidos-74f556b88-f5b2t   pedidos       59m          59Mi            
+NAME          REFERENCE            TARGETS             MINPODS   MAXPODS   REPLICAS   AGE
+api-pedidos   Deployment/pedidos   cpu: 48%/60%, 0/2   2         3         3          6m38s
+
+2026-12-19T00:14:22-05:00
+POD                       NAME          CPU(cores)   MEMORY(bytes)   
+pedidos-74f556b88-74vf8   istio-proxy   2m           30Mi            
+pedidos-74f556b88-74vf8   pedidos       92m          58Mi            
+pedidos-74f556b88-8tp4w   istio-proxy   7m           35Mi            
+pedidos-74f556b88-8tp4w   pedidos       60m          59Mi            
+pedidos-74f556b88-f5b2t   istio-proxy   2m           31Mi            
+pedidos-74f556b88-f5b2t   pedidos       61m          59Mi            
+NAME          REFERENCE            TARGETS             MINPODS   MAXPODS   REPLICAS   AGE
+api-pedidos   Deployment/pedidos   cpu: 51%/60%, 0/2   2         3         3          6m53s
+
+2026-12-19T00:14:37-05:00
+POD                       NAME          CPU(cores)   MEMORY(bytes)   
+pedidos-74f556b88-74vf8   istio-proxy   4m           30Mi            
+pedidos-74f556b88-74vf8   pedidos       114m         58Mi            
+pedidos-74f556b88-8tp4w   istio-proxy   4m           35Mi            
+pedidos-74f556b88-8tp4w   pedidos       72m          59Mi            
+pedidos-74f556b88-f5b2t   istio-proxy   4m           31Mi            
+pedidos-74f556b88-f5b2t   pedidos       61m          59Mi            
+NAME          REFERENCE            TARGETS             MINPODS   MAXPODS   REPLICAS   AGE
+api-pedidos   Deployment/pedidos   cpu: 71%/60%, 0/2   2         3         3          7m9s

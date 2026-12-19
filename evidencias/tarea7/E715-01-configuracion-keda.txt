@@ -1,0 +1,329 @@
+=== E715-01 CONFIGURACION KEDA ===
+2026-12-19T00:17:33-05:00
+
+=== TRIGGER AUTHENTICATION ===
+NAME                PODIDENTITY   SECRET               ENV   VAULTADDRESS
+rabbitmq-tls-auth                 keda-rabbitmq-auth         
+
+=== SCALEDOBJECTS ===
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   28s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   114s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   15s
+
+=== DETALLE SCALEDOBJECTS ===
+Name:         facturacion-worker-scaler
+Namespace:    logiandes
+Labels:       scaledobject.keda.sh/name=facturacion-worker-scaler
+Annotations:  <none>
+API Version:  keda.sh/v1alpha1
+Kind:         ScaledObject
+Metadata:
+  Creation Timestamp:  2026-12-19T05:17:05Z
+  Finalizers:
+    finalizer.keda.sh
+  Generation:        2
+  Resource Version:  83196
+  UID:               3671dde6-123f-4adc-8f8b-2460eeb7a7d7
+Spec:
+  Advanced:
+    Horizontal Pod Autoscaler Config:
+      Behavior:
+        Scale Down:
+          Policies:
+            Period Seconds:              30
+            Type:                        Pods
+            Value:                       1
+          Stabilization Window Seconds:  60
+        Scale Up:
+          Policies:
+            Period Seconds:              15
+            Type:                        Pods
+            Value:                       1
+          Stabilization Window Seconds:  0
+    Scaling Modifiers:
+  Cooldown Period:    60
+  Max Replica Count:  2
+  Min Replica Count:  0
+  Polling Interval:   5
+  Scale Target Ref:
+    API Version:  apps/v1
+    Kind:         Deployment
+    Name:         facturacion-worker
+  Triggers:
+    Authentication Ref:
+      Name:  rabbitmq-tls-auth
+    Metadata:
+      Activation Value:        0
+      Exclude Unacknowledged:  false
+      Host:                    https://logiandes-rabbitmq.logiandes.svc.cluster.local:15671/logiandes
+      Mode:                    QueueLength
+      Protocol:                http
+      Queue Name:              facturacion.q
+      Unsafe Ssl:              false
+      Value:                   20
+    Metric Type:               AverageValue
+    Type:                      rabbitmq
+Status:
+  Authentications Types:  rabbitmq-tls-auth
+  Conditions:
+    Message:  ScaledObject is defined correctly and is ready for scaling
+    Reason:   ScaledObjectReady
+    Status:   True
+    Type:     Ready
+    Message:  Scaling is not performed because triggers are not active
+    Reason:   ScalerNotActive
+    Status:   False
+    Type:     Active
+    Message:  No fallbacks are active on this scaled object
+    Reason:   NoFallbackFound
+    Status:   False
+    Type:     Fallback
+    Status:   False
+    Type:     Paused
+    Message:  scaling is disabled since the replica count of the target is zero
+    Reason:   ScalingDisabled
+    Status:   True
+    Type:     HPAActive
+  External Metric Names:
+    s0-rabbitmq-facturacion-q
+  Hpa Name:                keda-hpa-facturacion-worker-scaler
+  Original Replica Count:  1
+  Scale Target GVKR:
+    Group:            apps
+    Kind:             Deployment
+    Resource:         deployments
+    Version:          v1
+  Scale Target Kind:  apps/v1.Deployment
+  Triggers Activity:
+    s0-rabbitmq-facturacion-q:
+      Is Active:   false
+  Triggers Types:  rabbitmq
+
+
+Name:         notificaciones-scaler
+Namespace:    logiandes
+Labels:       scaledobject.keda.sh/name=notificaciones-scaler
+Annotations:  <none>
+API Version:  keda.sh/v1alpha1
+Kind:         ScaledObject
+Metadata:
+  Creation Timestamp:  2026-12-19T05:15:39Z
+  Finalizers:
+    finalizer.keda.sh
+  Generation:        2
+  Resource Version:  82894
+  UID:               e8111764-ff08-4608-bf8a-b64b813c8cff
+Spec:
+  Advanced:
+    Horizontal Pod Autoscaler Config:
+      Behavior:
+        Scale Down:
+          Policies:
+            Period Seconds:              30
+            Type:                        Pods
+            Value:                       1
+          Stabilization Window Seconds:  60
+        Scale Up:
+          Policies:
+            Period Seconds:              15
+            Type:                        Pods
+            Value:                       1
+          Stabilization Window Seconds:  0
+    Scaling Modifiers:
+  Cooldown Period:    60
+  Max Replica Count:  2
+  Min Replica Count:  0
+  Polling Interval:   5
+  Scale Target Ref:
+    API Version:  apps/v1
+    Kind:         Deployment
+    Name:         notificaciones
+  Triggers:
+    Authentication Ref:
+      Name:  rabbitmq-tls-auth
+    Metadata:
+      Activation Value:        0
+      Exclude Unacknowledged:  false
+      Host:                    https://logiandes-rabbitmq.logiandes.svc.cluster.local:15671/logiandes
+      Mode:                    QueueLength
+      Protocol:                http
+      Queue Name:              notificaciones.q
+      Unsafe Ssl:              false
+      Value:                   20
+    Metric Type:               AverageValue
+    Type:                      rabbitmq
+Status:
+  Authentications Types:  rabbitmq-tls-auth
+  Conditions:
+    Message:  ScaledObject is defined correctly and is ready for scaling
+    Reason:   ScaledObjectReady
+    Status:   True
+    Type:     Ready
+    Message:  Scaling is not performed because triggers are not active
+    Reason:   ScalerNotActive
+    Status:   False
+    Type:     Active
+    Message:  No fallbacks are active on this scaled object
+    Reason:   NoFallbackFound
+    Status:   False
+    Type:     Fallback
+    Status:   False
+    Type:     Paused
+    Message:  scaling is disabled since the replica count of the target is zero
+    Reason:   ScalingDisabled
+    Status:   True
+    Type:     HPAActive
+  External Metric Names:
+    s0-rabbitmq-notificaciones-q
+  Hpa Name:                keda-hpa-notificaciones-scaler
+  Original Replica Count:  1
+  Scale Target GVKR:
+    Group:            apps
+    Kind:             Deployment
+    Resource:         deployments
+    Version:          v1
+  Scale Target Kind:  apps/v1.Deployment
+  Triggers Activity:
+    s0-rabbitmq-notificaciones-q:
+      Is Active:   false
+  Triggers Types:  rabbitmq
+
+
+Name:         rastreo-scaler
+Namespace:    logiandes
+Labels:       scaledobject.keda.sh/name=rastreo-scaler
+Annotations:  <none>
+API Version:  keda.sh/v1alpha1
+Kind:         ScaledObject
+Metadata:
+  Creation Timestamp:  2026-12-19T05:17:18Z
+  Finalizers:
+    finalizer.keda.sh
+  Generation:        2
+  Resource Version:  83214
+  UID:               1a035306-a25b-4de7-b81b-e5502d822fb6
+Spec:
+  Advanced:
+    Horizontal Pod Autoscaler Config:
+      Behavior:
+        Scale Down:
+          Policies:
+            Period Seconds:              30
+            Type:                        Pods
+            Value:                       1
+          Stabilization Window Seconds:  60
+        Scale Up:
+          Policies:
+            Period Seconds:              15
+            Type:                        Pods
+            Value:                       1
+          Stabilization Window Seconds:  0
+    Scaling Modifiers:
+  Max Replica Count:  2
+  Min Replica Count:  1
+  Scale Target Ref:
+    API Version:  apps/v1
+    Kind:         Deployment
+    Name:         rastreo
+  Triggers:
+    Authentication Ref:
+      Name:  rabbitmq-tls-auth
+    Metadata:
+      Activation Value:        0
+      Exclude Unacknowledged:  false
+      Host:                    https://logiandes-rabbitmq.logiandes.svc.cluster.local:15671/logiandes
+      Mode:                    QueueLength
+      Protocol:                http
+      Queue Name:              rastreo.q
+      Unsafe Ssl:              false
+      Value:                   20
+    Metric Type:               AverageValue
+    Type:                      rabbitmq
+Status:
+  Authentications Types:  rabbitmq-tls-auth
+  Conditions:
+    Message:  ScaledObject is defined correctly and is ready for scaling
+    Reason:   ScaledObjectReady
+    Status:   True
+    Type:     Ready
+    Message:  Scaling is not performed because triggers are not active
+    Reason:   ScalerNotActive
+    Status:   False
+    Type:     Active
+    Message:  No fallbacks are active on this scaled object
+    Reason:   NoFallbackFound
+    Status:   False
+    Type:     Fallback
+    Status:   False
+    Type:     Paused
+  External Metric Names:
+    s0-rabbitmq-rastreo-q
+  Hpa Name:                keda-hpa-rastreo-scaler
+  Original Replica Count:  1
+  Scale Target GVKR:
+    Group:            apps
+    Kind:             Deployment
+    Resource:         deployments
+    Version:          v1
+  Scale Target Kind:  apps/v1.Deployment
+  Triggers Activity:
+    s0-rabbitmq-rastreo-q:
+      Is Active:   false
+  Triggers Types:  rabbitmq
+
+=== HPA ===
+NAME                                 REFERENCE                       TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+api-pedidos                          Deployment/pedidos              cpu: 57%/60%, 0/2    2         3         3          10m
+keda-hpa-facturacion-worker-scaler   Deployment/facturacion-worker   <unknown>/20 (avg)   1         2         0          29s
+keda-hpa-notificaciones-scaler       Deployment/notificaciones       <unknown>/20 (avg)   1         2         0          115s
+keda-hpa-rastreo-scaler              Deployment/rastreo              0/20 (avg)           1         2         1          13s
+
+=== DEPLOYMENTS ===
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+credito              1/1     1            1           5d14h
+despacho             1/1     1            1           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   0/0     0            0           16m
+gateway              1/1     1            1           5d13h
+keycloak             1/1     1            1           5d8h
+notificaciones       0/0     0            0           5d14h
+orquestador          1/1     1            1           5d14h
+outbox               1/1     1            1           5d14h
+pedidos              3/3     3            3           5d14h
+rastreo              1/1     1            1           5d14h
+
+=== PODS ===
+NAME                                  READY   STATUS        RESTARTS       AGE
+credito-b88dc888f-gpfgp               2/2     Running       0              14m
+despacho-547df9dfbf-xdgkm             2/2     Running       0              13m
+facturacion-74b46cb67-jsdm2           2/2     Running       0              15m
+facturacion-worker-76659c4b96-hc96q   2/2     Terminating   0              16m
+gateway-56479b7df-4r6wp               2/2     Running       2 (152m ago)   5d8h
+keycloak-579587f56-dwpsd              2/2     Running       0              37m
+logiandes-rabbitmq-server-0           1/1     Running       1 (152m ago)   5d15h
+logiandes-rabbitmq-server-1           1/1     Running       1 (152m ago)   5d16h
+logiandes-rabbitmq-server-2           1/1     Running       1 (152m ago)   5d16h
+orquestador-7464c66fbb-vnpgm          2/2     Running       0              13m
+outbox-5879b9b58-95qcc                2/2     Running       0              13m
+pedidos-74f556b88-74vf8               2/2     Running       0              10m
+pedidos-74f556b88-8tp4w               2/2     Running       0              13m
+pedidos-74f556b88-f5b2t               2/2     Running       0              9m20s
+rastreo-7ffbd56f7f-bk89n              2/2     Running       0              13m
+
+=== PERMISOS USUARIO KEDA ===
+Listing permissions for user "svc_keda" ...
+vhost	configure	write	read
+logiandes	^$	^$	^$
+
+=== CAPACIDAD DEL NODO ===
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests      Limits
+  --------           --------      ------
+  cpu                5425m (67%)   23350m (291%)
+  memory             6722Mi (86%)  16072Mi (206%)
+  ephemeral-storage  0 (0%)        0 (0%)
+  hugepages-1Gi      0 (0%)        0 (0%)
+  hugepages-2Mi      0 (0%)        0 (0%)
+Events:              <none>

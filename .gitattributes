@@ -1,0 +1,8 @@
+
+# Tarea 7 - Conservar formato original de evidencias
+evidencias/tarea7/*.txt -whitespace
+
+# Preservar archivos originales de evidencia
+evidencias/tarea7/*.csv -text whitespace=cr-at-eol
+evidencias/tarea7/*.txt -text -whitespace
+evidencias/tarea7/*.json -text

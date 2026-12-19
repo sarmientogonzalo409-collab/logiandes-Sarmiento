@@ -1,0 +1,34 @@
+=== E703-04 - OPTIMIZACION DE GRAFANA ===
+2026-12-18T22:33:05-05:00
+=== RECURSOS ASIGNADOS ===
+{"limits":{"cpu":"2","memory":"768Mi"},"requests":{"cpu":"250m","memory":"256Mi"}}
+=== ESTADO DE SALUD ===
+{
+  "database": "ok",
+  "version": "13.4.0",
+  "commit": "e360c799eda31299e1a21c9c4054af28750ded35"
+}
+HTTP: 200
+Tiempo: 0.003665s
+=== CONSUMO DEL NODO ===
+NAME                      CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+logiandes-control-plane   406m         5%       4739Mi          60%         
+=== CONSUMO POR CONTENEDOR ===
+POD                                                    NAME                     CPU(cores)   MEMORY(bytes)   
+monitoring-grafana-78cdb77d86-gbw7f                    grafana                  12m          534Mi           
+monitoring-grafana-78cdb77d86-gbw7f                    grafana-sc-dashboard     1m           81Mi            
+monitoring-grafana-78cdb77d86-gbw7f                    grafana-sc-datasources   1m           80Mi            
+monitoring-kube-prometheus-operator-6c89f8f864-ktpzt   kube-prometheus-stack    3m           52Mi            
+monitoring-kube-state-metrics-59cc8d989-j55lx          kube-state-metrics       2m           46Mi            
+prometheus-monitoring-kube-prometheus-prometheus-0     config-reloader          0m           34Mi            
+prometheus-monitoring-kube-prometheus-prometheus-0     prometheus               11m          209Mi           
+=== DISPONIBILIDAD ===
+NAME                                                   READY   STATUS    RESTARTS   AGE
+monitoring-grafana-78cdb77d86-gbw7f                    3/3     Running   0          116s
+monitoring-kube-prometheus-operator-6c89f8f864-ktpzt   1/1     Running   0          19m
+monitoring-kube-state-metrics-59cc8d989-j55lx          1/1     Running   0          19m
+prometheus-monitoring-kube-prometheus-prometheus-0     2/2     Running   0          15m
+=== MEMORIA WSL ===
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       4.4Gi        99Mi        83Mi       3.4Gi       3.2Gi
+Swap:          2.0Gi       390Mi       1.6Gi

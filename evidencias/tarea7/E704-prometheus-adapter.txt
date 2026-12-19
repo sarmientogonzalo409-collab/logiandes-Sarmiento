@@ -1,0 +1,88 @@
+=== E704 - PROMETHEUS ADAPTER ===
+2026-12-18T22:52:42-05:00
+=== VERSION DEL CHART ===
+5.5.0
+=== CONFIGURACION DEL ADAPTER ===
+prometheus:
+  url: http://monitoring-kube-prometheus-prometheus.monitoring.svc.cluster.local
+  port: 9090
+
+replicas: 1
+
+metricsRelistInterval: 30s
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 250m
+    memory: 256Mi
+
+rules:
+  default: false
+  custom:
+    - seriesQuery: 'istio_requests_total{namespace="logiandes",pod!="",destination_workload="pedidos",reporter="destination"}'
+      resources:
+        overrides:
+          namespace:
+            resource: namespace
+          pod:
+            resource: pod
+      name:
+        matches: "^istio_requests_total$"
+        as: "http_requests_per_second"
+      metricsQuery: 'sum(rate(<<.Series>>{<<.LabelMatchers>>,destination_workload="pedidos",reporter="destination"}[2m])) by (<<.GroupBy>>)'
+=== HELM ===
+NAME              	NAMESPACE 	REVISION	UPDATED                                	STATUS  	CHART                       	APP VERSION
+monitoring        	monitoring	1       	2026-12-18 22:08:32.762548589 -0500 -05	deployed	kube-prometheus-stack-96.8.2	v0.96.0    
+prometheus-adapter	monitoring	1       	2026-12-18 22:50:59.221846345 -0500 -05	deployed	prometheus-adapter-5.5.0    	v0.12.0    
+=== DISPONIBILIDAD DE APIS ===
+v1beta1.custom.metrics.k8s.io     monitoring/prometheus-adapter   True        104s
+v1beta1.metrics.k8s.io            kube-system/metrics-server      True        47m
+=== METRICAS PERSONALIZADAS ===
+{
+    "kind": "APIResourceList",
+    "apiVersion": "v1",
+    "groupVersion": "custom.metrics.k8s.io/v1beta1",
+    "resources": [
+        {
+            "name": "pods/http_requests_per_second",
+            "singularName": "",
+            "namespaced": true,
+            "kind": "MetricValueList",
+            "verbs": [
+                "get"
+            ]
+        },
+        {
+            "name": "namespaces/http_requests_per_second",
+            "singularName": "",
+            "namespaced": false,
+            "kind": "MetricValueList",
+            "verbs": [
+                "get"
+            ]
+        }
+    ]
+}
+=== SOLICITUDES POR SEGUNDO POR POD ===
+{
+    "kind": "MetricValueList",
+    "apiVersion": "custom.metrics.k8s.io/v1beta1",
+    "metadata": {},
+    "items": [
+        {
+            "describedObject": {
+                "kind": "Pod",
+                "namespace": "logiandes",
+                "name": "pedidos-6768668898-6lx4r",
+                "apiVersion": "/v1"
+            },
+            "metricName": "http_requests_per_second",
+            "timestamp": "2026-12-19T03:52:45Z",
+            "value": "0",
+            "selector": null
+        }
+    ]
+}

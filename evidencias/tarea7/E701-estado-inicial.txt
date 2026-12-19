@@ -1,0 +1,191 @@
+=== E701 - ESTADO INICIAL TAREA 7 ===
+2026-12-18T22:02:49-05:00
+=== REPOSITORIO GIT ===
+On branch tarea-7
+nothing to commit, working tree clean
+  main
+  tarea-3
+  tarea-4
+  tarea-5
+  tarea-6
+* tarea-7
+84281d6 Tarea 6: seguridad de microservicios, WAF, Istio mTLS, Keycloak y Zero Trust
+5a3b30d Entrega Tarea 5 - RabbitMQ, Transactional Outbox y SAGA
+48fb0cb Tarea 4: documentacion final, residencia de datos, evidencias y validacion de respaldos distribuidos
+148116b Tarea 4: almacenamiento distribuido MinIO, KES, Vault e integracion pgBackRest
+b5483e1 Tarea 3: informe final y diagrama de arquitectura
+=== KUBERNETES ===
+kind-logiandes
+NAME                      STATUS   ROLES           AGE     VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION                              CONTAINER-RUNTIME
+logiandes-control-plane   Ready    control-plane   5d14h   v1.37.0   172.21.0.2    <none>        Debian GNU/Linux 13 (trixie)   6.18.58.1-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+NAME                 STATUS   AGE
+cert-manager         Active   5d14h
+default              Active   5d14h
+istio-system         Active   5d7h
+kube-node-lease      Active   5d14h
+kube-public          Active   5d14h
+kube-system          Active   5d14h
+local-path-storage   Active   5d14h
+logiandes            Active   5d14h
+rabbitmq-system      Active   5d14h
+NAMESPACE            NAME                                              READY   STATUS    RESTARTS      AGE
+cert-manager         cert-manager-64497b768f-jmjcv                     1/1     Running   2 (17m ago)   5d14h
+cert-manager         cert-manager-cainjector-b7d8cdb95-x4qms           1/1     Running   2 (16m ago)   5d14h
+cert-manager         cert-manager-webhook-58fc97f776-qgwhn             1/1     Running   1 (17m ago)   5d14h
+istio-system         istiod-888bf84c4-vkt7z                            1/1     Running   1 (17m ago)   5d7h
+kube-system          coredns-559f6c778d-b4l4z                          1/1     Running   1 (17m ago)   5d14h
+kube-system          coredns-559f6c778d-hp524                          1/1     Running   1 (17m ago)   5d14h
+kube-system          etcd-logiandes-control-plane                      1/1     Running   1 (17m ago)   5d14h
+kube-system          kindnet-vwdl5                                     1/1     Running   1 (17m ago)   5d14h
+kube-system          kube-apiserver-logiandes-control-plane            1/1     Running   1 (17m ago)   5d14h
+kube-system          kube-controller-manager-logiandes-control-plane   1/1     Running   1 (17m ago)   5d14h
+kube-system          kube-proxy-hpvs8                                  1/1     Running   1 (17m ago)   5d14h
+kube-system          kube-scheduler-logiandes-control-plane            1/1     Running   1 (17m ago)   5d14h
+local-path-storage   local-path-provisioner-75f7fc7dc5-pck4f           1/1     Running   2 (16m ago)   5d14h
+logiandes            credito-79778768f7-lzw9r                          2/2     Running   2 (17m ago)   5d5h
+logiandes            despacho-ccbb645b7-rl5d4                          2/2     Running   2 (17m ago)   5d5h
+logiandes            facturacion-cc8655c96-6p7r5                       3/3     Running   3 (17m ago)   5d5h
+logiandes            gateway-56479b7df-4r6wp                           2/2     Running   2 (17m ago)   5d5h
+logiandes            keycloak-75ddfb86fd-h9kgj                         2/2     Running   2 (17m ago)   5d6h
+logiandes            logiandes-rabbitmq-server-0                       1/1     Running   1 (17m ago)   5d12h
+logiandes            logiandes-rabbitmq-server-1                       1/1     Running   1 (17m ago)   5d14h
+logiandes            logiandes-rabbitmq-server-2                       1/1     Running   1 (17m ago)   5d14h
+logiandes            notificaciones-d564bddc-7zbmr                     2/2     Running   2 (17m ago)   5d5h
+logiandes            orquestador-65c5d9588c-6sw5b                      2/2     Running   2 (17m ago)   5d5h
+logiandes            outbox-84d89595cd-t4q6c                           2/2     Running   2 (17m ago)   5d5h
+logiandes            pedidos-6768668898-6lx4r                          2/2     Running   2 (17m ago)   5d5h
+logiandes            rastreo-597d9447d5-cz42d                          2/2     Running   2 (17m ago)   5d5h
+rabbitmq-system      rabbitmq-cluster-operator-584fbcbffc-c2hdj        1/1     Running   2 (16m ago)   5d14h
+=== SERVICIOS LOGIANDES ===
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+credito          1/1     1            1           5d11h
+despacho         1/1     1            1           5d11h
+facturacion      1/1     1            1           5d11h
+gateway          1/1     1            1           5d11h
+keycloak         1/1     1            1           5d6h
+notificaciones   1/1     1            1           5d11h
+orquestador      1/1     1            1           5d11h
+outbox           1/1     1            1           5d11h
+pedidos          1/1     1            1           5d11h
+rastreo          1/1     1            1           5d11h
+NAME                        READY   AGE
+logiandes-rabbitmq-server   3/3     5d14h
+NAME                       TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)                        AGE
+facturacion                ClusterIP   10.96.211.221   <none>        8051/TCP                       5d6h
+gateway                    ClusterIP   10.96.167.150   <none>        8443/TCP                       5d11h
+keycloak                   ClusterIP   10.96.207.148   <none>        8080/TCP                       5d6h
+logiandes-rabbitmq         ClusterIP   10.96.115.115   <none>        15691/TCP,5671/TCP,15671/TCP   5d14h
+logiandes-rabbitmq-nodes   ClusterIP   None            <none>        4369/TCP,25672/TCP             5d14h
+pedidos                    ClusterIP   10.96.201.170   <none>        8050/TCP                       5d11h
+=== CAPACIDAD DEL CLUSTER ===
+Name:               logiandes-control-plane
+Roles:              control-plane
+Labels:             beta.kubernetes.io/arch=amd64
+                    beta.kubernetes.io/os=linux
+                    kubernetes.io/arch=amd64
+                    kubernetes.io/hostname=logiandes-control-plane
+                    kubernetes.io/os=linux
+                    node-role.kubernetes.io/control-plane=
+Annotations:        node.alpha.kubernetes.io/ttl: 0
+                    volumes.kubernetes.io/controller-managed-attach-detach: true
+CreationTimestamp:  Sun, 13 Dec 2026 07:29:59 -0500
+Taints:             <none>
+Unschedulable:      false
+Lease:
+  HolderIdentity:  logiandes-control-plane
+  AcquireTime:     <unset>
+  RenewTime:       Fri, 18 Dec 2026 22:02:49 -0500
+Conditions:
+  Type             Status  LastHeartbeatTime                 LastTransitionTime                Reason                       Message
+  ----             ------  -----------------                 ------------------                ------                       -------
+  MemoryPressure   False   Fri, 18 Dec 2026 21:58:43 -0500   Sun, 13 Dec 2026 07:29:59 -0500   KubeletHasSufficientMemory   kubelet has sufficient memory available
+  DiskPressure     False   Fri, 18 Dec 2026 21:58:43 -0500   Sun, 13 Dec 2026 07:29:59 -0500   KubeletHasNoDiskPressure     kubelet has no disk pressure
+  PIDPressure      False   Fri, 18 Dec 2026 21:58:43 -0500   Sun, 13 Dec 2026 07:29:59 -0500   KubeletHasSufficientPID      kubelet has sufficient PID available
+  Ready            True    Fri, 18 Dec 2026 21:58:43 -0500   Sun, 13 Dec 2026 07:30:21 -0500   KubeletReady                 kubelet is posting ready status
+Addresses:
+  InternalIP:  172.21.0.2
+  Hostname:    logiandes-control-plane
+Capacity:
+  cpu:                8
+  ephemeral-storage:  1081101176832
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             7982756Ki
+  pods:               110
+Allocatable:
+  cpu:                8
+  ephemeral-storage:  1081101176832
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             7982756Ki
+  pods:               110
+System Info:
+  Machine ID:                 d5e0ec62ecef458593db045ca9268545
+  System UUID:                d5e0ec62ecef458593db045ca9268545
+  Boot ID:                    44907d7c-2ed6-4c39-a31d-227b1c298f71
+  Kernel Version:             6.18.58.1-microsoft-standard-WSL2
+  OS Image:                   Debian GNU/Linux 13 (trixie)
+  Operating System:           linux
+  Architecture:               amd64
+  Container Runtime Version:  containerd://2.3.4
+  Kubelet Version:            v1.37.0
+PodCIDR:                      10.244.0.0/24
+PodCIDRs:                     10.244.0.0/24
+ProviderID:                   kind://docker/logiandes/logiandes-control-plane
+Non-terminated Pods:          (27 in total)
+  Namespace                   Name                                               CPU Requests  CPU Limits   Memory Requests  Memory Limits  Age
+  ---------                   ----                                               ------------  ----------   ---------------  -------------  ---
+  cert-manager                cert-manager-64497b768f-jmjcv                      0 (0%)        0 (0%)       0 (0%)           0 (0%)         5d14h
+  cert-manager                cert-manager-cainjector-b7d8cdb95-x4qms            0 (0%)        0 (0%)       0 (0%)           0 (0%)         5d14h
+  cert-manager                cert-manager-webhook-58fc97f776-qgwhn              0 (0%)        0 (0%)       0 (0%)           0 (0%)         5d14h
+  istio-system                istiod-888bf84c4-vkt7z                             500m (6%)     0 (0%)       2Gi (26%)        0 (0%)         5d7h
+  kube-system                 coredns-559f6c778d-b4l4z                           100m (1%)     0 (0%)       70Mi (0%)        170Mi (2%)     5d14h
+  kube-system                 coredns-559f6c778d-hp524                           100m (1%)     0 (0%)       70Mi (0%)        170Mi (2%)     5d14h
+  kube-system                 etcd-logiandes-control-plane                       100m (1%)     0 (0%)       100Mi (1%)       0 (0%)         5d14h
+  kube-system                 kindnet-vwdl5                                      100m (1%)     0 (0%)       50Mi (0%)        0 (0%)         5d14h
+  kube-system                 kube-apiserver-logiandes-control-plane             250m (3%)     0 (0%)       0 (0%)           0 (0%)         5d14h
+  kube-system                 kube-controller-manager-logiandes-control-plane    200m (2%)     0 (0%)       0 (0%)           0 (0%)         5d14h
+  kube-system                 kube-proxy-hpvs8                                   0 (0%)        0 (0%)       0 (0%)           0 (0%)         5d14h
+  kube-system                 kube-scheduler-logiandes-control-plane             100m (1%)     0 (0%)       0 (0%)           0 (0%)         5d14h
+  local-path-storage          local-path-provisioner-75f7fc7dc5-pck4f            0 (0%)        0 (0%)       0 (0%)           0 (0%)         5d14h
+  logiandes                   credito-79778768f7-lzw9r                           100m (1%)     1 (12%)      128Mi (1%)       512Mi (6%)     5d5h
+  logiandes                   despacho-ccbb645b7-rl5d4                           100m (1%)     1 (12%)      128Mi (1%)       512Mi (6%)     5d5h
+  logiandes                   facturacion-cc8655c96-6p7r5                        150m (1%)     1500m (18%)  192Mi (2%)       768Mi (9%)     5d5h
+  logiandes                   gateway-56479b7df-4r6wp                            150m (1%)     1500m (18%)  192Mi (2%)       768Mi (9%)     5d5h
+  logiandes                   keycloak-75ddfb86fd-h9kgj                          300m (3%)     2500m (31%)  576Mi (7%)       1792Mi (22%)   5d6h
+  logiandes                   logiandes-rabbitmq-server-0                        250m (3%)     1 (12%)      512Mi (6%)       1Gi (13%)      5d12h
+  logiandes                   logiandes-rabbitmq-server-1                        250m (3%)     1 (12%)      512Mi (6%)       1Gi (13%)      5d14h
+  logiandes                   logiandes-rabbitmq-server-2                        250m (3%)     1 (12%)      512Mi (6%)       1Gi (13%)      5d14h
+  logiandes                   notificaciones-d564bddc-7zbmr                      100m (1%)     1 (12%)      128Mi (1%)       512Mi (6%)     5d5h
+  logiandes                   orquestador-65c5d9588c-6sw5b                       100m (1%)     1 (12%)      128Mi (1%)       512Mi (6%)     5d5h
+  logiandes                   outbox-84d89595cd-t4q6c                            100m (1%)     1 (12%)      128Mi (1%)       512Mi (6%)     5d5h
+  logiandes                   pedidos-6768668898-6lx4r                           100m (1%)     1 (12%)      128Mi (1%)       512Mi (6%)     5d5h
+  logiandes                   rastreo-597d9447d5-cz42d                           100m (1%)     1 (12%)      128Mi (1%)       512Mi (6%)     5d5h
+  rabbitmq-system             rabbitmq-cluster-operator-584fbcbffc-c2hdj         200m (2%)     200m (2%)    500Mi (6%)       500Mi (6%)     5d14h
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests      Limits
+  --------           --------      ------
+  cpu                3700m (46%)   15700m (196%)
+  memory             6230Mi (79%)  10824Mi (138%)
+  ephemeral-storage  0 (0%)        0 (0%)
+  hugepages-1Gi      0 (0%)        0 (0%)
+  hugepages-2Mi      0 (0%)        0 (0%)
+Events:
+  Type     Reason          Age   From             Message
+  ----     ------          ----  ----             -------
+  Warning  Rebooted        17m   kubelet          Node logiandes-control-plane has been rebooted, boot id: 44907d7c-2ed6-4c39-a31d-227b1c298f71
+  Normal   RegisteredNode  16m   node-controller  Node logiandes-control-plane event: Registered Node logiandes-control-plane in Controller
+=== RECURSOS DEL HOST ===
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       3.7Gi       106Mi       121Mi       4.1Gi       3.9Gi
+Swap:          2.0Gi       1.6Mi       2.0Gi
+8
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G   25G  932G   3% /
+=== HPA EXISTENTES ===
+NAMESPACE      NAME     REFERENCE           TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+istio-system   istiod   Deployment/istiod   cpu: <unknown>/80%   1         5         1          5d7h
+=== METRICAS INICIALES ===
+error: Metrics API not available
+error: Metrics API not available

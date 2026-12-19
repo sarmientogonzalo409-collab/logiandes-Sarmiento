@@ -9,6 +9,11 @@ app = FastAPI(
 )
 
 
+@app.get("/health/live")
+def liveness():
+    return {"status": "UP"}
+
+
 @app.get("/health")
 def health():
 

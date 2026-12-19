@@ -1,0 +1,102 @@
+
+=== DEPLOYMENT: credito ===
+JSON: VALIDO
+REPLICAS: 1
+SERVICE ACCOUNT: credito
+CONTENEDOR: credito
+IMAGEN: logiandes-services:7.0.0
+RECURSOS: {'requests': {'cpu': '100m', 'memory': '64Mi'}, 'limits': {'cpu': '500m', 'memory': '256Mi'}}
+startupProbe : CONFIGURADA
+readinessProbe : CONFIGURADA
+livenessProbe : CONFIGURADA
+
+=== DEPLOYMENT: despacho ===
+JSON: VALIDO
+REPLICAS: 1
+SERVICE ACCOUNT: despacho
+CONTENEDOR: despacho
+IMAGEN: logiandes-services:7.0.0
+RECURSOS: {'requests': {'cpu': '100m', 'memory': '64Mi'}, 'limits': {'cpu': '500m', 'memory': '256Mi'}}
+startupProbe : CONFIGURADA
+readinessProbe : CONFIGURADA
+livenessProbe : CONFIGURADA
+
+=== DEPLOYMENT: facturacion ===
+JSON: VALIDO
+REPLICAS: 1
+SERVICE ACCOUNT: facturacion
+CONTENEDOR: facturacion-api
+IMAGEN: logiandes-services:7.0.0
+RECURSOS: {'requests': {'cpu': '50m', 'memory': '64Mi'}, 'limits': {'cpu': '500m', 'memory': '256Mi'}}
+startupProbe : CONFIGURADA
+readinessProbe : CONFIGURADA
+livenessProbe : CONFIGURADA
+
+=== DEPLOYMENT: facturacion-worker ===
+JSON: VALIDO
+REPLICAS: AUTOESCALADO
+SERVICE ACCOUNT: facturacion
+CONTENEDOR: facturacion
+IMAGEN: logiandes-services:7.0.0
+RECURSOS: {'requests': {'cpu': '75m', 'memory': '64Mi'}, 'limits': {'cpu': '500m', 'memory': '256Mi'}}
+startupProbe : CONFIGURADA
+readinessProbe : CONFIGURADA
+livenessProbe : CONFIGURADA
+
+=== DEPLOYMENT: notificaciones ===
+JSON: VALIDO
+REPLICAS: AUTOESCALADO
+SERVICE ACCOUNT: notificaciones
+CONTENEDOR: notificaciones
+IMAGEN: logiandes-services:7.0.0
+RECURSOS: {'requests': {'cpu': '75m', 'memory': '64Mi'}, 'limits': {'cpu': '500m', 'memory': '256Mi'}}
+startupProbe : CONFIGURADA
+readinessProbe : CONFIGURADA
+livenessProbe : CONFIGURADA
+
+=== DEPLOYMENT: orquestador ===
+JSON: VALIDO
+REPLICAS: 1
+SERVICE ACCOUNT: orquestador
+CONTENEDOR: orquestador
+IMAGEN: logiandes-services:7.0.0
+RECURSOS: {'requests': {'cpu': '300m', 'memory': '64Mi'}, 'limits': {'cpu': '1000m', 'memory': '256Mi'}}
+startupProbe : CONFIGURADA
+readinessProbe : CONFIGURADA
+livenessProbe : CONFIGURADA
+
+=== DEPLOYMENT: outbox ===
+JSON: VALIDO
+REPLICAS: 1
+SERVICE ACCOUNT: outbox
+CONTENEDOR: outbox
+IMAGEN: logiandes-services:7.0.0
+RECURSOS: {'requests': {'cpu': '150m', 'memory': '64Mi'}, 'limits': {'cpu': '500m', 'memory': '256Mi'}}
+startupProbe : CONFIGURADA
+readinessProbe : CONFIGURADA
+livenessProbe : CONFIGURADA
+
+=== DEPLOYMENT: pedidos ===
+JSON: VALIDO
+REPLICAS: AUTOESCALADO
+SERVICE ACCOUNT: pedidos
+CONTENEDOR: pedidos
+IMAGEN: logiandes-services:7.0.0
+RECURSOS: {'requests': {'cpu': '100m', 'memory': '96Mi'}, 'limits': {'cpu': '500m', 'memory': '256Mi'}}
+startupProbe : CONFIGURADA
+readinessProbe : CONFIGURADA
+livenessProbe : CONFIGURADA
+
+=== DEPLOYMENT: rastreo ===
+JSON: VALIDO
+REPLICAS: AUTOESCALADO
+SERVICE ACCOUNT: rastreo
+CONTENEDOR: rastreo
+IMAGEN: logiandes-services:7.0.0
+RECURSOS: {'requests': {'cpu': '125m', 'memory': '64Mi'}, 'limits': {'cpu': '500m', 'memory': '256Mi'}}
+startupProbe : CONFIGURADA
+readinessProbe : CONFIGURADA
+livenessProbe : CONFIGURADA
+
+TOTAL DEPLOYMENTS: 9
+RESULTADO: VALIDACION CORRECTA

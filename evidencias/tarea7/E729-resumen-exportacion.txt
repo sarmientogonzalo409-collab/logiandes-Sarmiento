@@ -1,0 +1,26 @@
+ramp | replicas: 4 series, 264 muestras
+ramp | cpu-pedidos: 3 series, 198 muestras
+ramp | cpu-servicios: 35 series, 1852 muestras
+ramp | rps-pedidos: 3 series, 198 muestras
+ramp | colas: 3 series, 198 muestras
+ramp | consumidores: 3 series, 198 muestras
+spike | replicas: 4 series, 184 muestras
+spike | cpu-pedidos: 3 series, 138 muestras
+spike | cpu-servicios: 39 series, 1308 muestras
+spike | rps-pedidos: 3 series, 132 muestras
+spike | colas: 3 series, 138 muestras
+spike | consumidores: 3 series, 138 muestras
+sustained | replicas: 4 series, 436 muestras
+sustained | cpu-pedidos: 3 series, 327 muestras
+sustained | cpu-servicios: 47 series, 3243 muestras
+sustained | rps-pedidos: 3 series, 327 muestras
+sustained | colas: 3 series, 327 muestras
+sustained | consumidores: 3 series, 327 muestras
+sustained-optimized | replicas: 4 series, 436 muestras
+sustained-optimized | cpu-pedidos: 3 series, 322 muestras
+sustained-optimized | cpu-servicios: 39 series, 3186 muestras
+sustained-optimized | rps-pedidos: 3 series, 320 muestras
+sustained-optimized | colas: 3 series, 327 muestras
+sustained-optimized | consumidores: 3 series, 327 muestras
+
+TOTAL MUESTRAS EXPORTADAS: 14851

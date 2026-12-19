@@ -1,0 +1,30 @@
+prometheus:
+  url: http://monitoring-kube-prometheus-prometheus.monitoring.svc.cluster.local
+  port: 9090
+
+replicas: 1
+
+metricsRelistInterval: 30s
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 250m
+    memory: 256Mi
+
+rules:
+  default: false
+  custom:
+    - seriesQuery: 'istio_requests_total{namespace="logiandes",pod!="",destination_workload="pedidos",reporter="destination"}'
+      resources:
+        overrides:
+          namespace:
+            resource: namespace
+          pod:
+            resource: pod
+      name:
+        matches: "^istio_requests_total$"
+        as: "http_requests_per_second"
+      metricsQuery: 'sum(rate(<<.Series>>{<<.LabelMatchers>>,destination_workload="pedidos",reporter="destination"}[2m])) by (<<.GroupBy>>)'

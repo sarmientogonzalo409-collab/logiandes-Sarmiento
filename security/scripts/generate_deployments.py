@@ -232,6 +232,129 @@ for name, command in services.items():
         }
     }
 
+
+    # TAREA 7 - ESCALABILIDAD
+
+    resource_profiles = {
+        "pedidos": ("200m", "500m", "96Mi", "256Mi"),
+        "credito": ("100m", "500m", "64Mi", "256Mi"),
+        "despacho": ("100m", "500m", "64Mi", "256Mi"),
+        "facturacion": ("75m", "500m", "64Mi", "256Mi"),
+        "facturacion-api": ("50m", "500m", "64Mi", "256Mi"),
+        "notificaciones": ("75m", "500m", "64Mi", "256Mi"),
+        "orquestador": ("300m", "1000m", "64Mi", "256Mi"),
+        "outbox": ("150m", "500m", "64Mi", "256Mi"),
+        "rastreo": ("125m", "500m", "64Mi", "256Mi")
+    }
+
+    def local_probe(port, route, period, timeout, failures):
+        code = (
+            "from urllib.request import urlopen; "
+            f"urlopen('http://127.0.0.1:{port}{route}', "
+            f"timeout={timeout - 1}).close()"
+        )
+
+        return {
+            "exec": {
+                "command": ["python", "-c", code]
+            },
+            "periodSeconds": period,
+            "timeoutSeconds": timeout,
+            "failureThreshold": failures
+        }
+
+    for app in containers:
+
+        app["image"] = "logiandes-services:7.0.0"
+
+        cpu_req, cpu_lim, ram_req, ram_lim = (
+            resource_profiles[app["name"]]
+        )
+
+        app["resources"] = {
+            "requests": {
+                "cpu": cpu_req,
+                "memory": ram_req
+            },
+            "limits": {
+                "cpu": cpu_lim,
+                "memory": ram_lim
+            }
+        }
+
+        if app["name"] in ["pedidos", "facturacion-api"]:
+
+            port = 8050 if app["name"] == "pedidos" else 8051
+
+            app["startupProbe"] = local_probe(
+                port, "/health/live", 5, 4, 24
+            )
+
+            app["readinessProbe"] = local_probe(
+                port, "/health", 10, 6, 3
+            )
+
+            app["livenessProbe"] = local_probe(
+                port, "/health/live", 15, 4, 3
+            )
+
+        else:
+
+            app["startupProbe"] = local_probe(
+                8081, "/health/startup", 5, 4, 24
+            )
+
+            app["readinessProbe"] = local_probe(
+                8081, "/health/ready", 10, 4, 3
+            )
+
+            app["livenessProbe"] = local_probe(
+                8081, "/health/live", 15, 4, 3
+            )
+
+    # HPA y KEDA administraran el numero de replicas.
+    if name in ["pedidos", "notificaciones", "rastreo"]:
+        deployment["spec"].pop("replicas", None)
+
+    # Separar API y consumidor de Facturacion.
+    if name == "facturacion":
+
+        worker = deepcopy(deployment)
+
+        worker["metadata"]["name"] = "facturacion-worker"
+
+        worker["spec"]["selector"]["matchLabels"]["app"] = (
+            "facturacion-worker"
+        )
+
+        worker["spec"]["template"]["metadata"]["labels"]["app"] = (
+            "facturacion-worker"
+        )
+
+        worker["spec"]["template"]["spec"]["containers"] = [
+            deepcopy(containers[0])
+        ]
+
+        worker["spec"].pop("replicas", None)
+
+        worker_path = output / "facturacion-worker-deployment.json"
+
+        worker_path.write_text(
+            json.dumps(worker, indent=2) + "\n"
+        )
+
+        print(f"GENERADO: {worker_path}")
+
+        # Deployment original reservado para la API.
+        pod_spec = deployment["spec"]["template"]["spec"]
+
+        pod_spec["containers"] = [deepcopy(containers[1])]
+
+        pod_spec["volumes"] = [
+            volume for volume in pod_spec["volumes"]
+            if volume["name"] == "postgres-ca"
+        ]
+
     path = output / f"{name}-deployment.json"
     path.write_text(
         json.dumps(deployment, indent=2) + "\n"
@@ -239,4 +362,4 @@ for name, command in services.items():
 
     print(f"GENERADO: {path}")
 
-print(f"TOTAL DEPLOYMENTS: {len(services)}")
+print(f"TOTAL DEPLOYMENTS: {len(services) + 1}")

@@ -1,0 +1,37 @@
+=== E703 - PROMETHEUS Y GRAFANA ===
+2026-12-18T22:20:49-05:00
+=== HELM ===
+NAME          	NAMESPACE  	REVISION	UPDATED                                	STATUS  	CHART                       	APP VERSION
+metrics-server	kube-system	1       	2026-12-18 22:05:25.551647591 -0500 -05	deployed	metrics-server-3.14.0       	0.9.0      
+monitoring    	monitoring 	1       	2026-12-18 22:08:32.762548589 -0500 -05	deployed	kube-prometheus-stack-96.8.2	v0.96.0    
+=== ESTADO MONITORING ===
+NAME                                                   READY   STATUS    RESTARTS        AGE     IP            NODE                      NOMINATED NODE   READINESS GATES
+monitoring-grafana-7c79467759-dhj8b                    3/3     Running   1 (3m27s ago)   6m55s   10.244.0.27   logiandes-control-plane   <none>           <none>
+monitoring-kube-prometheus-operator-6c89f8f864-ktpzt   1/1     Running   0               6m55s   10.244.0.25   logiandes-control-plane   <none>           <none>
+monitoring-kube-state-metrics-59cc8d989-j55lx          1/1     Running   0               6m55s   10.244.0.26   logiandes-control-plane   <none>           <none>
+prometheus-monitoring-kube-prometheus-prometheus-0     2/2     Running   0               3m29s   10.244.0.28   logiandes-control-plane   <none>           <none>
+NAME                                  READY   UP-TO-DATE   AVAILABLE   AGE
+monitoring-grafana                    1/1     1            1           6m55s
+monitoring-kube-prometheus-operator   1/1     1            1           6m55s
+monitoring-kube-state-metrics         1/1     1            1           6m55s
+NAME                                               READY   AGE
+prometheus-monitoring-kube-prometheus-prometheus   1/1     3m29s
+NAME                                    TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)             AGE
+monitoring-grafana                      ClusterIP   10.96.96.140    <none>        80/TCP              6m55s
+monitoring-kube-prometheus-operator     ClusterIP   10.96.113.227   <none>        443/TCP             6m55s
+monitoring-kube-prometheus-prometheus   ClusterIP   10.96.199.15    <none>        9090/TCP,8080/TCP   6m55s
+monitoring-kube-state-metrics           ClusterIP   10.96.20.215    <none>        8080/TCP            6m55s
+prometheus-operated                     ClusterIP   None            <none>        9090/TCP            3m29s
+NAME                                    VERSION              DESIRED   READY   RECONCILED   AVAILABLE   AGE
+monitoring-kube-prometheus-prometheus   v3.17.0-distroless   1         1       True         True        6m55s
+=== CONSUMO DE RECURSOS ===
+NAME                      CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+logiandes-control-plane   1087m        13%      4779Mi          61%         
+NAME                                                   CPU(cores)   MEMORY(bytes)   
+monitoring-grafana-7c79467759-dhj8b                    411m         457Mi           
+monitoring-kube-prometheus-operator-6c89f8f864-ktpzt   4m           45Mi            
+monitoring-kube-state-metrics-59cc8d989-j55lx          2m           41Mi            
+prometheus-monitoring-kube-prometheus-prometheus-0     18m          280Mi           
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       4.5Gi        88Mi       107Mi       3.3Gi       3.1Gi
+Swap:          2.0Gi       252Mi       1.8Gi

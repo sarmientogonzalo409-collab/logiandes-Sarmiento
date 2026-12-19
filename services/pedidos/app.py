@@ -31,6 +31,11 @@ class PedidoRequest(BaseModel):
     ] | None = None
 
 
+@app.get("/health/live")
+def liveness():
+    return {"status": "UP"}
+
+
 @app.get("/health")
 def health():
     with get_connection() as conn:

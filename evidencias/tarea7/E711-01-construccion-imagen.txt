@@ -1,0 +1,41 @@
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon  82.43kB
+Step 1/11 : FROM python:3.14-slim
+ ---> 4b302a36e2e5
+Step 2/11 : ENV PYTHONUNBUFFERED=1
+ ---> Using cache
+ ---> 26e602c16a1e
+Step 3/11 : ENV PYTHONDONTWRITEBYTECODE=1
+ ---> Using cache
+ ---> 0a156a40629d
+Step 4/11 : WORKDIR /app
+ ---> Using cache
+ ---> ab6e8a2b0943
+Step 5/11 : COPY services/requirements.txt /app/requirements.txt
+ ---> Using cache
+ ---> bcef97c80e9b
+Step 6/11 : RUN pip install --no-cache-dir     -r /app/requirements.txt
+ ---> Using cache
+ ---> e9d9d5824976
+Step 7/11 : RUN groupadd --gid 10001 logiandes     && useradd --uid 10001        --gid 10001        --create-home logiandes
+ ---> Using cache
+ ---> 0f666d68bfda
+Step 8/11 : COPY --chown=10001:10001 services/ /app/services/
+ ---> d4b358c24697
+Step 9/11 : USER 10001:10001
+ ---> Running in 26f33a1766f7
+ ---> Removed intermediate container 26f33a1766f7
+ ---> b3361326e3b0
+Step 10/11 : EXPOSE 8050
+ ---> Running in e2762ae5c754
+ ---> Removed intermediate container e2762ae5c754
+ ---> 0d7adfae2af0
+Step 11/11 : CMD ["uvicorn", "services.pedidos.app:app", "--host", "0.0.0.0", "--port", "8050"]
+ ---> Running in 0501d069dd9f
+ ---> Removed intermediate container 0501d069dd9f
+ ---> a58a1e3c25d9
+Successfully built a58a1e3c25d9
+Successfully tagged logiandes-services:7.0.0

@@ -92,3 +92,24 @@ __pycache__/
 
 # Credenciales privadas Keycloak
 /security/keycloak/secrets/
+
+# Tarea 7 - Evidencias academicas autorizadas
+!/evidencias/
+!/evidencias/tarea7/
+!/evidencias/tarea7/E*.txt
+!/evidencias/tarea7/E*.png
+!/evidencias/tarea7/SHA256SUMS
+
+# Tarea 7 - Resultados consolidados
+!/evidencias/tarea7/E*-summary.json
+!/evidencias/tarea7/E*.csv
+
+# Tarea 7 - Metricas crudas conservadas localmente
+/evidencias/tarea7/*-metrics.json
+
+# Tokens y credenciales privadas
+*.jwt
+*.secret
+*.token
+*.p12
+*.pfx

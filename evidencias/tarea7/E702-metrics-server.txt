@@ -1,0 +1,68 @@
+=== E702 - HELM Y METRICS SERVER ===
+2026-12-18T22:07:24-05:00
+=== HELM ===
+v4.3.3+gcd79a89
+NAME          	NAMESPACE  	REVISION	UPDATED                                	STATUS  	CHART                	APP VERSION
+metrics-server	kube-system	1       	2026-12-18 22:05:25.551647591 -0500 -05	deployed	metrics-server-3.14.0	0.9.0      
+=== METRICS SERVER ===
+NAME                                              READY   STATUS    RESTARTS      AGE
+coredns-559f6c778d-b4l4z                          1/1     Running   1 (21m ago)   5d14h
+coredns-559f6c778d-hp524                          1/1     Running   1 (21m ago)   5d14h
+etcd-logiandes-control-plane                      1/1     Running   1 (21m ago)   5d14h
+kindnet-vwdl5                                     1/1     Running   1 (21m ago)   5d14h
+kube-apiserver-logiandes-control-plane            1/1     Running   1 (21m ago)   5d14h
+kube-controller-manager-logiandes-control-plane   1/1     Running   1 (21m ago)   5d14h
+kube-proxy-hpvs8                                  1/1     Running   1 (21m ago)   5d14h
+kube-scheduler-logiandes-control-plane            1/1     Running   1 (21m ago)   5d14h
+metrics-server-5dc477fc46-68qkx                   1/1     Running   0             119s
+NAME                     SERVICE                      AVAILABLE   AGE
+v1beta1.metrics.k8s.io   kube-system/metrics-server   True        119s
+=== RECURSOS DEL HOST ===
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       3.8Gi       101Mi       120Mi       4.0Gi       3.8Gi
+Swap:          2.0Gi       3.6Mi       2.0Gi
+8
+=== CONSUMO DEL NODO ===
+NAME                      CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+logiandes-control-plane   364m         4%       3462Mi          44%         
+=== CONSUMO POR POD ===
+NAME                            CPU(cores)   MEMORY(bytes)   
+credito-79778768f7-lzw9r        3m           81Mi            
+despacho-ccbb645b7-rl5d4        3m           73Mi            
+facturacion-cc8655c96-6p7r5     6m           112Mi           
+gateway-56479b7df-4r6wp         3m           83Mi            
+keycloak-75ddfb86fd-h9kgj       5m           549Mi           
+logiandes-rabbitmq-server-0     9m           138Mi           
+logiandes-rabbitmq-server-1     8m           121Mi           
+logiandes-rabbitmq-server-2     10m          126Mi           
+notificaciones-d564bddc-7zbmr   2m           63Mi            
+orquestador-65c5d9588c-6sw5b    2m           61Mi            
+outbox-84d89595cd-t4q6c         45m          60Mi            
+pedidos-6768668898-6lx4r        6m           96Mi            
+rastreo-597d9447d5-cz42d        3m           66Mi            
+=== CONSUMO POR CONTENEDOR ===
+POD                             NAME              CPU(cores)   MEMORY(bytes)   
+credito-79778768f7-lzw9r        credito           1m           33Mi            
+credito-79778768f7-lzw9r        istio-proxy       3m           47Mi            
+despacho-ccbb645b7-rl5d4        despacho          1m           43Mi            
+despacho-ccbb645b7-rl5d4        istio-proxy       3m           30Mi            
+facturacion-cc8655c96-6p7r5     facturacion       1m           32Mi            
+facturacion-cc8655c96-6p7r5     facturacion-api   4m           45Mi            
+facturacion-cc8655c96-6p7r5     istio-proxy       3m           33Mi            
+gateway-56479b7df-4r6wp         istio-proxy       3m           36Mi            
+gateway-56479b7df-4r6wp         nginx             1m           47Mi            
+keycloak-75ddfb86fd-h9kgj       istio-proxy       3m           36Mi            
+keycloak-75ddfb86fd-h9kgj       keycloak          3m           512Mi           
+logiandes-rabbitmq-server-0     rabbitmq          9m           138Mi           
+logiandes-rabbitmq-server-1     rabbitmq          8m           121Mi           
+logiandes-rabbitmq-server-2     rabbitmq          10m          126Mi           
+notificaciones-d564bddc-7zbmr   istio-proxy       2m           30Mi            
+notificaciones-d564bddc-7zbmr   notificaciones    1m           32Mi            
+orquestador-65c5d9588c-6sw5b    istio-proxy       2m           29Mi            
+orquestador-65c5d9588c-6sw5b    orquestador       1m           32Mi            
+outbox-84d89595cd-t4q6c         istio-proxy       15m          30Mi            
+outbox-84d89595cd-t4q6c         outbox            31m          30Mi            
+pedidos-6768668898-6lx4r        istio-proxy       3m           31Mi            
+pedidos-6768668898-6lx4r        pedidos           3m           65Mi            
+rastreo-597d9447d5-cz42d        istio-proxy       2m           29Mi            
+rastreo-597d9447d5-cz42d        rastreo           1m           37Mi            

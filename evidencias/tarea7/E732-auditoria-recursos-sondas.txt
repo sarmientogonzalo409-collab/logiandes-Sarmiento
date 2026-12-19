@@ -1,0 +1,89 @@
+=== AUDITORIA DE RECURSOS Y SONDAS ===
+
+DEPLOYMENT: credito
+CONTENEDOR: credito
+REQUESTS: {'cpu': '100m', 'memory': '64Mi'}
+LIMITS: {'cpu': '500m', 'memory': '256Mi'}
+STARTUP: SI
+READINESS: SI
+LIVENESS: SI
+
+DEPLOYMENT: despacho
+CONTENEDOR: despacho
+REQUESTS: {'cpu': '100m', 'memory': '64Mi'}
+LIMITS: {'cpu': '500m', 'memory': '256Mi'}
+STARTUP: SI
+READINESS: SI
+LIVENESS: SI
+
+DEPLOYMENT: facturacion
+CONTENEDOR: facturacion-api
+REQUESTS: {'cpu': '50m', 'memory': '64Mi'}
+LIMITS: {'cpu': '500m', 'memory': '256Mi'}
+STARTUP: SI
+READINESS: SI
+LIVENESS: SI
+
+DEPLOYMENT: facturacion-worker
+CONTENEDOR: facturacion
+REQUESTS: {'cpu': '75m', 'memory': '64Mi'}
+LIMITS: {'cpu': '500m', 'memory': '256Mi'}
+STARTUP: SI
+READINESS: SI
+LIVENESS: SI
+
+DEPLOYMENT: gateway
+CONTENEDOR: nginx
+REQUESTS: {'cpu': '100m', 'memory': '128Mi'}
+LIMITS: {'cpu': '1', 'memory': '512Mi'}
+STARTUP: NO
+READINESS: SI
+LIVENESS: SI
+
+DEPLOYMENT: keycloak
+CONTENEDOR: keycloak
+REQUESTS: {'cpu': '250m', 'memory': '768Mi'}
+LIMITS: {'cpu': '2', 'memory': '1536Mi'}
+STARTUP: SI
+READINESS: SI
+LIVENESS: SI
+
+DEPLOYMENT: notificaciones
+CONTENEDOR: notificaciones
+REQUESTS: {'cpu': '75m', 'memory': '64Mi'}
+LIMITS: {'cpu': '500m', 'memory': '256Mi'}
+STARTUP: SI
+READINESS: SI
+LIVENESS: SI
+
+DEPLOYMENT: orquestador
+CONTENEDOR: orquestador
+REQUESTS: {'cpu': '300m', 'memory': '64Mi'}
+LIMITS: {'cpu': '1', 'memory': '256Mi'}
+STARTUP: SI
+READINESS: SI
+LIVENESS: SI
+
+DEPLOYMENT: outbox
+CONTENEDOR: outbox
+REQUESTS: {'cpu': '150m', 'memory': '64Mi'}
+LIMITS: {'cpu': '500m', 'memory': '256Mi'}
+STARTUP: SI
+READINESS: SI
+LIVENESS: SI
+
+DEPLOYMENT: pedidos
+CONTENEDOR: pedidos
+REQUESTS: {'cpu': '200m', 'memory': '96Mi'}
+LIMITS: {'cpu': '500m', 'memory': '256Mi'}
+STARTUP: SI
+READINESS: SI
+LIVENESS: SI
+
+DEPLOYMENT: rastreo
+CONTENEDOR: rastreo
+REQUESTS: {'cpu': '125m', 'memory': '64Mi'}
+LIMITS: {'cpu': '500m', 'memory': '256Mi'}
+STARTUP: SI
+READINESS: SI
+LIVENESS: SI

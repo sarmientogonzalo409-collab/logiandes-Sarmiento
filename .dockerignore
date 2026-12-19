@@ -14,3 +14,13 @@ services/**/.env*
 services/**/*.password
 services/**/*.key
 services/**/*.pem
+
+# Tarea 7 - Exclusiones adicionales
+services/**/*.secret
+services/**/*.jwt
+services/**/*.token
+services/**/*.pfx
+services/**/*.p12
+services/**/secrets/
+services/**/*.log
+services/**/.git/

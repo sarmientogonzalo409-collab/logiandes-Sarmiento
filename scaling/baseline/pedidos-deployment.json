@@ -1,0 +1,168 @@
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "pedidos",
+    "namespace": "logiandes"
+  },
+  "spec": {
+    "selector": {
+      "matchLabels": {
+        "app": "pedidos"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "pedidos",
+          "sidecar.istio.io/inject": "true"
+        }
+      },
+      "spec": {
+        "serviceAccountName": "pedidos",
+        "automountServiceAccountToken": false,
+        "securityContext": {
+          "runAsNonRoot": true,
+          "runAsUser": 10001,
+          "runAsGroup": 10001,
+          "seccompProfile": {
+            "type": "RuntimeDefault"
+          }
+        },
+        "containers": [
+          {
+            "name": "pedidos",
+            "image": "logiandes-services:7.0.0",
+            "imagePullPolicy": "Never",
+            "command": [
+              "uvicorn",
+              "services.pedidos.app:app",
+              "--host",
+              "0.0.0.0",
+              "--port",
+              "8050"
+            ],
+            "env": [
+              {
+                "name": "PGHOST",
+                "value": "haproxy"
+              },
+              {
+                "name": "PGHOSTADDR",
+                "value": "10.0.11.10"
+              },
+              {
+                "name": "PGPORT",
+                "value": "5432"
+              },
+              {
+                "name": "PGDATABASE",
+                "value": "logi"
+              },
+              {
+                "name": "PGUSER",
+                "value": "logiapp"
+              },
+              {
+                "name": "APP_PASSWORD",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "name": "postgres-credentials",
+                    "key": "APP_PASSWORD"
+                  }
+                }
+              },
+              {
+                "name": "JWT_ISSUER",
+                "value": "https://api.logiandes.local:8443/realms/logiandes"
+              },
+              {
+                "name": "JWT_AUDIENCE",
+                "value": "logiandes-api"
+              },
+              {
+                "name": "JWT_JWKS_URL",
+                "value": "http://keycloak.logiandes.svc.cluster.local:8080/realms/logiandes/protocol/openid-connect/certs"
+              }
+            ],
+            "volumeMounts": [
+              {
+                "name": "postgres-ca",
+                "mountPath": "/app/data/tls/ca",
+                "readOnly": true
+              }
+            ],
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              }
+            },
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "96Mi"
+              },
+              "limits": {
+                "cpu": "500m",
+                "memory": "256Mi"
+              }
+            },
+            "ports": [
+              {
+                "name": "http",
+                "containerPort": 8050
+              }
+            ],
+            "readinessProbe": {
+              "exec": {
+                "command": [
+                  "python",
+                  "-c",
+                  "from urllib.request import urlopen; urlopen('http://127.0.0.1:8050/health', timeout=5).close()"
+                ]
+              },
+              "periodSeconds": 10,
+              "timeoutSeconds": 6,
+              "failureThreshold": 3
+            },
+            "livenessProbe": {
+              "exec": {
+                "command": [
+                  "python",
+                  "-c",
+                  "from urllib.request import urlopen; urlopen('http://127.0.0.1:8050/health/live', timeout=3).close()"
+                ]
+              },
+              "periodSeconds": 15,
+              "timeoutSeconds": 4,
+              "failureThreshold": 3
+            },
+            "startupProbe": {
+              "exec": {
+                "command": [
+                  "python",
+                  "-c",
+                  "from urllib.request import urlopen; urlopen('http://127.0.0.1:8050/health/live', timeout=3).close()"
+                ]
+              },
+              "periodSeconds": 5,
+              "timeoutSeconds": 4,
+              "failureThreshold": 24
+            }
+          }
+        ],
+        "volumes": [
+          {
+            "name": "postgres-ca",
+            "configMap": {
+              "name": "postgres-ca"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

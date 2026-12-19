@@ -1,0 +1,18 @@
+=== RECUPERACION FINAL DEL AUTOESCALADO ===
+2026-12-19T11:49:47-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              2/2     2            2           6d1h
+facturacion-worker   0/0     0            0           11h
+notificaciones       0/0     0            0           6d1h
+rastreo              1/1     1            1           6d1h
+NAME                                 REFERENCE                       TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+api-pedidos                          Deployment/pedidos              cpu: 40%/60%, 0/2    2         3         2          11h
+keda-hpa-facturacion-worker-scaler   Deployment/facturacion-worker   <unknown>/20 (avg)   1         2         0          11h
+keda-hpa-notificaciones-scaler       Deployment/notificaciones       <unknown>/20 (avg)   1         2         0          11h
+keda-hpa-rastreo-scaler              Deployment/rastreo              0/20 (avg)           1         2         1          11h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   11h
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   11h
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   11h
+NAME                      CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+logiandes-control-plane   1195m        14%      5478Mi          70%         

@@ -1,0 +1,67 @@
+=== E705 - INSTALACION Y VALIDACION KEDA ===
+2026-12-18T23:07:04-05:00
+=== CONFIGURACION KEDA ===
+resources:
+  operator:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+  metricServer:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 300m
+      memory: 256Mi
+  webhooks:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 300m
+      memory: 256Mi
+
+image:
+  pullPolicy: IfNotPresent
+=== HELM ===
+NAME	NAMESPACE	REVISION	UPDATED                                	STATUS  	CHART      	APP VERSION
+keda	keda     	2       	2026-12-18 23:06:50.352385309 -0500 -05	deployed	keda-2.21.2	2.21.2     
+=== PODS ===
+NAME                                               READY   STATUS    RESTARTS   AGE
+keda-admission-webhooks-869965f8c-prpz5            1/1     Running   0          93s
+keda-operator-6f4d94f8dd-vmfjg                     1/1     Running   0          83s
+keda-operator-metrics-apiserver-7f65c9b555-mp4ld   1/1     Running   0          88s
+=== DEPLOYMENTS ===
+NAME                              READY   UP-TO-DATE   AVAILABLE   AGE
+keda-admission-webhooks           1/1     1            1           13m
+keda-operator                     1/1     1            1           13m
+keda-operator-metrics-apiserver   1/1     1            1           13m
+=== POLITICAS DE DESCARGA ===
+POD                                                POLICY
+keda-admission-webhooks-869965f8c-prpz5            IfNotPresent
+keda-operator-6f4d94f8dd-vmfjg                     IfNotPresent
+keda-operator-metrics-apiserver-7f65c9b555-mp4ld   IfNotPresent
+=== CRD ===
+cloudeventsources.eventing.keda.sh          Namespaced   v1alpha1(storage)              2026-12-19T03:53:54Z
+clustercloudeventsources.eventing.keda.sh   Cluster      v1alpha1(storage)              2026-12-19T03:53:54Z
+clustertriggerauthentications.keda.sh       Cluster      v1alpha1(storage)              2026-12-19T03:53:54Z
+scaledjobs.keda.sh                          Namespaced   v1alpha1(storage)              2026-12-19T03:53:55Z
+scaledobjects.keda.sh                       Namespaced   v1alpha1(storage)              2026-12-19T03:53:54Z
+triggerauthentications.keda.sh              Namespaced   v1alpha1(storage)              2026-12-19T03:53:54Z
+=== APIS DE METRICAS ===
+v1beta1.custom.metrics.k8s.io     monitoring/prometheus-adapter          True        16m
+v1beta1.external.metrics.k8s.io   keda/keda-operator-metrics-apiserver   True        13m
+v1beta1.metrics.k8s.io            kube-system/metrics-server             True        61m
+=== CONSUMO DE RECURSOS ===
+NAME                                               CPU(cores)   MEMORY(bytes)   
+keda-admission-webhooks-869965f8c-prpz5            5m           43Mi            
+keda-operator-6f4d94f8dd-vmfjg                     31m          126Mi           
+keda-operator-metrics-apiserver-7f65c9b555-mp4ld   24m          94Mi            
+NAME                      CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+logiandes-control-plane   908m         11%      5210Mi          66%         
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       4.6Gi        90Mi        73Mi       3.2Gi       3.0Gi
+Swap:          2.0Gi       559Mi       1.5Gi

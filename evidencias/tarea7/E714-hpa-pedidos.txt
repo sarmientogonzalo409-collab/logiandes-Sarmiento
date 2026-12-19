@@ -1,0 +1,162 @@
+=== E714 VALIDACION HPA PEDIDOS ===
+2026-12-19T00:10:43-05:00
+
+=== CONFIGURACION HPA ===
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: api-pedidos
+  namespace: logiandes
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: pedidos
+
+  minReplicas: 2
+  maxReplicas: 3
+
+  metrics:
+    - type: ContainerResource
+      containerResource:
+        name: cpu
+        container: pedidos
+        target:
+          type: Utilization
+          averageUtilization: 60
+
+    - type: Pods
+      pods:
+        metric:
+          name: http_requests_per_second
+        target:
+          type: AverageValue
+          averageValue: "2"
+
+  behavior:
+    scaleUp:
+      stabilizationWindowSeconds: 0
+      policies:
+        - type: Pods
+          value: 1
+          periodSeconds: 15
+
+    scaleDown:
+      stabilizationWindowSeconds: 300
+      policies:
+        - type: Pods
+          value: 1
+          periodSeconds: 60
+
+=== ESTADO HPA ===
+NAME          REFERENCE            TARGETS                MINPODS   MAXPODS   REPLICAS   AGE
+api-pedidos   Deployment/pedidos   cpu: 124%/60%, 56m/2   2         3         3          3m14s
+
+=== DETALLE HPA ===
+Name:                                                                         api-pedidos
+Namespace:                                                                    logiandes
+Labels:                                                                       <none>
+Annotations:                                                                  <none>
+CreationTimestamp:                                                            Sat, 19 Dec 2026 00:07:29 -0500
+Reference:                                                                    Deployment/pedidos
+Metrics:                                                                      ( current / target )
+  resource cpu of container "pedidos" on pods  (as a percentage of request):  124% (124m) / 60%
+  "http_requests_per_second" on pods:                                         56m / 2
+Min replicas:                                                                 2
+Max replicas:                                                                 3
+Behavior:
+  Scale Up:
+    Stabilization Window: 0 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods  Value: 1  Period: 15 seconds
+  Scale Down:
+    Stabilization Window: 300 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods  Value: 1  Period: 60 seconds
+Deployment pods:    3 current / 3 desired
+Conditions:
+  Type            Status  Reason            Message
+  ----            ------  ------            -------
+  AbleToScale     True    ReadyForNewScale  recommended size matches current size
+  ScaledToZero    False   NotScaledToZero   the HPA controller did not scale the workload to zero
+  ScalingActive   True    ValidMetricFound  the HPA was able to successfully calculate a replica count from cpu container resource utilization (percentage of request)
+  ScalingLimited  True    TooManyReplicas   the desired replica count is more than the maximum replica count
+Events:
+  Type    Reason             Age    From                       Message
+  ----    ------             ----   ----                       -------
+  Normal  SuccessfulRescale  3m14s  horizontal-pod-autoscaler  New size: 2; reason: Current number of replicas below Spec.MinReplicas
+  Normal  SuccessfulRescale  2m29s  horizontal-pod-autoscaler  New size: 3; reason: cpu container resource utilization (percentage of request) above target
+
+=== PODS PEDIDOS ===
+NAME                      READY   STATUS    RESTARTS   AGE
+pedidos-74f556b88-74vf8   2/2     Running   0          3m14s
+pedidos-74f556b88-8tp4w   2/2     Running   0          6m35s
+pedidos-74f556b88-f5b2t   2/2     Running   0          2m29s
+
+=== CPU Y MEMORIA ===
+POD                       NAME          CPU(cores)   MEMORY(bytes)   
+pedidos-74f556b88-74vf8   istio-proxy   6m           33Mi            
+pedidos-74f556b88-74vf8   pedidos       138m         58Mi            
+pedidos-74f556b88-8tp4w   istio-proxy   12m          39Mi            
+pedidos-74f556b88-8tp4w   pedidos       135m         59Mi            
+pedidos-74f556b88-f5b2t   istio-proxy   9m           36Mi            
+pedidos-74f556b88-f5b2t   pedidos       107m         59Mi            
+
+=== METRICAS PERSONALIZADAS RPS ===
+{
+    "kind": "MetricValueList",
+    "apiVersion": "custom.metrics.k8s.io/v1beta1",
+    "metadata": {},
+    "items": [
+        {
+            "describedObject": {
+                "kind": "Pod",
+                "namespace": "logiandes",
+                "name": "pedidos-74f556b88-74vf8",
+                "apiVersion": "/v1"
+            },
+            "metricName": "http_requests_per_second",
+            "timestamp": "2026-12-19T05:10:43Z",
+            "value": "28m",
+            "selector": null
+        },
+        {
+            "describedObject": {
+                "kind": "Pod",
+                "namespace": "logiandes",
+                "name": "pedidos-74f556b88-8tp4w",
+                "apiVersion": "/v1"
+            },
+            "metricName": "http_requests_per_second",
+            "timestamp": "2026-12-19T05:10:43Z",
+            "value": "123m",
+            "selector": null
+        },
+        {
+            "describedObject": {
+                "kind": "Pod",
+                "namespace": "logiandes",
+                "name": "pedidos-74f556b88-f5b2t",
+                "apiVersion": "/v1"
+            },
+            "metricName": "http_requests_per_second",
+            "timestamp": "2026-12-19T05:10:43Z",
+            "value": "19m",
+            "selector": null
+        }
+    ]
+}
+
+=== CAPACIDAD DEL NODO ===
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests      Limits
+  --------           --------      ------
+  cpu                5675m (70%)   25350m (316%)
+  memory             6978Mi (89%)  17096Mi (219%)
+  ephemeral-storage  0 (0%)        0 (0%)
+  hugepages-1Gi      0 (0%)        0 (0%)
+  hugepages-2Mi      0 (0%)        0 (0%)
+Events:              <none>

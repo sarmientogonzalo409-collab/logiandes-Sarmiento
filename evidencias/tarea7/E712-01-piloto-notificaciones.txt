@@ -1,0 +1,21 @@
+=== E712-01 DESPLIEGUE PILOTO NOTIFICACIONES ===
+2026-12-18T23:59:55-05:00
+
+=== ESTADO DEL DEPLOYMENT ===
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+notificaciones   1/1     1            1           5d13h
+
+=== ESTADO DE PODS ===
+NAME                              READY   STATUS    RESTARTS   AGE
+notificaciones-7dd9456495-92t58   2/2     Running   0          113s
+
+=== LOGS NUEVO POD ===
+2026-12-19 04:58:07,112 INFO CONSUMIDOR ACTIVO cola=notificaciones.q prefetch=20 ACK=manual
+
+=== SONDAS DE SALUD ===
+startup: HTTP 200
+ready: HTTP 200
+live: HTTP 200
+
+=== COLA NOTIFICACIONES ===
+notificaciones.q	0	0	1

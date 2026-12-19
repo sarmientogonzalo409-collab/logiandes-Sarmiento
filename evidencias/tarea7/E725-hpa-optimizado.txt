@@ -1,0 +1,45 @@
+=== VALIDACION HPA OPTIMIZADO ===
+2026-12-19T11:20:00-05:00
+Name:                                                                         api-pedidos
+Namespace:                                                                    logiandes
+Labels:                                                                       <none>
+Annotations:                                                                  <none>
+CreationTimestamp:                                                            Sat, 19 Dec 2026 00:07:29 -0500
+Reference:                                                                    Deployment/pedidos
+Metrics:                                                                      ( current / target )
+  resource cpu of container "pedidos" on pods  (as a percentage of request):  28% (57m) / 60%
+  "http_requests_per_second" on pods:                                         0 / 2
+Min replicas:                                                                 2
+Max replicas:                                                                 3
+Behavior:
+  Scale Up:
+    Stabilization Window: 0 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods  Value: 1  Period: 15 seconds
+  Scale Down:
+    Stabilization Window: 120 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods  Value: 1  Period: 60 seconds
+Deployment pods:    3 current / 2 desired
+Conditions:
+  Type            Status  Reason              Message
+  ----            ------  ------              -------
+  AbleToScale     True    SucceededRescale    the HPA controller was able to update the target scale to 2
+  ScaledToZero    False   NotScaledToZero     the HPA controller did not scale the workload to zero
+  ScalingActive   True    ValidMetricFound    the HPA was able to successfully calculate a replica count from cpu container resource utilization (percentage of request)
+  ScalingLimited  False   DesiredWithinRange  the desired count is within the acceptable range
+Events:
+  Type     Reason                        Age                    From                       Message
+  ----     ------                        ----                   ----                       -------
+  Warning  FailedGetPodsMetric           59m (x16 over 63m)     horizontal-pod-autoscaler  unable to get metric http_requests_per_second: unable to fetch metrics from custom metrics API: the server could not find the metric http_requests_per_second for pods
+  Warning  FailedGetPodsMetric           4m10s (x3 over 4m40s)  horizontal-pod-autoscaler  unable to get metric http_requests_per_second: no metrics returned from custom metrics API
+  Warning  FailedComputeMetricsReplicas  4m10s (x3 over 4m40s)  horizontal-pod-autoscaler  invalid metrics (1 invalid out of 2), first error is: failed to get pods metric value: unable to get metric http_requests_per_second: no metrics returned from custom metrics API
+  Normal   SuccessfulRescale             9s                     horizontal-pod-autoscaler  New size: 2; reason: All metrics below target
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   11h
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   11h
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   11h
+NAME                      CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+logiandes-control-plane   1111m        13%      5676Mi          72%         

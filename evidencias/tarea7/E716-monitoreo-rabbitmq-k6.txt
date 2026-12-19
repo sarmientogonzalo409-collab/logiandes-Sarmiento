@@ -1,0 +1,68 @@
+=== E716 MONITOREO RABBITMQ Y K6 ===
+2026-12-19T00:26:22-05:00
+
+=== VERSION K6 ===
+k6 v2.4.0 (commit/dd9395906d, go1.26.11, linux/amd64)
+
+=== SERVICEMONITOR ===
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"monitoring.coreos.com/v1","kind":"ServiceMonitor","metadata":{"annotations":{},"labels":{"release":"monitoring"},"name":"rabbitmq-queues","namespace":"monitoring"},"spec":{"endpoints":[{"interval":"15s","params":{"family":["queue_coarse_metrics","queue_consumer_count"],"vhost":["logiandes"]},"path":"/metrics/detailed","port":"prometheus-tls","scheme":"https","scrapeTimeout":"10s","tlsConfig":{"ca":{"configMap":{"key":"ca.crt","name":"rabbitmq-monitoring-ca"}},"insecureSkipVerify":false,"serverName":"logiandes-rabbitmq.logiandes.svc.cluster.local"}}],"namespaceSelector":{"matchNames":["logiandes"]},"selector":{"matchLabels":{"app.kubernetes.io/name":"logiandes-rabbitmq"}}}}
+  creationTimestamp: "2026-12-19T05:24:21Z"
+  generation: 1
+  labels:
+    release: monitoring
+  name: rabbitmq-queues
+  namespace: monitoring
+  resourceVersion: "84744"
+  uid: 3be3b6f1-23b5-4b1d-bda8-168a4d40fa36
+spec:
+  endpoints:
+  - interval: 15s
+    params:
+      family:
+      - queue_coarse_metrics
+      - queue_consumer_count
+      vhost:
+      - logiandes
+    path: /metrics/detailed
+    port: prometheus-tls
+    scheme: https
+    scrapeTimeout: 10s
+    tlsConfig:
+      ca:
+        configMap:
+          key: ca.crt
+          name: rabbitmq-monitoring-ca
+      insecureSkipVerify: false
+      serverName: logiandes-rabbitmq.logiandes.svc.cluster.local
+  namespaceSelector:
+    matchNames:
+    - logiandes
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: logiandes-rabbitmq
+status:
+  bindings:
+  - conditions:
+    - lastTransitionTime: "2026-12-19T05:24:22Z"
+      observedGeneration: 1
+      status: "True"
+      type: Accepted
+    group: monitoring.coreos.com
+    name: monitoring-kube-prometheus-prometheus
+    namespace: monitoring
+    resource: prometheuses
+
+=== CERTIFICADO CA ===
+subject=CN=LogiAndes-CA
+issuer=CN=LogiAndes-CA
+notBefore=Dec 13 12:38:26 2026 GMT
+notAfter=Dec 13 12:38:26 2027 GMT
+
+=== SERVICIO RABBITMQ ===
+NAME                 TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)                        AGE
+logiandes-rabbitmq   ClusterIP   10.96.115.115   <none>        15691/TCP,5671/TCP,15671/TCP   5d16h

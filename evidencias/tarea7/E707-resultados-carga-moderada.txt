@@ -1,0 +1,32 @@
+=== CARGA MODERADA LOGIANDES ===
+PREFIJO: T7-BASE-84f7e422
+DURACION: 180
+RPS OBJETIVO: 2
+Enviados=20 Exitosos=20 Errores=0
+Enviados=40 Exitosos=40 Errores=0
+Enviados=60 Exitosos=60 Errores=0
+Enviados=80 Exitosos=80 Errores=0
+Enviados=100 Exitosos=100 Errores=0
+Enviados=120 Exitosos=120 Errores=0
+Enviados=140 Exitosos=140 Errores=0
+Enviados=160 Exitosos=160 Errores=0
+Enviados=180 Exitosos=180 Errores=0
+Enviados=200 Exitosos=200 Errores=0
+Enviados=220 Exitosos=220 Errores=0
+Enviados=240 Exitosos=240 Errores=0
+Enviados=260 Exitosos=260 Errores=0
+Enviados=280 Exitosos=280 Errores=0
+Enviados=300 Exitosos=300 Errores=0
+Enviados=320 Exitosos=320 Errores=0
+Enviados=340 Exitosos=340 Errores=0
+Enviados=360 Exitosos=360 Errores=0
+
+=== RESULTADOS ===
+SOLICITUDES: 360
+EXITOSAS: 360
+ERRORES: 0
+CODIGOS HTTP: {'201': 360}
+TASA ERROR: 0.0 %
+LATENCIA P95: 158.0 ms
+RPS REAL: 2.0
+DURACION REAL: 180.13 s

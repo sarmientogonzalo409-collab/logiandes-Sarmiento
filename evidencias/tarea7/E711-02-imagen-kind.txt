@@ -1,0 +1,19 @@
+=== E711-02 IMAGEN DOCKER VALIDADA ===
+2026-12-18T23:56:37-05:00
+
+=== IMAGENES HOST ===
+WARNING: This output is designed for human readability. For machine-readable output, please use --format.
+IMAGE                      ID             DISK USAGE   CONTENT SIZE   EXTRA
+logiandes-services:6.0.0   f473a8cfa63f        183MB             0B        
+logiandes-services:6.0.1   5916b22d73ef        183MB             0B        
+logiandes-services:6.0.2   dc290008cf79        201MB             0B        
+logiandes-services:7.0.0   a58a1e3c25d9        201MB             0B        
+
+=== IMAGENES KIND ===
+docker.io/library/logiandes-services                     6.0.0                f473a8cfa63fe       189MB
+docker.io/library/logiandes-services                     6.0.1                5916b22d73eff       189MB
+docker.io/library/logiandes-services                     6.0.2                dc290008cf793       207MB
+docker.io/library/logiandes-services                     7.0.0                a58a1e3c25d9e       207MB
+
+=== USUARIO DE EJECUCION ===
+uid=10001(logiandes) gid=10001(logiandes) groups=10001(logiandes)

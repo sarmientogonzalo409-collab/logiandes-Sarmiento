@@ -1,0 +1,22 @@
+=== E710-01 VALIDACION LOCAL DE SONDAS ===
+2026-12-18T23:51:56-05:00
+SINTAXIS CORRECTA
+
+=== INICIALIZACION ===
+/health/startup: HTTP 200 - esperado 200
+/health/live: HTTP 200 - esperado 200
+/health/ready: HTTP 503 - esperado 503
+
+=== CONSUMIDOR DISPONIBLE ===
+/health/ready: HTTP 200 - esperado 200
+/health/live: HTTP 200 - esperado 200
+
+=== SIMULACION DE PERDIDA DE CONEXION ===
+/health/ready: HTTP 503 - esperado 503
+/health/live: HTTP 200 - esperado 200
+
+=== SIMULACION DE RECONEXION ===
+/health/ready: HTTP 200 - esperado 200
+/health/live: HTTP 200 - esperado 200
+
+RESULTADO: PRUEBAS CORRECTAS

@@ -1,0 +1,6 @@
+ramp-20261219-004012: intervalos=41, aceptados=2700, descartados=0
+smoke-20261219-003403: intervalos=3, aceptados=61, descartados=0
+spike-20261219-102635: intervalos=21, aceptados=1189, descartados=0
+sustained-20261219-103812: intervalos=81, aceptados=7197, descartados=4
+sustained-OPT-20261219-112133: intervalos=81, aceptados=7201, descartados=0
+TOTAL INTERVALOS: 227

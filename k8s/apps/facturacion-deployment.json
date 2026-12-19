@@ -32,93 +32,8 @@
         },
         "containers": [
           {
-            "name": "facturacion",
-            "image": "logiandes-services:6.0.2",
-            "imagePullPolicy": "Never",
-            "command": [
-              "python",
-              "-u",
-              "-m",
-              "services.facturacion.worker"
-            ],
-            "env": [
-              {
-                "name": "PGHOST",
-                "value": "haproxy"
-              },
-              {
-                "name": "PGHOSTADDR",
-                "value": "10.0.11.10"
-              },
-              {
-                "name": "PGPORT",
-                "value": "5432"
-              },
-              {
-                "name": "PGDATABASE",
-                "value": "logi"
-              },
-              {
-                "name": "PGUSER",
-                "value": "logiapp"
-              },
-              {
-                "name": "APP_PASSWORD",
-                "valueFrom": {
-                  "secretKeyRef": {
-                    "name": "postgres-credentials",
-                    "key": "APP_PASSWORD"
-                  }
-                }
-              },
-              {
-                "name": "RABBITMQ_HOST",
-                "value": "logiandes-rabbitmq.logiandes.svc.cluster.local"
-              },
-              {
-                "name": "RABBITMQ_PORT",
-                "value": "5671"
-              }
-            ],
-            "volumeMounts": [
-              {
-                "name": "postgres-ca",
-                "mountPath": "/app/data/tls/ca",
-                "readOnly": true
-              },
-              {
-                "name": "rabbitmq-ca",
-                "mountPath": "/app/messaging/tls",
-                "readOnly": true
-              },
-              {
-                "name": "rabbitmq-credentials",
-                "mountPath": "/app/messaging/secrets",
-                "readOnly": true
-              }
-            ],
-            "securityContext": {
-              "allowPrivilegeEscalation": false,
-              "capabilities": {
-                "drop": [
-                  "ALL"
-                ]
-              }
-            },
-            "resources": {
-              "requests": {
-                "cpu": "50m",
-                "memory": "64Mi"
-              },
-              "limits": {
-                "cpu": "500m",
-                "memory": "256Mi"
-              }
-            }
-          },
-          {
             "name": "facturacion-api",
-            "image": "logiandes-services:6.0.2",
+            "image": "logiandes-services:7.0.0",
             "imagePullPolicy": "Never",
             "command": [
               "uvicorn",
@@ -191,13 +106,40 @@
               }
             ],
             "readinessProbe": {
-              "httpGet": {
-                "path": "/health",
-                "port": 8051
+              "exec": {
+                "command": [
+                  "python",
+                  "-c",
+                  "from urllib.request import urlopen; urlopen('http://127.0.0.1:8051/health', timeout=5).close()"
+                ]
               },
-              "initialDelaySeconds": 5,
               "periodSeconds": 10,
-              "timeoutSeconds": 6
+              "timeoutSeconds": 6,
+              "failureThreshold": 3
+            },
+            "startupProbe": {
+              "exec": {
+                "command": [
+                  "python",
+                  "-c",
+                  "from urllib.request import urlopen; urlopen('http://127.0.0.1:8051/health/live', timeout=3).close()"
+                ]
+              },
+              "periodSeconds": 5,
+              "timeoutSeconds": 4,
+              "failureThreshold": 24
+            },
+            "livenessProbe": {
+              "exec": {
+                "command": [
+                  "python",
+                  "-c",
+                  "from urllib.request import urlopen; urlopen('http://127.0.0.1:8051/health/live', timeout=3).close()"
+                ]
+              },
+              "periodSeconds": 15,
+              "timeoutSeconds": 4,
+              "failureThreshold": 3
             }
           }
         ],
@@ -206,18 +148,6 @@
             "name": "postgres-ca",
             "configMap": {
               "name": "postgres-ca"
-            }
-          },
-          {
-            "name": "rabbitmq-ca",
-            "configMap": {
-              "name": "rabbitmq-ca"
-            }
-          },
-          {
-            "name": "rabbitmq-credentials",
-            "secret": {
-              "secretName": "rabbitmq-facturacion"
             }
           }
         ]

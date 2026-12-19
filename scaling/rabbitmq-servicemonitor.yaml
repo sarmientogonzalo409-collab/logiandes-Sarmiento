@@ -1,0 +1,37 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: rabbitmq-queues
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  namespaceSelector:
+    matchNames:
+      - logiandes
+
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: logiandes-rabbitmq
+
+  endpoints:
+    - port: prometheus-tls
+      scheme: https
+      path: /metrics/detailed
+      interval: 15s
+      scrapeTimeout: 10s
+
+      params:
+        vhost:
+          - logiandes
+        family:
+          - queue_coarse_metrics
+          - queue_consumer_count
+
+      tlsConfig:
+        ca:
+          configMap:
+            name: rabbitmq-monitoring-ca
+            key: ca.crt
+        serverName: logiandes-rabbitmq.logiandes.svc.cluster.local
+        insecureSkipVerify: false

@@ -3,6 +3,7 @@ import time
 import logging
 import pika
 
+from services.common.worker_health import WorkerHealth
 from services.common.db import get_connection
 from services.common.rabbitmq import get_rabbit_connection
 
@@ -68,6 +69,9 @@ def publish_pending(channel):
 
 def main():
 
+    health = WorkerHealth()
+    health.start()
+
     logger.info("INICIANDO OUTBOX RELAY")
 
     while True:
@@ -85,6 +89,7 @@ def main():
             while True:
 
                 total = publish_pending(channel)
+                health.set_ready(True)
 
                 if total:
                     logger.info(
@@ -95,14 +100,17 @@ def main():
                     connection.sleep(0.2)
 
         except KeyboardInterrupt:
+            health.set_ready(False)
             logger.info("OUTBOX RELAY DETENIDO")
             return
 
         except Exception as exc:
+            health.set_ready(False)
             logger.error("ERROR OUTBOX: %s", exc)
             time.sleep(3)
 
         finally:
+            health.set_ready(False)
             if connection and connection.is_open:
                 try:
                     connection.close()

@@ -1,0 +1,60 @@
+
+POD: credito-b88dc888f-gpfgp
+RECURSOS: {'limits': {'cpu': '500m', 'memory': '256Mi'}, 'requests': {'cpu': '50m', 'memory': '64Mi'}}
+startupProbe SI
+readinessProbe SI
+livenessProbe NO
+
+POD: despacho-547df9dfbf-xdgkm
+RECURSOS: {'limits': {'cpu': '500m', 'memory': '256Mi'}, 'requests': {'cpu': '50m', 'memory': '64Mi'}}
+startupProbe SI
+readinessProbe SI
+livenessProbe NO
+
+POD: facturacion-74b46cb67-jsdm2
+RECURSOS: {'limits': {'cpu': '500m', 'memory': '256Mi'}, 'requests': {'cpu': '50m', 'memory': '64Mi'}}
+startupProbe SI
+readinessProbe SI
+livenessProbe NO
+
+POD: gateway-56479b7df-4r6wp
+RECURSOS: {'limits': {'cpu': '500m', 'memory': '256Mi'}, 'requests': {'cpu': '50m', 'memory': '64Mi'}}
+startupProbe SI
+readinessProbe SI
+livenessProbe NO
+
+POD: keycloak-579587f56-dwpsd
+RECURSOS: {'limits': {'cpu': '500m', 'memory': '256Mi'}, 'requests': {'cpu': '50m', 'memory': '64Mi'}}
+startupProbe SI
+readinessProbe SI
+livenessProbe NO
+
+POD: orquestador-7464c66fbb-vnpgm
+RECURSOS: {'limits': {'cpu': '500m', 'memory': '256Mi'}, 'requests': {'cpu': '50m', 'memory': '64Mi'}}
+startupProbe SI
+readinessProbe SI
+livenessProbe NO
+
+POD: outbox-5879b9b58-95qcc
+RECURSOS: {'limits': {'cpu': '500m', 'memory': '256Mi'}, 'requests': {'cpu': '50m', 'memory': '64Mi'}}
+startupProbe SI
+readinessProbe SI
+livenessProbe NO
+
+POD: pedidos-7cfbbc586-2mh7p
+RECURSOS: {'limits': {'cpu': '500m', 'memory': '256Mi'}, 'requests': {'cpu': '50m', 'memory': '64Mi'}}
+startupProbe SI
+readinessProbe SI
+livenessProbe NO
+
+POD: pedidos-7cfbbc586-xqzmx
+RECURSOS: {'limits': {'cpu': '500m', 'memory': '256Mi'}, 'requests': {'cpu': '50m', 'memory': '64Mi'}}
+startupProbe SI
+readinessProbe SI
+livenessProbe NO
+
+POD: rastreo-7ffbd56f7f-bk89n
+RECURSOS: {'limits': {'cpu': '500m', 'memory': '256Mi'}, 'requests': {'cpu': '50m', 'memory': '64Mi'}}
+startupProbe SI
+readinessProbe SI
+livenessProbe NO

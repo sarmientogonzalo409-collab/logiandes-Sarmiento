@@ -1,0 +1,65 @@
+=== E709 - OPTIMIZACION DE CAPACIDAD ===
+2026-12-18T23:48:09-05:00
+
+=== MEMORIA RESERVADA INICIAL ===
+7638 MiB
+
+=== RECURSOS ACTUALES DEL NODO ===
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests      Limits
+  --------           --------      ------
+  cpu                4700m (58%)   22350m (279%)
+  memory             6562Mi (84%)  15816Mi (202%)
+  ephemeral-storage  0 (0%)        0 (0%)
+  hugepages-1Gi      0 (0%)        0 (0%)
+  hugepages-2Mi      0 (0%)        0 (0%)
+Events:              <none>
+
+=== CONSUMO REAL ===
+NAME                      CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+logiandes-control-plane   399m         4%       5657Mi          72%         
+
+=== RECURSOS ISTIOD ===
+{"requests":{"cpu":"500m","memory":"512Mi"}}
+
+=== RECURSOS RABBITMQ OPERATOR ===
+{"limits":{"cpu":"200m","memory":"500Mi"},"requests":{"cpu":"200m","memory":"128Mi"}}
+
+=== RECURSOS GRAFANA ===
+grafana-sc-dashboard	{"limits":{"cpu":"250m","memory":"256Mi"},"requests":{"cpu":"25m","memory":"96Mi"}}
+grafana-sc-datasources	{"limits":{"cpu":"250m","memory":"256Mi"},"requests":{"cpu":"25m","memory":"96Mi"}}
+grafana	{"limits":{"cpu":"2","memory":"1Gi"},"requests":{"cpu":"250m","memory":"640Mi"}}
+
+=== RECURSOS KEYCLOAK ===
+{"limits":{"cpu":"2","memory":"1536Mi"},"requests":{"cpu":"250m","memory":"768Mi"}}
+
+=== HELM MONITORING ===
+NAME              	NAMESPACE 	REVISION	UPDATED                                	STATUS  	CHART                       	APP VERSION
+monitoring        	monitoring	4       	2026-12-18 23:45:15.387906879 -0500 -05	deployed	kube-prometheus-stack-96.8.2	v0.96.0    
+prometheus-adapter	monitoring	1       	2026-12-18 22:50:59.221846345 -0500 -05	deployed	prometheus-adapter-5.5.0    	v0.12.0    
+
+=== SERVICIOS DE METRICAS ===
+v1beta1.custom.metrics.k8s.io     monitoring/prometheus-adapter          True        57m
+v1beta1.external.metrics.k8s.io   keda/keda-operator-metrics-apiserver   True        54m
+v1beta1.metrics.k8s.io            kube-system/metrics-server             True        102m
+
+=== ESTADO RABBITMQ ===
+NAME                 ALLREPLICASREADY   RECONCILESUCCESS   AGE
+logiandes-rabbitmq   True               True               5d16h
+
+=== MICROSERVICIOS ===
+NAME                            READY   STATUS    RESTARTS       AGE
+credito-79778768f7-lzw9r        2/2     Running   2 (122m ago)   5d7h
+despacho-ccbb645b7-rl5d4        2/2     Running   2 (122m ago)   5d7h
+facturacion-cc8655c96-6p7r5     3/3     Running   3 (122m ago)   5d7h
+gateway-56479b7df-4r6wp         2/2     Running   2 (122m ago)   5d7h
+keycloak-579587f56-dwpsd        2/2     Running   0              7m36s
+logiandes-rabbitmq-server-0     1/1     Running   1 (122m ago)   5d14h
+logiandes-rabbitmq-server-1     1/1     Running   1 (122m ago)   5d16h
+logiandes-rabbitmq-server-2     1/1     Running   1 (122m ago)   5d16h
+notificaciones-d564bddc-7zbmr   2/2     Running   2 (122m ago)   5d7h
+orquestador-65c5d9588c-6sw5b    2/2     Running   2 (122m ago)   5d7h
+outbox-84d89595cd-t4q6c         2/2     Running   2 (122m ago)   5d7h
+pedidos-6768668898-6lx4r        2/2     Running   2 (122m ago)   5d7h
+rastreo-597d9447d5-cz42d        2/2     Running   2 (122m ago)   5d7h

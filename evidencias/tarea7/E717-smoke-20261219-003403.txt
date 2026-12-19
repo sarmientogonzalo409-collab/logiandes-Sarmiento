@@ -1,0 +1,406 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: load/pedidos-k6.js
+        output: json (evidencias/tarea7/E717-smoke-20261219-003403-metrics.json)
+
+     scenarios: (100.00%) 1 scenario, 8 max VUs, 1m0s max duration (incl. graceful stop):
+              * pedidos: 2.00 iterations/s for 30s (maxVUs: 4-8, gracefulStop: 30s)
+
+time="2026-12-19T00:34:07-05:00" level=info msg="PERFIL: smoke" source=console
+time="2026-12-19T00:34:07-05:00" level=info msg="PREFIJO: T7-SMOKE-20261219-003403" source=console
+
+running (0m01.0s), 0/4 VUs, 2 complete and 0 interrupted iterations
+pedidos   [   3% ] 0/4 VUs  00.8s/30s  2.00 iters/s
+
+running (0m02.0s), 0/4 VUs, 4 complete and 0 interrupted iterations
+pedidos   [   6% ] 0/4 VUs  01.8s/30s  2.00 iters/s
+
+running (0m03.0s), 0/4 VUs, 6 complete and 0 interrupted iterations
+pedidos   [   9% ] 0/4 VUs  02.8s/30s  2.00 iters/s
+
+running (0m04.0s), 0/4 VUs, 8 complete and 0 interrupted iterations
+pedidos   [  13% ] 0/4 VUs  03.8s/30s  2.00 iters/s
+
+running (0m05.0s), 0/4 VUs, 10 complete and 0 interrupted iterations
+pedidos   [  16% ] 0/4 VUs  04.8s/30s  2.00 iters/s
+
+running (0m06.0s), 0/4 VUs, 12 complete and 0 interrupted iterations
+pedidos   [  19% ] 0/4 VUs  05.8s/30s  2.00 iters/s
+
+running (0m07.0s), 0/4 VUs, 14 complete and 0 interrupted iterations
+pedidos   [  23% ] 0/4 VUs  06.8s/30s  2.00 iters/s
+
+running (0m08.0s), 0/4 VUs, 16 complete and 0 interrupted iterations
+pedidos   [  26% ] 0/4 VUs  07.8s/30s  2.00 iters/s
+
+running (0m09.0s), 0/4 VUs, 18 complete and 0 interrupted iterations
+pedidos   [  29% ] 0/4 VUs  08.8s/30s  2.00 iters/s
+
+running (0m10.0s), 0/4 VUs, 20 complete and 0 interrupted iterations
+pedidos   [  33% ] 0/4 VUs  09.8s/30s  2.00 iters/s
+
+running (0m11.0s), 0/4 VUs, 22 complete and 0 interrupted iterations
+pedidos   [  36% ] 0/4 VUs  10.8s/30s  2.00 iters/s
+
+running (0m12.0s), 0/4 VUs, 24 complete and 0 interrupted iterations
+pedidos   [  39% ] 0/4 VUs  11.8s/30s  2.00 iters/s
+
+running (0m13.0s), 0/4 VUs, 26 complete and 0 interrupted iterations
+pedidos   [  43% ] 0/4 VUs  12.8s/30s  2.00 iters/s
+
+running (0m14.0s), 0/4 VUs, 28 complete and 0 interrupted iterations
+pedidos   [  46% ] 0/4 VUs  13.8s/30s  2.00 iters/s
+
+running (0m15.0s), 0/4 VUs, 30 complete and 0 interrupted iterations
+pedidos   [  49% ] 0/4 VUs  14.8s/30s  2.00 iters/s
+
+running (0m16.0s), 0/4 VUs, 32 complete and 0 interrupted iterations
+pedidos   [  53% ] 0/4 VUs  15.8s/30s  2.00 iters/s
+
+running (0m17.0s), 0/4 VUs, 34 complete and 0 interrupted iterations
+pedidos   [  56% ] 0/4 VUs  16.8s/30s  2.00 iters/s
+
+running (0m18.0s), 0/4 VUs, 36 complete and 0 interrupted iterations
+pedidos   [  59% ] 0/4 VUs  17.8s/30s  2.00 iters/s
+
+running (0m19.0s), 0/4 VUs, 38 complete and 0 interrupted iterations
+pedidos   [  63% ] 0/4 VUs  18.8s/30s  2.00 iters/s
+
+running (0m20.0s), 0/4 VUs, 40 complete and 0 interrupted iterations
+pedidos   [  66% ] 0/4 VUs  19.8s/30s  2.00 iters/s
+
+running (0m21.0s), 0/4 VUs, 42 complete and 0 interrupted iterations
+pedidos   [  69% ] 0/4 VUs  20.8s/30s  2.00 iters/s
+
+running (0m22.0s), 0/4 VUs, 44 complete and 0 interrupted iterations
+pedidos   [  73% ] 0/4 VUs  21.8s/30s  2.00 iters/s
+
+running (0m23.0s), 0/4 VUs, 46 complete and 0 interrupted iterations
+pedidos   [  76% ] 0/4 VUs  22.8s/30s  2.00 iters/s
+
+running (0m24.0s), 0/4 VUs, 48 complete and 0 interrupted iterations
+pedidos   [  79% ] 0/4 VUs  23.8s/30s  2.00 iters/s
+
+running (0m25.0s), 0/4 VUs, 50 complete and 0 interrupted iterations
+pedidos   [  83% ] 0/4 VUs  24.8s/30s  2.00 iters/s
+
+running (0m26.0s), 0/4 VUs, 52 complete and 0 interrupted iterations
+pedidos   [  86% ] 0/4 VUs  25.8s/30s  2.00 iters/s
+
+running (0m27.0s), 0/4 VUs, 54 complete and 0 interrupted iterations
+pedidos   [  89% ] 0/4 VUs  26.8s/30s  2.00 iters/s
+
+running (0m28.0s), 0/4 VUs, 56 complete and 0 interrupted iterations
+pedidos   [  93% ] 0/4 VUs  27.8s/30s  2.00 iters/s
+
+running (0m29.0s), 0/4 VUs, 58 complete and 0 interrupted iterations
+pedidos   [  96% ] 0/4 VUs  28.8s/30s  2.00 iters/s
+
+running (0m30.0s), 0/4 VUs, 60 complete and 0 interrupted iterations
+pedidos   [  99% ] 0/4 VUs  29.8s/30s  2.00 iters/s
+
+=== RESUMEN LOGIANDES TAREA 7 ===
+{
+  "http_reqs": {
+    "type": "counter",
+    "contains": "default",
+    "values": {
+      "count": 62,
+      "rate": 2.04636669182606
+    }
+  },
+  "http_req_blocked": {
+    "type": "trend",
+    "contains": "time",
+    "values": {
+      "avg": 1.4092771612903219,
+      "min": 0.000209,
+      "med": 0.000539,
+      "max": 58.713249,
+      "p(90)": 0.0011285,
+      "p(95)": 6.278867299999996,
+      "p(99)": 29.192965730000026,
+      "count": 62
+    }
+  },
+  "pedidos_error_rate": {
+    "thresholds": {
+      "rate<0.001": {
+        "ok": true
+      }
+    },
+    "type": "rate",
+    "contains": "default",
+    "values": {
+      "fails": 61,
+      "rate": 0,
+      "passes": 0
+    }
+  },
+  "http_req_duration": {
+    "type": "trend",
+    "contains": "time",
+    "values": {
+      "min": 31.57153,
+      "med": 52.667349,
+      "max": 317.973008,
+      "p(90)": 144.60030949999998,
+      "p(95)": 171.19163035,
+      "p(99)": 240.35588759000007,
+      "count": 62,
+      "avg": 73.6931882903226
+    }
+  },
+  "http_req_sending": {
+    "type": "trend",
+    "contains": "time",
+    "values": {
+      "p(99)": 0.4126900300000001,
+      "count": 62,
+      "avg": 0.19497737096774195,
+      "min": 0.11166,
+      "med": 0.181388,
+      "max": 0.497771,
+      "p(90)": 0.2599589,
+      "p(95)": 0.28981644999999995
+    }
+  },
+  "http_req_tls_handshaking": {
+    "type": "trend",
+    "contains": "time",
+    "values": {
+      "avg": 1.3611220322580646,
+      "min": 0,
+      "med": 0,
+      "max": 57.72786,
+      "p(90)": 0,
+      "p(95)": 5.866867299999996,
+      "p(99)": 28.459073020000027,
+      "count": 62
+    }
+  },
+  "data_sent": {
+    "type": "counter",
+    "contains": "data",
+    "values": {
+      "count": 24342,
+      "rate": 803.4299679424186
+    }
+  },
+  "checks": {
+    "type": "rate",
+    "contains": "default",
+    "values": {
+      "rate": 1,
+      "passes": 61,
+      "fails": 0
+    },
+    "thresholds": {
+      "rate>0.999": {
+        "ok": true
+      }
+    }
+  },
+  "iteration_duration": {
+    "type": "trend",
+    "contains": "time",
+    "values": {
+      "min": 31.876709,
+      "med": 52.963577,
+      "max": 318.738997,
+      "p(90)": 127.987754,
+      "p(95)": 171.691815,
+      "p(99)": 245.45735799999983,
+      "count": 61,
+      "avg": 73.16749778688522
+    }
+  },
+  "http_req_failed": {
+    "type": "rate",
+    "contains": "default",
+    "values": {
+      "rate": 0,
+      "passes": 0,
+      "fails": 62
+    }
+  },
+  "pedidos_rejected": {
+    "type": "counter",
+    "contains": "default",
+    "values": {
+      "count": 0,
+      "rate": 0
+    }
+  },
+  "vus": {
+    "type": "gauge",
+    "contains": "default",
+    "values": {
+      "value": 0,
+      "min": 0,
+      "max": 0
+    }
+  },
+  "pedidos_http_429": {
+    "contains": "default",
+    "values": {
+      "count": 0,
+      "rate": 0
+    },
+    "thresholds": {
+      "count==0": {
+        "ok": true
+      }
+    },
+    "type": "counter"
+  },
+  "iterations": {
+    "type": "counter",
+    "contains": "default",
+    "values": {
+      "count": 61,
+      "rate": 2.0133607774417683
+    }
+  },
+  "vus_max": {
+    "type": "gauge",
+    "contains": "default",
+    "values": {
+      "value": 4,
+      "min": 4,
+      "max": 4
+    }
+  },
+  "pedidos_latency": {
+    "type": "trend",
+    "contains": "time",
+    "values": {
+      "p(90)": 127.565204,
+      "p(95)": 171.267468,
+      "p(99)": 241.62829939999983,
+      "count": 61,
+      "avg": 72.24795580327869,
+      "min": 31.57153,
+      "med": 52.519002,
+      "max": 317.973008
+    },
+    "thresholds": {
+      "p(95)<400": {
+        "ok": true
+      }
+    }
+  },
+  "auth_errors": {
+    "type": "counter",
+    "contains": "default",
+    "values": {
+      "count": 0,
+      "rate": 0
+    },
+    "thresholds": {
+      "count==0": {
+        "ok": true
+      }
+    }
+  },
+  "http_req_waiting": {
+    "type": "trend",
+    "contains": "time",
+    "values": {
+      "p(95)": 170.7907758,
+      "p(99)": 240.09119074000006,
+      "count": 62,
+      "avg": 73.36983437096775,
+      "min": 31.227857,
+      "med": 52.3863685,
+      "max": 317.650108,
+      "p(90)": 144.33429669999998
+    }
+  },
+  "http_req_receiving": {
+    "contains": "time",
+    "values": {
+      "p(99)": 0.4539022800000003,
+      "count": 62,
+      "avg": 0.12837654838709678,
+      "min": 0.070043,
+      "med": 0.114631,
+      "max": 0.825485,
+      "p(90)": 0.16256129999999996,
+      "p(95)": 0.20568529999999985
+    },
+    "type": "trend"
+  },
+  "dropped_iterations": {
+    "type": "counter",
+    "contains": "default",
+    "values": {
+      "count": 0,
+      "rate": 0
+    },
+    "thresholds": {
+      "count==0": {
+        "ok": true
+      }
+    }
+  },
+  "pedidos_accepted": {
+    "type": "counter",
+    "contains": "default",
+    "values": {
+      "count": 61,
+      "rate": 2.0133607774417683
+    },
+    "thresholds": {
+      "count>0": {
+        "ok": true
+      }
+    }
+  },
+  "data_received": {
+    "values": {
+      "count": 35522,
+      "rate": 1172.436090758795
+    },
+    "type": "counter",
+    "contains": "data"
+  },
+  "http_req_duration{expected_response:true}": {
+    "type": "trend",
+    "contains": "time",
+    "values": {
+      "min": 31.57153,
+      "med": 52.667349,
+      "max": 317.973008,
+      "p(90)": 144.60030949999998,
+      "p(95)": 171.19163035,
+      "p(99)": 240.35588759000007,
+      "count": 62,
+      "avg": 73.6931882903226
+    }
+  },
+  "http_req_connecting": {
+    "type": "trend",
+    "contains": "time",
+    "values": {
+      "count": 62,
+      "avg": 0.018845967741935483,
+      "min": 0,
+      "med": 0,
+      "max": 0.342029,
+      "p(90)": 0,
+      "p(95)": 0.2116348999999998,
+      "p(99)": 0.26915230000000007
+    }
+  }
+}
+
+running (0m30.3s), 0/4 VUs, 61 complete and 0 interrupted iterations
+pedidos ✓ [ 100% ] 0/4 VUs  30s  2.00 iters/s

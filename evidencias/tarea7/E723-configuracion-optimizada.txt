@@ -1,0 +1,103 @@
+=== CONFIGURACION OPTIMIZADA ===
+2026-12-19T11:15:36-05:00
+=== DEPLOYMENTS ===
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+credito              1/1     1            1           6d
+despacho             1/1     1            1           6d
+facturacion          1/1     1            1           6d
+facturacion-worker   0/0     0            0           11h
+gateway              1/1     1            1           6d
+keycloak             1/1     1            1           5d19h
+notificaciones       0/0     0            0           6d
+orquestador          1/1     1            1           6d
+outbox               1/1     1            1           6d
+pedidos              3/3     3            3           6d
+rastreo              1/1     1            1           6d
+=== HPA OPTIMIZADO ===
+Name:                                                                         api-pedidos
+Namespace:                                                                    logiandes
+Labels:                                                                       <none>
+Annotations:                                                                  <none>
+CreationTimestamp:                                                            Sat, 19 Dec 2026 00:07:29 -0500
+Reference:                                                                    Deployment/pedidos
+Metrics:                                                                      ( current / target )
+  resource cpu of container "pedidos" on pods  (as a percentage of request):  35% (70m) / 60%
+  "http_requests_per_second" on pods:                                         <unknown> / 2
+Min replicas:                                                                 2
+Max replicas:                                                                 3
+Behavior:
+  Scale Up:
+    Stabilization Window: 0 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods  Value: 1  Period: 15 seconds
+  Scale Down:
+    Stabilization Window: 120 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods  Value: 1  Period: 60 seconds
+Deployment pods:    3 current / 3 desired
+Conditions:
+  Type            Status  Reason               Message
+  ----            ------  ------               -------
+  AbleToScale     True    SucceededGetScale    the HPA controller was able to get the target's current scale
+  ScaledToZero    False   NotScaledToZero      the HPA controller did not scale the workload to zero
+  ScalingActive   False   FailedGetPodsMetric  the HPA was unable to compute the replica count: unable to get metric http_requests_per_second: no metrics returned from custom metrics API
+  ScalingLimited  False   DesiredWithinRange   the desired count is within the acceptable range
+Events:
+  Type     Reason                            Age                 From                       Message
+  ----     ------                            ----                ----                       -------
+  Normal   SuccessfulRescale                 11h                 horizontal-pod-autoscaler  New size: 2; reason: Current number of replicas below Spec.MinReplicas
+  Normal   SuccessfulRescale                 11h                 horizontal-pod-autoscaler  New size: 3; reason: cpu container resource utilization (percentage of request) above target
+  Warning  FailedGetContainerResourceMetric  59m (x3 over 60m)   horizontal-pod-autoscaler  failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server is currently unable to handle the request (get pods.metrics.k8s.io)
+  Warning  FailedComputeMetricsReplicas      59m (x3 over 60m)   horizontal-pod-autoscaler  invalid metrics (2 invalid out of 2), first error is: failed to get pedidos container metric value: failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server is currently unable to handle the request (get pods.metrics.k8s.io)
+  Warning  FailedGetPodsMetric               59m (x5 over 60m)   horizontal-pod-autoscaler  unable to get metric http_requests_per_second: unable to fetch metrics from custom metrics API: no known available metric versions found
+  Warning  FailedGetPodsMetric               55m (x16 over 58m)  horizontal-pod-autoscaler  unable to get metric http_requests_per_second: unable to fetch metrics from custom metrics API: the server could not find the metric http_requests_per_second for pods
+  Warning  FailedGetPodsMetric               1s (x2 over 16s)    horizontal-pod-autoscaler  unable to get metric http_requests_per_second: no metrics returned from custom metrics API
+  Warning  FailedComputeMetricsReplicas      1s (x2 over 16s)    horizontal-pod-autoscaler  invalid metrics (1 invalid out of 2), first error is: failed to get pods metric value: unable to get metric http_requests_per_second: no metrics returned from custom metrics API
+=== KEDA OPTIMIZADO ===
+NOMBRE                      MIN   MAX   COOLDOWN
+facturacion-worker-scaler   0     2     120
+notificaciones-scaler       0     2     120
+rastreo-scaler              1     2     <none>
+=== RECURSOS RESERVADOS ===
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests      Limits
+  --------           --------      ------
+  cpu                5725m (71%)   23350m (291%)
+  memory             6722Mi (86%)  16072Mi (206%)
+  ephemeral-storage  0 (0%)        0 (0%)
+  hugepages-1Gi      0 (0%)        0 (0%)
+  hugepages-2Mi      0 (0%)        0 (0%)
+Events:
+=== UTILIZACION REAL ===
+NAME                      CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+logiandes-control-plane   1463m        18%      5752Mi          73%         
+=== CONSUMO POR CONTENEDOR ===
+POD                            NAME              CPU(cores)   MEMORY(bytes)   
+credito-b88dc888f-gpfgp        credito           61m          36Mi            
+credito-b88dc888f-gpfgp        istio-proxy       4m           31Mi            
+despacho-547df9dfbf-xdgkm      despacho          83m          35Mi            
+despacho-547df9dfbf-xdgkm      istio-proxy       4m           32Mi            
+facturacion-74b46cb67-jsdm2    facturacion-api   98m          47Mi            
+facturacion-74b46cb67-jsdm2    istio-proxy       3m           34Mi            
+gateway-56479b7df-4r6wp        istio-proxy       4m           36Mi            
+gateway-56479b7df-4r6wp        nginx             1m           44Mi            
+keycloak-579587f56-dwpsd       istio-proxy       3m           43Mi            
+keycloak-579587f56-dwpsd       keycloak          3m           521Mi           
+logiandes-rabbitmq-server-0    rabbitmq          10m          133Mi           
+logiandes-rabbitmq-server-1    rabbitmq          8m           139Mi           
+logiandes-rabbitmq-server-2    rabbitmq          8m           129Mi           
+orquestador-7464c66fbb-vnpgm   istio-proxy       6m           34Mi            
+orquestador-7464c66fbb-vnpgm   orquestador       49m          41Mi            
+outbox-5879b9b58-95qcc         istio-proxy       18m          45Mi            
+outbox-5879b9b58-95qcc         outbox            122m         31Mi            
+pedidos-7cfbbc586-2mh7p        istio-proxy       3m           31Mi            
+pedidos-7cfbbc586-2mh7p        pedidos           237m         60Mi            
+pedidos-7cfbbc586-5ls9t        istio-proxy       3m           37Mi            
+pedidos-7cfbbc586-5ls9t        pedidos           63m          63Mi            
+pedidos-7cfbbc586-xqzmx        istio-proxy       3m           58Mi            
+pedidos-7cfbbc586-xqzmx        pedidos           78m          79Mi            
+rastreo-7ffbd56f7f-bk89n       istio-proxy       3m           33Mi            
+rastreo-7ffbd56f7f-bk89n       rastreo           78m          34Mi            

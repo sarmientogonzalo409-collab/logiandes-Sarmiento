@@ -1,0 +1,576 @@
+
+2026-12-19T00:17:42-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   0/0     0            0           16m
+notificaciones       0/0     0            0           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   37s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   2m3s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   24s
+
+2026-12-19T00:17:47-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   0/0     0            0           16m
+notificaciones       0/0     0            0           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   43s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   2m9s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   30s
+
+2026-12-19T00:17:53-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   0/0     0            0           16m
+notificaciones       0/0     0            0           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   48s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   2m14s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   35s
+
+2026-12-19T00:17:58-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   0/0     0            0           16m
+notificaciones       0/0     0            0           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   53s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   2m19s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   40s
+
+2026-12-19T00:18:03-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   0/0     0            0           16m
+notificaciones       0/0     0            0           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   58s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   2m24s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   45s
+
+2026-12-19T00:18:08-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   0/0     0            0           16m
+notificaciones       0/0     0            0           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   64s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   2m30s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   51s
+
+2026-12-19T00:18:14-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   0/0     0            0           17m
+notificaciones       0/0     0            0           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   69s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   2m35s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   56s
+
+2026-12-19T00:18:19-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   0/0     0            0           17m
+notificaciones       0/0     0            0           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   74s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   2m40s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   61s
+
+2026-12-19T00:18:24-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   0/0     0            0           17m
+notificaciones       0/0     0            0           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   79s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   2m45s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   66s
+
+2026-12-19T00:18:29-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   0/0     0            0           17m
+notificaciones       0/0     0            0           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   85s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   2m51s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   72s
+
+2026-12-19T00:18:35-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   0/0     0            0           17m
+notificaciones       0/0     0            0           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   90s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   2m56s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   77s
+
+2026-12-19T00:18:40-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   0/0     0            0           17m
+notificaciones       0/0     0            0           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   95s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   3m1s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   82s
+
+2026-12-19T00:18:45-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   0/0     0            0           17m
+notificaciones       0/0     0            0           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   100s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   3m6s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   87s
+
+2026-12-19T00:18:50-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   0/0     0            0           17m
+notificaciones       0/0     0            0           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   106s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   3m12s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   93s
+
+2026-12-19T00:18:56-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   0/0     0            0           17m
+notificaciones       0/0     0            0           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   111s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   3m17s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   98s
+
+2026-12-19T00:19:01-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   0/0     0            0           17m
+notificaciones       0/0     0            0           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   116s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   3m22s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   103s
+
+2026-12-19T00:19:06-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   0/0     0            0           17m
+notificaciones       0/0     0            0           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   2m2s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   3m28s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   109s
+
+2026-12-19T00:19:12-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   0/0     0            0           17m
+notificaciones       0/0     0            0           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   2m7s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   3m33s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   114s
+
+2026-12-19T00:19:17-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   0/0     0            0           18m
+notificaciones       0/0     0            0           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   2m12s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   3m38s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   119s
+
+2026-12-19T00:19:22-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   0/0     0            0           18m
+notificaciones       0/0     0            0           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   2m17s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   3m43s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   2m4s
+
+2026-12-19T00:19:27-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   0/0     0            0           18m
+notificaciones       0/0     0            0           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   2m23s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   3m49s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   2m10s
+
+2026-12-19T00:19:33-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   0/0     0            0           18m
+notificaciones       0/0     0            0           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   2m28s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   3m54s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   2m15s
+
+2026-12-19T00:19:38-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   0/0     0            0           18m
+notificaciones       0/0     0            0           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   2m33s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   3m59s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   2m20s
+
+2026-12-19T00:19:43-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   0/0     0            0           18m
+notificaciones       0/0     0            0           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   2m38s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   4m4s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   2m25s
+
+2026-12-19T00:19:48-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   0/0     0            0           18m
+notificaciones       0/0     0            0           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   2m44s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   4m10s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   2m31s
+
+2026-12-19T00:19:54-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   0/0     0            0           18m
+notificaciones       0/0     0            0           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   2m49s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   4m15s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   2m36s
+
+2026-12-19T00:19:59-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   0/0     0            0           18m
+notificaciones       0/0     0            0           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   2m54s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   4m20s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   2m41s
+
+2026-12-19T00:20:04-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   0/0     0            0           18m
+notificaciones       0/0     0            0           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   3m
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   4m26s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   2m47s
+
+2026-12-19T00:20:10-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   0/0     0            0           18m
+notificaciones       0/1     0            0           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   3m5s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    True     False      False    rabbitmq   rabbitmq-tls-auth   4m31s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   2m52s
+
+2026-12-19T00:20:15-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   0/1     1            0           19m
+notificaciones       0/1     1            0           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    True     False      False    rabbitmq   rabbitmq-tls-auth   3m10s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    True     False      False    rabbitmq   rabbitmq-tls-auth   4m36s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   2m57s
+
+2026-12-19T00:20:20-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   0/1     1            0           19m
+notificaciones       0/1     1            0           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    True     False      False    rabbitmq   rabbitmq-tls-auth   3m16s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    True     False      False    rabbitmq   rabbitmq-tls-auth   4m42s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   3m3s
+
+2026-12-19T00:20:26-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   1/1     1            1           19m
+notificaciones       1/1     1            1           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   3m21s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   4m47s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   3m8s
+
+2026-12-19T00:20:31-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   1/1     1            1           19m
+notificaciones       1/1     1            1           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   3m27s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   4m53s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   3m14s
+
+2026-12-19T00:20:37-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   1/1     1            1           19m
+notificaciones       1/1     1            1           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   3m32s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   4m58s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   3m19s
+
+2026-12-19T00:20:42-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   1/1     1            1           19m
+notificaciones       1/1     1            1           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   3m37s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   5m3s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   3m24s
+
+2026-12-19T00:20:47-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   1/1     1            1           19m
+notificaciones       1/1     1            1           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   3m43s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   5m9s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   3m30s
+
+2026-12-19T00:20:53-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   1/1     1            1           19m
+notificaciones       1/1     1            1           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   3m49s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   5m15s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   3m36s
+
+2026-12-19T00:20:59-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   1/1     1            1           19m
+notificaciones       1/1     1            1           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   3m54s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   5m20s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   3m41s
+
+2026-12-19T00:21:04-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   1/1     1            1           19m
+notificaciones       1/1     1            1           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   3m59s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   5m25s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   3m46s
+
+2026-12-19T00:21:09-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   1/1     1            1           19m
+notificaciones       1/1     1            1           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   4m5s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   5m31s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   3m52s
+
+2026-12-19T00:21:15-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   1/1     1            1           20m
+notificaciones       1/1     1            1           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   4m10s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   5m36s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   3m57s
+
+2026-12-19T00:21:20-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   1/1     1            1           20m
+notificaciones       0/0     0            0           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   4m15s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   5m41s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   4m2s
+
+2026-12-19T00:21:25-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   0/0     0            0           20m
+notificaciones       0/0     0            0           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   4m21s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   5m47s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   4m8s
+
+2026-12-19T00:21:31-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   0/0     0            0           20m
+notificaciones       0/0     0            0           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   4m26s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   5m52s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   4m13s
+
+2026-12-19T00:21:36-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   0/0     0            0           20m
+notificaciones       0/0     0            0           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   4m31s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   5m57s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   4m18s
+
+2026-12-19T00:21:41-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   0/0     0            0           20m
+notificaciones       0/0     0            0           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   4m37s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   6m3s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   4m24s
+
+2026-12-19T00:21:47-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   0/0     0            0           20m
+notificaciones       0/0     0            0           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   4m42s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   6m8s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   4m29s
+
+2026-12-19T00:21:52-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           5d14h
+facturacion          1/1     1            1           5d14h
+facturacion-worker   0/0     0            0           20m
+notificaciones       0/0     0            0           5d14h
+rastreo              1/1     1            1           5d14h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   4m47s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   6m13s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   4m34s

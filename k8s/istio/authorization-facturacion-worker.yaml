@@ -1,0 +1,10 @@
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: facturacion-worker-allow-nothing
+  namespace: logiandes
+spec:
+  selector:
+    matchLabels:
+      app: facturacion-worker
+  action: ALLOW

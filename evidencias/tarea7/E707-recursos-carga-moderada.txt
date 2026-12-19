@@ -1,0 +1,464 @@
+=== MUESTRA 1 ===
+2026-12-18T23:26:06-05:00
+POD                             NAME              CPU(cores)   MEMORY(bytes)   
+credito-79778768f7-lzw9r        credito           1m           32Mi            
+credito-79778768f7-lzw9r        istio-proxy       2m           36Mi            
+despacho-ccbb645b7-rl5d4        despacho          1m           36Mi            
+despacho-ccbb645b7-rl5d4        istio-proxy       2m           34Mi            
+facturacion-cc8655c96-6p7r5     facturacion       1m           32Mi            
+facturacion-cc8655c96-6p7r5     facturacion-api   3m           44Mi            
+facturacion-cc8655c96-6p7r5     istio-proxy       3m           33Mi            
+gateway-56479b7df-4r6wp         istio-proxy       3m           36Mi            
+gateway-56479b7df-4r6wp         nginx             1m           50Mi            
+keycloak-75ddfb86fd-h9kgj       istio-proxy       2m           33Mi            
+keycloak-75ddfb86fd-h9kgj       keycloak          2m           516Mi           
+logiandes-rabbitmq-server-0     rabbitmq          8m           126Mi           
+logiandes-rabbitmq-server-1     rabbitmq          7m           117Mi           
+logiandes-rabbitmq-server-2     rabbitmq          8m           123Mi           
+notificaciones-d564bddc-7zbmr   istio-proxy       2m           61Mi            
+notificaciones-d564bddc-7zbmr   notificaciones    1m           32Mi            
+orquestador-65c5d9588c-6sw5b    istio-proxy       3m           33Mi            
+orquestador-65c5d9588c-6sw5b    orquestador       1m           32Mi            
+outbox-84d89595cd-t4q6c         istio-proxy       13m          33Mi            
+outbox-84d89595cd-t4q6c         outbox            27m          30Mi            
+pedidos-6768668898-6lx4r        istio-proxy       3m           35Mi            
+pedidos-6768668898-6lx4r        pedidos           4m           58Mi            
+rastreo-597d9447d5-cz42d        istio-proxy       3m           30Mi            
+rastreo-597d9447d5-cz42d        rastreo           1m           32Mi            
+NAME                      CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+logiandes-control-plane   439m         5%       5047Mi          64%         
+=== MUESTRA 2 ===
+2026-12-18T23:26:22-05:00
+POD                             NAME              CPU(cores)   MEMORY(bytes)   
+credito-79778768f7-lzw9r        credito           1m           32Mi            
+credito-79778768f7-lzw9r        istio-proxy       2m           36Mi            
+despacho-ccbb645b7-rl5d4        despacho          1m           36Mi            
+despacho-ccbb645b7-rl5d4        istio-proxy       2m           34Mi            
+facturacion-cc8655c96-6p7r5     facturacion       1m           32Mi            
+facturacion-cc8655c96-6p7r5     facturacion-api   3m           44Mi            
+facturacion-cc8655c96-6p7r5     istio-proxy       3m           33Mi            
+gateway-56479b7df-4r6wp         istio-proxy       2m           35Mi            
+gateway-56479b7df-4r6wp         nginx             1m           50Mi            
+keycloak-75ddfb86fd-h9kgj       istio-proxy       11m          33Mi            
+keycloak-75ddfb86fd-h9kgj       keycloak          6m           516Mi           
+logiandes-rabbitmq-server-0     rabbitmq          7m           126Mi           
+logiandes-rabbitmq-server-1     rabbitmq          6m           117Mi           
+logiandes-rabbitmq-server-2     rabbitmq          7m           123Mi           
+notificaciones-d564bddc-7zbmr   istio-proxy       2m           60Mi            
+notificaciones-d564bddc-7zbmr   notificaciones    1m           32Mi            
+orquestador-65c5d9588c-6sw5b    istio-proxy       2m           33Mi            
+orquestador-65c5d9588c-6sw5b    orquestador       1m           32Mi            
+outbox-84d89595cd-t4q6c         istio-proxy       12m          33Mi            
+outbox-84d89595cd-t4q6c         outbox            27m          30Mi            
+pedidos-6768668898-6lx4r        istio-proxy       2m           35Mi            
+pedidos-6768668898-6lx4r        pedidos           3m           58Mi            
+rastreo-597d9447d5-cz42d        istio-proxy       3m           30Mi            
+rastreo-597d9447d5-cz42d        rastreo           1m           32Mi            
+NAME                      CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+logiandes-control-plane   448m         5%       5051Mi          64%         
+=== MUESTRA 3 ===
+2026-12-18T23:26:37-05:00
+POD                             NAME              CPU(cores)   MEMORY(bytes)   
+credito-79778768f7-lzw9r        credito           1m           32Mi            
+credito-79778768f7-lzw9r        istio-proxy       2m           36Mi            
+despacho-ccbb645b7-rl5d4        despacho          15m          36Mi            
+despacho-ccbb645b7-rl5d4        istio-proxy       4m           34Mi            
+facturacion-cc8655c96-6p7r5     facturacion       14m          32Mi            
+facturacion-cc8655c96-6p7r5     facturacion-api   3m           44Mi            
+facturacion-cc8655c96-6p7r5     istio-proxy       5m           33Mi            
+gateway-56479b7df-4r6wp         istio-proxy       4m           35Mi            
+gateway-56479b7df-4r6wp         nginx             1m           50Mi            
+keycloak-75ddfb86fd-h9kgj       istio-proxy       3m           33Mi            
+keycloak-75ddfb86fd-h9kgj       keycloak          24m          516Mi           
+logiandes-rabbitmq-server-0     rabbitmq          12m          127Mi           
+logiandes-rabbitmq-server-1     rabbitmq          12m          117Mi           
+logiandes-rabbitmq-server-2     rabbitmq          13m          123Mi           
+notificaciones-d564bddc-7zbmr   istio-proxy       2m           60Mi            
+notificaciones-d564bddc-7zbmr   notificaciones    12m          32Mi            
+orquestador-65c5d9588c-6sw5b    istio-proxy       13m          34Mi            
+orquestador-65c5d9588c-6sw5b    orquestador       44m          32Mi            
+outbox-84d89595cd-t4q6c         istio-proxy       16m          34Mi            
+outbox-84d89595cd-t4q6c         outbox            54m          30Mi            
+pedidos-6768668898-6lx4r        istio-proxy       5m           36Mi            
+pedidos-6768668898-6lx4r        pedidos           3m           58Mi            
+rastreo-597d9447d5-cz42d        istio-proxy       7m           31Mi            
+rastreo-597d9447d5-cz42d        rastreo           29m          32Mi            
+NAME                      CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+logiandes-control-plane   882m         11%      5047Mi          64%         
+=== MUESTRA 4 ===
+2026-12-18T23:26:52-05:00
+POD                             NAME              CPU(cores)   MEMORY(bytes)   
+credito-79778768f7-lzw9r        credito           38m          32Mi            
+credito-79778768f7-lzw9r        istio-proxy       8m           36Mi            
+despacho-ccbb645b7-rl5d4        despacho          36m          36Mi            
+despacho-ccbb645b7-rl5d4        istio-proxy       11m          34Mi            
+facturacion-cc8655c96-6p7r5     facturacion       29m          32Mi            
+facturacion-cc8655c96-6p7r5     facturacion-api   3m           44Mi            
+facturacion-cc8655c96-6p7r5     istio-proxy       11m          33Mi            
+gateway-56479b7df-4r6wp         istio-proxy       6m           35Mi            
+gateway-56479b7df-4r6wp         nginx             9m           51Mi            
+keycloak-75ddfb86fd-h9kgj       istio-proxy       3m           33Mi            
+keycloak-75ddfb86fd-h9kgj       keycloak          10m          517Mi           
+logiandes-rabbitmq-server-0     rabbitmq          49m          127Mi           
+logiandes-rabbitmq-server-1     rabbitmq          34m          118Mi           
+logiandes-rabbitmq-server-2     rabbitmq          42m          124Mi           
+notificaciones-d564bddc-7zbmr   istio-proxy       9m           59Mi            
+notificaciones-d564bddc-7zbmr   notificaciones    12m          32Mi            
+orquestador-65c5d9588c-6sw5b    istio-proxy       26m          33Mi            
+orquestador-65c5d9588c-6sw5b    orquestador       114m         32Mi            
+outbox-84d89595cd-t4q6c         istio-proxy       36m          33Mi            
+outbox-84d89595cd-t4q6c         outbox            98m          30Mi            
+pedidos-6768668898-6lx4r        istio-proxy       5m           36Mi            
+pedidos-6768668898-6lx4r        pedidos           32m          66Mi            
+rastreo-597d9447d5-cz42d        istio-proxy       17m          30Mi            
+rastreo-597d9447d5-cz42d        rastreo           29m          32Mi            
+NAME                      CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+logiandes-control-plane   1164m        14%      4976Mi          63%         
+=== MUESTRA 5 ===
+2026-12-18T23:27:07-05:00
+POD                             NAME              CPU(cores)   MEMORY(bytes)   
+credito-79778768f7-lzw9r        credito           35m          33Mi            
+credito-79778768f7-lzw9r        istio-proxy       9m           35Mi            
+despacho-ccbb645b7-rl5d4        despacho          35m          36Mi            
+despacho-ccbb645b7-rl5d4        istio-proxy       9m           34Mi            
+facturacion-cc8655c96-6p7r5     facturacion       29m          32Mi            
+facturacion-cc8655c96-6p7r5     facturacion-api   3m           44Mi            
+facturacion-cc8655c96-6p7r5     istio-proxy       11m          33Mi            
+gateway-56479b7df-4r6wp         istio-proxy       5m           35Mi            
+gateway-56479b7df-4r6wp         nginx             7m           51Mi            
+keycloak-75ddfb86fd-h9kgj       istio-proxy       3m           33Mi            
+keycloak-75ddfb86fd-h9kgj       keycloak          3m           517Mi           
+logiandes-rabbitmq-server-0     rabbitmq          46m          127Mi           
+logiandes-rabbitmq-server-1     rabbitmq          34m          118Mi           
+logiandes-rabbitmq-server-2     rabbitmq          40m          124Mi           
+notificaciones-d564bddc-7zbmr   istio-proxy       10m          57Mi            
+notificaciones-d564bddc-7zbmr   notificaciones    30m          32Mi            
+orquestador-65c5d9588c-6sw5b    istio-proxy       23m          34Mi            
+orquestador-65c5d9588c-6sw5b    orquestador       109m         32Mi            
+outbox-84d89595cd-t4q6c         istio-proxy       38m          33Mi            
+outbox-84d89595cd-t4q6c         outbox            101m         30Mi            
+pedidos-6768668898-6lx4r        istio-proxy       12m          35Mi            
+pedidos-6768668898-6lx4r        pedidos           28m          66Mi            
+rastreo-597d9447d5-cz42d        istio-proxy       16m          30Mi            
+rastreo-597d9447d5-cz42d        rastreo           56m          32Mi            
+NAME                      CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+logiandes-control-plane   1073m        13%      5015Mi          64%         
+=== MUESTRA 6 ===
+2026-12-18T23:27:23-05:00
+POD                             NAME              CPU(cores)   MEMORY(bytes)   
+credito-79778768f7-lzw9r        credito           35m          33Mi            
+credito-79778768f7-lzw9r        istio-proxy       13m          35Mi            
+despacho-ccbb645b7-rl5d4        despacho          43m          36Mi            
+despacho-ccbb645b7-rl5d4        istio-proxy       13m          34Mi            
+facturacion-cc8655c96-6p7r5     facturacion       33m          32Mi            
+facturacion-cc8655c96-6p7r5     facturacion-api   3m           44Mi            
+facturacion-cc8655c96-6p7r5     istio-proxy       12m          33Mi            
+gateway-56479b7df-4r6wp         istio-proxy       6m           35Mi            
+gateway-56479b7df-4r6wp         nginx             8m           52Mi            
+keycloak-75ddfb86fd-h9kgj       istio-proxy       3m           33Mi            
+keycloak-75ddfb86fd-h9kgj       keycloak          14m          518Mi           
+logiandes-rabbitmq-server-0     rabbitmq          61m          127Mi           
+logiandes-rabbitmq-server-1     rabbitmq          34m          118Mi           
+logiandes-rabbitmq-server-2     rabbitmq          58m          125Mi           
+notificaciones-d564bddc-7zbmr   istio-proxy       10m          57Mi            
+notificaciones-d564bddc-7zbmr   notificaciones    33m          32Mi            
+orquestador-65c5d9588c-6sw5b    istio-proxy       30m          34Mi            
+orquestador-65c5d9588c-6sw5b    orquestador       136m         32Mi            
+outbox-84d89595cd-t4q6c         istio-proxy       41m          33Mi            
+outbox-84d89595cd-t4q6c         outbox            115m         30Mi            
+pedidos-6768668898-6lx4r        istio-proxy       12m          35Mi            
+pedidos-6768668898-6lx4r        pedidos           33m          67Mi            
+rastreo-597d9447d5-cz42d        istio-proxy       16m          30Mi            
+rastreo-597d9447d5-cz42d        rastreo           64m          32Mi            
+NAME                      CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+logiandes-control-plane   1339m        16%      5059Mi          64%         
+=== MUESTRA 7 ===
+2026-12-18T23:27:38-05:00
+POD                             NAME              CPU(cores)   MEMORY(bytes)   
+credito-79778768f7-lzw9r        credito           44m          32Mi            
+credito-79778768f7-lzw9r        istio-proxy       11m          35Mi            
+despacho-ccbb645b7-rl5d4        despacho          37m          36Mi            
+despacho-ccbb645b7-rl5d4        istio-proxy       9m           34Mi            
+facturacion-cc8655c96-6p7r5     facturacion       29m          32Mi            
+facturacion-cc8655c96-6p7r5     facturacion-api   4m           44Mi            
+facturacion-cc8655c96-6p7r5     istio-proxy       10m          33Mi            
+gateway-56479b7df-4r6wp         istio-proxy       5m           35Mi            
+gateway-56479b7df-4r6wp         nginx             7m           52Mi            
+keycloak-75ddfb86fd-h9kgj       istio-proxy       3m           33Mi            
+keycloak-75ddfb86fd-h9kgj       keycloak          3m           518Mi           
+logiandes-rabbitmq-server-0     rabbitmq          44m          128Mi           
+logiandes-rabbitmq-server-1     rabbitmq          35m          118Mi           
+logiandes-rabbitmq-server-2     rabbitmq          40m          125Mi           
+notificaciones-d564bddc-7zbmr   istio-proxy       11m          54Mi            
+notificaciones-d564bddc-7zbmr   notificaciones    33m          32Mi            
+orquestador-65c5d9588c-6sw5b    istio-proxy       23m          34Mi            
+orquestador-65c5d9588c-6sw5b    orquestador       107m         32Mi            
+outbox-84d89595cd-t4q6c         istio-proxy       41m          33Mi            
+outbox-84d89595cd-t4q6c         outbox            96m          30Mi            
+pedidos-6768668898-6lx4r        istio-proxy       10m          36Mi            
+pedidos-6768668898-6lx4r        pedidos           32m          67Mi            
+rastreo-597d9447d5-cz42d        istio-proxy       19m          31Mi            
+rastreo-597d9447d5-cz42d        rastreo           64m          32Mi            
+NAME                      CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+logiandes-control-plane   1104m        13%      5053Mi          64%         
+=== MUESTRA 8 ===
+2026-12-18T23:27:54-05:00
+POD                             NAME              CPU(cores)   MEMORY(bytes)   
+credito-79778768f7-lzw9r        credito           36m          32Mi            
+credito-79778768f7-lzw9r        istio-proxy       9m           35Mi            
+despacho-ccbb645b7-rl5d4        despacho          39m          36Mi            
+despacho-ccbb645b7-rl5d4        istio-proxy       10m          34Mi            
+facturacion-cc8655c96-6p7r5     facturacion       34m          32Mi            
+facturacion-cc8655c96-6p7r5     facturacion-api   3m           44Mi            
+facturacion-cc8655c96-6p7r5     istio-proxy       10m          33Mi            
+gateway-56479b7df-4r6wp         istio-proxy       6m           35Mi            
+gateway-56479b7df-4r6wp         nginx             8m           52Mi            
+keycloak-75ddfb86fd-h9kgj       istio-proxy       3m           33Mi            
+keycloak-75ddfb86fd-h9kgj       keycloak          3m           518Mi           
+logiandes-rabbitmq-server-0     rabbitmq          50m          127Mi           
+logiandes-rabbitmq-server-1     rabbitmq          31m          118Mi           
+logiandes-rabbitmq-server-2     rabbitmq          46m          124Mi           
+notificaciones-d564bddc-7zbmr   istio-proxy       9m           54Mi            
+notificaciones-d564bddc-7zbmr   notificaciones    33m          32Mi            
+orquestador-65c5d9588c-6sw5b    istio-proxy       26m          34Mi            
+orquestador-65c5d9588c-6sw5b    orquestador       127m         32Mi            
+outbox-84d89595cd-t4q6c         istio-proxy       41m          34Mi            
+outbox-84d89595cd-t4q6c         outbox            106m         30Mi            
+pedidos-6768668898-6lx4r        istio-proxy       12m          35Mi            
+pedidos-6768668898-6lx4r        pedidos           34m          68Mi            
+rastreo-597d9447d5-cz42d        istio-proxy       16m          30Mi            
+rastreo-597d9447d5-cz42d        rastreo           58m          32Mi            
+NAME                      CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+logiandes-control-plane   1314m        16%      5077Mi          65%         
+=== MUESTRA 9 ===
+2026-12-18T23:28:10-05:00
+POD                             NAME              CPU(cores)   MEMORY(bytes)   
+credito-79778768f7-lzw9r        credito           48m          32Mi            
+credito-79778768f7-lzw9r        istio-proxy       10m          35Mi            
+despacho-ccbb645b7-rl5d4        despacho          67m          36Mi            
+despacho-ccbb645b7-rl5d4        istio-proxy       15m          31Mi            
+facturacion-cc8655c96-6p7r5     facturacion       46m          32Mi            
+facturacion-cc8655c96-6p7r5     facturacion-api   3m           44Mi            
+facturacion-cc8655c96-6p7r5     istio-proxy       18m          36Mi            
+gateway-56479b7df-4r6wp         istio-proxy       8m           33Mi            
+gateway-56479b7df-4r6wp         nginx             10m          48Mi            
+keycloak-75ddfb86fd-h9kgj       istio-proxy       3m           33Mi            
+keycloak-75ddfb86fd-h9kgj       keycloak          6m           506Mi           
+logiandes-rabbitmq-server-0     rabbitmq          69m          123Mi           
+logiandes-rabbitmq-server-1     rabbitmq          49m          119Mi           
+logiandes-rabbitmq-server-2     rabbitmq          46m          124Mi           
+notificaciones-d564bddc-7zbmr   istio-proxy       12m          41Mi            
+notificaciones-d564bddc-7zbmr   notificaciones    42m          32Mi            
+orquestador-65c5d9588c-6sw5b    istio-proxy       32m          34Mi            
+orquestador-65c5d9588c-6sw5b    orquestador       175m         32Mi            
+outbox-84d89595cd-t4q6c         istio-proxy       48m          36Mi            
+outbox-84d89595cd-t4q6c         outbox            107m         30Mi            
+pedidos-6768668898-6lx4r        istio-proxy       19m          33Mi            
+pedidos-6768668898-6lx4r        pedidos           69m          61Mi            
+rastreo-597d9447d5-cz42d        istio-proxy       27m          33Mi            
+rastreo-597d9447d5-cz42d        rastreo           88m          32Mi            
+NAME                      CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+logiandes-control-plane   2520m        31%      4743Mi          60%         
+=== MUESTRA 10 ===
+2026-12-18T23:28:25-05:00
+POD                             NAME              CPU(cores)   MEMORY(bytes)   
+credito-79778768f7-lzw9r        credito           68m          32Mi            
+credito-79778768f7-lzw9r        istio-proxy       18m          34Mi            
+despacho-ccbb645b7-rl5d4        despacho          52m          36Mi            
+despacho-ccbb645b7-rl5d4        istio-proxy       10m          31Mi            
+facturacion-cc8655c96-6p7r5     facturacion       35m          32Mi            
+facturacion-cc8655c96-6p7r5     facturacion-api   5m           44Mi            
+facturacion-cc8655c96-6p7r5     istio-proxy       13m          34Mi            
+gateway-56479b7df-4r6wp         istio-proxy       8m           34Mi            
+gateway-56479b7df-4r6wp         nginx             15m          44Mi            
+keycloak-75ddfb86fd-h9kgj       istio-proxy       5m           33Mi            
+keycloak-75ddfb86fd-h9kgj       keycloak          4m           512Mi           
+logiandes-rabbitmq-server-0     rabbitmq          67m          130Mi           
+logiandes-rabbitmq-server-1     rabbitmq          36m          119Mi           
+logiandes-rabbitmq-server-2     rabbitmq          72m          122Mi           
+notificaciones-d564bddc-7zbmr   istio-proxy       15m          32Mi            
+notificaciones-d564bddc-7zbmr   notificaciones    51m          32Mi            
+orquestador-65c5d9588c-6sw5b    istio-proxy       35m          33Mi            
+orquestador-65c5d9588c-6sw5b    orquestador       230m         32Mi            
+outbox-84d89595cd-t4q6c         istio-proxy       38m          35Mi            
+outbox-84d89595cd-t4q6c         outbox            103m         30Mi            
+pedidos-6768668898-6lx4r        istio-proxy       13m          32Mi            
+pedidos-6768668898-6lx4r        pedidos           37m          61Mi            
+rastreo-597d9447d5-cz42d        istio-proxy       27m          33Mi            
+rastreo-597d9447d5-cz42d        rastreo           56m          32Mi            
+NAME                      CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+logiandes-control-plane   2094m        26%      5119Mi          65%         
+=== MUESTRA 11 ===
+2026-12-18T23:28:40-05:00
+POD                             NAME              CPU(cores)   MEMORY(bytes)   
+credito-79778768f7-lzw9r        credito           36m          32Mi            
+credito-79778768f7-lzw9r        istio-proxy       9m           33Mi            
+despacho-ccbb645b7-rl5d4        despacho          34m          36Mi            
+despacho-ccbb645b7-rl5d4        istio-proxy       9m           32Mi            
+facturacion-cc8655c96-6p7r5     facturacion       27m          32Mi            
+facturacion-cc8655c96-6p7r5     facturacion-api   3m           44Mi            
+facturacion-cc8655c96-6p7r5     istio-proxy       8m           34Mi            
+gateway-56479b7df-4r6wp         istio-proxy       4m           33Mi            
+gateway-56479b7df-4r6wp         nginx             7m           45Mi            
+keycloak-75ddfb86fd-h9kgj       istio-proxy       2m           33Mi            
+keycloak-75ddfb86fd-h9kgj       keycloak          4m           517Mi           
+logiandes-rabbitmq-server-0     rabbitmq          43m          128Mi           
+logiandes-rabbitmq-server-1     rabbitmq          36m          119Mi           
+logiandes-rabbitmq-server-2     rabbitmq          40m          121Mi           
+notificaciones-d564bddc-7zbmr   istio-proxy       9m           32Mi            
+notificaciones-d564bddc-7zbmr   notificaciones    30m          32Mi            
+orquestador-65c5d9588c-6sw5b    istio-proxy       21m          32Mi            
+orquestador-65c5d9588c-6sw5b    orquestador       106m         32Mi            
+outbox-84d89595cd-t4q6c         istio-proxy       33m          35Mi            
+outbox-84d89595cd-t4q6c         outbox            87m          30Mi            
+pedidos-6768668898-6lx4r        istio-proxy       13m          32Mi            
+pedidos-6768668898-6lx4r        pedidos           27m          60Mi            
+rastreo-597d9447d5-cz42d        istio-proxy       16m          33Mi            
+rastreo-597d9447d5-cz42d        rastreo           52m          33Mi            
+NAME                      CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+logiandes-control-plane   1065m        13%      5049Mi          64%         
+=== MUESTRA 12 ===
+2026-12-18T23:28:55-05:00
+POD                             NAME              CPU(cores)   MEMORY(bytes)   
+credito-79778768f7-lzw9r        credito           34m          32Mi            
+credito-79778768f7-lzw9r        istio-proxy       9m           33Mi            
+despacho-ccbb645b7-rl5d4        despacho          34m          36Mi            
+despacho-ccbb645b7-rl5d4        istio-proxy       10m          31Mi            
+facturacion-cc8655c96-6p7r5     facturacion       29m          32Mi            
+facturacion-cc8655c96-6p7r5     facturacion-api   3m           44Mi            
+facturacion-cc8655c96-6p7r5     istio-proxy       9m           34Mi            
+gateway-56479b7df-4r6wp         istio-proxy       7m           48Mi            
+gateway-56479b7df-4r6wp         nginx             7m           44Mi            
+keycloak-75ddfb86fd-h9kgj       istio-proxy       2m           33Mi            
+keycloak-75ddfb86fd-h9kgj       keycloak          3m           520Mi           
+logiandes-rabbitmq-server-0     rabbitmq          45m          129Mi           
+logiandes-rabbitmq-server-1     rabbitmq          28m          119Mi           
+logiandes-rabbitmq-server-2     rabbitmq          37m          121Mi           
+notificaciones-d564bddc-7zbmr   istio-proxy       8m           32Mi            
+notificaciones-d564bddc-7zbmr   notificaciones    28m          32Mi            
+orquestador-65c5d9588c-6sw5b    istio-proxy       22m          33Mi            
+orquestador-65c5d9588c-6sw5b    orquestador       105m         32Mi            
+outbox-84d89595cd-t4q6c         istio-proxy       34m          35Mi            
+outbox-84d89595cd-t4q6c         outbox            94m          30Mi            
+pedidos-6768668898-6lx4r        istio-proxy       9m           33Mi            
+pedidos-6768668898-6lx4r        pedidos           28m          60Mi            
+rastreo-597d9447d5-cz42d        istio-proxy       14m          33Mi            
+rastreo-597d9447d5-cz42d        rastreo           52m          32Mi            
+NAME                      CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+logiandes-control-plane   1169m        14%      5163Mi          66%         
+=== MUESTRA 13 ===
+2026-12-18T23:29:11-05:00
+POD                             NAME              CPU(cores)   MEMORY(bytes)   
+credito-79778768f7-lzw9r        credito           34m          32Mi            
+credito-79778768f7-lzw9r        istio-proxy       8m           33Mi            
+despacho-ccbb645b7-rl5d4        despacho          34m          36Mi            
+despacho-ccbb645b7-rl5d4        istio-proxy       8m           32Mi            
+facturacion-cc8655c96-6p7r5     facturacion       26m          32Mi            
+facturacion-cc8655c96-6p7r5     facturacion-api   3m           44Mi            
+facturacion-cc8655c96-6p7r5     istio-proxy       8m           33Mi            
+gateway-56479b7df-4r6wp         istio-proxy       4m           46Mi            
+gateway-56479b7df-4r6wp         nginx             7m           44Mi            
+keycloak-75ddfb86fd-h9kgj       istio-proxy       2m           33Mi            
+keycloak-75ddfb86fd-h9kgj       keycloak          4m           524Mi           
+logiandes-rabbitmq-server-0     rabbitmq          40m          128Mi           
+logiandes-rabbitmq-server-1     rabbitmq          28m          119Mi           
+logiandes-rabbitmq-server-2     rabbitmq          35m          122Mi           
+notificaciones-d564bddc-7zbmr   istio-proxy       8m           32Mi            
+notificaciones-d564bddc-7zbmr   notificaciones    27m          32Mi            
+orquestador-65c5d9588c-6sw5b    istio-proxy       21m          32Mi            
+orquestador-65c5d9588c-6sw5b    orquestador       98m          32Mi            
+outbox-84d89595cd-t4q6c         istio-proxy       32m          35Mi            
+outbox-84d89595cd-t4q6c         outbox            85m          30Mi            
+pedidos-6768668898-6lx4r        istio-proxy       9m           32Mi            
+pedidos-6768668898-6lx4r        pedidos           28m          60Mi            
+rastreo-597d9447d5-cz42d        istio-proxy       13m          32Mi            
+rastreo-597d9447d5-cz42d        rastreo           51m          32Mi            
+NAME                      CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+logiandes-control-plane   982m         12%      5171Mi          66%         
+=== MUESTRA 14 ===
+2026-12-18T23:29:26-05:00
+POD                             NAME              CPU(cores)   MEMORY(bytes)   
+credito-79778768f7-lzw9r        credito           33m          32Mi            
+credito-79778768f7-lzw9r        istio-proxy       8m           33Mi            
+despacho-ccbb645b7-rl5d4        despacho          34m          36Mi            
+despacho-ccbb645b7-rl5d4        istio-proxy       8m           32Mi            
+facturacion-cc8655c96-6p7r5     facturacion       29m          32Mi            
+facturacion-cc8655c96-6p7r5     facturacion-api   3m           44Mi            
+facturacion-cc8655c96-6p7r5     istio-proxy       9m           33Mi            
+gateway-56479b7df-4r6wp         istio-proxy       4m           46Mi            
+gateway-56479b7df-4r6wp         nginx             7m           44Mi            
+keycloak-75ddfb86fd-h9kgj       istio-proxy       3m           32Mi            
+keycloak-75ddfb86fd-h9kgj       keycloak          6m           524Mi           
+logiandes-rabbitmq-server-0     rabbitmq          46m          129Mi           
+logiandes-rabbitmq-server-1     rabbitmq          29m          119Mi           
+logiandes-rabbitmq-server-2     rabbitmq          38m          121Mi           
+notificaciones-d564bddc-7zbmr   istio-proxy       10m          32Mi            
+notificaciones-d564bddc-7zbmr   notificaciones    31m          32Mi            
+orquestador-65c5d9588c-6sw5b    istio-proxy       22m          32Mi            
+orquestador-65c5d9588c-6sw5b    orquestador       105m         32Mi            
+outbox-84d89595cd-t4q6c         istio-proxy       36m          34Mi            
+outbox-84d89595cd-t4q6c         outbox            96m          30Mi            
+pedidos-6768668898-6lx4r        istio-proxy       9m           32Mi            
+pedidos-6768668898-6lx4r        pedidos           29m          60Mi            
+rastreo-597d9447d5-cz42d        istio-proxy       17m          32Mi            
+rastreo-597d9447d5-cz42d        rastreo           53m          33Mi            
+NAME                      CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+logiandes-control-plane   1121m        14%      5121Mi          65%         
+=== MUESTRA 15 ===
+2026-12-18T23:29:41-05:00
+POD                             NAME              CPU(cores)   MEMORY(bytes)   
+credito-79778768f7-lzw9r        credito           30m          32Mi            
+credito-79778768f7-lzw9r        istio-proxy       7m           33Mi            
+despacho-ccbb645b7-rl5d4        despacho          37m          36Mi            
+despacho-ccbb645b7-rl5d4        istio-proxy       7m           33Mi            
+facturacion-cc8655c96-6p7r5     facturacion       18m          32Mi            
+facturacion-cc8655c96-6p7r5     facturacion-api   3m           44Mi            
+facturacion-cc8655c96-6p7r5     istio-proxy       7m           33Mi            
+gateway-56479b7df-4r6wp         istio-proxy       4m           44Mi            
+gateway-56479b7df-4r6wp         nginx             7m           44Mi            
+keycloak-75ddfb86fd-h9kgj       istio-proxy       16m          33Mi            
+keycloak-75ddfb86fd-h9kgj       keycloak          18m          523Mi           
+logiandes-rabbitmq-server-0     rabbitmq          26m          128Mi           
+logiandes-rabbitmq-server-1     rabbitmq          20m          119Mi           
+logiandes-rabbitmq-server-2     rabbitmq          22m          121Mi           
+notificaciones-d564bddc-7zbmr   istio-proxy       7m           31Mi            
+notificaciones-d564bddc-7zbmr   notificaciones    30m          32Mi            
+orquestador-65c5d9588c-6sw5b    istio-proxy       17m          33Mi            
+orquestador-65c5d9588c-6sw5b    orquestador       72m          32Mi            
+outbox-84d89595cd-t4q6c         istio-proxy       17m          34Mi            
+outbox-84d89595cd-t4q6c         outbox            54m          30Mi            
+pedidos-6768668898-6lx4r        istio-proxy       6m           32Mi            
+pedidos-6768668898-6lx4r        pedidos           12m          61Mi            
+rastreo-597d9447d5-cz42d        istio-proxy       12m          32Mi            
+rastreo-597d9447d5-cz42d        rastreo           34m          32Mi            
+NAME                      CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+logiandes-control-plane   852m         10%      5225Mi          67%         
+=== MUESTRA 16 ===
+2026-12-18T23:29:56-05:00
+POD                             NAME              CPU(cores)   MEMORY(bytes)   
+credito-79778768f7-lzw9r        credito           1m           32Mi            
+credito-79778768f7-lzw9r        istio-proxy       2m           33Mi            
+despacho-ccbb645b7-rl5d4        despacho          6m           36Mi            
+despacho-ccbb645b7-rl5d4        istio-proxy       2m           34Mi            
+facturacion-cc8655c96-6p7r5     facturacion       1m           32Mi            
+facturacion-cc8655c96-6p7r5     facturacion-api   2m           44Mi            
+facturacion-cc8655c96-6p7r5     istio-proxy       2m           33Mi            
+gateway-56479b7df-4r6wp         istio-proxy       2m           44Mi            
+gateway-56479b7df-4r6wp         nginx             3m           46Mi            
+keycloak-75ddfb86fd-h9kgj       istio-proxy       3m           33Mi            
+keycloak-75ddfb86fd-h9kgj       keycloak          2m           521Mi           
+logiandes-rabbitmq-server-0     rabbitmq          8m           127Mi           
+logiandes-rabbitmq-server-1     rabbitmq          20m          119Mi           
+logiandes-rabbitmq-server-2     rabbitmq          7m           122Mi           
+notificaciones-d564bddc-7zbmr   istio-proxy       2m           31Mi            
+notificaciones-d564bddc-7zbmr   notificaciones    2m           32Mi            
+orquestador-65c5d9588c-6sw5b    istio-proxy       2m           32Mi            
+orquestador-65c5d9588c-6sw5b    orquestador       1m           32Mi            
+outbox-84d89595cd-t4q6c         istio-proxy       17m          34Mi            
+outbox-84d89595cd-t4q6c         outbox            54m          30Mi            
+pedidos-6768668898-6lx4r        istio-proxy       3m           32Mi            
+pedidos-6768668898-6lx4r        pedidos           12m          61Mi            
+rastreo-597d9447d5-cz42d        istio-proxy       2m           32Mi            
+rastreo-597d9447d5-cz42d        rastreo           1m           32Mi            
+NAME                      CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+logiandes-control-plane   434m         5%       5179Mi          66%         

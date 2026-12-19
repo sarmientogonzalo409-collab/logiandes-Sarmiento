@@ -6,7 +6,6 @@
     "namespace": "logiandes"
   },
   "spec": {
-    "replicas": 1,
     "selector": {
       "matchLabels": {
         "app": "rastreo"
@@ -33,7 +32,7 @@
         "containers": [
           {
             "name": "rastreo",
-            "image": "logiandes-services:6.0.2",
+            "image": "logiandes-services:7.0.0",
             "imagePullPolicy": "Never",
             "command": [
               "python",
@@ -107,13 +106,49 @@
             },
             "resources": {
               "requests": {
-                "cpu": "50m",
+                "cpu": "125m",
                 "memory": "64Mi"
               },
               "limits": {
                 "cpu": "500m",
                 "memory": "256Mi"
               }
+            },
+            "startupProbe": {
+              "exec": {
+                "command": [
+                  "python",
+                  "-c",
+                  "from urllib.request import urlopen; urlopen('http://127.0.0.1:8081/health/startup', timeout=3).close()"
+                ]
+              },
+              "periodSeconds": 5,
+              "timeoutSeconds": 4,
+              "failureThreshold": 24
+            },
+            "readinessProbe": {
+              "exec": {
+                "command": [
+                  "python",
+                  "-c",
+                  "from urllib.request import urlopen; urlopen('http://127.0.0.1:8081/health/ready', timeout=3).close()"
+                ]
+              },
+              "periodSeconds": 10,
+              "timeoutSeconds": 4,
+              "failureThreshold": 3
+            },
+            "livenessProbe": {
+              "exec": {
+                "command": [
+                  "python",
+                  "-c",
+                  "from urllib.request import urlopen; urlopen('http://127.0.0.1:8081/health/live', timeout=3).close()"
+                ]
+              },
+              "periodSeconds": 15,
+              "timeoutSeconds": 4,
+              "failureThreshold": 3
             }
           }
         ],
