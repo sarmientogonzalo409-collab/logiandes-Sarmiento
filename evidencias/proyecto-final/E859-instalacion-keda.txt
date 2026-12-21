@@ -1,0 +1,19 @@
+===== INSTALACION KEDA PROYECTO FINAL =====
+2026-12-20T10:17:58-05:00
+NAME	NAMESPACE	REVISION	UPDATED                                	STATUS  	CHART      	APP VERSION
+keda	keda     	1       	2026-12-20 10:16:03.911622068 -0500 -05	deployed	keda-2.21.2	2.21.2     
+NAME                                               READY   STATUS    RESTARTS       AGE    IP            NODE                     NOMINATED NODE   READINESS GATES
+keda-admission-webhooks-869965f8c-4cw9q            1/1     Running   0              113s   10.244.2.18   logiandes-final-worker   <none>           <none>
+keda-operator-6f4d94f8dd-gmcq5                     1/1     Running   1 (109s ago)   113s   10.244.2.17   logiandes-final-worker   <none>           <none>
+keda-operator-metrics-apiserver-7f65c9b555-t5rh7   1/1     Running   0              113s   10.244.2.19   logiandes-final-worker   <none>           <none>
+cloudeventsources.eventing.keda.sh          Namespaced   v1alpha1(storage)              2026-12-20T15:16:04Z
+clustercloudeventsources.eventing.keda.sh   Cluster      v1alpha1(storage)              2026-12-20T15:16:04Z
+clustertriggerauthentications.keda.sh       Cluster      v1alpha1(storage)              2026-12-20T15:16:04Z
+scaledjobs.keda.sh                          Namespaced   v1alpha1(storage)              2026-12-20T15:16:04Z
+scaledobjects.keda.sh                       Namespaced   v1alpha1(storage)              2026-12-20T15:16:04Z
+triggerauthentications.keda.sh              Namespaced   v1alpha1(storage)              2026-12-20T15:16:04Z
+v1beta1.custom.metrics.k8s.io     monitoring/prometheus-adapter          True        7m17s
+v1beta1.external.metrics.k8s.io   keda/keda-operator-metrics-apiserver   True        113s
+               total        used        free      shared  buff/cache   available
+Mem:           9.7Gi       5.7Gi       168Mi       189Mi       4.2Gi       4.0Gi
+Swap:          4.0Gi        17Mi       4.0Gi

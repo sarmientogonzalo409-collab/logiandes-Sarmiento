@@ -1,0 +1,93 @@
+===== PREPARACION ENTREGA FINAL =====
+2026-12-20T20:48:41-05:00
+===== INFORME FINAL =====
+-rw-r--r-- 1 gonzo gonzo 2.6M Dec 20 20:45 informe/Sarmiento_Gonzalo_ProyectoFinal.pdf
+===== README FINAL =====
+- [Runbook SLO](observability/runbooks/SLO-ALERTAS.md)
+- [Modelo FinOps](docs/finops/escenarios-costos.csv)
+
+El Makefile requiere infraestructura previamente preparada.
+
+---
+
+# Entrega final - LogiAndes
+
+## Informacion academica
+
+- Estudiante: Gonzalo Sarmiento
+- Proyecto: LogiAndes
+- Entregable: Proyecto Final
+- Rama: proyecto-final
+- Etiqueta prevista: proyecto-final
+- Fecha: 20 de diciembre de 2026
+
+## Informe final
+
+- [Informe final PDF](informe/Sarmiento_Gonzalo_ProyectoFinal.pdf)
+
+## Documentacion consolidada
+
+- [Arquitectura final](docs/proyecto-final/ARQUITECTURA.md)
+- [Manual de despliegue](docs/proyecto-final/DESPLIEGUE.md)
+- [Manual de operacion](docs/proyecto-final/MANUAL-OPERACION.md)
+- [Resultados experimentales](docs/proyecto-final/RESULTADOS.md)
+- [Indice de ADR](adr/INDICE.md)
+- [Evaluacion Well-Architected](docs/proyecto-final/WELL-ARCHITECTED-FINAL.md)
+- [Matriz de riesgos](docs/proyecto-final/MATRIZ-WELL-ARCHITECTED.csv)
+- [Auditoria de seguridad](docs/proyecto-final/AUDITORIA-SEGURIDAD.md)
+- [Indice de evidencias](docs/proyecto-final/INDICE-EVIDENCIAS.md)
+- [Inventario de evidencias](docs/proyecto-final/INVENTARIO-EVIDENCIAS.md)
+- [Limitaciones](docs/proyecto-final/LIMITACIONES.md)
+
+## Diagramas C4
+
+- [Contexto](diagramas/c4-contexto-final.svg)
+- [Contenedores](diagramas/c4-contenedores-final.svg)
+- [Despliegue](diagramas/c4-despliegue-final.svg)
+
+## Resultados destacados
+
+- Kubernetes KIND con tres nodos.
+- PostgreSQL con Patroni y replicacion por quorum.
+- RabbitMQ con tres brokers y treinta colas Quorum.
+- MinIO distribuido con KES y Vault.
+- Restauracion verificada de 788006 registros.
+- Cuatro escenarios SAGA validados.
+- Seguridad mediante JWT, Istio mTLS y WAF.
+- Escalabilidad mediante HPA y KEDA.
+- 300 pedidos confirmados y facturados.
+- OpenTelemetry, Prometheus, Grafana, Loki y Tempo.
+- Trece decisiones arquitectonicas.
+- Veinticinco registros Well-Architected.
+
+## Comandos de administracion
+
+    make help
+    make validate
+    make status
+    make test
+
+Consultar el manual de despliegue para conocer
+los requisitos y procedimientos de instalacion.
+
+## Video demostrativo
+
+Pendiente de grabacion y publicacion.
+
+## Alcance y limitaciones
+
+Los resultados corresponden a un laboratorio academico.
+
+No se ha demostrado la recuperacion integral del sitio,
+el tiempo de despliegue desde cero ni todos los escenarios
+de resiliencia bajo carga transaccional sostenida.
+
+Consultar la documentacion de limitaciones.
+===== VALIDACION PROYECTO =====
+python3 -m py_compile security/scripts/generate_deployments.py
+python3 -m py_compile services/common/tracing.py
+python3 -m py_compile observability/slo/generate_rules.py
+python3 -m py_compile observability/grafana/generate_slo_dashboard.py
+python3 -m py_compile docs/finops/calculate_costs.py
+git diff --check
+RESULTADO: DOCUMENTACION FINAL PREPARADA

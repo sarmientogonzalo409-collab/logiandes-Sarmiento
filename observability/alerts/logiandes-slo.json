@@ -1,0 +1,227 @@
+{
+  "apiVersion": "monitoring.coreos.com/v1",
+  "kind": "PrometheusRule",
+  "metadata": {
+    "name": "logiandes-slo",
+    "namespace": "monitoring",
+    "labels": {
+      "release": "monitoring"
+    }
+  },
+  "spec": {
+    "groups": [
+      {
+        "name": "logiandes.sli",
+        "interval": "30s",
+        "rules": [
+          {
+            "record": "logiandes:http_error_ratio:5m",
+            "expr": "((sum(increase(istio_requests_total{destination_workload=\"pedidos\",destination_workload_namespace=\"logiandes\",reporter=\"destination\",response_code=~\"5..|0\"}[5m])) or vector(0)) / sum(increase(istio_requests_total{destination_workload=\"pedidos\",destination_workload_namespace=\"logiandes\",reporter=\"destination\",response_code=~\"2..|3..|5..|0\"}[5m]))) and (sum(increase(istio_requests_total{destination_workload=\"pedidos\",destination_workload_namespace=\"logiandes\",reporter=\"destination\",response_code=~\"2..|3..|5..|0\"}[5m])) > 0)"
+          },
+          {
+            "record": "logiandes:http_burn_rate:5m",
+            "expr": "logiandes:http_error_ratio:5m / 0.001"
+          },
+          {
+            "record": "logiandes:http_error_ratio:30m",
+            "expr": "((sum(increase(istio_requests_total{destination_workload=\"pedidos\",destination_workload_namespace=\"logiandes\",reporter=\"destination\",response_code=~\"5..|0\"}[30m])) or vector(0)) / sum(increase(istio_requests_total{destination_workload=\"pedidos\",destination_workload_namespace=\"logiandes\",reporter=\"destination\",response_code=~\"2..|3..|5..|0\"}[30m]))) and (sum(increase(istio_requests_total{destination_workload=\"pedidos\",destination_workload_namespace=\"logiandes\",reporter=\"destination\",response_code=~\"2..|3..|5..|0\"}[30m])) > 0)"
+          },
+          {
+            "record": "logiandes:http_burn_rate:30m",
+            "expr": "logiandes:http_error_ratio:30m / 0.001"
+          },
+          {
+            "record": "logiandes:http_error_ratio:1h",
+            "expr": "((sum(increase(istio_requests_total{destination_workload=\"pedidos\",destination_workload_namespace=\"logiandes\",reporter=\"destination\",response_code=~\"5..|0\"}[1h])) or vector(0)) / sum(increase(istio_requests_total{destination_workload=\"pedidos\",destination_workload_namespace=\"logiandes\",reporter=\"destination\",response_code=~\"2..|3..|5..|0\"}[1h]))) and (sum(increase(istio_requests_total{destination_workload=\"pedidos\",destination_workload_namespace=\"logiandes\",reporter=\"destination\",response_code=~\"2..|3..|5..|0\"}[1h])) > 0)"
+          },
+          {
+            "record": "logiandes:http_burn_rate:1h",
+            "expr": "logiandes:http_error_ratio:1h / 0.001"
+          },
+          {
+            "record": "logiandes:http_error_ratio:2h",
+            "expr": "((sum(increase(istio_requests_total{destination_workload=\"pedidos\",destination_workload_namespace=\"logiandes\",reporter=\"destination\",response_code=~\"5..|0\"}[2h])) or vector(0)) / sum(increase(istio_requests_total{destination_workload=\"pedidos\",destination_workload_namespace=\"logiandes\",reporter=\"destination\",response_code=~\"2..|3..|5..|0\"}[2h]))) and (sum(increase(istio_requests_total{destination_workload=\"pedidos\",destination_workload_namespace=\"logiandes\",reporter=\"destination\",response_code=~\"2..|3..|5..|0\"}[2h])) > 0)"
+          },
+          {
+            "record": "logiandes:http_burn_rate:2h",
+            "expr": "logiandes:http_error_ratio:2h / 0.001"
+          },
+          {
+            "record": "logiandes:http_error_ratio:6h",
+            "expr": "((sum(increase(istio_requests_total{destination_workload=\"pedidos\",destination_workload_namespace=\"logiandes\",reporter=\"destination\",response_code=~\"5..|0\"}[6h])) or vector(0)) / sum(increase(istio_requests_total{destination_workload=\"pedidos\",destination_workload_namespace=\"logiandes\",reporter=\"destination\",response_code=~\"2..|3..|5..|0\"}[6h]))) and (sum(increase(istio_requests_total{destination_workload=\"pedidos\",destination_workload_namespace=\"logiandes\",reporter=\"destination\",response_code=~\"2..|3..|5..|0\"}[6h])) > 0)"
+          },
+          {
+            "record": "logiandes:http_burn_rate:6h",
+            "expr": "logiandes:http_error_ratio:6h / 0.001"
+          },
+          {
+            "record": "logiandes:http_error_ratio:24h",
+            "expr": "((sum(increase(istio_requests_total{destination_workload=\"pedidos\",destination_workload_namespace=\"logiandes\",reporter=\"destination\",response_code=~\"5..|0\"}[24h])) or vector(0)) / sum(increase(istio_requests_total{destination_workload=\"pedidos\",destination_workload_namespace=\"logiandes\",reporter=\"destination\",response_code=~\"2..|3..|5..|0\"}[24h]))) and (sum(increase(istio_requests_total{destination_workload=\"pedidos\",destination_workload_namespace=\"logiandes\",reporter=\"destination\",response_code=~\"2..|3..|5..|0\"}[24h])) > 0)"
+          },
+          {
+            "record": "logiandes:http_burn_rate:24h",
+            "expr": "logiandes:http_error_ratio:24h / 0.001"
+          },
+          {
+            "record": "logiandes:http_error_ratio:3d",
+            "expr": "((sum(increase(istio_requests_total{destination_workload=\"pedidos\",destination_workload_namespace=\"logiandes\",reporter=\"destination\",response_code=~\"5..|0\"}[3d])) or vector(0)) / sum(increase(istio_requests_total{destination_workload=\"pedidos\",destination_workload_namespace=\"logiandes\",reporter=\"destination\",response_code=~\"2..|3..|5..|0\"}[3d]))) and (sum(increase(istio_requests_total{destination_workload=\"pedidos\",destination_workload_namespace=\"logiandes\",reporter=\"destination\",response_code=~\"2..|3..|5..|0\"}[3d])) > 0)"
+          },
+          {
+            "record": "logiandes:http_burn_rate:3d",
+            "expr": "logiandes:http_error_ratio:3d / 0.001"
+          },
+          {
+            "record": "logiandes:http_error_ratio:30d",
+            "expr": "((sum(increase(istio_requests_total{destination_workload=\"pedidos\",destination_workload_namespace=\"logiandes\",reporter=\"destination\",response_code=~\"5..|0\"}[30d])) or vector(0)) / sum(increase(istio_requests_total{destination_workload=\"pedidos\",destination_workload_namespace=\"logiandes\",reporter=\"destination\",response_code=~\"2..|3..|5..|0\"}[30d]))) and (sum(increase(istio_requests_total{destination_workload=\"pedidos\",destination_workload_namespace=\"logiandes\",reporter=\"destination\",response_code=~\"2..|3..|5..|0\"}[30d])) > 0)"
+          },
+          {
+            "record": "logiandes:http_burn_rate:30d",
+            "expr": "logiandes:http_error_ratio:30d / 0.001"
+          },
+          {
+            "record": "logiandes:http_availability:30d",
+            "expr": "1 - logiandes:http_error_ratio:30d"
+          },
+          {
+            "record": "logiandes:http_error_budget_remaining:30d",
+            "expr": "100 * (1 - logiandes:http_burn_rate:30d)"
+          },
+          {
+            "record": "logiandes:api_latency_p95:5m",
+            "expr": "histogram_quantile(0.95, sum by (le) (rate(istio_request_duration_milliseconds_bucket{destination_workload=\"pedidos\",destination_workload_namespace=\"logiandes\",reporter=\"destination\",response_code=~\"2..|3..\"}[5m])))"
+          },
+          {
+            "record": "logiandes:api_latency_p99:5m",
+            "expr": "histogram_quantile(0.99, sum by (le) (rate(istio_request_duration_milliseconds_bucket{destination_workload=\"pedidos\",destination_workload_namespace=\"logiandes\",reporter=\"destination\",response_code=~\"2..|3..\"}[5m])))"
+          }
+        ]
+      },
+      {
+        "name": "logiandes.alerts",
+        "interval": "30s",
+        "rules": [
+          {
+            "alert": "LogiAndesSLOBurnRateCritical",
+            "expr": "logiandes:http_burn_rate:1h > 14.4 and logiandes:http_burn_rate:5m > 14.4",
+            "for": "1m",
+            "labels": {
+              "severity": "critical",
+              "project": "logiandes"
+            },
+            "annotations": {
+              "summary": "Consumo acelerado del presupuesto de errores: 14.4x"
+            }
+          },
+          {
+            "alert": "LogiAndesSLOBurnRateHigh",
+            "expr": "logiandes:http_burn_rate:6h > 6 and logiandes:http_burn_rate:30m > 6",
+            "for": "1m",
+            "labels": {
+              "severity": "critical",
+              "project": "logiandes"
+            },
+            "annotations": {
+              "summary": "Consumo acelerado del presupuesto de errores: 6x"
+            }
+          },
+          {
+            "alert": "LogiAndesSLOBurnRateModerate",
+            "expr": "logiandes:http_burn_rate:24h > 3 and logiandes:http_burn_rate:2h > 3",
+            "for": "1m",
+            "labels": {
+              "severity": "warning",
+              "project": "logiandes"
+            },
+            "annotations": {
+              "summary": "Consumo acelerado del presupuesto de errores: 3x"
+            }
+          },
+          {
+            "alert": "LogiAndesSLOBurnRateSustained",
+            "expr": "logiandes:http_burn_rate:3d > 1 and logiandes:http_burn_rate:6h > 1",
+            "for": "1m",
+            "labels": {
+              "severity": "warning",
+              "project": "logiandes"
+            },
+            "annotations": {
+              "summary": "Consumo acelerado del presupuesto de errores: 1x"
+            }
+          },
+          {
+            "alert": "LogiAndesAPIHighLatency",
+            "expr": "logiandes:api_latency_p95:5m > 400",
+            "for": "5m",
+            "labels": {
+              "severity": "warning",
+              "project": "logiandes"
+            },
+            "annotations": {
+              "summary": "Latencia API p95 superior a 400 ms"
+            }
+          },
+          {
+            "alert": "LogiAndesAPIUnavailable",
+            "expr": "kube_deployment_status_replicas_available{namespace=\"logiandes\",deployment=\"pedidos\"} == 0",
+            "for": "1m",
+            "labels": {
+              "severity": "critical",
+              "project": "logiandes"
+            },
+            "annotations": {
+              "summary": "API Pedidos sin replicas disponibles"
+            }
+          },
+          {
+            "alert": "LogiAndesReplicasUnavailable",
+            "expr": "kube_deployment_status_replicas_unavailable{namespace=\"logiandes\"} > 0",
+            "for": "2m",
+            "labels": {
+              "severity": "warning",
+              "project": "logiandes"
+            },
+            "annotations": {
+              "summary": "Replicas solicitadas no disponibles"
+            }
+          },
+          {
+            "alert": "LogiAndesRabbitMQBacklog",
+            "expr": "max by (queue) (rabbitmq_detailed_queue_messages_ready{queue=~\".*[.]q\"}) > 100",
+            "for": "2m",
+            "labels": {
+              "severity": "warning",
+              "project": "logiandes"
+            },
+            "annotations": {
+              "summary": "Acumulacion sostenida de mensajes RabbitMQ"
+            }
+          },
+          {
+            "alert": "LogiAndesRabbitMQNoConsumers",
+            "expr": "max by (queue) (rabbitmq_detailed_queue_messages_ready{queue=~\".*[.]q\"}) > 0 and on(queue) max by (queue) (rabbitmq_detailed_queue_consumers{queue=~\".*[.]q\"}) == 0",
+            "for": "2m",
+            "labels": {
+              "severity": "critical",
+              "project": "logiandes"
+            },
+            "annotations": {
+              "summary": "Mensajes pendientes sin consumidores activos"
+            }
+          },
+          {
+            "alert": "LogiAndesDLQIncrease",
+            "expr": "max by (queue) (rabbitmq_detailed_queue_messages_ready{queue=~\".*[.]dlq\"}) - min_over_time((max by (queue) (rabbitmq_detailed_queue_messages_ready{queue=~\".*[.]dlq\"}))[15m:15s]) > 0",
+            "for": "30s",
+            "labels": {
+              "severity": "warning",
+              "project": "logiandes"
+            },
+            "annotations": {
+              "summary": "Incremento de mensajes en Dead Letter Queue"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

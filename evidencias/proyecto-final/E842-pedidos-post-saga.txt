@@ -1,0 +1,12 @@
+===== PEDIDOS PROYECTO FINAL =====
+2026-12-20T09:20:17-05:00
+BEGIN
+                  id                  |             referencia             |            cliente            | monto  |   estado   |   simular_fallo    |           creado_en           |        actualizado_en         
+--------------------------------------+------------------------------------+-------------------------------+--------+------------+--------------------+-------------------------------+-------------------------------
+ 6cc0becd-5788-4178-a065-ff6ca4218c88 | PF-JWT-e94572fb-FALLO_CONFIRMACION | Cliente prueba Proyecto Final | 150.00 | CANCELADO  | FALLO_CONFIRMACION | 2026-12-20 14:18:19.414683+00 | 2026-12-20 14:18:20.771019+00
+ 9c2719ff-b01b-40f2-8975-f950689dc76d | PF-JWT-e94572fb-NORMAL             | Cliente prueba Proyecto Final | 150.00 | CONFIRMADO |                    | 2026-12-20 14:18:19.311367+00 | 2026-12-20 14:18:19.84464+00
+ 60e44c2d-30ce-4ce9-978c-d361bfa09b7d | PF-JWT-e94572fb-SIN_CREDITO        | Cliente prueba Proyecto Final | 150.00 | CANCELADO  | SIN_CREDITO        | 2026-12-20 14:18:19.357721+00 | 2026-12-20 14:18:19.742197+00
+ 19f204af-4304-4533-b7d9-d4339cf5a818 | PF-JWT-e94572fb-SIN_VEHICULO       | Cliente prueba Proyecto Final | 150.00 | CANCELADO  | SIN_VEHICULO       | 2026-12-20 14:18:19.385532+00 | 2026-12-20 14:18:20.251653+00
+(4 rows)
+
+COMMIT

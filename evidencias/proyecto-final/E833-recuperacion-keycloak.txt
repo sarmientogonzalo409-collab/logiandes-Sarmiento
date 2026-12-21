@@ -1,0 +1,57 @@
+=== E833 RECUPERACION KEYCLOAK E ISTIO ===
+2026-12-20T01:10:54-05:00
+=== POLITICAS ISTIO ===
+NAME                                                MODE     AGE
+peerauthentication.security.istio.io/default        STRICT   2m35s
+peerauthentication.security.istio.io/gateway-edge   STRICT   2m35s
+
+NAME                                                                     ACTION   AGE
+authorizationpolicy.security.istio.io/facturacion-only-pedidos           ALLOW    2m29s
+authorizationpolicy.security.istio.io/facturacion-worker-allow-nothing   ALLOW    2m29s
+authorizationpolicy.security.istio.io/keycloak-authorized-services       ALLOW    2m29s
+authorizationpolicy.security.istio.io/pedidos-only-gateway               ALLOW    2m29s
+
+NAME                                                   HOST                                      AGE
+destinationrule.networking.istio.io/facturacion-mtls   facturacion.logiandes.svc.cluster.local   2m22s
+destinationrule.networking.istio.io/keycloak-mtls      keycloak.logiandes.svc.cluster.local      2m22s
+destinationrule.networking.istio.io/pedidos-mtls       pedidos.logiandes.svc.cluster.local       2m22s
+=== KEYCLOAK ===
+NAME                           READY   STATUS    RESTARTS   AGE   IP           NODE                      NOMINATED NODE   READINESS GATES
+pod/keycloak-579587f56-hnd7f   2/2     Running   0          2m    10.244.1.8   logiandes-final-worker2   <none>           <none>
+=== PROXY ENVOY ===
+NAME                                   CLUSTER        ISTIOD                      VERSION     SUBSCRIBED TYPES
+keycloak-579587f56-hnd7f.logiandes     Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+=== HEALTH STARTED ===
+{
+    "status": "UP",
+    "checks": [
+    ]
+}
+=== HEALTH READY ===
+{
+    "status": "UP",
+    "checks": [
+        {
+            "name": "Graceful Shutdown",
+            "status": "UP"
+        },
+        {
+            "name": "Keycloak Initialized",
+            "status": "UP"
+        },
+        {
+            "name": "Keycloak database connections async health check",
+            "status": "UP"
+        }
+    ]
+}
+=== HEALTH LIVE ===
+{
+    "status": "UP",
+    "checks": [
+    ]
+}
+=== RECURSOS ===
+               total        used        free      shared  buff/cache   available
+Mem:           9.7Gi       3.9Gi       113Mi       338Mi       6.2Gi       5.8Gi
+Swap:          4.0Gi       236Mi       3.8Gi

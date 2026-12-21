@@ -1,0 +1,110 @@
+===== DIAGNOSTICO INFRAESTRUCTURA ALMACENAMIENTO =====
+2026-12-20T11:07:36-05:00
+===== ESTADO CONTENEDORES DOCKER =====
+NAMES                            STATUS                          IMAGE                            PORTS
+logiandes-final-worker           Up 2 hours                      kindest/node:v1.37.0             
+logiandes-final-control-plane    Up 2 hours                      kindest/node:v1.37.0             127.0.0.1:38015->6443/tcp
+logiandes-final-worker2          Up 2 hours                      kindest/node:v1.37.0             
+logiandes-data-restore-final-1   Exited (137) 11 hours ago       logiandes/postgres-patroni:1.0   
+logiandes-data-minio-1           Up 2 hours                      logiandes/minio:1.0              9000-9001/tcp
+logiandes-control-plane          Exited (130) 11 hours ago       kindest/node:v1.37.0             
+lab2-zero-trust-pedidos-api-1    Up 2 hours                      lab2-zero-trust-pedidos-api      0.0.0.0:8443->8443/tcp, [::]:8443->8443/tcp
+lab2-zero-trust-keycloak-1       Exited (143) 11 days ago        quay.io/keycloak/keycloak:26.0   
+lab2-zero-trust-cliente-1        Exited (255) 7 days ago         lab2-zero-trust-cliente          
+lab1-eventos-saga-despacho-1     Exited (1) 7 days ago           lab1-eventos-saga-despacho       
+lab1-eventos-saga-inventario-1   Exited (1) 7 days ago           lab1-eventos-saga-inventario     
+lab1-eventos-saga-pedidos-1      Exited (137) 7 days ago         lab1-eventos-saga-pedidos        
+lab1-eventos-saga-rabbitmq-1     Exited (0) 10 days ago          rabbitmq:3.13-management         
+logiandes-data-restore-repo2-1   Exited (255) 12 days ago        logiandes/postgres-patroni:1.0   5432/tcp, 8008/tcp
+logiandes-data-pg1-1             Up 2 hours                      logiandes/postgres-patroni:1.0   5432/tcp, 8008/tcp
+logiandes-data-pg2-1             Up 2 hours                      logiandes/postgres-patroni:1.0   5432/tcp, 8008/tcp
+logiandes-data-pg3-1             Up 2 hours                      logiandes/postgres-patroni:1.0   5432/tcp, 8008/tcp
+logiandes-storage-minio4-1       Restarting (1) 33 seconds ago   logiandes/minio:1.0              
+logiandes-storage-minio2-1       Restarting (1) 37 seconds ago   logiandes/minio:1.0              
+logiandes-storage-minio1-1       Restarting (1) 39 seconds ago   logiandes/minio:1.0              
+logiandes-storage-minio3-1       Restarting (1) 32 seconds ago   logiandes/minio:1.0              
+logiandes-storage-kes-1          Restarting (1) 7 seconds ago    logiandes/kes:2025-03-12         
+logiandes-storage-vault-1        Up 2 hours                      hashicorp/vault:1.20.4           8200/tcp
+logiandes-storage-s3-storage-1   Up 2 hours                      haproxy:3.0-alpine               
+logiandes-data-pitr-1            Exited (255) 12 days ago        logiandes/postgres-patroni:1.0   5432/tcp, 8008/tcp
+logiandes-data-client-1          Exited (255) 12 days ago        logiandes/postgres-patroni:1.0   5432/tcp, 8008/tcp
+logiandes-data-haproxy-1         Up 2 hours                      haproxy:3.0-alpine               
+logiandes-data-etcd1-1           Up 2 hours                      quay.io/coreos/etcd:v3.5.21      2379-2380/tcp
+logiandes-data-etcd3-1           Up 2 hours                      quay.io/coreos/etcd:v3.5.21      2379-2380/tcp
+logiandes-data-etcd2-1           Up 2 hours                      quay.io/coreos/etcd:v3.5.21      2379-2380/tcp
+===== PROYECTOS DOCKER COMPOSE =====
+NAME                STATUS                      CONFIG FILES
+lab1-eventos-saga   exited(4)                   /home/gonzo/proyectos/lab1-eventos-saga/docker-compose.yml
+lab2-zero-trust     exited(2), running(1)       /home/gonzo/proyectos/lab2-zero-trust/docker-compose.yml
+logiandes-data      exited(4), running(8)       /home/gonzo/proyectos/logiandes-entrega/data/compose.yaml,/home/gonzo/proyectos/logiandes-entrega/data/compose.restore-final.yaml,/home/gonzo/proyectos/logiandes-entrega/data/compose.postgres.yaml,/home/gonzo/proyectos/logiandes-entrega/data/compose.haproxy.yaml,/home/gonzo/proyectos/logiandes-entrega/data/compose.backup.yaml,/home/gonzo/proyectos/logiandes-entrega/data/compose.pgbackrest.yaml,/home/gonzo/proyectos/logiandes-entrega/data/compose.pitr.yaml,/home/gonzo/proyectos/logiandes-entrega/data/compose.repo2.yaml,/home/gonzo/proyectos/logiandes-entrega/data/compose.restore-repo2.yaml
+logiandes-storage   restarting(5), running(2)   /home/gonzo/proyectos/logiandes-entrega/storage/compose.yaml,/home/gonzo/proyectos/logiandes-entrega/storage/compose.haproxy.yaml,/home/gonzo/proyectos/logiandes-entrega/storage/compose.vault.yaml,/home/gonzo/proyectos/logiandes-entrega/storage/compose.kes.yaml,/home/gonzo/proyectos/logiandes-entrega/storage/compose.kms.yaml
+===== REDES DOCKER =====
+NETWORK ID     NAME                        DRIVER    SCOPE
+1b1e64b5d58f   bridge                      bridge    local
+38834c3efa71   host                        host      local
+27be33e853e0   kind                        bridge    local
+d2805d03ef83   lab1-eventos-saga_default   bridge    local
+eb7247627bf3   lab2-zero-trust_default     bridge    local
+323aed4beceb   logiandes-app01             bridge    local
+fa834529bd8c   logiandes-data              bridge    local
+1f07ba243f3b   none                        null      local
+===== VOLUMENES DOCKER =====
+DRIVER    VOLUME NAME
+local     4cac60ee80ea19dbb208e0cd08f618e76982e259afcdd8bf8d9b2ec89d7a3320
+local     9a66f1dd327a70b3955c83074f221ffc0511344ba60ee9a24d64aa656d061b57
+local     91bc2bdfb56664f355e0457d7f336f94f9d6ccc5a036ea9eef453c3835fc15a7
+local     306e9b8653fd8c527a0cc2e8cc3b5ccf02e93c67f5f329981c516c4e0405d3fb
+local     3290aaf248e53d1247b0be7e7a334706a4065e8aa0e69ac8bc64288f75af7a9c
+local     8704544a338e1c1d279e2becbd11980cb9a02eddd5f012e83afac182f9af1517
+local     c9bdd975d4791bc2884f18b9ddf52ecf89181049bec7d22ee5af0ea77b73c0a1
+local     logiandes-data_etcd1-data
+local     logiandes-data_etcd2-data
+local     logiandes-data_etcd3-data
+local     logiandes-data_minio-data
+local     logiandes-data_pg1-backup-logs
+local     logiandes-data_pg1-data
+local     logiandes-data_pg1-spool
+local     logiandes-data_pg2-backup-logs
+local     logiandes-data_pg2-data
+local     logiandes-data_pg2-spool
+local     logiandes-data_pg3-backup-logs
+local     logiandes-data_pg3-data
+local     logiandes-data_pg3-spool
+local     logiandes-data_pitr-data
+local     logiandes-data_pitr-logs
+local     logiandes-data_pitr-spool
+local     logiandes-data_restore-final-data
+local     logiandes-data_restore-final-logs
+local     logiandes-data_restore-final-spool
+local     logiandes-data_restore-repo2-data
+local     logiandes-data_restore-repo2-logs
+local     logiandes-data_restore-repo2-spool
+local     logiandes-storage_minio1-data
+local     logiandes-storage_minio2-data
+local     logiandes-storage_minio3-data
+local     logiandes-storage_minio4-data
+local     logiandes-storage_vault-data
+===== ARCHIVOS DOCKER COMPOSE =====
+./storage/compose.vault.yaml
+./storage/compose.kes.yaml
+./storage/compose.kms.yaml
+find: ‘./storage/secrets/mc-config/share’: Permission denied
+./storage/compose.yaml
+./storage/compose.haproxy.yaml
+./data/compose.postgres.yaml
+./data/compose.pgbackrest.yaml
+./data/compose.restore-final.yaml
+./data/compose.pitr.yaml
+./data/compose.restore-repo2.yaml
+./data/compose.yaml
+./data/compose.repo2.yaml
+./data/compose.haproxy.yaml
+./data/compose.backup.yaml
+===== RECURSOS WSL =====
+               total        used        free      shared  buff/cache   available
+Mem:           9.7Gi       5.9Gi       133Mi       291Mi       4.2Gi       3.8Gi
+Swap:          4.0Gi       256Mi       3.7Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G   62G  894G   7% /
+===== ESTADO POSTGRESQL PATRONI =====
+2026-12-20 16:07:38,705 - WARNING - Listing members: No cluster names were provided

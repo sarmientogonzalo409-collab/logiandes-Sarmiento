@@ -1,0 +1,669 @@
+===== METRICAS DISPONIBLES SLI =====
+2026-12-20T19:31:00-05:00
+
+===== TRAFICO HTTP =====
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {
+          "response_code": "200"
+        },
+        "value": [
+          1797813060.985,
+          "6.078267624289483"
+        ]
+      },
+      {
+        "metric": {
+          "response_code": "201"
+        },
+        "value": [
+          1797813060.985,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "response_code": "0"
+        },
+        "value": [
+          1797813060.985,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "response_code": "401"
+        },
+        "value": [
+          1797813060.985,
+          "1.0162727272727272"
+        ]
+      }
+    ]
+  }
+}
+
+===== LATENCIA P95 =====
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {},
+        "value": [
+          1797813060.997,
+          "774.9161256672026"
+        ]
+      }
+    ]
+  }
+}
+
+===== COLAS RABBITMQ =====
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {
+          "queue": "facturacion.dlq"
+        },
+        "value": [
+          1797813061.016,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "queue": "despacho.q"
+        },
+        "value": [
+          1797813061.016,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "queue": "rastreo.q"
+        },
+        "value": [
+          1797813061.016,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "queue": "despacho.retry.120s"
+        },
+        "value": [
+          1797813061.016,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "queue": "despacho.dlq"
+        },
+        "value": [
+          1797813061.016,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "queue": "notificaciones.retry.5s"
+        },
+        "value": [
+          1797813061.016,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "queue": "facturacion.retry.120s"
+        },
+        "value": [
+          1797813061.016,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "queue": "notificaciones.retry.30s"
+        },
+        "value": [
+          1797813061.016,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "queue": "notificaciones.retry.120s"
+        },
+        "value": [
+          1797813061.016,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "queue": "despacho.retry.30s"
+        },
+        "value": [
+          1797813061.016,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "queue": "rastreo.retry.5s"
+        },
+        "value": [
+          1797813061.016,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "queue": "rastreo.retry.120s"
+        },
+        "value": [
+          1797813061.016,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "queue": "credito.dlq"
+        },
+        "value": [
+          1797813061.016,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "queue": "credito.retry.30s"
+        },
+        "value": [
+          1797813061.016,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "queue": "orquestador.dlq"
+        },
+        "value": [
+          1797813061.016,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "queue": "notificaciones.q"
+        },
+        "value": [
+          1797813061.016,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "queue": "despacho.retry.5s"
+        },
+        "value": [
+          1797813061.016,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "queue": "credito.retry.120s"
+        },
+        "value": [
+          1797813061.016,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "queue": "facturacion.retry.5s"
+        },
+        "value": [
+          1797813061.016,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "queue": "credito.q"
+        },
+        "value": [
+          1797813061.016,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "queue": "orquestador.retry.5s"
+        },
+        "value": [
+          1797813061.016,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "queue": "facturacion.retry.30s"
+        },
+        "value": [
+          1797813061.016,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "queue": "orquestador.retry.120s"
+        },
+        "value": [
+          1797813061.016,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "queue": "orquestador.q"
+        },
+        "value": [
+          1797813061.016,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "queue": "facturacion.q"
+        },
+        "value": [
+          1797813061.016,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "queue": "rastreo.dlq"
+        },
+        "value": [
+          1797813061.016,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "queue": "notificaciones.dlq"
+        },
+        "value": [
+          1797813061.016,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "queue": "rastreo.retry.30s"
+        },
+        "value": [
+          1797813061.016,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "queue": "credito.retry.5s"
+        },
+        "value": [
+          1797813061.016,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "queue": "orquestador.retry.30s"
+        },
+        "value": [
+          1797813061.016,
+          "0"
+        ]
+      }
+    ]
+  }
+}
+
+===== REPLICAS DISPONIBLES =====
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {
+          "__name__": "kube_deployment_status_replicas_available",
+          "container": "kube-state-metrics",
+          "deployment": "rastreo",
+          "endpoint": "http",
+          "instance": "10.244.2.14:8080",
+          "job": "kube-state-metrics",
+          "namespace": "logiandes",
+          "pod": "monitoring-kube-state-metrics-59cc8d989-68b6b",
+          "service": "monitoring-kube-state-metrics"
+        },
+        "value": [
+          1797813061.025,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "kube_deployment_status_replicas_available",
+          "container": "kube-state-metrics",
+          "deployment": "despacho",
+          "endpoint": "http",
+          "instance": "10.244.2.14:8080",
+          "job": "kube-state-metrics",
+          "namespace": "logiandes",
+          "pod": "monitoring-kube-state-metrics-59cc8d989-68b6b",
+          "service": "monitoring-kube-state-metrics"
+        },
+        "value": [
+          1797813061.025,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "kube_deployment_status_replicas_available",
+          "container": "kube-state-metrics",
+          "deployment": "gateway",
+          "endpoint": "http",
+          "instance": "10.244.2.14:8080",
+          "job": "kube-state-metrics",
+          "namespace": "logiandes",
+          "pod": "monitoring-kube-state-metrics-59cc8d989-68b6b",
+          "service": "monitoring-kube-state-metrics"
+        },
+        "value": [
+          1797813061.025,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "kube_deployment_status_replicas_available",
+          "container": "kube-state-metrics",
+          "deployment": "pedidos",
+          "endpoint": "http",
+          "instance": "10.244.2.14:8080",
+          "job": "kube-state-metrics",
+          "namespace": "logiandes",
+          "pod": "monitoring-kube-state-metrics-59cc8d989-68b6b",
+          "service": "monitoring-kube-state-metrics"
+        },
+        "value": [
+          1797813061.025,
+          "3"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "kube_deployment_status_replicas_available",
+          "container": "kube-state-metrics",
+          "deployment": "outbox",
+          "endpoint": "http",
+          "instance": "10.244.2.14:8080",
+          "job": "kube-state-metrics",
+          "namespace": "logiandes",
+          "pod": "monitoring-kube-state-metrics-59cc8d989-68b6b",
+          "service": "monitoring-kube-state-metrics"
+        },
+        "value": [
+          1797813061.025,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "kube_deployment_status_replicas_available",
+          "container": "kube-state-metrics",
+          "deployment": "keycloak",
+          "endpoint": "http",
+          "instance": "10.244.2.14:8080",
+          "job": "kube-state-metrics",
+          "namespace": "logiandes",
+          "pod": "monitoring-kube-state-metrics-59cc8d989-68b6b",
+          "service": "monitoring-kube-state-metrics"
+        },
+        "value": [
+          1797813061.025,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "kube_deployment_status_replicas_available",
+          "container": "kube-state-metrics",
+          "deployment": "notificaciones",
+          "endpoint": "http",
+          "instance": "10.244.2.14:8080",
+          "job": "kube-state-metrics",
+          "namespace": "logiandes",
+          "pod": "monitoring-kube-state-metrics-59cc8d989-68b6b",
+          "service": "monitoring-kube-state-metrics"
+        },
+        "value": [
+          1797813061.025,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "kube_deployment_status_replicas_available",
+          "container": "kube-state-metrics",
+          "deployment": "credito",
+          "endpoint": "http",
+          "instance": "10.244.2.14:8080",
+          "job": "kube-state-metrics",
+          "namespace": "logiandes",
+          "pod": "monitoring-kube-state-metrics-59cc8d989-68b6b",
+          "service": "monitoring-kube-state-metrics"
+        },
+        "value": [
+          1797813061.025,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "kube_deployment_status_replicas_available",
+          "container": "kube-state-metrics",
+          "deployment": "facturacion-worker",
+          "endpoint": "http",
+          "instance": "10.244.2.14:8080",
+          "job": "kube-state-metrics",
+          "namespace": "logiandes",
+          "pod": "monitoring-kube-state-metrics-59cc8d989-68b6b",
+          "service": "monitoring-kube-state-metrics"
+        },
+        "value": [
+          1797813061.025,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "kube_deployment_status_replicas_available",
+          "container": "kube-state-metrics",
+          "deployment": "facturacion",
+          "endpoint": "http",
+          "instance": "10.244.2.14:8080",
+          "job": "kube-state-metrics",
+          "namespace": "logiandes",
+          "pod": "monitoring-kube-state-metrics-59cc8d989-68b6b",
+          "service": "monitoring-kube-state-metrics"
+        },
+        "value": [
+          1797813061.025,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "kube_deployment_status_replicas_available",
+          "container": "kube-state-metrics",
+          "deployment": "orquestador",
+          "endpoint": "http",
+          "instance": "10.244.2.14:8080",
+          "job": "kube-state-metrics",
+          "namespace": "logiandes",
+          "pod": "monitoring-kube-state-metrics-59cc8d989-68b6b",
+          "service": "monitoring-kube-state-metrics"
+        },
+        "value": [
+          1797813061.025,
+          "1"
+        ]
+      }
+    ]
+  }
+}
+
+===== TARGETS MONITOREADOS =====
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {
+          "job": "kubelet"
+        },
+        "value": [
+          1797813061.036,
+          "9"
+        ]
+      },
+      {
+        "metric": {
+          "job": "monitoring-kube-prometheus-prometheus"
+        },
+        "value": [
+          1797813061.036,
+          "2"
+        ]
+      },
+      {
+        "metric": {
+          "job": "kube-proxy"
+        },
+        "value": [
+          1797813061.036,
+          "3"
+        ]
+      },
+      {
+        "metric": {
+          "job": "monitoring-kube-prometheus-operator"
+        },
+        "value": [
+          1797813061.036,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "job": "kube-controller-manager"
+        },
+        "value": [
+          1797813061.036,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "job": "kube-scheduler"
+        },
+        "value": [
+          1797813061.036,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "job": "kube-etcd"
+        },
+        "value": [
+          1797813061.036,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "job": "coredns"
+        },
+        "value": [
+          1797813061.036,
+          "2"
+        ]
+      },
+      {
+        "metric": {
+          "job": "monitoring-grafana"
+        },
+        "value": [
+          1797813061.036,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "job": "kube-state-metrics"
+        },
+        "value": [
+          1797813061.036,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "job": "apiserver"
+        },
+        "value": [
+          1797813061.036,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "job": "monitoring/istio-envoy"
+        },
+        "value": [
+          1797813061.036,
+          "11"
+        ]
+      },
+      {
+        "metric": {
+          "job": "logiandes-rabbitmq"
+        },
+        "value": [
+          1797813061.036,
+          "3"
+        ]
+      }
+    ]
+  }
+}

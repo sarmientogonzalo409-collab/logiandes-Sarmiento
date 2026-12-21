@@ -1,0 +1,17 @@
+===== REPOSITORIOS HELM =====
+NAME                	URL                                               
+metrics-server      	https://kubernetes-sigs.github.io/metrics-server/ 
+prometheus-community	https://prometheus-community.github.io/helm-charts
+kedacore            	https://kedacore.github.io/charts                 
+===== IMAGENES OBSERVABILIDAD =====
+===== STORAGE CLASS =====
+NAME                 PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
+rabbitmq-retain      rancher.io/local-path   Retain          WaitForFirstConsumer   false                  11h
+standard (default)   rancher.io/local-path   Delete          WaitForFirstConsumer   false                  11h
+===== IMAGEN MICROSERVICIOS =====
+WARNING: This output is designed for human readability. For machine-readable output, please use --format.
+IMAGE                      ID             DISK USAGE   CONTENT SIZE   EXTRA
+logiandes-services:6.0.0   f473a8cfa63f        183MB             0B        
+logiandes-services:6.0.1   5916b22d73ef        183MB             0B        
+logiandes-services:6.0.2   dc290008cf79        201MB             0B        
+logiandes-services:7.0.0   a58a1e3c25d9        201MB             0B        

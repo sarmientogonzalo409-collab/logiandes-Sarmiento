@@ -1,0 +1,12 @@
+======================================
+POD: pod/network-test-6x9ms
+OK: HAProxy puerto 5432
+OK: HAProxy puerto 5433
+======================================
+POD: pod/network-test-fdfmz
+OK: HAProxy puerto 5432
+OK: HAProxy puerto 5433
+======================================
+POD: pod/network-test-w8jx4
+OK: HAProxy puerto 5432
+OK: HAProxy puerto 5433

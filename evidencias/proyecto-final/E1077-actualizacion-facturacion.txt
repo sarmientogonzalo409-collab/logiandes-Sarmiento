@@ -1,0 +1,6 @@
+===== ACTUALIZACION FACTURACION API =====
+2026-12-20T19:05:52-05:00
+deployment.apps/facturacion image updated
+Waiting for deployment "facturacion" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "facturacion" rollout to finish: 1 old replicas are pending termination...
+deployment "facturacion" successfully rolled out

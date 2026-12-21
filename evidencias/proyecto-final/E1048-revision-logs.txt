@@ -1,0 +1,36 @@
+===== REVISION PRELIMINAR DE LOGS =====
+2026-12-20T12:42:16-05:00
+===== pod/credito-b88dc888f-d7bph =====
+0
+===== pod/despacho-547df9dfbf-d7fp5 =====
+0
+===== pod/facturacion-74b46cb67-mqt7x =====
+0
+===== pod/gateway-744d848d7c-pxl7x =====
+0
+===== pod/keycloak-579587f56-hnd7f =====
+0
+===== pod/logiandes-rabbitmq-server-0 =====
+0
+===== pod/logiandes-rabbitmq-server-1 =====
+0
+===== pod/logiandes-rabbitmq-server-2 =====
+0
+===== pod/network-test-652n7 =====
+0
+===== pod/network-test-9sxlh =====
+0
+===== pod/network-test-rtmst =====
+0
+===== pod/orquestador-7464c66fbb-sdd7s =====
+0
+===== pod/outbox-5879b9b58-hfb4z =====
+0
+===== pod/pedidos-7cfbbc586-9wmtg =====
+0
+===== pod/pedidos-7cfbbc586-c96dq =====
+0
+===== pod/pedidos-7cfbbc586-nc25d =====
+0
+===== pod/rastreo-7ffbd56f7f-2g696 =====
+0

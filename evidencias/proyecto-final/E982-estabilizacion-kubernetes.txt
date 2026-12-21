@@ -1,0 +1,35 @@
+===== ESTABILIZACION KUBERNETES =====
+2026-12-20T11:48:33-05:00
+deployment "pedidos" successfully rolled out
+===== PODS PEDIDOS =====
+NAME                      READY   STATUS    RESTARTS   AGE    IP            NODE                      NOMINATED NODE   READINESS GATES
+pedidos-7cfbbc586-9wmtg   2/2     Running   0          113s   10.244.1.24   logiandes-final-worker2   <none>           <none>
+pedidos-7cfbbc586-c96dq   2/2     Running   0          92m    10.244.1.15   logiandes-final-worker2   <none>           <none>
+pedidos-7cfbbc586-nc25d   2/2     Running   0          57s    10.244.2.28   logiandes-final-worker    <none>           <none>
+===== DEPLOYMENTS =====
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+credito              1/1     1            1           157m
+despacho             1/1     1            1           157m
+facturacion          1/1     1            1           157m
+facturacion-worker   0/0     0            0           157m
+gateway              1/1     1            1           156m
+keycloak             1/1     1            1           10h
+notificaciones       0/0     0            0           157m
+orquestador          1/1     1            1           157m
+outbox               1/1     1            1           157m
+pedidos              3/3     3            3           157m
+rastreo              1/1     1            1           157m
+===== HPA =====
+NAME                                 REFERENCE                       TARGETS                MINPODS   MAXPODS   REPLICAS   AGE
+api-pedidos                          Deployment/pedidos              cpu: 46%/60%, 158m/2   2         3         3          92m
+keda-hpa-facturacion-worker-scaler   Deployment/facturacion-worker   <unknown>/20 (avg)     1         2         0          89m
+keda-hpa-notificaciones-scaler       Deployment/notificaciones       <unknown>/20 (avg)     1         2         0          89m
+keda-hpa-rastreo-scaler              Deployment/rastreo              0/20 (avg)             1         2         1          89m
+===== KEDA =====
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   89m
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   89m
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   89m
+===== ENDPOINTS PEDIDOS =====
+NAME            ADDRESSTYPE   PORTS   ENDPOINTS                             AGE
+pedidos-x6wkr   IPv4          8050    10.244.1.15,10.244.1.24,10.244.2.28   157m

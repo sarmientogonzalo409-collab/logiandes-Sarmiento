@@ -1,0 +1,172 @@
+===== BUILD LOGIANDES SERVICES 8.0.0 =====
+2026-12-20T19:01:13-05:00
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon  92.16kB
+Step 1/11 : FROM python:3.14-slim
+ ---> 4b302a36e2e5
+Step 2/11 : ENV PYTHONUNBUFFERED=1
+ ---> Using cache
+ ---> 26e602c16a1e
+Step 3/11 : ENV PYTHONDONTWRITEBYTECODE=1
+ ---> Using cache
+ ---> 0a156a40629d
+Step 4/11 : WORKDIR /app
+ ---> Using cache
+ ---> ab6e8a2b0943
+Step 5/11 : COPY services/requirements.txt /app/requirements.txt
+ ---> f48d694697b3
+Step 6/11 : RUN pip install --no-cache-dir     -r /app/requirements.txt
+ ---> Running in 50b85f46e3fb
+Collecting annotated-doc==0.0.7 (from -r /app/requirements.txt (line 1))
+  Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+Collecting annotated-types==0.8.0 (from -r /app/requirements.txt (line 2))
+  Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting anyio==4.16.0 (from -r /app/requirements.txt (line 3))
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting attrs==26.1.0 (from -r /app/requirements.txt (line 4))
+  Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting certifi==2026.11.20 (from -r /app/requirements.txt (line 5))
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting charset-normalizer==3.5.3 (from -r /app/requirements.txt (line 6))
+  Downloading charset_normalizer-3.5.3-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Collecting click==8.5.1 (from -r /app/requirements.txt (line 7))
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting fastapi==0.168.0 (from -r /app/requirements.txt (line 8))
+  Downloading fastapi-0.168.0-py3-none-any.whl.metadata (27 kB)
+Collecting h11==0.16.0 (from -r /app/requirements.txt (line 9))
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting idna==3.22 (from -r /app/requirements.txt (line 10))
+  Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+Collecting jsonschema==4.26.0 (from -r /app/requirements.txt (line 11))
+  Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+Collecting jsonschema-specifications==2025.9.1 (from -r /app/requirements.txt (line 12))
+  Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+Collecting opentelemetry-api==1.46.1 (from -r /app/requirements.txt (line 13))
+  Downloading opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
+Collecting pika==1.5.1 (from -r /app/requirements.txt (line 14))
+  Downloading pika-1.5.1-py3-none-any.whl.metadata (14 kB)
+Collecting psycopg==3.3.10 (from -r /app/requirements.txt (line 15))
+  Downloading psycopg-3.3.10-py3-none-any.whl.metadata (4.3 kB)
+Collecting psycopg-binary==3.3.10 (from -r /app/requirements.txt (line 16))
+  Downloading psycopg_binary-3.3.10-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.7 kB)
+Collecting pydantic==2.14.4 (from -r /app/requirements.txt (line 17))
+  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Collecting pydantic_core==2.50.5 (from -r /app/requirements.txt (line 18))
+  Downloading pydantic_core-2.50.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+Collecting referencing==0.37.0 (from -r /app/requirements.txt (line 19))
+  Downloading referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+Collecting requests==2.34.2 (from -r /app/requirements.txt (line 20))
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting rpds-py==2026.9.1 (from -r /app/requirements.txt (line 21))
+  Downloading rpds_py-2026.9.1-cp314-cp314-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+Collecting starlette==1.10.0 (from -r /app/requirements.txt (line 22))
+  Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting typing-inspection==0.4.5 (from -r /app/requirements.txt (line 23))
+  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting typing_extensions==4.16.0 (from -r /app/requirements.txt (line 24))
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting urllib3==2.8.0 (from -r /app/requirements.txt (line 25))
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting uvicorn==0.56.0 (from -r /app/requirements.txt (line 26))
+  Downloading uvicorn-0.56.0-py3-none-any.whl.metadata (6.8 kB)
+Collecting PyJWT==2.15.1 (from PyJWT[crypto]==2.15.1->-r /app/requirements.txt (line 27))
+  Downloading pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
+Collecting cryptography==51.0.1 (from -r /app/requirements.txt (line 28))
+  Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
+Collecting opentelemetry-sdk==1.46.1 (from -r /app/requirements.txt (line 29))
+  Downloading opentelemetry_sdk-1.46.1-py3-none-any.whl.metadata (1.7 kB)
+Collecting opentelemetry-exporter-otlp-proto-http==1.46.1 (from -r /app/requirements.txt (line 30))
+  Downloading opentelemetry_exporter_otlp_proto_http-1.46.1-py3-none-any.whl.metadata (3.1 kB)
+Collecting cffi>=2.0.0 (from cryptography==51.0.1->-r /app/requirements.txt (line 28))
+  Downloading cffi-2.1.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+Collecting opentelemetry-semantic-conventions==0.67b1 (from opentelemetry-sdk==1.46.1->-r /app/requirements.txt (line 29))
+  Downloading opentelemetry_semantic_conventions-0.67b1-py3-none-any.whl.metadata (2.5 kB)
+Collecting googleapis-common-protos~=1.52 (from opentelemetry-exporter-otlp-proto-http==1.46.1->-r /app/requirements.txt (line 30))
+  Downloading googleapis_common_protos-1.76.0-py3-none-any.whl.metadata (8.5 kB)
+Collecting opentelemetry-exporter-http-transport==0.67b1 (from opentelemetry-exporter-http-transport[requests]==0.67b1->opentelemetry-exporter-otlp-proto-http==1.46.1->-r /app/requirements.txt (line 30))
+  Downloading opentelemetry_exporter_http_transport-0.67b1-py3-none-any.whl.metadata (2.9 kB)
+Collecting opentelemetry-exporter-otlp-common==0.67b1 (from opentelemetry-exporter-otlp-proto-http==1.46.1->-r /app/requirements.txt (line 30))
+  Downloading opentelemetry_exporter_otlp_common-0.67b1-py3-none-any.whl.metadata (2.0 kB)
+Collecting opentelemetry-exporter-otlp-proto-common==1.46.1 (from opentelemetry-exporter-otlp-proto-http==1.46.1->-r /app/requirements.txt (line 30))
+  Downloading opentelemetry_exporter_otlp_proto_common-1.46.1-py3-none-any.whl.metadata (1.9 kB)
+Collecting opentelemetry-proto==1.46.1 (from opentelemetry-exporter-otlp-proto-http==1.46.1->-r /app/requirements.txt (line 30))
+  Downloading opentelemetry_proto-1.46.1-py3-none-any.whl.metadata (2.4 kB)
+Collecting protobuf<8.0,>=5.0 (from opentelemetry-proto==1.46.1->opentelemetry-exporter-otlp-proto-http==1.46.1->-r /app/requirements.txt (line 30))
+  Downloading protobuf-7.37.1-cp310-abi3-manylinux2014_x86_64.whl.metadata (587 bytes)
+Collecting pycparser (from cffi>=2.0.0->cryptography==51.0.1->-r /app/requirements.txt (line 28))
+  Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading charset_normalizer-3.5.3-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Downloading fastapi-0.168.0-py3-none-any.whl (162 kB)
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading idna-3.22-py3-none-any.whl (70 kB)
+Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+Downloading opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+Downloading pika-1.5.1-py3-none-any.whl (217 kB)
+Downloading psycopg-3.3.10-py3-none-any.whl (228 kB)
+Downloading psycopg_binary-3.3.10-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.9/3.9 MB 16.7 MB/s  0:00:00
+Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+Downloading pydantic_core-2.50.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 68.1 MB/s  0:00:00
+Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+Downloading rpds_py-2026.9.1-cp314-cp314-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (371 kB)
+Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading uvicorn-0.56.0-py3-none-any.whl (88 kB)
+Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
+Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 30.2 MB/s  0:00:00
+Downloading opentelemetry_sdk-1.46.1-py3-none-any.whl (143 kB)
+Downloading opentelemetry_exporter_otlp_proto_http-1.46.1-py3-none-any.whl (22 kB)
+Downloading opentelemetry_exporter_http_transport-0.67b1-py3-none-any.whl (14 kB)
+Downloading opentelemetry_exporter_otlp_common-0.67b1-py3-none-any.whl (12 kB)
+Downloading opentelemetry_exporter_otlp_proto_common-1.46.1-py3-none-any.whl (15 kB)
+Downloading opentelemetry_proto-1.46.1-py3-none-any.whl (72 kB)
+Downloading opentelemetry_semantic_conventions-0.67b1-py3-none-any.whl (223 kB)
+Downloading googleapis_common_protos-1.76.0-py3-none-any.whl (307 kB)
+Downloading protobuf-7.37.1-cp310-abi3-manylinux2014_x86_64.whl (360 kB)
+Downloading cffi-2.1.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+Installing collected packages: urllib3, typing_extensions, rpds-py, PyJWT, pycparser, psycopg-binary, psycopg, protobuf, pika, idna, h11, click, charset-normalizer, certifi, attrs, annotated-types, annotated-doc, uvicorn, typing-inspection, requests, referencing, pydantic_core, opentelemetry-proto, opentelemetry-api, googleapis-common-protos, cffi, anyio, starlette, pydantic, opentelemetry-semantic-conventions, opentelemetry-exporter-otlp-proto-common, opentelemetry-exporter-http-transport, jsonschema-specifications, cryptography, opentelemetry-sdk, jsonschema, fastapi, opentelemetry-exporter-otlp-common, opentelemetry-exporter-otlp-proto-http
+
+Successfully installed PyJWT-2.15.1 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 attrs-26.1.0 certifi-2026.11.20 cffi-2.1.1 charset-normalizer-3.5.3 click-8.5.1 cryptography-51.0.1 fastapi-0.168.0 googleapis-common-protos-1.76.0 h11-0.16.0 idna-3.22 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 opentelemetry-api-1.46.1 opentelemetry-exporter-http-transport-0.67b1 opentelemetry-exporter-otlp-common-0.67b1 opentelemetry-exporter-otlp-proto-common-1.46.1 opentelemetry-exporter-otlp-proto-http-1.46.1 opentelemetry-proto-1.46.1 opentelemetry-sdk-1.46.1 opentelemetry-semantic-conventions-0.67b1 pika-1.5.1 protobuf-7.37.1 psycopg-3.3.10 psycopg-binary-3.3.10 pycparser-3.12 pydantic-2.14.4 pydantic_core-2.50.5 referencing-0.37.0 requests-2.34.2 rpds-py-2026.9.1 starlette-1.10.0 typing-inspection-0.4.5 typing_extensions-4.16.0 urllib3-2.8.0 uvicorn-0.56.0
+[91mWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[0m[91m
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+[0m ---> Removed intermediate container 50b85f46e3fb
+ ---> 755a45edb810
+Step 7/11 : RUN groupadd --gid 10001 logiandes     && useradd --uid 10001        --gid 10001        --create-home logiandes
+ ---> Running in 25ae7a3ec976
+ ---> Removed intermediate container 25ae7a3ec976
+ ---> ff7ac5b834d5
+Step 8/11 : COPY --chown=10001:10001 services/ /app/services/
+ ---> 3a64ef2c2ecd
+Step 9/11 : USER 10001:10001
+ ---> Running in f129bfdc425d
+ ---> Removed intermediate container f129bfdc425d
+ ---> 488c2f567c03
+Step 10/11 : EXPOSE 8050
+ ---> Running in 0c01450b8dbd
+ ---> Removed intermediate container 0c01450b8dbd
+ ---> 791ec1ee0e50
+Step 11/11 : CMD ["uvicorn", "services.pedidos.app:app", "--host", "0.0.0.0", "--port", "8050"]
+ ---> Running in cad9c8636ae7
+ ---> Removed intermediate container cad9c8636ae7
+ ---> 82f54aa6e0db
+Successfully built 82f54aa6e0db
+Successfully tagged logiandes-services:8.0.0
+CODIGO DE SALIDA BUILD: 0

@@ -1,0 +1,94 @@
+===== CONTEXTO FINAL DE HALLAZGOS =====
+2026-12-20T20:28:20-05:00
+
+REPORTE: historial-privado.json
+
+ARCHIVO: E644-autenticacion-api-pedidos.txt
+LINEA: 25
+CONTEXTO: INFO:     AUTHZ_ALLOWED sub=[VALOR_OCULTO]
+
+ARCHIVO: E645-pruebas-jwt-invalidos.txt
+LINEA: 41
+CONTEXTO: INFO:     AUTHZ_ALLOWED sub=[VALOR_OCULTO]
+
+ARCHIVO: E645-pruebas-jwt-invalidos.txt
+LINEA: 50
+CONTEXTO: INFO:     AUTHZ_ALLOWED sub=[VALOR_OCULTO]
+
+ARCHIVO: E645-pruebas-jwt-invalidos.txt
+LINEA: 57
+CONTEXTO: INFO:     AUTHZ_ALLOWED sub=[VALOR_OCULTO]
+
+ARCHIVO: E651-autorizacion-rbac-auditor.txt
+LINEA: 26
+CONTEXTO: INFO:     AUTHZ_ALLOWED sub=[VALOR_OCULTO]
+
+ARCHIVO: E651-autorizacion-rbac-auditor.txt
+LINEA: 27
+CONTEXTO: INFO:     AUTHZ_ALLOWED sub=[VALOR_OCULTO]
+
+ARCHIVO: E651-autorizacion-rbac-auditor.txt
+LINEA: 28
+CONTEXTO: INFO:     AUTHZ_ALLOWED sub=[VALOR_OCULTO]
+
+ARCHIVO: E651-autorizacion-rbac-auditor.txt
+LINEA: 29
+CONTEXTO: INFO:     AUTHZ_ALLOWED sub=[VALOR_OCULTO]
+
+ARCHIVO: E651-autorizacion-rbac-auditor.txt
+LINEA: 30
+CONTEXTO: INFO:     AUTHZ_ALLOWED sub=[VALOR_OCULTO]
+
+ARCHIVO: E651-autorizacion-rbac-auditor.txt
+LINEA: 33
+CONTEXTO: INFO:     AUTHZ_ALLOWED sub=[VALOR_OCULTO]
+
+ARCHIVO: E651-autorizacion-rbac-auditor.txt
+LINEA: 34
+CONTEXTO: INFO:     AUTHZ_ALLOWED sub=[VALOR_OCULTO]
+
+REPORTE: archivos-privado.json
+
+ARCHIVO: E644-autenticacion-api-pedidos.txt
+LINEA: 25
+CONTEXTO: INFO:     AUTHZ_ALLOWED sub=[VALOR_OCULTO]
+
+ARCHIVO: E645-pruebas-jwt-invalidos.txt
+LINEA: 41
+CONTEXTO: INFO:     AUTHZ_ALLOWED sub=[VALOR_OCULTO]
+
+ARCHIVO: E645-pruebas-jwt-invalidos.txt
+LINEA: 50
+CONTEXTO: INFO:     AUTHZ_ALLOWED sub=[VALOR_OCULTO]
+
+ARCHIVO: E645-pruebas-jwt-invalidos.txt
+LINEA: 57
+CONTEXTO: INFO:     AUTHZ_ALLOWED sub=[VALOR_OCULTO]
+
+ARCHIVO: E651-autorizacion-rbac-auditor.txt
+LINEA: 26
+CONTEXTO: INFO:     AUTHZ_ALLOWED sub=[VALOR_OCULTO]
+
+ARCHIVO: E651-autorizacion-rbac-auditor.txt
+LINEA: 27
+CONTEXTO: INFO:     AUTHZ_ALLOWED sub=[VALOR_OCULTO]
+
+ARCHIVO: E651-autorizacion-rbac-auditor.txt
+LINEA: 28
+CONTEXTO: INFO:     AUTHZ_ALLOWED sub=[VALOR_OCULTO]
+
+ARCHIVO: E651-autorizacion-rbac-auditor.txt
+LINEA: 29
+CONTEXTO: INFO:     AUTHZ_ALLOWED sub=[VALOR_OCULTO]
+
+ARCHIVO: E651-autorizacion-rbac-auditor.txt
+LINEA: 30
+CONTEXTO: INFO:     AUTHZ_ALLOWED sub=[VALOR_OCULTO]
+
+ARCHIVO: E651-autorizacion-rbac-auditor.txt
+LINEA: 33
+CONTEXTO: INFO:     AUTHZ_ALLOWED sub=[VALOR_OCULTO]
+
+ARCHIVO: E651-autorizacion-rbac-auditor.txt
+LINEA: 34
+CONTEXTO: INFO:     AUTHZ_ALLOWED sub=[VALOR_OCULTO]

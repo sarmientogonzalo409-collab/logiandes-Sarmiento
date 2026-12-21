@@ -1,0 +1,63 @@
+
+===== historial.json =====
+evidencias/tarea6/E660-saga-version-definitiva.txt:5 | REVISION MANUAL
+evidencias/tarea6/E661-cierre-nodeport-rabbitmq.txt:25 | REVISION MANUAL
+evidencias/tarea6/E654-regresion-saga-jwt.txt:6 | REVISION MANUAL
+evidencias/tarea6/E642-emision-jwt-integraciones.txt:6 | REVISION MANUAL
+evidencias/tarea6/E643-validacion-firma-jwt.txt:11 | REVISION MANUAL
+evidencias/tarea6/E644-autenticacion-api-pedidos.txt:25 | COINCIDENCIA UUID
+evidencias/tarea6/E645-pruebas-jwt-invalidos.txt:6 | REVISION MANUAL
+evidencias/tarea6/E645-pruebas-jwt-invalidos.txt:41 | COINCIDENCIA UUID
+evidencias/tarea6/E645-pruebas-jwt-invalidos.txt:50 | COINCIDENCIA UUID
+evidencias/tarea6/E645-pruebas-jwt-invalidos.txt:57 | COINCIDENCIA UUID
+evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:26 | COINCIDENCIA UUID
+evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:27 | COINCIDENCIA UUID
+evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:28 | COINCIDENCIA UUID
+evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:29 | COINCIDENCIA UUID
+evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:30 | COINCIDENCIA UUID
+evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:33 | COINCIDENCIA UUID
+evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:34 | COINCIDENCIA UUID
+messaging/definitions/definitions.json:458 | REVISION MANUAL
+messaging/definitions/definitions.json:466 | REVISION MANUAL
+messaging/definitions/definitions.json:522 | REVISION MANUAL
+messaging/definitions/definitions.json:578 | REVISION MANUAL
+messaging/definitions/definitions.json:586 | REVISION MANUAL
+messaging/definitions/definitions.json:650 | REVISION MANUAL
+messaging/definitions/definitions.json:658 | REVISION MANUAL
+messaging/definitions/definitions.json:698 | REVISION MANUAL
+
+===== RESUMEN =====
+REVISION MANUAL : 14
+COINCIDENCIA UUID : 11
+
+===== archivos-finales.json =====
+evidencias/proyecto-final/E838-client-credentials.txt:3 | REVISION MANUAL
+evidencias/tarea6/E643-validacion-firma-jwt.txt:11 | REVISION MANUAL
+evidencias/tarea6/E642-emision-jwt-integraciones.txt:6 | REVISION MANUAL
+evidencias/tarea6/E654-regresion-saga-jwt.txt:6 | REVISION MANUAL
+evidencias/tarea6/E644-autenticacion-api-pedidos.txt:25 | COINCIDENCIA UUID
+evidencias/tarea6/E660-saga-version-definitiva.txt:5 | REVISION MANUAL
+evidencias/tarea6/E661-cierre-nodeport-rabbitmq.txt:25 | REVISION MANUAL
+evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:26 | COINCIDENCIA UUID
+evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:27 | COINCIDENCIA UUID
+evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:28 | COINCIDENCIA UUID
+evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:29 | COINCIDENCIA UUID
+evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:30 | COINCIDENCIA UUID
+evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:33 | COINCIDENCIA UUID
+evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:34 | COINCIDENCIA UUID
+evidencias/tarea6/E645-pruebas-jwt-invalidos.txt:6 | REVISION MANUAL
+evidencias/tarea6/E645-pruebas-jwt-invalidos.txt:41 | COINCIDENCIA UUID
+evidencias/tarea6/E645-pruebas-jwt-invalidos.txt:50 | COINCIDENCIA UUID
+evidencias/tarea6/E645-pruebas-jwt-invalidos.txt:57 | COINCIDENCIA UUID
+messaging/definitions/definitions.json:458 | REVISION MANUAL
+messaging/definitions/definitions.json:466 | REVISION MANUAL
+messaging/definitions/definitions.json:522 | REVISION MANUAL
+messaging/definitions/definitions.json:578 | REVISION MANUAL
+messaging/definitions/definitions.json:586 | REVISION MANUAL
+messaging/definitions/definitions.json:650 | REVISION MANUAL
+messaging/definitions/definitions.json:658 | REVISION MANUAL
+messaging/definitions/definitions.json:698 | REVISION MANUAL
+
+===== RESUMEN =====
+REVISION MANUAL : 15
+COINCIDENCIA UUID : 11

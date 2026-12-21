@@ -1,0 +1,62 @@
+===== IMPLEMENTACION METRICS SERVER =====
+2026-12-20T09:40:14-05:00
+NAME          	NAMESPACE  	REVISION	UPDATED                                	STATUS  	CHART                	APP VERSION
+metrics-server	kube-system	1       	2026-12-20 09:35:39.077822233 -0500 -05	deployed	metrics-server-3.14.0	0.9.0      
+NAME                     SERVICE                      AVAILABLE   AGE
+v1beta1.metrics.k8s.io   kube-system/metrics-server   True        4m35s
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+metrics-server   1/1     1            1           4m35s
+===== METRICAS NODOS =====
+NAME                            CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+logiandes-final-control-plane   176m         2%       1090Mi          10%         
+logiandes-final-worker          387m         4%       969Mi           9%          
+logiandes-final-worker2         483m         6%       1754Mi          17%         
+===== METRICAS PODS =====
+NAME                                  CPU(cores)   MEMORY(bytes)   
+credito-b88dc888f-d7bph               64m          68Mi            
+despacho-547df9dfbf-d7fp5             67m          61Mi            
+facturacion-74b46cb67-mqt7x           72m          96Mi            
+facturacion-worker-76659c4b96-snzvm   55m          74Mi            
+gateway-744d848d7c-pxl7x              4m           84Mi            
+keycloak-579587f56-hnd7f              6m           726Mi           
+logiandes-rabbitmq-server-0           8m           164Mi           
+logiandes-rabbitmq-server-1           8m           153Mi           
+logiandes-rabbitmq-server-2           9m           152Mi           
+network-test-652n7                    0m           13Mi            
+network-test-9sxlh                    0m           12Mi            
+network-test-rtmst                    0m           12Mi            
+notificaciones-7dd9456495-hl786       61m          67Mi            
+orquestador-7464c66fbb-sdd7s          75m          77Mi            
+outbox-5879b9b58-hfb4z                121m         70Mi            
+pedidos-7cfbbc586-8dhfg               68m          102Mi           
+rastreo-7ffbd56f7f-2g696              80m          62Mi            
+===== METRICAS CONTENEDORES =====
+POD                                   NAME              CPU(cores)   MEMORY(bytes)   
+credito-b88dc888f-d7bph               credito           61m          38Mi            
+credito-b88dc888f-d7bph               istio-proxy       4m           30Mi            
+despacho-547df9dfbf-d7fp5             despacho          65m          34Mi            
+despacho-547df9dfbf-d7fp5             istio-proxy       2m           27Mi            
+facturacion-74b46cb67-mqt7x           facturacion-api   70m          63Mi            
+facturacion-74b46cb67-mqt7x           istio-proxy       3m           32Mi            
+facturacion-worker-76659c4b96-snzvm   facturacion       54m          46Mi            
+facturacion-worker-76659c4b96-snzvm   istio-proxy       2m           27Mi            
+gateway-744d848d7c-pxl7x              istio-proxy       4m           28Mi            
+gateway-744d848d7c-pxl7x              nginx             1m           56Mi            
+keycloak-579587f56-hnd7f              istio-proxy       3m           40Mi            
+keycloak-579587f56-hnd7f              keycloak          4m           685Mi           
+logiandes-rabbitmq-server-0           rabbitmq          8m           164Mi           
+logiandes-rabbitmq-server-1           rabbitmq          8m           153Mi           
+logiandes-rabbitmq-server-2           rabbitmq          9m           152Mi           
+network-test-652n7                    network-test      0m           13Mi            
+network-test-9sxlh                    network-test      0m           12Mi            
+network-test-rtmst                    network-test      0m           12Mi            
+notificaciones-7dd9456495-hl786       istio-proxy       2m           28Mi            
+notificaciones-7dd9456495-hl786       notificaciones    60m          38Mi            
+orquestador-7464c66fbb-sdd7s          istio-proxy       2m           27Mi            
+orquestador-7464c66fbb-sdd7s          orquestador       73m          50Mi            
+outbox-5879b9b58-hfb4z                istio-proxy       13m          27Mi            
+outbox-5879b9b58-hfb4z                outbox            108m         42Mi            
+pedidos-7cfbbc586-8dhfg               istio-proxy       3m           36Mi            
+pedidos-7cfbbc586-8dhfg               pedidos           66m          66Mi            
+rastreo-7ffbd56f7f-2g696              istio-proxy       2m           27Mi            
+rastreo-7ffbd56f7f-2g696              rastreo           79m          34Mi            

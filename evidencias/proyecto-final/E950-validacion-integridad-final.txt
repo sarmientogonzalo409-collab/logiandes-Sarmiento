@@ -1,0 +1,12 @@
+===== VALIDACION FINAL DE INTEGRIDAD =====
+2026-12-20T11:30:09-05:00
+===== HASH SHA256 =====
+b9542d7c96567694c98cc61e22d34e8c7fb3a60537488e5b0f7a20a36d814eef  evidencias/proyecto-final/E938-integridad-pre-backup.txt
+b9542d7c96567694c98cc61e22d34e8c7fb3a60537488e5b0f7a20a36d814eef  evidencias/proyecto-final/E949-integridad-restaurada-final.txt
+===== COMPARACION CONTEOS Y HASHES =====
+OK: Conteos y hashes identicos
+===== TOTAL TABLAS RESTAURADAS =====
+10
+===== TOTAL REGISTROS RESTAURADOS =====
+788006
+RESULTADO: INTEGRIDAD VALIDADA

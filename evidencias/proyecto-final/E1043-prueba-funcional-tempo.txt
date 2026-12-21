@@ -1,0 +1,47 @@
+===== PRUEBA FUNCIONAL TEMPO =====
+2026-12-20T12:36:51-05:00
+===== ESTADO READY =====
+ready
+
+===== ENVIO TRAZA OTLP =====
+HTTP: 200
+Respuesta: {"partialSuccess":{}}
+Trace ID: e6f6a6b65fbe49e583823a9a70ad3d22
+Span ID: 8d531c0a16724f85
+===== RECUPERACION DE TRAZA =====
+{
+    "batches": [
+        {
+            "resource": {
+                "attributes": [
+                    {
+                        "key": "service.name",
+                        "value": {
+                            "stringValue": "logiandes-test"
+                        }
+                    }
+                ]
+            },
+            "scopeSpans": [
+                {
+                    "scope": {
+                        "name": "logiandes-validacion"
+                    },
+                    "spans": [
+                        {
+                            "traceId": "5vamtl++SeWDgjqacK09Ig==",
+                            "spanId": "jVMcChZyT4U=",
+                            "name": "validacion-tempo-logiandes",
+                            "kind": "SPAN_KIND_INTERNAL",
+                            "startTimeUnixNano": "1797788212069049451",
+                            "endTimeUnixNano": "1797788212169049451",
+                            "status": {
+                                "code": "STATUS_CODE_OK"
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

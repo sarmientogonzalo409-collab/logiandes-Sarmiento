@@ -1,0 +1,50 @@
+=== E805 RECUPERACION MINIO ===
+2026-12-19T23:10:23-05:00
+=== ANTECEDENTE ===
+Error TLS: too many open files
+Limite inotify original: 128
+=== CONFIGURACION INOTIFY ===
+fs.inotify.max_user_instances = 1024
+fs.inotify.max_user_watches = 524288
+=== CONFIGURACION PERSISTENTE ===
+fs.inotify.max_user_instances = 1024
+=== LIMITES MINIO ===
+Max open files            65536                65536                files     
+=== ESTADO MINIO ===
+Estado: running | Running: true | Reinicios: 0
+=== LOGS MINIO ===
+FATAL Unable to load the TLS configuration: too many open files
+FATAL Unable to load the TLS configuration: too many open files
+FATAL Unable to load the TLS configuration: too many open files
+FATAL Unable to load the TLS configuration: too many open files
+FATAL Unable to load the TLS configuration: too many open files
+FATAL Unable to load the TLS configuration: too many open files
+FATAL Unable to load the TLS configuration: too many open files
+FATAL Unable to load the TLS configuration: too many open files
+FATAL Unable to load the TLS configuration: too many open files
+FATAL Unable to load the TLS configuration: too many open files
+MinIO Object Storage Server
+Copyright: 2015-2026 MinIO, Inc.
+License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+Version: DEVELOPMENT.GOGET (go1.24.13 linux/amd64)
+
+API: https://10.0.21.30:9000  https://127.0.0.1:9000 
+WebUI: https://10.0.21.30:9001 https://127.0.0.1:9001  
+
+Docs: https://docs.min.io
+=== CAMBIOS COMPOSE ===
+diff --git a/data/compose.backup.yaml b/data/compose.backup.yaml
+index a4c1ff2..eda35d4 100644
+--- a/data/compose.backup.yaml
++++ b/data/compose.backup.yaml
+@@ -1,6 +1,10 @@
+ services:
+ 
+   minio:
++    ulimits:
++      nofile:
++        soft: 65536
++        hard: 65536
+     image: logiandes/minio:1.0
+     pull_policy: never
+     hostname: minio

@@ -1,0 +1,70 @@
+===== EVIDENCIAS FAILOVER POSTGRESQL =====
+-rw-r--r-- 1 gonzo gonzo  535 Dec 20 11:30 evidencias/proyecto-final/E950-validacion-integridad-final.txt
+-rw-r--r-- 1 gonzo gonzo  256 Dec 20 11:31 evidencias/proyecto-final/E951-cierre-restauracion.txt
+-rw-r--r-- 1 gonzo gonzo 8.3K Dec 20 11:31 evidencias/proyecto-final/E952-linea-base-resiliencia.txt
+-rw-r--r-- 1 gonzo gonzo 8.0K Dec 20 11:31 evidencias/proyecto-final/E953-linea-base-datos-mensajeria.txt
+-rw-r--r-- 1 gonzo gonzo 2.7K Dec 20 11:32 evidencias/proyecto-final/E954-pre-failover-postgresql.txt
+-rw-r--r-- 1 gonzo gonzo  159 Dec 20 11:32 evidencias/proyecto-final/E955-pre-failover-haproxy.txt
+-rw-r--r-- 1 gonzo gonzo   97 Dec 20 11:32 evidencias/proyecto-final/E956-api-pre-failover.txt
+-rw-r--r-- 1 gonzo gonzo 9.4K Dec 20 11:38 evidencias/proyecto-final/E957-monitoreo-api-failover.txt
+-rw-r--r-- 1 gonzo gonzo 1.7K Dec 20 11:35 evidencias/proyecto-final/E958-failover-postgresql.txt
+-rw-r--r-- 1 gonzo gonzo 1.3K Dec 20 11:35 evidencias/proyecto-final/E959-validacion-post-failover.txt
+-rw-r--r-- 1 gonzo gonzo  559 Dec 20 11:37 evidencias/proyecto-final/E960-integridad-post-failover.txt
+-rw-r--r-- 1 gonzo gonzo  387 Dec 20 11:37 evidencias/proyecto-final/E961-validacion-integridad-failover.txt
+-rw-r--r-- 1 gonzo gonzo 2.3K Dec 20 11:37 evidencias/proyecto-final/E962-analisis-disponibilidad-failover.txt
+-rw-r--r-- 1 gonzo gonzo 1.6K Dec 20 11:38 evidencias/proyecto-final/E963-saga-failover-postgresql.txt
+-rw-r--r-- 1 gonzo gonzo 2.0K Dec 20 11:39 evidencias/proyecto-final/E964-persistencia-saga-failover.txt
+-rw-r--r-- 1 gonzo gonzo  896 Dec 20 11:39 evidencias/proyecto-final/E965-reincorporacion-pg1.txt
+-rw-r--r-- 1 gonzo gonzo 1.2K Dec 20 11:39 evidencias/proyecto-final/E966-estado-final-patroni.txt
+-rw-r--r-- 1 gonzo gonzo 1.1K Dec 20 11:40 evidencias/proyecto-final/E967-sincronizacion-final-patroni.txt
+-rw-r--r-- 1 gonzo gonzo 1.1K Dec 20 11:40 evidencias/proyecto-final/E968-consolidacion-failover-postgresql.txt
+===== INTEGRIDAD POST FAILOVER =====
+===== INTEGRIDAD POST FAILOVER =====
+2026-12-20T11:37:33-05:00
+b9542d7c96567694c98cc61e22d34e8c7fb3a60537488e5b0f7a20a36d814eef  evidencias/proyecto-final/E942-integridad-post-backup.txt
+b9542d7c96567694c98cc61e22d34e8c7fb3a60537488e5b0f7a20a36d814eef  evidencias/proyecto-final/E960-integridad-post-failover.txt
+===== TOTAL REGISTROS =====
+788006
+RESULTADO: INTEGRIDAD POST FAILOVER OK
+===== PERSISTENCIA SAGA =====
+===== PEDIDOS GENERADOS =====
+                 referencia                 |   estado   | monto  | duracion_segundos 
+--------------------------------------------+------------+--------+-------------------
+ PF-FAILOVER-PG-ba3731b1-FALLO_CONFIRMACION | CANCELADO  | 150.00 |             3.265
+ PF-FAILOVER-PG-ba3731b1-NORMAL             | CONFIRMADO | 150.00 |             1.882
+ PF-FAILOVER-PG-ba3731b1-SIN_CREDITO        | CANCELADO  | 150.00 |             0.673
+ PF-FAILOVER-PG-ba3731b1-SIN_VEHICULO       | CANCELADO  | 150.00 |             2.953
+(4 rows)
+
+===== CREDITOS VEHICULOS Y FACTURAS =====
+                 referencia                 |  credito  | vehiculo | factura | monto_factura 
+--------------------------------------------+-----------+----------+---------+---------------
+ PF-FAILOVER-PG-ba3731b1-FALLO_CONFIRMACION | LIBERADO  | LIBERADO |         |              
+ PF-FAILOVER-PG-ba3731b1-NORMAL             | RESERVADO | ASIGNADO |   31924 |        150.00
+ PF-FAILOVER-PG-ba3731b1-SIN_CREDITO        |           |          |         |              
+ PF-FAILOVER-PG-ba3731b1-SIN_VEHICULO       | LIBERADO  |          |         |              
+(4 rows)
+
+===== COMPENSACIONES =====
+                 referencia                 |      accion      
+--------------------------------------------+------------------
+ PF-FAILOVER-PG-ba3731b1-FALLO_CONFIRMACION | LIBERAR_CREDITO
+ PF-FAILOVER-PG-ba3731b1-FALLO_CONFIRMACION | LIBERAR_VEHICULO
+ PF-FAILOVER-PG-ba3731b1-SIN_VEHICULO       | LIBERAR_CREDITO
+(3 rows)
+
+===== OUTBOX =====
+ total | publicados | pendientes 
+-------+------------+------------
+    28 |         28 |          0
+(1 row)
+
+===== NOTIFICACIONES =====
+                 referencia                 |     tipo     
+--------------------------------------------+--------------
+ PF-FAILOVER-PG-ba3731b1-FALLO_CONFIRMACION | CANCELACION
+ PF-FAILOVER-PG-ba3731b1-NORMAL             | CONFIRMACION
+ PF-FAILOVER-PG-ba3731b1-SIN_CREDITO        | CANCELACION
+ PF-FAILOVER-PG-ba3731b1-SIN_VEHICULO       | CANCELACION
+(4 rows)
+

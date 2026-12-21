@@ -1,0 +1,4 @@
+===== ARCHIVOS POTENCIALMENTE SENSIBLES =====
+2026-12-20T11:56:08-05:00
+data/.env.repo2.example
+storage/.env.example

@@ -1,0 +1,69 @@
+===== EVIDENCIAS PREVIAS DE RESTAURACION =====
+evidencias/proyecto-final/E810-pre-restauracion.txt
+evidencias/proyecto-final/E811-conteo-original.txt
+evidencias/proyecto-final/E812-hash-original.txt
+evidencias/proyecto-final/E813-pre-backup.txt
+evidencias/proyecto-final/E814-respaldo-full-repo2.txt
+evidencias/proyecto-final/E814A-conteo-referencia.txt
+evidencias/proyecto-final/E814B-hash-referencia.txt
+evidencias/proyecto-final/E814C-punto-referencia.txt
+evidencias/proyecto-final/E814D-info-backup-repo2.txt
+evidencias/proyecto-final/E814E-hash-post-backup.txt
+evidencias/proyecto-final/E815-restauracion-repo2.txt
+evidencias/proyecto-final/E815B-tiempo-recuperacion.txt
+evidencias/proyecto-final/E816-conteo-restaurado.txt
+evidencias/proyecto-final/E817-hash-restaurado.txt
+evidencias/proyecto-final/E818-validacion-integridad.txt
+evidencias/proyecto-final/E819-recuperacion-wal.txt
+===== ARCHIVOS COMPOSE RESTORE =====
+data/compose.restore-final.yaml
+data/compose.restore-repo2.yaml
+===== CONFIGURACION CONTENEDOR RESTORE FINAL =====
+Imagen=logiandes/postgres-patroni:1.0
+/home/gonzo/proyectos/logiandes-entrega/data/pgbackrest/restore-repo2.conf -> /etc/pgbackrest/pgbackrest.conf
+/home/gonzo/proyectos/logiandes-entrega/storage/tls/ca/ca.crt -> /etc/pgbackrest/storage-ca.crt
+/var/lib/docker/volumes/logiandes-data_restore-final-data/_data -> /var/lib/postgresql/data
+/var/lib/docker/volumes/logiandes-data_restore-final-logs/_data -> /var/log/pgbackrest
+/var/lib/docker/volumes/logiandes-data_restore-final-spool/_data -> /var/spool/pgbackrest
+
+===== OPCIONES PGBACKREST RESTORE =====
+[global]
+repo2-type=s3
+repo2-path=/pgbackrest
+repo2-s3-bucket=pg-backups
+repo2-s3-endpoint=s3-storage
+repo2-cipher-type=aes-256-cbc
+archive-async=n
+[logiandes]
+pg1-path=/var/lib/postgresql/data/pgdata
+===== CONFIGURACION COMPOSE RESTORE =====
+services:
+  restore-repo2:
+    image: logiandes/postgres-patroni:1.0
+    hostname: restore-repo2
+    restart: "no"
+
+    entrypoint:
+      - /bin/sh
+      - -c
+
+    command:
+      - "sleep infinity"
+
+    env_file:
+      - .env.repo2
+
+    volumes:
+      - restore-repo2-data:/var/lib/postgresql/data
+      - ./pgbackrest/restore-repo2.conf:/etc/pgbackrest/pgbackrest.conf:ro
+      - ../storage/tls/ca/ca.crt:/etc/pgbackrest/storage-ca.crt:ro
+      - restore-repo2-spool:/var/spool/pgbackrest
+      - restore-repo2-logs:/var/log/pgbackrest
+
+    networks:
+      - data-net
+
+volumes:
+  restore-repo2-data:
+  restore-repo2-spool:
+  restore-repo2-logs:

@@ -1,0 +1,45 @@
+apiVersion: rabbitmq.com/v1beta1
+kind: RabbitmqCluster
+metadata:
+  name: logiandes-rabbitmq
+  namespace: logiandes
+
+spec:
+  replicas: 3
+
+  image: rabbitmq:4.2.9-management
+
+  resources:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      cpu: "1"
+      memory: 1Gi
+
+  persistence:
+    storageClassName: rabbitmq-retain
+    storage: 5Gi
+
+  tls:
+    secretName: rabbitmq-tls
+    disableNonTLSListeners: true
+
+  tolerations:
+    - key: node-role.kubernetes.io/control-plane
+      operator: Exists
+      effect: NoSchedule
+
+  affinity:
+    podAntiAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        - labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: logiandes-rabbitmq
+          topologyKey: kubernetes.io/hostname
+
+  rabbitmq:
+    additionalConfig: |
+      vm_memory_high_watermark.relative = 0.6
+      disk_free_limit.absolute = 1GB
+      default_queue_type = quorum

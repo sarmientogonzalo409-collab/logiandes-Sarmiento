@@ -3,6 +3,13 @@ import time
 import logging
 import pika
 
+from opentelemetry import trace
+from services.common.tracing import (
+    setup_tracing,
+    extract_trace_context,
+    get_trace_headers
+)
+
 from services.common.worker_health import WorkerHealth
 from services.common.db import get_connection
 from services.common.rabbitmq import get_rabbit_connection
@@ -13,7 +20,20 @@ logging.basicConfig(
 )
 
 logger = logging.getLogger("outbox")
+tracer = setup_tracing("outbox")
 logging.getLogger("pika").setLevel(logging.WARNING)
+
+for handler in logging.getLogger().handlers:
+    handler.setFormatter(logging.Formatter(
+        "%(asctime)s %(levelname)s "
+        "trace_id=%(trace_id)s "
+        "span_id=%(span_id)s %(message)s",
+        defaults={
+            "trace_id": "-",
+            "span_id": "-"
+        }
+    ))
+
 
 
 def publish_pending(channel):
@@ -25,7 +45,8 @@ def publish_pending(channel):
                 SELECT message_id,
                        exchange,
                        routing_key,
-                       payload
+                       payload,
+                       trace_context
                 FROM tarea5.outbox
                 WHERE publicado_en IS NULL
                 ORDER BY creado_en, message_id
@@ -35,34 +56,63 @@ def publish_pending(channel):
 
             rows = cur.fetchall()
 
-            for message_id, exchange, routing_key, payload in rows:
+            for message_id, exchange, routing_key, payload, trace_context in rows:
 
-                channel.basic_publish(
-                    exchange=exchange,
-                    routing_key=routing_key,
-                    body=json.dumps(payload).encode("utf-8"),
-                    properties=pika.BasicProperties(
-                        message_id=str(message_id),
-                        content_type="application/json",
-                        delivery_mode=2,
-                        type=routing_key,
-                        correlation_id=payload["pedido_id"]
-                    ),
-                    mandatory=True
-                )
+                parent = extract_trace_context(trace_context)
 
-                cur.execute("""
-                    UPDATE tarea5.outbox
-                    SET publicado_en = clock_timestamp(),
-                        intentos = intentos + 1
-                    WHERE message_id = %s
-                """, (message_id,))
+                with tracer.start_as_current_span(
+                    "rabbitmq.publish",
+                    context=parent,
+                    kind=trace.SpanKind.PRODUCER,
+                    record_exception=False,
+                    set_status_on_exception=True
+                ) as span:
 
-                logger.info(
-                    "BROKER CONFIRM message_id=%s tipo=%s",
-                    message_id,
-                    routing_key
-                )
+                    span.set_attribute(
+                        "messaging.system", "rabbitmq"
+                    )
+
+                    span.set_attribute(
+                        "messaging.destination.name", exchange
+                    )
+
+                    span.set_attribute(
+                        "messaging.operation.name", "publish"
+                    )
+
+                    span.set_attribute(
+                        "messaging.rabbitmq.destination.routing_key",
+                        routing_key
+                    )
+
+                    channel.basic_publish(
+                        exchange=exchange,
+                        routing_key=routing_key,
+                        body=json.dumps(payload).encode("utf-8"),
+                        properties=pika.BasicProperties(
+                            message_id=str(message_id),
+                            content_type="application/json",
+                            delivery_mode=2,
+                            type=routing_key,
+                            correlation_id=payload["pedido_id"],
+                            headers=get_trace_headers()
+                        ),
+                        mandatory=True
+                    )
+
+                    cur.execute("""
+                        UPDATE tarea5.outbox
+                        SET publicado_en = clock_timestamp(),
+                            intentos = intentos + 1
+                        WHERE message_id = %s
+                    """, (message_id,))
+
+                    logger.info(
+                        "BROKER CONFIRM message_id=%s tipo=%s",
+                        message_id,
+                        routing_key
+                    )
+
 
     return len(rows)
 

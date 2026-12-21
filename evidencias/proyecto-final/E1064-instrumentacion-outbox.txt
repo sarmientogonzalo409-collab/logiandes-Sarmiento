@@ -1,0 +1,41 @@
+===== INSTRUMENTACION TRANSACTIONAL OUTBOX =====
+2026-12-20T18:57:55-05:00
+CODIGO VALIDACION: 0
+===== CAMBIOS REALIZADOS =====
+diff --git a/services/common/messages.py b/services/common/messages.py
+index fa16d6b..02edf5c 100644
+--- a/services/common/messages.py
++++ b/services/common/messages.py
+@@ -6,6 +6,7 @@ from pathlib import Path
+ 
+ from jsonschema import validate, FormatChecker
+ from psycopg.types.json import Jsonb
++from services.common.tracing import get_trace_headers
+ 
+ ROOT = Path(__file__).resolve().parents[2]
+ 
+@@ -56,15 +57,17 @@ def add_outbox(
+             pedido_id,
+             exchange,
+             routing_key,
+-            payload
++            payload,
++            trace_context
+         )
+-        VALUES (%s, %s, %s, %s, %s)
++        VALUES (%s, %s, %s, %s, %s, %s)
+     """, (
+         message["message_id"],
+         str(pedido_id),
+         exchange,
+         message_type,
+-        Jsonb(message)
++        Jsonb(message),
++        Jsonb(get_trace_headers())
+     ))
+ 
+     return message
+===== DEPENDENCIAS OPENTELEMETRY =====
+opentelemetry-api==1.46.1
+opentelemetry-sdk==1.46.1
+opentelemetry-exporter-otlp-proto-http==1.46.1

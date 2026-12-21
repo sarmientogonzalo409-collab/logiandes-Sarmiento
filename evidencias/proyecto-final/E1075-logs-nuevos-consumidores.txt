@@ -1,0 +1,27 @@
+===== VALIDACION NUEVOS PODS 8.0.0 =====
+2026-12-20T19:05:30-05:00
+NAME                           READY   STATUS    RESTARTS      AGE
+credito-588fd589f6-g4bnn       2/2     Running   0             85s
+despacho-68697bf5b6-272zj      2/2     Running   0             73s
+facturacion-74b46cb67-mqt7x    2/2     Running   0             9h
+gateway-744d848d7c-pxl7x       2/2     Running   0             9h
+keycloak-579587f56-hnd7f       2/2     Running   2 (10h ago)   17h
+logiandes-rabbitmq-server-0    1/1     Running   1 (10h ago)   18h
+logiandes-rabbitmq-server-1    1/1     Running   1 (10h ago)   18h
+logiandes-rabbitmq-server-2    1/1     Running   1 (10h ago)   18h
+network-test-652n7             1/1     Running   9 (55m ago)   9h
+network-test-9sxlh             1/1     Running   9 (55m ago)   9h
+network-test-rtmst             1/1     Running   9 (55m ago)   9h
+orquestador-6f95b9679f-j4mv2   2/2     Running   0             61s
+outbox-5879b9b58-hfb4z         2/2     Running   0             9h
+pedidos-7cfbbc586-c96dq        2/2     Running   0             8h
+pedidos-7cfbbc586-nc25d        2/2     Running   0             7h17m
+rastreo-b597c47d-gm76c         2/2     Running   0             54s
+===== credito =====
+[pod/credito-588fd589f6-g4bnn/credito] 2026-12-21 00:04:13,830 INFO trace_id=- span_id=- CONSUMIDOR ACTIVO cola=credito.q prefetch=20 ACK=manual
+===== despacho =====
+[pod/despacho-68697bf5b6-272zj/despacho] 2026-12-21 00:04:25,127 INFO trace_id=- span_id=- CONSUMIDOR ACTIVO cola=despacho.q prefetch=20 ACK=manual
+===== orquestador =====
+[pod/orquestador-6f95b9679f-j4mv2/orquestador] 2026-12-21 00:04:34,591 INFO trace_id=- span_id=- CONSUMIDOR ACTIVO cola=orquestador.q prefetch=20 ACK=manual
+===== rastreo =====
+[pod/rastreo-b597c47d-gm76c/rastreo] 2026-12-21 00:04:42,672 INFO trace_id=- span_id=- CONSUMIDOR ACTIVO cola=rastreo.q prefetch=20 ACK=manual

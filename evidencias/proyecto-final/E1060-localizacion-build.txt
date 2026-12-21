@@ -1,0 +1,14 @@
+===== LOCALIZACION BUILD DOCKER =====
+2026-12-20T12:49:21-05:00
+===== DOCKERFILES =====
+./Dockerfile
+./storage/secrets/kes-bin/Dockerfile
+find: ‘./storage/secrets/mc-config/share’: Permission denied
+./storage/kes/Dockerfile
+./data/minio/Dockerfile
+./data/minio/Dockerfile.mc
+./data/patroni/Dockerfile
+===== COMANDOS DE CONSTRUCCION =====
+security/REPRODUCIBILIDAD.md:28:    docker build -t logiandes-services:6.0.2 .
+===== IMAGEN ESTABLE =====
+ID=sha256:a58a1e3c25d9e6dac1920a4362e72ac0b46596e14f98ac843a39102d4cc9402e SIZE=201158102

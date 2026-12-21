@@ -1,0 +1,63 @@
+=== E813 VALIDACION PREVIA AL BACKUP ===
+2026-12-19T23:33:13-05:00
+=== PATRONI ===
++ Cluster: logiandes-pg (7715891549217206304) ----+-------------+-----+------------+-----+
+| Member | Host | Role           | State     | TL | Receive LSN | Lag | Replay LSN | Lag |
++--------+------+----------------+-----------+----+-------------+-----+------------+-----+
+| pg1    | pg1  | Leader         | running   | 15 |             |     |            |     |
+| pg2    | pg2  | Quorum Standby | streaming | 15 |  1/D0001EB0 |   0 | 1/D0001EB0 |   0 |
+| pg3    | pg3  | Quorum Standby | streaming | 15 |  1/D0001EB0 |   0 | 1/D0001EB0 |   0 |
++--------+------+----------------+-----------+----+-------------+-----+------------+-----+
+=== OUTBOX ===
+ total  | pendientes 
+--------+------------
+ 206332 |          0
+(1 row)
+
+=== COLAS RABBITMQ ===
+Defaulted container "rabbitmq" out of: rabbitmq, setup-container (init)
+Timeout: 60.0 seconds ...
+Listing queues for vhost logiandes ...
+name	messages_ready	messages_unacknowledged	consumers
+despacho.retry.120s	0	0	0
+despacho.retry.5s	0	0	0
+despacho.dlq	0	0	0
+orquestador.q	0	0	1
+facturacion.q	0	0	0
+rastreo.dlq	1	0	0
+rastreo.retry.120s	0	0	0
+rastreo.retry.30s	0	0	0
+notificaciones.q	0	0	0
+rastreo.q	0	0	1
+notificaciones.retry.30s	0	0	0
+despacho.retry.30s	0	0	0
+notificaciones.dlq	0	0	0
+credito.retry.5s	0	0	0
+facturacion.dlq	0	0	0
+despacho.q	0	0	1
+credito.retry.120s	0	0	0
+facturacion.retry.5s	0	0	0
+notificaciones.retry.5s	0	0	0
+notificaciones.retry.120s	0	0	0
+credito.retry.30s	0	0	0
+credito.q	0	0	1
+orquestador.retry.5s	0	0	0
+facturacion.retry.120s	0	0	0
+orquestador.retry.120s	0	0	0
+facturacion.retry.30s	0	0	0
+rastreo.retry.5s	0	0	0
+orquestador.retry.30s	0	0	0
+credito.dlq	0	0	0
+orquestador.dlq	0	0	0
+=== RETENCION ===
+repo1-retention-full=2
+repo1-retention-diff=7
+repo2-retention-full=2
+repo2-retention-diff=7
+=== CONTENEDOR RESTAURACION ===
+volume logiandes-data_restore-final-data /var/lib/postgresql/data
+bind  /etc/pgbackrest/pgbackrest.conf
+bind  /etc/pgbackrest/storage-ca.crt
+volume logiandes-data_restore-final-spool /var/spool/pgbackrest
+volume logiandes-data_restore-final-logs /var/log/pgbackrest
+

@@ -1,0 +1,25 @@
+===== CAMPOS DETECTADOS RABBITMQ =====
+Linea: 458
+Campo: routing_key
+---
+Linea: 466
+Campo: routing_key
+---
+Linea: 522
+Campo: routing_key
+---
+Linea: 578
+Campo: routing_key
+---
+Linea: 586
+Campo: routing_key
+---
+Linea: 650
+Campo: routing_key
+---
+Linea: 658
+Campo: routing_key
+---
+Linea: 698
+Campo: routing_key
+---

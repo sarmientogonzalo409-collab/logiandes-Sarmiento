@@ -1,0 +1,38 @@
+===== PRE FALLO MINIO DISTRIBUIDO =====
+2026-12-20T11:48:54-05:00
+===== CONTENEDORES ALMACENAMIENTO =====
+NAMES                               STATUS
+logiandes-storage-minio4-1          Up 37 minutes
+logiandes-storage-minio2-1          Up 37 minutes
+logiandes-storage-minio1-1          Up 37 minutes
+logiandes-storage-minio3-1          Up 37 minutes
+logiandes-storage-kes-1             Up 38 minutes
+logiandes-storage-vault-1           Up 3 hours
+logiandes-storage-s3-storage-1      Up 3 hours
+===== ESTADO VAULT =====
+Key                     Value
+---                     -----
+Seal Type               shamir
+Initialized             true
+Sealed                  false
+Total Shares            5
+Threshold               3
+Version                 1.20.4
+Build Date              2025-09-23T13:22:38Z
+Storage Type            raft
+Cluster Name            logiandes-vault
+Cluster ID              ab075b1d-598b-9005-ea44-138159002081
+Removed From Cluster    false
+HA Enabled              true
+HA Cluster              https://vault:8201
+HA Mode                 active
+Active Since            2026-12-20T16:10:38.644363203Z
+Raft Committed Index    418
+Raft Applied Index      418
+===== ESTADO NODOS MINIO =====
+/logiandes-storage-minio1-1 Estado=running Reinicios=135
+/logiandes-storage-minio2-1 Estado=running Reinicios=135
+/logiandes-storage-minio3-1 Estado=running Reinicios=135
+/logiandes-storage-minio4-1 Estado=running Reinicios=135
+===== ESTADO KES =====
+/logiandes-storage-kes-1 Estado=running Reinicios=130

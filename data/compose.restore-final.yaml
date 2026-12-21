@@ -1,0 +1,30 @@
+services:
+  restore-final:
+    image: logiandes/postgres-patroni:1.0
+    hostname: restore-final
+    restart: "no"
+
+    entrypoint:
+      - /bin/sh
+      - -c
+
+    command:
+      - "sleep infinity"
+
+    env_file:
+      - .env.repo2
+
+    volumes:
+      - restore-final-data:/var/lib/postgresql/data
+      - ./pgbackrest/restore-repo2.conf:/etc/pgbackrest/pgbackrest.conf:ro
+      - ../storage/tls/ca/ca.crt:/etc/pgbackrest/storage-ca.crt:ro
+      - restore-final-spool:/var/spool/pgbackrest
+      - restore-final-logs:/var/log/pgbackrest
+
+    networks:
+      - data-net
+
+volumes:
+  restore-final-data:
+  restore-final-spool:
+  restore-final-logs:

@@ -1,0 +1,23 @@
+===== DASHBOARD GRAFANA LOGIANDES =====
+2026-12-20T10:48:03-05:00
+total 96K
+-rw-r--r-- 1 gonzo gonzo 8.9K Dec 20 10:46 generate_dashboard.py
+-rw-r--r-- 1 gonzo gonzo  44K Dec 20 10:47 logiandes-dashboard-configmap.yaml
+-rw-r--r-- 1 gonzo gonzo  37K Dec 20 10:46 logiandes-dashboard.json
+NAME                  DATA   AGE   LABELS
+logiandes-dashboard   1      50s   grafana_dashboard=1
+NAME                                                   READY   STATUS    RESTARTS   AGE
+monitoring-grafana-5cf546cbcd-nzq7t                    3/3     Running   0          65m
+monitoring-kube-prometheus-operator-6c89f8f864-hxrr7   1/1     Running   0          65m
+monitoring-kube-state-metrics-59cc8d989-68b6b          1/1     Running   0          65m
+prometheus-adapter-5f7f7d46fb-758jf                    1/1     Running   0          37m
+prometheus-monitoring-kube-prometheus-prometheus-0     2/2     Running   0          65m
+{
+  "database": "ok",
+  "version": "13.4.0",
+  "commit": "e360c799eda31299e1a21c9c4054af28750ded35"
+}
+===== INTEGRIDAD ARCHIVOS =====
+c67c2623296662eda3c41a5f4fc42771aff0f6480b6038df3710d3eee8792bca  scaling/proyecto-final/grafana/generate_dashboard.py
+5cc036d7fab5f4e785ffc7b81607cc9fda1219cd30c7711b7ab8573b3d1196dc  scaling/proyecto-final/grafana/logiandes-dashboard-configmap.yaml
+112532e27c181e31886f8479a9835316d0993b33e9a252c3ff145b4b39cf9187  scaling/proyecto-final/grafana/logiandes-dashboard.json

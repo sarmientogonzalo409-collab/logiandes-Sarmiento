@@ -115,7 +115,7 @@ for name, command in services.items():
 
     container = {
         "name": name,
-        "image": "logiandes-services:6.0.2",
+        "image": "logiandes-services:8.0.0",
         "imagePullPolicy": "Never",
         "command": command,
         "env": env,
@@ -265,7 +265,7 @@ for name, command in services.items():
 
     for app in containers:
 
-        app["image"] = "logiandes-services:7.0.0"
+        app["image"] = "logiandes-services:8.0.0"
 
         cpu_req, cpu_lim, ram_req, ram_lim = (
             resource_profiles[app["name"]]

@@ -23,6 +23,7 @@ CREATE TABLE IF NOT EXISTS tarea5.outbox (
     exchange VARCHAR(100) NOT NULL,
     routing_key VARCHAR(100) NOT NULL,
     payload JSONB NOT NULL,
+    trace_context JSONB NOT NULL DEFAULT '{}'::jsonb,
     creado_en TIMESTAMPTZ NOT NULL DEFAULT now(),
     publicado_en TIMESTAMPTZ,
     intentos INTEGER NOT NULL DEFAULT 0

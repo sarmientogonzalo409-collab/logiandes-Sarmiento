@@ -1,0 +1,5 @@
+===== COMPARACION PRE Y POST BACKUP =====
+2026-12-20T11:23:43-05:00
+b9542d7c96567694c98cc61e22d34e8c7fb3a60537488e5b0f7a20a36d814eef  evidencias/proyecto-final/E938-integridad-pre-backup.txt
+b9542d7c96567694c98cc61e22d34e8c7fb3a60537488e5b0f7a20a36d814eef  evidencias/proyecto-final/E942-integridad-post-backup.txt
+OK: Datos de negocio sin modificaciones

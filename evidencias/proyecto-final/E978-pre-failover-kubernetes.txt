@@ -1,0 +1,25 @@
+===== PRE FAILOVER KUBERNETES =====
+2026-12-20T11:45:35-05:00
+===== NODOS =====
+NAME                            STATUS   ROLES           AGE   VERSION
+logiandes-final-control-plane   Ready    control-plane   11h   v1.37.0
+logiandes-final-worker          Ready    <none>          11h   v1.37.0
+logiandes-final-worker2         Ready    <none>          11h   v1.37.0
+===== PODS PEDIDOS =====
+NAME                      READY   STATUS    RESTARTS   AGE    IP            NODE                      NOMINATED NODE   READINESS GATES
+pedidos-7cfbbc586-8dhfg   2/2     Running   0          154m   10.244.2.11   logiandes-final-worker    <none>           <none>
+pedidos-7cfbbc586-c96dq   2/2     Running   0          89m    10.244.1.15   logiandes-final-worker2   <none>           <none>
+===== DEPLOYMENT PEDIDOS =====
+NAME      READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos   2/2     2            2           154m
+===== HPA =====
+NAME                                 REFERENCE                       TARGETS               MINPODS   MAXPODS   REPLICAS   AGE
+api-pedidos                          Deployment/pedidos              cpu: 47%/60%, 42m/2   2         3         2          89m
+keda-hpa-facturacion-worker-scaler   Deployment/facturacion-worker   0/20 (avg)            1         2         1          86m
+keda-hpa-notificaciones-scaler       Deployment/notificaciones       0/20 (avg)            1         2         1          86m
+keda-hpa-rastreo-scaler              Deployment/rastreo              0/20 (avg)            1         2         1          86m
+===== POD DISRUPTION BUDGETS =====
+No resources found in logiandes namespace.
+===== ENDPOINTS PEDIDOS =====
+NAME            ADDRESSTYPE   PORTS   ENDPOINTS                 AGE
+pedidos-x6wkr   IPv4          8050    10.244.2.11,10.244.1.15   155m

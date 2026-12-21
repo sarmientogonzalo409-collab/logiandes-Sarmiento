@@ -1,0 +1,27 @@
+===== RECUPERACION FACTURACION =====
+2026-12-20T19:47:52-05:00
+SET
+             referencia             |   estado   |         fecha_pedido          | factura | monto  |         fecha_factura         | segundos_facturacion 
+------------------------------------+------------+-------------------------------+---------+--------+-------------------------------+----------------------
+ PF-JWT-727639e9-FALLO_CONFIRMACION | CANCELADO  | 2026-12-20 19:46:11.511437-05 |         |        |                               |                     
+ PF-JWT-727639e9-NORMAL             | CONFIRMADO | 2026-12-20 19:46:10.902475-05 |   31929 | 150.00 | 2026-12-20 19:46:13.991849-05 |                3.089
+ PF-JWT-727639e9-SIN_CREDITO        | CANCELADO  | 2026-12-20 19:46:10.988769-05 |         |        |                               |                     
+ PF-JWT-727639e9-SIN_VEHICULO       | CANCELADO  | 2026-12-20 19:46:11.213971-05 |         |        |                               |                     
+(4 rows)
+
+             referencia             | facturas 
+------------------------------------+----------
+ PF-JWT-727639e9-FALLO_CONFIRMACION |        0
+ PF-JWT-727639e9-NORMAL             |        1
+ PF-JWT-727639e9-SIN_CREDITO        |        0
+ PF-JWT-727639e9-SIN_VEHICULO       |        0
+(4 rows)
+
+===== ESTADO KEDA =====
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   9h
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   9h
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   9h
+===== ESTADO CONSUMIDOR =====
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+facturacion-worker   0/0     0            0           10h

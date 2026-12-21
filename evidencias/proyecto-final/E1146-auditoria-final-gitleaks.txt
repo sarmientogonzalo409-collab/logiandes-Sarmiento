@@ -1,0 +1,119 @@
+===== AUDITORIA FINAL DE SEGURIDAD =====
+2026-12-20T20:23:18-05:00
+8.30.1
+===== ANALISIS HISTORIAL GIT =====
+CODIGO HISTORIAL: 1
+===== ANALISIS ARCHIVOS ACTUALES =====
+CODIGO ARCHIVOS: 1
+===== RESUMEN DE HALLAZGOS =====
+
+REPORTE: historial.json
+TOTAL HALLAZGOS: 25
+REGLA: generic-api-key TOTAL: 25
+ARCHIVO: evidencias/tarea6/E643-validacion-firma-jwt.txt | LINEA: 11 | REGLA: generic-api-key
+ARCHIVO: evidencias/tarea6/E660-saga-version-definitiva.txt | LINEA: 5 | REGLA: generic-api-key
+ARCHIVO: evidencias/tarea6/E654-regresion-saga-jwt.txt | LINEA: 6 | REGLA: generic-api-key
+ARCHIVO: evidencias/tarea6/E642-emision-jwt-integraciones.txt | LINEA: 6 | REGLA: generic-api-key
+ARCHIVO: evidencias/tarea6/E661-cierre-nodeport-rabbitmq.txt | LINEA: 25 | REGLA: generic-api-key
+ARCHIVO: evidencias/tarea6/E651-autorizacion-rbac-auditor.txt | LINEA: 26 | REGLA: generic-api-key
+ARCHIVO: evidencias/tarea6/E651-autorizacion-rbac-auditor.txt | LINEA: 27 | REGLA: generic-api-key
+ARCHIVO: evidencias/tarea6/E651-autorizacion-rbac-auditor.txt | LINEA: 28 | REGLA: generic-api-key
+ARCHIVO: evidencias/tarea6/E651-autorizacion-rbac-auditor.txt | LINEA: 29 | REGLA: generic-api-key
+ARCHIVO: evidencias/tarea6/E651-autorizacion-rbac-auditor.txt | LINEA: 30 | REGLA: generic-api-key
+ARCHIVO: evidencias/tarea6/E651-autorizacion-rbac-auditor.txt | LINEA: 33 | REGLA: generic-api-key
+ARCHIVO: evidencias/tarea6/E651-autorizacion-rbac-auditor.txt | LINEA: 34 | REGLA: generic-api-key
+ARCHIVO: evidencias/tarea6/E644-autenticacion-api-pedidos.txt | LINEA: 25 | REGLA: generic-api-key
+ARCHIVO: evidencias/tarea6/E645-pruebas-jwt-invalidos.txt | LINEA: 6 | REGLA: generic-api-key
+ARCHIVO: evidencias/tarea6/E645-pruebas-jwt-invalidos.txt | LINEA: 41 | REGLA: generic-api-key
+ARCHIVO: evidencias/tarea6/E645-pruebas-jwt-invalidos.txt | LINEA: 50 | REGLA: generic-api-key
+ARCHIVO: evidencias/tarea6/E645-pruebas-jwt-invalidos.txt | LINEA: 57 | REGLA: generic-api-key
+ARCHIVO: messaging/definitions/definitions.json | LINEA: 458 | REGLA: generic-api-key
+ARCHIVO: messaging/definitions/definitions.json | LINEA: 466 | REGLA: generic-api-key
+ARCHIVO: messaging/definitions/definitions.json | LINEA: 522 | REGLA: generic-api-key
+ARCHIVO: messaging/definitions/definitions.json | LINEA: 578 | REGLA: generic-api-key
+ARCHIVO: messaging/definitions/definitions.json | LINEA: 586 | REGLA: generic-api-key
+ARCHIVO: messaging/definitions/definitions.json | LINEA: 650 | REGLA: generic-api-key
+ARCHIVO: messaging/definitions/definitions.json | LINEA: 658 | REGLA: generic-api-key
+ARCHIVO: messaging/definitions/definitions.json | LINEA: 698 | REGLA: generic-api-key
+
+REPORTE: archivos.json
+TOTAL HALLAZGOS: 72
+REGLA: private-key TOTAL: 15
+REGLA: generic-api-key TOTAL: 54
+REGLA: jwt TOTAL: 3
+ARCHIVO: data/tls/ca/ca.key | LINEA: 1 | REGLA: private-key
+ARCHIVO: data/evidencias/E08D_Logs_Reincorporacion_pg1.txt | LINEA: 58 | REGLA: generic-api-key
+ARCHIVO: data/evidencias/E08D_Logs_Reincorporacion_pg1.txt | LINEA: 113 | REGLA: generic-api-key
+ARCHIVO: data/evidencias/E08D_Logs_Reincorporacion_pg1.txt | LINEA: 197 | REGLA: generic-api-key
+ARCHIVO: data/evidencias/E12D_Recuperacion_pg2.txt | LINEA: 25 | REGLA: generic-api-key
+ARCHIVO: data/evidencias/E08G_Reinicializacion_pg1.txt | LINEA: 58 | REGLA: generic-api-key
+ARCHIVO: data/evidencias/E08G_Reinicializacion_pg1.txt | LINEA: 113 | REGLA: generic-api-key
+ARCHIVO: data/evidencias/E08G_Reinicializacion_pg1.txt | LINEA: 197 | REGLA: generic-api-key
+ARCHIVO: data/evidencias/E12G_Diagnostico_Recuperacion_pg2.txt | LINEA: 91 | REGLA: generic-api-key
+ARCHIVO: data/evidencias/E12G_Diagnostico_Recuperacion_pg2.txt | LINEA: 245 | REGLA: generic-api-key
+ARCHIVO: data/evidencias/E12G_Diagnostico_Recuperacion_pg2.txt | LINEA: 300 | REGLA: generic-api-key
+ARCHIVO: data/evidencias/E12G_Diagnostico_Recuperacion_pg2.txt | LINEA: 391 | REGLA: generic-api-key
+ARCHIVO: data/tls/minio/private.key | LINEA: 1 | REGLA: private-key
+ARCHIVO: data/.env.repo2 | LINEA: 2 | REGLA: generic-api-key
+ARCHIVO: evidencias/proyecto-final/E1120-saga-post-fallo-nodo.txt | LINEA: 5 | REGLA: generic-api-key
+ARCHIVO: data/.env | LINEA: 1 | REGLA: generic-api-key
+ARCHIVO: data/.env | LINEA: 2 | REGLA: generic-api-key
+ARCHIVO: data/.env | LINEA: 3 | REGLA: generic-api-key
+ARCHIVO: data/.env | LINEA: 4 | REGLA: generic-api-key
+ARCHIVO: data/.env | LINEA: 6 | REGLA: generic-api-key
+ARCHIVO: data/.env | LINEA: 9 | REGLA: generic-api-key
+ARCHIVO: evidencias/proyecto-final/E1122-fallo-facturacion-corregido.txt | LINEA: 11 | REGLA: generic-api-key
+ARCHIVO: evidencias/proyecto-final/E838-client-credentials.txt | LINEA: 3 | REGLA: generic-api-key
+ARCHIVO: evidencias/proyecto-final/E1124-fallo-facturacion-definitivo.txt | LINEA: 18 | REGLA: generic-api-key
+ARCHIVO: evidencias/tarea6/E642-emision-jwt-integraciones.txt | LINEA: 6 | REGLA: generic-api-key
+ARCHIVO: evidencias/tarea6/E654-regresion-saga-jwt.txt | LINEA: 6 | REGLA: generic-api-key
+ARCHIVO: evidencias/tarea6/E660-saga-version-definitiva.txt | LINEA: 5 | REGLA: generic-api-key
+ARCHIVO: evidencias/tarea6/E661-cierre-nodeport-rabbitmq.txt | LINEA: 25 | REGLA: generic-api-key
+ARCHIVO: evidencias/tarea6/E644-autenticacion-api-pedidos.txt | LINEA: 25 | REGLA: generic-api-key
+ARCHIVO: evidencias/tarea6/E651-autorizacion-rbac-auditor.txt | LINEA: 26 | REGLA: generic-api-key
+ARCHIVO: evidencias/tarea6/E651-autorizacion-rbac-auditor.txt | LINEA: 27 | REGLA: generic-api-key
+ARCHIVO: evidencias/tarea6/E651-autorizacion-rbac-auditor.txt | LINEA: 28 | REGLA: generic-api-key
+ARCHIVO: evidencias/tarea6/E651-autorizacion-rbac-auditor.txt | LINEA: 29 | REGLA: generic-api-key
+ARCHIVO: evidencias/tarea6/E651-autorizacion-rbac-auditor.txt | LINEA: 30 | REGLA: generic-api-key
+ARCHIVO: evidencias/tarea6/E651-autorizacion-rbac-auditor.txt | LINEA: 33 | REGLA: generic-api-key
+ARCHIVO: evidencias/tarea6/E651-autorizacion-rbac-auditor.txt | LINEA: 34 | REGLA: generic-api-key
+ARCHIVO: evidencias/tarea6/E643-validacion-firma-jwt.txt | LINEA: 11 | REGLA: generic-api-key
+ARCHIVO: evidencias/tarea6/E645-pruebas-jwt-invalidos.txt | LINEA: 6 | REGLA: generic-api-key
+ARCHIVO: evidencias/tarea6/E645-pruebas-jwt-invalidos.txt | LINEA: 41 | REGLA: generic-api-key
+ARCHIVO: evidencias/tarea6/E645-pruebas-jwt-invalidos.txt | LINEA: 50 | REGLA: generic-api-key
+ARCHIVO: evidencias/tarea6/E645-pruebas-jwt-invalidos.txt | LINEA: 57 | REGLA: generic-api-key
+ARCHIVO: security/keycloak/secrets/auditor1.jwt | LINEA: 1 | REGLA: jwt
+ARCHIVO: security/keycloak/secrets/integraciones.jwt | LINEA: 1 | REGLA: jwt
+ARCHIVO: messaging/definitions/definitions.json | LINEA: 458 | REGLA: generic-api-key
+ARCHIVO: messaging/definitions/definitions.json | LINEA: 466 | REGLA: generic-api-key
+ARCHIVO: messaging/definitions/definitions.json | LINEA: 522 | REGLA: generic-api-key
+ARCHIVO: messaging/definitions/definitions.json | LINEA: 578 | REGLA: generic-api-key
+ARCHIVO: messaging/definitions/definitions.json | LINEA: 586 | REGLA: generic-api-key
+ARCHIVO: messaging/definitions/definitions.json | LINEA: 650 | REGLA: generic-api-key
+ARCHIVO: messaging/definitions/definitions.json | LINEA: 658 | REGLA: generic-api-key
+ARCHIVO: messaging/definitions/definitions.json | LINEA: 698 | REGLA: generic-api-key
+ARCHIVO: security/tls/gateway/ca.key | LINEA: 1 | REGLA: private-key
+ARCHIVO: security/keycloak/secrets/expiracion.jwt | LINEA: 1 | REGLA: jwt
+ARCHIVO: security/tls/gateway/backup-inicial/ca.key | LINEA: 1 | REGLA: private-key
+ARCHIVO: security/tls/gateway/server.key | LINEA: 1 | REGLA: private-key
+ARCHIVO: storage/.env | LINEA: 2 | REGLA: generic-api-key
+ARCHIVO: security/tls/gateway/backup-inicial/server.key | LINEA: 1 | REGLA: private-key
+ARCHIVO: storage/secrets/iam/documentos.env | LINEA: 2 | REGLA: generic-api-key
+ARCHIVO: storage/secrets/iam/evidencias.env | LINEA: 2 | REGLA: generic-api-key
+ARCHIVO: storage/secrets/iam/pgbackrest.env | LINEA: 2 | REGLA: generic-api-key
+ARCHIVO: storage/secrets/kes/config.yaml | LINEA: 43 | REGLA: generic-api-key
+ARCHIVO: storage/secrets/vault/kes-approle.json | LINEA: 3 | REGLA: generic-api-key
+ARCHIVO: storage/tls/minio-kes-client/private.key | LINEA: 1 | REGLA: private-key
+ARCHIVO: storage/tls/ca/ca.key | LINEA: 1 | REGLA: private-key
+ARCHIVO: storage/secrets/vault/vault-init.json | LINEA: 22 | REGLA: generic-api-key
+ARCHIVO: storage/tls/minio3/private.key | LINEA: 1 | REGLA: private-key
+ARCHIVO: storage/tls/kes-admin/private.key | LINEA: 1 | REGLA: private-key
+ARCHIVO: storage/tls/kes/private.key | LINEA: 1 | REGLA: private-key
+ARCHIVO: storage/tls/minio1/private.key | LINEA: 1 | REGLA: private-key
+ARCHIVO: storage/tls/minio2/private.key | LINEA: 1 | REGLA: private-key
+ARCHIVO: storage/tls/vault/private.key | LINEA: 1 | REGLA: private-key
+ARCHIVO: storage/tls/minio4/private.key | LINEA: 1 | REGLA: private-key
+===== ARCHIVOS SENSIBLES VERSIONADOS =====
+data/.env.repo2.example
+storage/.env.example
+RESULTADO: ESCANEO FINAL EJECUTADO

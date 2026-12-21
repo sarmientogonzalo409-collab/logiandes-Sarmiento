@@ -1,0 +1,94 @@
+===== VALIDACION CONSUMIDORES 8.0.0 =====
+2026-12-20T19:04:50-05:00
+NAME                 READY    IMAGE
+credito              1        logiandes-services:8.0.0
+despacho             1        logiandes-services:8.0.0
+facturacion          1        logiandes-services:7.0.0
+facturacion-worker   <none>   logiandes-services:8.0.0
+gateway              1        owasp/modsecurity-crs:nginx
+keycloak             1        quay.io/keycloak/keycloak:26.8.2
+notificaciones       <none>   logiandes-services:8.0.0
+orquestador          1        logiandes-services:8.0.0
+outbox               1        logiandes-services:7.0.0
+pedidos              2        logiandes-services:7.0.0
+rastreo              1        logiandes-services:8.0.0
+===== ESTADO PODS =====
+NAME                           READY   STATUS        RESTARTS      AGE
+credito-588fd589f6-g4bnn       2/2     Running       0             45s
+despacho-547df9dfbf-d7fp5      2/2     Terminating   0             9h
+despacho-68697bf5b6-272zj      2/2     Running       0             33s
+facturacion-74b46cb67-mqt7x    2/2     Running       0             9h
+gateway-744d848d7c-pxl7x       2/2     Running       0             9h
+keycloak-579587f56-hnd7f       2/2     Running       2 (10h ago)   17h
+logiandes-rabbitmq-server-0    1/1     Running       1 (10h ago)   18h
+logiandes-rabbitmq-server-1    1/1     Running       1 (10h ago)   18h
+logiandes-rabbitmq-server-2    1/1     Running       1 (10h ago)   18h
+network-test-652n7             1/1     Running       9 (55m ago)   9h
+network-test-9sxlh             1/1     Running       9 (55m ago)   9h
+network-test-rtmst             1/1     Running       9 (55m ago)   9h
+orquestador-6f95b9679f-j4mv2   2/2     Running       0             21s
+orquestador-7464c66fbb-sdd7s   2/2     Terminating   0             9h
+outbox-5879b9b58-hfb4z         2/2     Running       0             9h
+pedidos-7cfbbc586-c96dq        2/2     Running       0             8h
+pedidos-7cfbbc586-nc25d        2/2     Running       0             7h17m
+rastreo-7ffbd56f7f-2g696       2/2     Terminating   0             9h
+rastreo-b597c47d-gm76c         2/2     Running       0             14s
+===== LOGS CONSUMIDORES =====
+===== credito =====
+2026-12-21 00:04:13,830 INFO trace_id=- span_id=- CONSUMIDOR ACTIVO cola=credito.q prefetch=20 ACK=manual
+===== despacho =====
+Found 2 pods, using pod/despacho-547df9dfbf-d7fp5
+2026-12-20 16:04:23,383 INFO ACK PROCESADO id=b34241aa-2e09-4628-bdec-7f3cce73052a tipo=vehiculo.asignar.v1
+2026-12-20 16:04:23,449 INFO ACK PROCESADO id=67a37f25-2ad2-42c1-b12b-1d11803e69bd tipo=vehiculo.asignar.v1
+2026-12-20 16:04:23,792 INFO ACK PROCESADO id=f5293a5c-c7c6-4a01-a1cb-dde7e2fd186c tipo=vehiculo.liberar.v1
+2026-12-20 16:38:07,552 INFO ACK PROCESADO id=01c2c3c9-2f17-4635-924a-9dc7a1b37be3 tipo=vehiculo.asignar.v1
+2026-12-20 16:38:07,838 INFO ACK PROCESADO id=7c72dafb-5133-45ec-b8ad-ef68c89a84cd tipo=vehiculo.asignar.v1
+2026-12-20 16:38:08,265 INFO ACK PROCESADO id=0b034042-d236-4842-8211-1c2cb2c101f2 tipo=vehiculo.asignar.v1
+2026-12-20 16:38:08,823 INFO ACK PROCESADO id=57263204-c0c6-432b-bb05-b205d082a0f5 tipo=vehiculo.liberar.v1
+2026-12-20 16:43:52,039 INFO ACK PROCESADO id=1bafa4ff-85bc-43bd-8240-b0a50a3da681 tipo=vehiculo.asignar.v1
+2026-12-20 16:43:52,221 INFO ACK PROCESADO id=939e8f76-7afc-4c1f-83a0-415195b98d56 tipo=vehiculo.asignar.v1
+2026-12-20 16:43:52,333 INFO ACK PROCESADO id=2b90e846-e13a-4476-b112-d5a165ee832b tipo=vehiculo.asignar.v1
+2026-12-20 16:43:52,650 INFO ACK PROCESADO id=763d420c-fd06-488f-a93d-6756263bf779 tipo=vehiculo.liberar.v1
+2026-12-20 16:53:28,790 INFO ACK PROCESADO id=1d6aa2f7-2fe7-4c5f-afb9-1105d4a72bae tipo=vehiculo.asignar.v1
+2026-12-20 16:53:28,846 INFO ACK PROCESADO id=8b994672-b422-4c8b-897b-ae7cb153c9d1 tipo=vehiculo.asignar.v1
+2026-12-20 16:53:29,091 INFO ACK PROCESADO id=1bb940cd-cee2-4f67-bcfd-a6b9cfc385c0 tipo=vehiculo.asignar.v1
+2026-12-20 16:53:29,299 INFO ACK PROCESADO id=b5b04207-eeec-41d1-a793-d887272f6ee4 tipo=vehiculo.liberar.v1
+===== orquestador =====
+Found 2 pods, using pod/orquestador-7464c66fbb-sdd7s
+2026-12-20 16:43:52,967 INFO ACK PROCESADO id=f5b0eeaa-174c-405a-9aa9-883a724cecf5 tipo=credito.liberado.v1
+2026-12-20 16:53:28,096 INFO ACK PROCESADO id=87b62fa2-8ff8-47d7-9744-c02bbc1b6d53 tipo=pedido.creado.v1
+2026-12-20 16:53:28,146 INFO ACK PROCESADO id=6defcdc3-45d3-4f9a-9661-c6957ce011d2 tipo=pedido.creado.v1
+2026-12-20 16:53:28,426 INFO ACK PROCESADO id=afd8b823-46bf-4c13-9327-930b3599c627 tipo=pedido.creado.v1
+2026-12-20 16:53:28,496 INFO ACK PROCESADO id=de7055b0-8124-4f66-aee8-81b241cfa4e0 tipo=pedido.creado.v1
+2026-12-20 16:53:28,551 INFO ACK PROCESADO id=7bf0c273-98c2-40ba-8df9-03759d58dcd6 tipo=credito.reservado.v1
+2026-12-20 16:53:28,618 INFO ACK PROCESADO id=61a8aadd-b03c-4b61-9c7d-42500ef601e5 tipo=credito.rechazado.v1
+2026-12-20 16:53:28,703 INFO ACK PROCESADO id=e470a553-7966-4fad-9cb7-9cc3bae7ac05 tipo=credito.reservado.v1
+2026-12-20 16:53:28,787 INFO ACK PROCESADO id=15aa1fde-e33a-43fd-b0e6-cbe2b2b4fe2e tipo=credito.reservado.v1
+2026-12-20 16:53:29,075 INFO ACK PROCESADO id=3899b3b8-1804-40be-b269-7fb275fa3dbd tipo=vehiculo.asignado.v1
+2026-12-20 16:53:29,132 INFO ACK PROCESADO id=ac778e54-896d-46d0-b8d7-ade7221ce8fd tipo=vehiculo.no_disponible.v1
+2026-12-20 16:53:29,202 INFO ACK PROCESADO id=6817ee6a-14ae-41c5-bedf-20d280248605 tipo=vehiculo.asignado.v1
+2026-12-20 16:53:29,326 INFO ACK PROCESADO id=af593556-2c2c-4c42-adf7-f9cb02e9c20c tipo=credito.liberado.v1
+2026-12-20 16:53:29,373 INFO ACK PROCESADO id=d32c2fe4-f4f5-43d6-a305-fbfb16163417 tipo=vehiculo.liberado.v1
+2026-12-20 16:53:29,706 INFO ACK PROCESADO id=953ba86e-3b14-4951-b53d-918281071cbc tipo=credito.liberado.v1
+===== rastreo =====
+Found 2 pods, using pod/rastreo-7ffbd56f7f-2g696
+2026-12-20 16:43:51,407 INFO ACK PROCESADO id=600eb3fb-a14a-46a3-9792-d0ce7d89ef4b tipo=pedido.creado.v1
+2026-12-20 16:43:51,445 INFO ACK PROCESADO id=1085206c-5feb-4e5b-84e9-2c9932e88f8a tipo=pedido.creado.v1
+2026-12-20 16:43:51,491 INFO ACK PROCESADO id=743c599f-5868-438c-93ac-49c2e4784da0 tipo=pedido.creado.v1
+2026-12-20 16:43:51,849 INFO ACK PROCESADO id=ce4cbcd6-5ea2-499a-b614-eda31080f661 tipo=pedido.cancelado.v1
+2026-12-20 16:43:52,447 INFO ACK PROCESADO id=e9b478c5-d8e7-46ef-91de-1ac44811305c tipo=pedido.confirmado.v1
+2026-12-20 16:43:52,770 INFO ACK PROCESADO id=ed25578d-d2db-4526-bae4-57e690da7c64 tipo=pedido.cancelado.v1
+2026-12-20 16:43:53,125 INFO ACK PROCESADO id=fca9ac8b-5362-4d91-b455-78e3adaacecf tipo=pedido.cancelado.v1
+2026-12-20 16:53:28,121 INFO ACK PROCESADO id=87b62fa2-8ff8-47d7-9744-c02bbc1b6d53 tipo=pedido.creado.v1
+2026-12-20 16:53:28,159 INFO ACK PROCESADO id=6defcdc3-45d3-4f9a-9661-c6957ce011d2 tipo=pedido.creado.v1
+2026-12-20 16:53:28,422 INFO ACK PROCESADO id=afd8b823-46bf-4c13-9327-930b3599c627 tipo=pedido.creado.v1
+2026-12-20 16:53:28,487 INFO ACK PROCESADO id=de7055b0-8124-4f66-aee8-81b241cfa4e0 tipo=pedido.creado.v1
+2026-12-20 16:53:28,737 INFO ACK PROCESADO id=f9fbb543-fedc-457e-a630-3069051d195f tipo=pedido.cancelado.v1
+2026-12-20 16:53:29,136 INFO ACK PROCESADO id=18982f32-de9f-4499-96c3-a9b7078aba53 tipo=pedido.confirmado.v1
+2026-12-20 16:53:29,386 INFO ACK PROCESADO id=77eb0523-f0ac-48af-9724-ca8d57ddd86d tipo=pedido.cancelado.v1
+2026-12-20 16:53:29,965 INFO ACK PROCESADO id=7da1d390-2690-42be-91c9-8b7db667d0fa tipo=pedido.cancelado.v1
+===== ESTADO KEDA =====
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   8h
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   8h
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   8h

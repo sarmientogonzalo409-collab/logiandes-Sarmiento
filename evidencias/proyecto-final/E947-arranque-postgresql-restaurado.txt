@@ -1,0 +1,8 @@
+===== ARRANQUE POSTGRESQL RESTAURADO =====
+Inicio: 2026-12-20T11:28:04-05:00
+waiting for server to start.... done
+server started
+Fin: 2026-12-20T11:28:05-05:00
+Duracion arranque: 1 segundos
+===== DISPONIBILIDAD POSTGRESQL =====
+/tmp:5432 - accepting connections

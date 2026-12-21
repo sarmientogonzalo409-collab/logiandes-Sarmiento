@@ -1,0 +1,73 @@
+===== VERIFICACION DE FALSOS POSITIVOS =====
+2026-12-20T20:25:17-05:00
+
+REPORTE: historial-privado.json
+KID_PUBLICO | evidencias/tarea6/E642-emision-jwt-integraciones.txt | LINEA: 6
+KID_PUBLICO | evidencias/tarea6/E643-validacion-firma-jwt.txt | LINEA: 11
+PENDIENTE | evidencias/tarea6/E644-autenticacion-api-pedidos.txt | LINEA: 25
+KID_PUBLICO | evidencias/tarea6/E661-cierre-nodeport-rabbitmq.txt | LINEA: 25
+KID_PUBLICO | evidencias/tarea6/E654-regresion-saga-jwt.txt | LINEA: 6
+KID_PUBLICO | evidencias/tarea6/E645-pruebas-jwt-invalidos.txt | LINEA: 6
+PENDIENTE | evidencias/tarea6/E645-pruebas-jwt-invalidos.txt | LINEA: 41
+PENDIENTE | evidencias/tarea6/E645-pruebas-jwt-invalidos.txt | LINEA: 50
+PENDIENTE | evidencias/tarea6/E645-pruebas-jwt-invalidos.txt | LINEA: 57
+KID_PUBLICO | evidencias/tarea6/E660-saga-version-definitiva.txt | LINEA: 5
+PENDIENTE | evidencias/tarea6/E651-autorizacion-rbac-auditor.txt | LINEA: 26
+PENDIENTE | evidencias/tarea6/E651-autorizacion-rbac-auditor.txt | LINEA: 27
+PENDIENTE | evidencias/tarea6/E651-autorizacion-rbac-auditor.txt | LINEA: 28
+PENDIENTE | evidencias/tarea6/E651-autorizacion-rbac-auditor.txt | LINEA: 29
+PENDIENTE | evidencias/tarea6/E651-autorizacion-rbac-auditor.txt | LINEA: 30
+PENDIENTE | evidencias/tarea6/E651-autorizacion-rbac-auditor.txt | LINEA: 33
+PENDIENTE | evidencias/tarea6/E651-autorizacion-rbac-auditor.txt | LINEA: 34
+ROUTING_KEY | messaging/definitions/definitions.json | LINEA: 458
+ROUTING_KEY | messaging/definitions/definitions.json | LINEA: 466
+ROUTING_KEY | messaging/definitions/definitions.json | LINEA: 522
+ROUTING_KEY | messaging/definitions/definitions.json | LINEA: 578
+ROUTING_KEY | messaging/definitions/definitions.json | LINEA: 586
+ROUTING_KEY | messaging/definitions/definitions.json | LINEA: 650
+ROUTING_KEY | messaging/definitions/definitions.json | LINEA: 658
+ROUTING_KEY | messaging/definitions/definitions.json | LINEA: 698
+
+RESUMEN:
+KID_PUBLICO: 6
+PENDIENTE: 11
+ROUTING_KEY: 8
+TOTAL: 25
+
+REPORTE: archivos-privado.json
+KID_PUBLICO | evidencias/proyecto-final/E1122-fallo-facturacion-corregido.txt | LINEA: 11
+KID_PUBLICO | evidencias/proyecto-final/E1124-fallo-facturacion-definitivo.txt | LINEA: 18
+KID_PUBLICO | evidencias/proyecto-final/E838-client-credentials.txt | LINEA: 3
+KID_PUBLICO | evidencias/proyecto-final/E1120-saga-post-fallo-nodo.txt | LINEA: 5
+KID_PUBLICO | evidencias/tarea6/E660-saga-version-definitiva.txt | LINEA: 5
+KID_PUBLICO | evidencias/tarea6/E661-cierre-nodeport-rabbitmq.txt | LINEA: 25
+KID_PUBLICO | evidencias/tarea6/E654-regresion-saga-jwt.txt | LINEA: 6
+PENDIENTE | evidencias/tarea6/E644-autenticacion-api-pedidos.txt | LINEA: 25
+KID_PUBLICO | evidencias/tarea6/E642-emision-jwt-integraciones.txt | LINEA: 6
+KID_PUBLICO | evidencias/tarea6/E645-pruebas-jwt-invalidos.txt | LINEA: 6
+PENDIENTE | evidencias/tarea6/E645-pruebas-jwt-invalidos.txt | LINEA: 41
+PENDIENTE | evidencias/tarea6/E645-pruebas-jwt-invalidos.txt | LINEA: 50
+PENDIENTE | evidencias/tarea6/E645-pruebas-jwt-invalidos.txt | LINEA: 57
+KID_PUBLICO | evidencias/tarea6/E643-validacion-firma-jwt.txt | LINEA: 11
+PENDIENTE | evidencias/tarea6/E651-autorizacion-rbac-auditor.txt | LINEA: 26
+PENDIENTE | evidencias/tarea6/E651-autorizacion-rbac-auditor.txt | LINEA: 27
+PENDIENTE | evidencias/tarea6/E651-autorizacion-rbac-auditor.txt | LINEA: 28
+PENDIENTE | evidencias/tarea6/E651-autorizacion-rbac-auditor.txt | LINEA: 29
+PENDIENTE | evidencias/tarea6/E651-autorizacion-rbac-auditor.txt | LINEA: 30
+PENDIENTE | evidencias/tarea6/E651-autorizacion-rbac-auditor.txt | LINEA: 33
+PENDIENTE | evidencias/tarea6/E651-autorizacion-rbac-auditor.txt | LINEA: 34
+ROUTING_KEY | messaging/definitions/definitions.json | LINEA: 458
+ROUTING_KEY | messaging/definitions/definitions.json | LINEA: 466
+ROUTING_KEY | messaging/definitions/definitions.json | LINEA: 522
+ROUTING_KEY | messaging/definitions/definitions.json | LINEA: 578
+ROUTING_KEY | messaging/definitions/definitions.json | LINEA: 586
+ROUTING_KEY | messaging/definitions/definitions.json | LINEA: 650
+ROUTING_KEY | messaging/definitions/definitions.json | LINEA: 658
+ROUTING_KEY | messaging/definitions/definitions.json | LINEA: 698
+
+RESUMEN:
+EXCLUIDO: 43
+KID_PUBLICO: 10
+PENDIENTE: 11
+ROUTING_KEY: 8
+TOTAL: 72

@@ -1,0 +1,12 @@
+AUTORIZACION HTTP: 200
+LOGIN HTTP: 302
+AUTHORIZATION CODE: RECIBIDO
+STATE: VALIDADO
+PKCE: S256
+TOKEN HTTP: 200
+FIRMA RS256: VALIDA
+USUARIO: auditor1
+CLIENTE: portal
+AUDIENCE: ['logiandes-api', 'account']
+ROLES: ['offline_access', 'auditor', 'uma_authorization', 'default-roles-logiandes']
+RESULTADO: AUTHORIZATION CODE PKCE EXITOSO

@@ -1,0 +1,184 @@
+=== E831B RESTAURACION RABBITMQ ===
+2026-12-20T01:03:32-05:00
+=== USUARIOS ===
+Listing users ...
+user	tags
+default_user_agzxLOefKkWKsJCkYKR	[administrator]
+svc_credito	[]
+svc_despacho	[]
+svc_facturacion	[]
+svc_keda	[monitoring]
+svc_notificaciones	[]
+svc_orquestador	[]
+svc_outbox	[]
+svc_pedidos	[]
+svc_rastreo	[]
+=== VHOSTS ===
+Listing vhosts ...
+name
+/
+logiandes
+=== COLAS ===
+Timeout: 120.0 seconds ...
+Listing queues for vhost logiandes ...
+name	type	state	messages_ready	messages_unacknowledged	leader	members	online
+despacho.retry.120s	quorum	running	0	0	rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]
+despacho.retry.5s	quorum	running	0	0	rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]
+despacho.dlq	quorum	running	0	0	rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]
+orquestador.q	quorum	running	0	0	rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]
+facturacion.q	quorum	running	0	0	rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]
+rastreo.dlq	quorum	running	0	0	rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]
+rastreo.retry.120s	quorum	running	0	0	rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]
+rastreo.retry.30s	quorum	running	0	0	rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]
+notificaciones.q	quorum	running	0	0	rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]
+rastreo.q	quorum	running	0	0	rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]
+notificaciones.retry.30s	quorum	running	0	0	rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]
+despacho.retry.30s	quorum	running	0	0	rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]
+notificaciones.dlq	quorum	running	0	0	rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]
+credito.retry.5s	quorum	running	0	0	rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]
+facturacion.dlq	quorum	running	0	0	rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]
+despacho.q	quorum	running	0	0	rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]
+credito.retry.120s	quorum	running	0	0	rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]
+facturacion.retry.5s	quorum	running	0	0	rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]
+notificaciones.retry.5s	quorum	running	0	0	rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]
+notificaciones.retry.120s	quorum	running	0	0	rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]
+credito.retry.30s	quorum	running	0	0	rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]
+credito.q	quorum	running	0	0	rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]
+orquestador.retry.5s	quorum	running	0	0	rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]
+facturacion.retry.120s	quorum	running	0	0	rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]
+orquestador.retry.120s	quorum	running	0	0	rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]
+facturacion.retry.30s	quorum	running	0	0	rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]
+rastreo.retry.5s	quorum	running	0	0	rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]
+orquestador.retry.30s	quorum	running	0	0	rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]
+credito.dlq	quorum	running	0	0	rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]
+orquestador.dlq	quorum	running	0	0	rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]	[rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes]
+=== POLITICAS ===
+Listing policies for vhost "logiandes" ...
+vhost	name	pattern	apply-to	definition	priority
+logiandes	notificaciones-retry-120	^notificaciones\.retry\.120s$	quorum_queues	{"dead-letter-exchange":"logiandes.resume","dead-letter-routing-key":"notificaciones","dead-letter-strategy":"at-least-once","message-ttl":120000,"overflow":"reject-publish"}	10
+logiandes	notificaciones-retry-5	^notificaciones\.retry\.5s$	quorum_queues	{"dead-letter-exchange":"logiandes.resume","dead-letter-routing-key":"notificaciones","dead-letter-strategy":"at-least-once","message-ttl":5000,"overflow":"reject-publish"}	10
+logiandes	notificaciones-retry-30	^notificaciones\.retry\.30s$	quorum_queues	{"dead-letter-exchange":"logiandes.resume","dead-letter-routing-key":"notificaciones","dead-letter-strategy":"at-least-once","message-ttl":30000,"overflow":"reject-publish"}	10
+logiandes	facturacion-business	^facturacion\.q$	quorum_queues	{"dead-letter-exchange":"logiandes.dlx","dead-letter-routing-key":"facturacion","dead-letter-strategy":"at-least-once","delivery-limit":5,"overflow":"reject-publish"}	10
+logiandes	credito-business	^credito\.q$	quorum_queues	{"dead-letter-exchange":"logiandes.dlx","dead-letter-routing-key":"credito","dead-letter-strategy":"at-least-once","delivery-limit":5,"overflow":"reject-publish"}	10
+logiandes	notificaciones-business	^notificaciones\.q$	quorum_queues	{"dead-letter-exchange":"logiandes.dlx","dead-letter-routing-key":"notificaciones","dead-letter-strategy":"at-least-once","delivery-limit":5,"overflow":"reject-publish"}	10
+logiandes	orquestador-retry-5	^orquestador\.retry\.5s$	quorum_queues	{"dead-letter-exchange":"logiandes.resume","dead-letter-routing-key":"orquestador","dead-letter-strategy":"at-least-once","message-ttl":5000,"overflow":"reject-publish"}	10
+logiandes	credito-retry-120	^credito\.retry\.120s$	quorum_queues	{"dead-letter-exchange":"logiandes.resume","dead-letter-routing-key":"credito","dead-letter-strategy":"at-least-once","message-ttl":120000,"overflow":"reject-publish"}	10
+logiandes	orquestador-retry-30	^orquestador\.retry\.30s$	quorum_queues	{"dead-letter-exchange":"logiandes.resume","dead-letter-routing-key":"orquestador","dead-letter-strategy":"at-least-once","message-ttl":30000,"overflow":"reject-publish"}	10
+logiandes	despacho-retry-5	^despacho\.retry\.5s$	quorum_queues	{"dead-letter-exchange":"logiandes.resume","dead-letter-routing-key":"despacho","dead-letter-strategy":"at-least-once","message-ttl":5000,"overflow":"reject-publish"}	10
+logiandes	facturacion-retry-120	^facturacion\.retry\.120s$	quorum_queues	{"dead-letter-exchange":"logiandes.resume","dead-letter-routing-key":"facturacion","dead-letter-strategy":"at-least-once","message-ttl":120000,"overflow":"reject-publish"}	10
+logiandes	rastreo-retry-5	^rastreo\.retry\.5s$	quorum_queues	{"dead-letter-exchange":"logiandes.resume","dead-letter-routing-key":"rastreo","dead-letter-strategy":"at-least-once","message-ttl":5000,"overflow":"reject-publish"}	10
+logiandes	rastreo-business	^rastreo\.q$	quorum_queues	{"dead-letter-exchange":"logiandes.dlx","dead-letter-routing-key":"rastreo","dead-letter-strategy":"at-least-once","delivery-limit":5,"overflow":"reject-publish"}	10
+logiandes	orquestador-business	^orquestador\.q$	quorum_queues	{"dead-letter-exchange":"logiandes.dlx","dead-letter-routing-key":"orquestador","dead-letter-strategy":"at-least-once","delivery-limit":5,"overflow":"reject-publish"}	10
+logiandes	rastreo-retry-120	^rastreo\.retry\.120s$	quorum_queues	{"dead-letter-exchange":"logiandes.resume","dead-letter-routing-key":"rastreo","dead-letter-strategy":"at-least-once","message-ttl":120000,"overflow":"reject-publish"}	10
+logiandes	facturacion-retry-5	^facturacion\.retry\.5s$	quorum_queues	{"dead-letter-exchange":"logiandes.resume","dead-letter-routing-key":"facturacion","dead-letter-strategy":"at-least-once","message-ttl":5000,"overflow":"reject-publish"}	10
+logiandes	despacho-business	^despacho\.q$	quorum_queues	{"dead-letter-exchange":"logiandes.dlx","dead-letter-routing-key":"despacho","dead-letter-strategy":"at-least-once","delivery-limit":5,"overflow":"reject-publish"}	10
+logiandes	credito-retry-5	^credito\.retry\.5s$	quorum_queues	{"dead-letter-exchange":"logiandes.resume","dead-letter-routing-key":"credito","dead-letter-strategy":"at-least-once","message-ttl":5000,"overflow":"reject-publish"}	10
+logiandes	rastreo-retry-30	^rastreo\.retry\.30s$	quorum_queues	{"dead-letter-exchange":"logiandes.resume","dead-letter-routing-key":"rastreo","dead-letter-strategy":"at-least-once","message-ttl":30000,"overflow":"reject-publish"}	10
+logiandes	orquestador-retry-120	^orquestador\.retry\.120s$	quorum_queues	{"dead-letter-exchange":"logiandes.resume","dead-letter-routing-key":"orquestador","dead-letter-strategy":"at-least-once","message-ttl":120000,"overflow":"reject-publish"}	10
+logiandes	despacho-retry-30	^despacho\.retry\.30s$	quorum_queues	{"dead-letter-exchange":"logiandes.resume","dead-letter-routing-key":"despacho","dead-letter-strategy":"at-least-once","message-ttl":30000,"overflow":"reject-publish"}	10
+logiandes	facturacion-retry-30	^facturacion\.retry\.30s$	quorum_queues	{"dead-letter-exchange":"logiandes.resume","dead-letter-routing-key":"facturacion","dead-letter-strategy":"at-least-once","message-ttl":30000,"overflow":"reject-publish"}	10
+logiandes	despacho-retry-120	^despacho\.retry\.120s$	quorum_queues	{"dead-letter-exchange":"logiandes.resume","dead-letter-routing-key":"despacho","dead-letter-strategy":"at-least-once","message-ttl":120000,"overflow":"reject-publish"}	10
+logiandes	credito-retry-30	^credito\.retry\.30s$	quorum_queues	{"dead-letter-exchange":"logiandes.resume","dead-letter-routing-key":"credito","dead-letter-strategy":"at-least-once","message-ttl":30000,"overflow":"reject-publish"}	10
+=== PERMISOS ===
+Listing permissions for vhost "logiandes" ...
+user	configure	write	read
+svc_credito	^$	^logiandes\.(retry|dlx)$	^credito\.q$
+svc_despacho	^$	^logiandes\.(retry|dlx)$	^despacho\.q$
+svc_facturacion	^$	^logiandes\.(retry|dlx)$	^facturacion\.q$
+svc_keda	^$	^$	^$
+svc_notificaciones	^$	^logiandes\.(retry|dlx)$	^notificaciones\.q$
+svc_orquestador	^$	^logiandes\.(retry|dlx)$	^orquestador\.q$
+svc_outbox	^$	^logiandes\.(events|commands)$	^$
+svc_pedidos	^$	^$	^$
+svc_rastreo	^$	^logiandes\.(retry|dlx)$	^rastreo\.q$
+=== EXCHANGES ===
+Listing exchanges for vhost logiandes ...
+name	type	durable
+	direct	true
+amq.direct	direct	true
+amq.fanout	fanout	true
+amq.headers	headers	true
+amq.match	headers	true
+amq.rabbitmq.trace	topic	true
+amq.topic	topic	true
+logiandes.commands	direct	true
+logiandes.dlx	direct	true
+logiandes.events	topic	true
+logiandes.resume	direct	true
+logiandes.retry	direct	true
+=== BINDINGS ===
+Listing bindings for vhost logiandes...
+source_name	source_kind	destination_name	destination_kind	routing_key	arguments
+	exchange	despacho.retry.120s	queue	despacho.retry.120s	[]
+	exchange	despacho.retry.5s	queue	despacho.retry.5s	[]
+	exchange	despacho.dlq	queue	despacho.dlq	[]
+	exchange	orquestador.q	queue	orquestador.q	[]
+	exchange	facturacion.q	queue	facturacion.q	[]
+	exchange	rastreo.dlq	queue	rastreo.dlq	[]
+	exchange	rastreo.retry.120s	queue	rastreo.retry.120s	[]
+	exchange	rastreo.retry.30s	queue	rastreo.retry.30s	[]
+	exchange	notificaciones.q	queue	notificaciones.q	[]
+	exchange	rastreo.q	queue	rastreo.q	[]
+	exchange	notificaciones.retry.30s	queue	notificaciones.retry.30s	[]
+	exchange	despacho.retry.30s	queue	despacho.retry.30s	[]
+	exchange	notificaciones.dlq	queue	notificaciones.dlq	[]
+	exchange	credito.retry.5s	queue	credito.retry.5s	[]
+	exchange	facturacion.dlq	queue	facturacion.dlq	[]
+	exchange	despacho.q	queue	despacho.q	[]
+	exchange	credito.retry.120s	queue	credito.retry.120s	[]
+	exchange	facturacion.retry.5s	queue	facturacion.retry.5s	[]
+	exchange	notificaciones.retry.5s	queue	notificaciones.retry.5s	[]
+	exchange	notificaciones.retry.120s	queue	notificaciones.retry.120s	[]
+	exchange	credito.retry.30s	queue	credito.retry.30s	[]
+	exchange	credito.q	queue	credito.q	[]
+	exchange	orquestador.retry.5s	queue	orquestador.retry.5s	[]
+	exchange	facturacion.retry.120s	queue	facturacion.retry.120s	[]
+	exchange	orquestador.retry.120s	queue	orquestador.retry.120s	[]
+	exchange	facturacion.retry.30s	queue	facturacion.retry.30s	[]
+	exchange	rastreo.retry.5s	queue	rastreo.retry.5s	[]
+	exchange	orquestador.retry.30s	queue	orquestador.retry.30s	[]
+	exchange	credito.dlq	queue	credito.dlq	[]
+	exchange	orquestador.dlq	queue	orquestador.dlq	[]
+logiandes.dlx	exchange	rastreo.dlq	queue	rastreo	[]
+logiandes.retry	exchange	rastreo.retry.30s	queue	rastreo.30	[]
+logiandes.commands	exchange	despacho.q	queue	vehiculo.liberar.v1	[]
+logiandes.events	exchange	rastreo.q	queue	pedido.confirmado.v1	[]
+logiandes.dlx	exchange	facturacion.dlq	queue	facturacion	[]
+logiandes.events	exchange	orquestador.q	queue	credito.*.v1	[]
+logiandes.retry	exchange	despacho.retry.30s	queue	despacho.30	[]
+logiandes.retry	exchange	rastreo.retry.5s	queue	rastreo.5	[]
+logiandes.retry	exchange	rastreo.retry.120s	queue	rastreo.120	[]
+logiandes.events	exchange	notificaciones.q	queue	pedido.confirmado.v1	[]
+logiandes.events	exchange	rastreo.q	queue	pedido.creado.v1	[]
+logiandes.retry	exchange	facturacion.retry.30s	queue	facturacion.30	[]
+logiandes.retry	exchange	facturacion.retry.5s	queue	facturacion.5	[]
+logiandes.resume	exchange	notificaciones.q	queue	notificaciones	[]
+logiandes.commands	exchange	despacho.q	queue	vehiculo.asignar.v1	[]
+logiandes.retry	exchange	facturacion.retry.120s	queue	facturacion.120	[]
+logiandes.retry	exchange	credito.retry.5s	queue	credito.5	[]
+logiandes.dlx	exchange	notificaciones.dlq	queue	notificaciones	[]
+logiandes.retry	exchange	orquestador.retry.30s	queue	orquestador.30	[]
+logiandes.events	exchange	notificaciones.q	queue	pedido.cancelado.v1	[]
+logiandes.commands	exchange	credito.q	queue	credito.liberar.v1	[]
+logiandes.events	exchange	orquestador.q	queue	vehiculo.*.v1	[]
+logiandes.retry	exchange	despacho.retry.5s	queue	despacho.5	[]
+logiandes.resume	exchange	facturacion.q	queue	facturacion	[]
+logiandes.retry	exchange	notificaciones.retry.5s	queue	notificaciones.5	[]
+logiandes.events	exchange	rastreo.q	queue	pedido.cancelado.v1	[]
+logiandes.retry	exchange	credito.retry.120s	queue	credito.120	[]
+logiandes.retry	exchange	notificaciones.retry.30s	queue	notificaciones.30	[]
+logiandes.retry	exchange	credito.retry.30s	queue	credito.30	[]
+logiandes.retry	exchange	orquestador.retry.5s	queue	orquestador.5	[]
+logiandes.commands	exchange	credito.q	queue	credito.reservar.v1	[]
+logiandes.dlx	exchange	despacho.dlq	queue	despacho	[]
+logiandes.resume	exchange	despacho.q	queue	despacho	[]
+logiandes.resume	exchange	credito.q	queue	credito	[]
+logiandes.retry	exchange	notificaciones.retry.120s	queue	notificaciones.120	[]
+logiandes.events	exchange	facturacion.q	queue	pedido.confirmado.v1	[]
+logiandes.dlx	exchange	orquestador.dlq	queue	orquestador	[]
+logiandes.resume	exchange	orquestador.q	queue	orquestador	[]
+logiandes.events	exchange	orquestador.q	queue	pedido.creado.v1	[]
+logiandes.retry	exchange	despacho.retry.120s	queue	despacho.120	[]
+logiandes.retry	exchange	orquestador.retry.120s	queue	orquestador.120	[]
+logiandes.resume	exchange	rastreo.q	queue	rastreo	[]
+logiandes.dlx	exchange	credito.dlq	queue	credito	[]

@@ -1,0 +1,47 @@
+===== PREPARACION POSTGRESQL RESTAURADO =====
+2026-12-20T11:26:54-05:00
+===== ARCHIVOS RESTAURADOS =====
+total 172K
+-rw------- 1 postgres postgres    3 Dec  6 22:14 PG_VERSION
+-rw------- 1 postgres postgres  261 Dec 20 16:23 backup_label
+drwx------ 7 postgres postgres 4.0K Dec 20 16:26 base
+drwx------ 2 postgres postgres 4.0K Dec 20 16:26 global
+-rw------- 1 postgres postgres 1.2K Dec 13 20:32 patroni.dynamic.json
+drwx------ 2 postgres postgres 4.0K Dec 20 16:26 pg_commit_ts
+drwx------ 2 postgres postgres 4.0K Dec 20 16:26 pg_dynshmem
+-rw------- 1 postgres postgres  607 Dec 20 14:00 pg_hba.conf
+-rw------- 1 postgres postgres  607 Dec 20 14:00 pg_hba.conf.backup
+-rw------- 1 postgres postgres 2.6K Dec  6 22:14 pg_ident.conf
+-rw------- 1 postgres postgres 2.6K Dec 20 14:00 pg_ident.conf.backup
+drwx------ 4 postgres postgres 4.0K Dec 20 16:26 pg_logical
+drwx------ 4 postgres postgres 4.0K Dec 20 16:26 pg_multixact
+drwx------ 2 postgres postgres 4.0K Dec 20 16:26 pg_notify
+drwx------ 2 postgres postgres 4.0K Dec 20 16:26 pg_replslot
+drwx------ 2 postgres postgres 4.0K Dec 20 16:26 pg_serial
+drwx------ 2 postgres postgres 4.0K Dec 20 16:26 pg_snapshots
+drwx------ 2 postgres postgres 4.0K Dec 20 16:26 pg_stat
+drwx------ 2 postgres postgres 4.0K Dec 20 16:26 pg_stat_tmp
+drwx------ 2 postgres postgres 4.0K Dec 20 16:26 pg_subtrans
+drwx------ 2 postgres postgres 4.0K Dec 20 16:26 pg_tblspc
+drwx------ 2 postgres postgres 4.0K Dec 20 16:26 pg_twophase
+drwx------ 3 postgres postgres 4.0K Dec 20 16:26 pg_wal
+drwx------ 2 postgres postgres 4.0K Dec 20 16:26 pg_xact
+-rw------- 1 postgres postgres  366 Dec 20 16:26 postgresql.auto.conf
+-rw------- 1 postgres postgres  30K Dec  6 22:14 postgresql.base.conf
+-rw------- 1 postgres postgres  30K Dec 20 14:00 postgresql.base.conf.backup
+-rw------- 1 postgres postgres 1.3K Dec 20 14:00 postgresql.conf
+-rw------- 1 postgres postgres 1.2K Dec 20 14:00 postgresql.conf.backup
+-rw------- 1 postgres postgres    0 Dec 20 16:26 recovery.signal
+===== VERSION POSTGRESQL =====
+16
+===== BINARIOS POSTGRESQL =====
+-rwxr-xr-x 1 root root    68360 Aug 13 19:12 /usr/lib/postgresql/16/bin/pg_ctl
+-rwxr-xr-x 1 root root 10511456 Aug 13 19:12 /usr/lib/postgresql/16/bin/postgres
+===== SENAL RECUPERACION =====
+-rw------- 1 postgres postgres 0 Dec 20 16:26 /var/lib/postgresql/data/pgdata/recovery.signal
+===== PARAMETROS RECUPERACION =====
+archive_mode = 'off'
+restore_command = 'pgbackrest --repo=2 --stanza=logiandes archive-get %f "%p"'
+recovery_target = 'immediate'
+recovery_target_action = 'promote'
+recovery_target_timeline = 'current'

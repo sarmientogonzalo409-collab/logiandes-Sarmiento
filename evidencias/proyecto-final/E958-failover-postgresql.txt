@@ -1,0 +1,27 @@
+===== FAILOVER CONTROLADO POSTGRESQL =====
+2026-12-20T11:35:28-05:00
+===== ESTADO INICIAL =====
++ Cluster: logiandes-pg (7715891549217206304) ----+-------------+-----+------------+-----+
+| Member | Host | Role           | State     | TL | Receive LSN | Lag | Replay LSN | Lag |
++--------+------+----------------+-----------+----+-------------+-----+------------+-----+
+| pg1    | pg1  | Leader         | running   | 16 |             |     |            |     |
+| pg2    | pg2  | Quorum Standby | streaming | 16 |  2/1B000000 |   0 | 2/1B000000 |   0 |
+| pg3    | pg3  | Quorum Standby | streaming | 16 |  2/1B000000 |   0 | 2/1B000000 |   0 |
++--------+------+----------------+-----------+----+-------------+-----+------------+-----+
+===== DETENCION CONTROLADA PG1 =====
+Inicio fallo: 2026-12-20T11:35:29-05:00
+logiandes-data-pg1-1
+===== ELECCION AUTOMATICA =====
+2026-12-20T11:35:32-05:00 PG2 recovery=t
+2026-12-20T11:35:32-05:00 PG3 recovery=f
+===== RESULTADO FAILOVER =====
+Nuevo primario: logiandes-data-pg3-1
+Fecha: 2026-12-20T11:35:32-05:00
+Tiempo observado: 3 segundos
++ Cluster: logiandes-pg (7715891549217206304) ----+-------------+-----+------------+-----+
+| Member | Host | Role           | State     | TL | Receive LSN | Lag | Replay LSN | Lag |
++--------+------+----------------+-----------+----+-------------+-----+------------+-----+
+| pg1    | pg1  | Replica        | stopped   |    |     unknown |     |    unknown |     |
+| pg2    | pg2  | Quorum Standby | streaming | 17 |  2/1B0005D0 |   0 | 2/1B0005D0 |   0 |
+| pg3    | pg3  | Leader         | running   | 17 |             |     |            |     |
++--------+------+----------------+-----------+----+-------------+-----+------------+-----+

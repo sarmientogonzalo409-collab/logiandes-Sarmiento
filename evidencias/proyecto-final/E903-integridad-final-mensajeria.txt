@@ -1,0 +1,77 @@
+===== INTEGRIDAD FINAL IDEMPOTENCIA RETRY DLQ =====
+2026-12-20T11:04:28-05:00
+===== PEDIDOS POST DLQ =====
+               referencia                |   estado   | monto  
+-----------------------------------------+------------+--------
+ PF-POST-DLQ-6fd93e51-NORMAL             | CONFIRMADO | 150.00
+ PF-POST-DLQ-6fd93e51-SIN_CREDITO        | CANCELADO  | 150.00
+ PF-POST-DLQ-6fd93e51-SIN_VEHICULO       | CANCELADO  | 150.00
+ PF-POST-DLQ-6fd93e51-FALLO_CONFIRMACION | CANCELADO  | 150.00
+(4 rows)
+
+===== FACTURAS POST DLQ =====
+ referencia | monto 
+------------+-------
+(0 rows)
+
+===== DUPLICADOS INBOX =====
+ consumidor | message_id | count 
+------------+------------+-------
+(0 rows)
+
+===== DUPLICADOS FACTURAS =====
+ pedido_id | count 
+-----------+-------
+(0 rows)
+
+===== DUPLICADOS NOTIFICACIONES =====
+ pedido_id | tipo | count 
+-----------+------+-------
+(0 rows)
+
+===== REGISTROS DEL MENSAJE INVALIDO =====
+ registros 
+-----------
+         0
+(1 row)
+
+===== OUTBOX PENDIENTES =====
+ pendientes 
+------------
+          0
+(1 row)
+
+===== COLAS RABBITMQ =====
+Timeout: 60.0 seconds ...
+Listing queues for vhost logiandes ...
+name	messages_ready	messages_unacknowledged	consumers
+despacho.retry.120s	0	0	0
+despacho.retry.5s	0	0	0
+despacho.dlq	0	0	0
+orquestador.q	0	0	1
+facturacion.q	1	0	0
+rastreo.dlq	1	0	0
+rastreo.retry.120s	0	0	0
+rastreo.retry.30s	0	0	0
+notificaciones.q	4	0	0
+rastreo.q	0	0	1
+notificaciones.retry.30s	0	0	0
+despacho.retry.30s	0	0	0
+notificaciones.dlq	0	0	0
+credito.retry.5s	0	0	0
+facturacion.dlq	0	0	0
+despacho.q	0	0	1
+credito.retry.120s	0	0	0
+facturacion.retry.5s	0	0	0
+notificaciones.retry.5s	0	0	0
+notificaciones.retry.120s	0	0	0
+credito.retry.30s	0	0	0
+credito.q	0	0	1
+orquestador.retry.5s	0	0	0
+facturacion.retry.120s	0	0	0
+orquestador.retry.120s	0	0	0
+facturacion.retry.30s	0	0	0
+rastreo.retry.5s	0	0	0
+orquestador.retry.30s	0	0	0
+credito.dlq	0	0	0
+orquestador.dlq	0	0	0

@@ -1,0 +1,77 @@
+===== ESTADO TEMPO =====
+2026-12-20T12:35:50-05:00
+NAME          READY   STATUS    RESTARTS   AGE
+pod/tempo-0   1/1     Running   0          50s
+
+NAME            TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)                                                                                                   AGE
+service/tempo   ClusterIP   10.96.191.143   <none>        6831/UDP,6832/UDP,3200/TCP,14268/TCP,14250/TCP,9411/TCP,55680/TCP,55681/TCP,4317/TCP,4318/TCP,55678/TCP   50s
+
+NAME                                    STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/storage-tempo-0   Bound    pvc-d24a0a45-c6db-40da-a317-bfed69aacd17   5Gi        RWO            standard       <unset>                 50s
+
+NAME                     READY   AGE
+statefulset.apps/tempo   1/1     50s
+===== LOGS TEMPO =====
+level=info ts=2026-12-20T17:35:06.444630606Z caller=sync_handler_cache.go:131 msg="init frontend cache" role=frontend-search enabled=false
+level=info ts=2026-12-20T17:35:06.444635627Z caller=sync_handler_cache.go:131 msg="init frontend cache" role=frontend-search enabled=false
+level=info ts=2026-12-20T17:35:06.44464034Z caller=sync_handler_cache.go:131 msg="init frontend cache" role=frontend-search enabled=false
+level=warn ts=2026-12-20T17:35:06.445992245Z caller=modules.go:353 msg="metrics-generator is not configured." err="no metrics_generator.storage.path configured, metrics generator will be disabled"
+level=warn ts=2026-12-20T17:35:06.446571853Z caller=modules.go:456 msg="Worker address is empty in single binary mode. Attempting automatic worker configuration. If queries are unresponsive consider configuring the worker explicitly." address=127.0.0.1:9095
+level=info ts=2026-12-20T17:35:06.446903307Z caller=worker.go:108 msg="Starting querier worker connected to query-frontend" frontend=127.0.0.1:9095
+ts=2026-12-20T17:35:06Z level=info msg="OTel Shim Logger Initialized" component=tempo
+level=info ts=2026-12-20T17:35:06.466446485Z caller=module_service.go:82 msg=starting module=cache-provider
+level=info ts=2026-12-20T17:35:06.466766421Z caller=module_service.go:82 msg=starting module=optional-store
+level=info ts=2026-12-20T17:35:06.467091678Z caller=module_service.go:82 msg=starting module=store
+level=info ts=2026-12-20T17:35:06.467575185Z caller=module_service.go:82 msg=starting module=internal-server
+level=info ts=2026-12-20T17:35:06.467763973Z caller=module_service.go:82 msg=starting module=server
+level=info ts=2026-12-20T17:35:06.468064117Z caller=module_service.go:82 msg=starting module=memberlist-kv
+level=info ts=2026-12-20T17:35:06.468097042Z caller=module_service.go:82 msg=starting module=overrides
+level=info ts=2026-12-20T17:35:06.468107039Z caller=module_service.go:82 msg=starting module=metrics-generator-ring
+level=info ts=2026-12-20T17:35:06.470256357Z caller=ring.go:365 msg="ring doesn't exist in KV store yet"
+level=info ts=2026-12-20T17:35:06.470371926Z caller=module_service.go:82 msg=starting module=ring
+level=info ts=2026-12-20T17:35:06.470484684Z caller=ring.go:365 msg="ring doesn't exist in KV store yet"
+ts=2026-12-20T17:35:06Z level=info msg="Starting GRPC server" component=tempo endpoint=0.0.0.0:4317
+ts=2026-12-20T17:35:06Z level=info msg="Starting HTTP server" component=tempo endpoint=0.0.0.0:4318
+level=info ts=2026-12-20T17:35:06.470616053Z caller=module_service.go:82 msg=starting module=secondary-ring
+level=info ts=2026-12-20T17:35:06.470647823Z caller=module_service.go:82 msg=starting module=usage-report
+level=info ts=2026-12-20T17:35:06.470785064Z caller=module_service.go:82 msg=starting module=overrides-api
+level=info ts=2026-12-20T17:35:06.470815207Z caller=module_service.go:82 msg=starting module=live-store-ring
+level=info ts=2026-12-20T17:35:06.470843012Z caller=ring.go:365 msg="ring doesn't exist in KV store yet"
+level=info ts=2026-12-20T17:35:06.47102992Z caller=module_service.go:82 msg=starting module=ingester
+level=info ts=2026-12-20T17:35:06.471053692Z caller=ingester.go:413 msg="beginning wal replay"
+level=info ts=2026-12-20T17:35:06.471199484Z caller=module_service.go:82 msg=starting module=metrics-generator
+level=warn ts=2026-12-20T17:35:06.471208182Z caller=wal.go:103 msg="unowned file entry ignored during wal replay" file=blocks err=null
+level=info ts=2026-12-20T17:35:06.471226336Z caller=ingester.go:451 msg="wal replay complete"
+level=info ts=2026-12-20T17:35:06.471263229Z caller=ingester.go:465 msg="reloading local blocks" tenants=0
+level=info ts=2026-12-20T17:35:06.471296778Z caller=lifecycler.go:687 msg="not loading tokens from file, tokens file path is empty"
+level=info ts=2026-12-20T17:35:06.471298673Z caller=module_service.go:82 msg=starting module=querier
+level=info ts=2026-12-20T17:35:06.471361191Z caller=lifecycler.go:714 msg="instance not found in ring, adding with no tokens" ring=ingester
+level=info ts=2026-12-20T17:35:06.471358467Z caller=module_service.go:82 msg=starting module=compactor
+level=info ts=2026-12-20T17:35:06.471454782Z caller=lifecycler.go:556 msg="auto-joining cluster after timeout" ring=ingester
+level=info ts=2026-12-20T17:35:06.471589225Z caller=module_service.go:82 msg=starting module=distributor
+level=info ts=2026-12-20T17:35:06.47173006Z caller=tempodb.go:638 msg="polling enabled" interval=5m0s blocklist_concurrency=50
+level=info ts=2026-12-20T17:35:06.472153145Z caller=poller.go:252 msg="blocklist poll complete" seconds=0.000304992
+level=info ts=2026-12-20T17:35:06.472242116Z caller=compactor.go:157 msg="enabling compaction"
+level=info ts=2026-12-20T17:35:06.472318641Z caller=tempodb.go:598 msg="compaction and retention enabled."
+ts=2026-12-20T17:35:06Z level=info msg="Starting UDP server for Binary Thrift" component=tempo endpoint=0.0.0.0:6832
+level=info ts=2026-12-20T17:35:06.472532875Z caller=worker.go:184 msg="adding connection" addr=127.0.0.1:9095
+ts=2026-12-20T17:35:06Z level=info msg="Starting UDP server for Compact Thrift" component=tempo endpoint=0.0.0.0:6831
+ts=2026-12-20T17:35:06Z level=info msg="Starting HTTP server for Jaeger Thrift" component=tempo endpoint=0.0.0.0:14268
+ts=2026-12-20T17:35:06Z level=info msg="Starting gRPC server for Jaeger Protobuf" component=tempo endpoint=0.0.0.0:14250
+level=info ts=2026-12-20T17:35:06.473423944Z caller=module_service.go:82 msg=starting module=block-builder
+level=info ts=2026-12-20T17:35:06.473510773Z caller=module_service.go:82 msg=starting module=query-frontend
+level=info ts=2026-12-20T17:35:06.474101038Z caller=app.go:213 msg="Tempo started"
+level=info ts=2026-12-20T17:35:06.477223649Z caller=worker.go:250 msg="total worker concurrency updated" totalConcurrency=20
+===== CONSUMO MONITOREO =====
+NAME                                                   CPU(cores)   MEMORY(bytes)   
+loki-0                                                 11m          210Mi           
+monitoring-grafana-5cf546cbcd-nzq7t                    59m          728Mi           
+monitoring-kube-prometheus-operator-6c89f8f864-hxrr7   6m           63Mi            
+monitoring-kube-state-metrics-59cc8d989-68b6b          3m           60Mi            
+prometheus-adapter-5f7f7d46fb-758jf                    5m           46Mi            
+prometheus-monitoring-kube-prometheus-prometheus-0     50m          381Mi           
+tempo-0                                                6m           99Mi            
+===== MEMORIA WSL =====
+               total        used        free      shared  buff/cache   available
+Mem:           9.7Gi       6.3Gi       177Mi       268Mi       3.7Gi       3.4Gi
+Swap:          4.0Gi       647Mi       3.4Gi

@@ -1,0 +1,166 @@
+===== MODULOS COMUNES =====
+total 32K
+-rw------- 1 gonzo gonzo    0 Dec 13 08:15 __init__.py
+drwx------ 2 gonzo gonzo 4.0K Dec 19 12:09 __pycache__
+-rw------- 1 gonzo gonzo 3.0K Dec 13 15:59 auth.py
+-rw-r--r-- 1 gonzo gonzo 5.6K Dec 18 23:50 consumer.py
+-rw------- 1 gonzo gonzo  549 Dec 13 08:15 db.py
+-rw------- 1 gonzo gonzo 1.4K Dec 13 08:17 messages.py
+-rw-r--r-- 1 gonzo gonzo 1.1K Dec 13 08:26 rabbitmq.py
+-rw-r--r-- 1 gonzo gonzo 1.5K Dec 19 12:09 worker_health.py
+===== SCRIPTS DE PRUEBAS =====
+total 40K
+drwxr-xr-x 2 gonzo gonzo 4.0K Dec 13 09:30 __pycache__
+-rwxr-xr-x 1 gonzo gonzo 1.4K Dec 13 09:00 fault_test.sh
+-rw-r--r-- 1 gonzo gonzo 3.5K Dec 13 08:57 load_test.py
+-rw-r--r-- 1 gonzo gonzo 9.1K Dec 13 09:30 reconcile_load.py
+-rw-r--r-- 1 gonzo gonzo 2.1K Dec 13 08:50 test_autorizacion.py
+-rw-r--r-- 1 gonzo gonzo 1.7K Dec 13 09:23 test_contracts.py
+-rw-r--r-- 1 gonzo gonzo 1.4K Dec 13 08:49 test_idempotencia.py
+-rw-r--r-- 1 gonzo gonzo 1.2K Dec 13 08:51 test_retry_dlq.py
+===== CODIGO OUTBOX RELAY =====
+import json
+import time
+import logging
+import pika
+
+from services.common.worker_health import WorkerHealth
+from services.common.db import get_connection
+from services.common.rabbitmq import get_rabbit_connection
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s %(message)s"
+)
+
+logger = logging.getLogger("outbox")
+logging.getLogger("pika").setLevel(logging.WARNING)
+
+
+def publish_pending(channel):
+
+    with get_connection() as conn:
+        with conn.cursor() as cur:
+
+            cur.execute("""
+                SELECT message_id,
+                       exchange,
+                       routing_key,
+                       payload
+                FROM tarea5.outbox
+                WHERE publicado_en IS NULL
+                ORDER BY creado_en, message_id
+                LIMIT 100
+                FOR UPDATE SKIP LOCKED
+            """)
+
+            rows = cur.fetchall()
+
+            for message_id, exchange, routing_key, payload in rows:
+
+                channel.basic_publish(
+                    exchange=exchange,
+                    routing_key=routing_key,
+                    body=json.dumps(payload).encode("utf-8"),
+                    properties=pika.BasicProperties(
+                        message_id=str(message_id),
+                        content_type="application/json",
+                        delivery_mode=2,
+                        type=routing_key,
+                        correlation_id=payload["pedido_id"]
+                    ),
+                    mandatory=True
+                )
+
+                cur.execute("""
+                    UPDATE tarea5.outbox
+                    SET publicado_en = clock_timestamp(),
+                        intentos = intentos + 1
+                    WHERE message_id = %s
+                """, (message_id,))
+
+                logger.info(
+                    "BROKER CONFIRM message_id=%s tipo=%s",
+                    message_id,
+                    routing_key
+                )
+
+    return len(rows)
+
+
+def main():
+
+    health = WorkerHealth()
+    health.start()
+
+    logger.info("INICIANDO OUTBOX RELAY")
+
+    while True:
+
+        connection = None
+
+        try:
+            connection = get_rabbit_connection("outbox")
+
+            channel = connection.channel()
+            channel.confirm_delivery()
+
+            logger.info("PUBLISHER CONFIRMS HABILITADOS")
+
+            while True:
+
+                total = publish_pending(channel)
+                health.set_ready(True)
+
+                if total:
+                    logger.info(
+                        "TRANSACCION CONFIRMADA: %s mensajes",
+                        total
+                    )
+                else:
+                    connection.sleep(0.2)
+
+        except KeyboardInterrupt:
+            health.set_ready(False)
+            logger.info("OUTBOX RELAY DETENIDO")
+            return
+
+        except Exception as exc:
+            health.set_ready(False)
+            logger.error("ERROR OUTBOX: %s", exc)
+            time.sleep(3)
+
+        finally:
+            health.set_ready(False)
+            if connection and connection.is_open:
+                try:
+                    connection.close()
+                except Exception:
+                    pass
+
+
+if __name__ == "__main__":
+    main()
+===== FUNCIONES AMQP E IDEMPOTENCIA =====
+services/orquestador/worker.py:74:            ON CONFLICT (pedido_id) DO NOTHING
+services/outbox/relay.py:19:def publish_pending(channel):
+services/outbox/relay.py:44:                    properties=pika.BasicProperties(
+services/credito/worker.py:42:            ON CONFLICT (pedido_id) DO NOTHING
+services/credito/worker.py:68:            ON CONFLICT (pedido_id, accion) DO NOTHING
+services/common/db.py:8:def get_connection():
+services/common/consumer.py:34:                ON CONFLICT (
+services/common/consumer.py:56:def run_consumer(service, handler):
+services/common/consumer.py:77:                attempt = int(headers.get("x-retry-count", 0))
+services/common/consumer.py:96:                    ch.basic_ack(
+services/common/consumer.py:124:                        headers["x-retry-count"] = attempt + 1
+services/common/consumer.py:130:                            properties=pika.BasicProperties(
+services/common/consumer.py:141:                        ch.basic_ack(
+services/common/consumer.py:154:                        ch.basic_nack(
+services/common/rabbitmq.py:9:def get_rabbit_connection(service):
+services/common/rabbitmq.py:26:    parameters = pika.ConnectionParameters(
+services/common/rabbitmq.py:31:        ssl_options=pika.SSLOptions(
+services/despacho/worker.py:44:            ON CONFLICT (pedido_id) DO NOTHING
+services/despacho/worker.py:70:            ON CONFLICT (pedido_id, accion) DO NOTHING
+services/tests/test_retry_dlq.py:29:        properties=pika.BasicProperties(
+services/tests/test_retry_dlq.py:35:            headers={"x-retry-count": 0}
+services/tests/test_idempotencia.py:37:            properties=pika.BasicProperties(

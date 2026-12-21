@@ -1,0 +1,14 @@
+===== REGRESION SAGA OPENTELEMETRY 8.0.0 =====
+2026-12-20T19:09:27-05:00
+AUTENTICACION JWT: HABILITADA
+PREFIJO DE PRUEBA: PF-JWT-b07195da
+
+ESCENARIO: NORMAL
+HTTP: 401
+RESPUESTA: {"detail":"Token ausente, invalido o expirado"}
+Traceback (most recent call last):
+  File "/home/gonzo/proyectos/logiandes-entrega/security/tests/proyecto-final/test_saga_jwt_final.py", line 54, in <module>
+    assert response.status_code == 201
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+CODIGO DE SALIDA: 1

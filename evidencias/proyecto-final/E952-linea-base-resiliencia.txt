@@ -1,0 +1,95 @@
+===== LINEA BASE RESILIENCIA INTEGRAL =====
+2026-12-20T11:31:27-05:00
+===== RECURSOS WSL =====
+               total        used        free      shared  buff/cache   available
+Mem:           9.7Gi       6.0Gi       297Mi       266Mi       3.9Gi       3.7Gi
+Swap:          4.0Gi       434Mi       3.6Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G   62G  894G   7% /
+===== CONTENEDORES DOCKER =====
+NAMES                            STATUS
+logiandes-final-worker           Up 3 hours
+logiandes-final-control-plane    Up 3 hours
+logiandes-final-worker2          Up 3 hours
+logiandes-data-minio-1           Up 3 hours
+lab2-zero-trust-pedidos-api-1    Up 3 hours
+logiandes-data-pg1-1             Up 3 hours
+logiandes-data-pg2-1             Up 3 hours
+logiandes-data-pg3-1             Up 3 hours
+logiandes-storage-minio4-1       Up 20 minutes
+logiandes-storage-minio2-1       Up 20 minutes
+logiandes-storage-minio1-1       Up 20 minutes
+logiandes-storage-minio3-1       Up 20 minutes
+logiandes-storage-kes-1          Up 20 minutes
+logiandes-storage-vault-1        Up 3 hours
+logiandes-storage-s3-storage-1   Up 3 hours
+logiandes-data-haproxy-1         Up 3 hours
+logiandes-data-etcd1-1           Up 3 hours
+logiandes-data-etcd3-1           Up 3 hours
+logiandes-data-etcd2-1           Up 3 hours
+===== NODOS KUBERNETES =====
+NAME                            STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION                              CONTAINER-RUNTIME
+logiandes-final-control-plane   Ready    control-plane   11h   v1.37.0   172.21.0.3    <none>        Debian GNU/Linux 13 (trixie)   6.18.58.1-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+logiandes-final-worker          Ready    <none>          11h   v1.37.0   172.21.0.4    <none>        Debian GNU/Linux 13 (trixie)   6.18.58.1-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+logiandes-final-worker2         Ready    <none>          11h   v1.37.0   172.21.0.2    <none>        Debian GNU/Linux 13 (trixie)   6.18.58.1-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+===== PODS LOGIANDES =====
+NAME                           READY   STATUS    RESTARTS       AGE    IP            NODE                            NOMINATED NODE   READINESS GATES
+credito-b88dc888f-d7bph        2/2     Running   0              140m   10.244.1.6    logiandes-final-worker2         <none>           <none>
+despacho-547df9dfbf-d7fp5      2/2     Running   0              140m   10.244.1.7    logiandes-final-worker2         <none>           <none>
+facturacion-74b46cb67-mqt7x    2/2     Running   0              140m   10.244.2.8    logiandes-final-worker          <none>           <none>
+gateway-744d848d7c-pxl7x       2/2     Running   0              139m   10.244.1.11   logiandes-final-worker2         <none>           <none>
+keycloak-579587f56-hnd7f       2/2     Running   2 (151m ago)   10h    10.244.1.4    logiandes-final-worker2         <none>           <none>
+logiandes-rabbitmq-server-0    1/1     Running   1 (151m ago)   10h    10.244.1.3    logiandes-final-worker2         <none>           <none>
+logiandes-rabbitmq-server-1    1/1     Running   1 (151m ago)   10h    10.244.0.5    logiandes-final-control-plane   <none>           <none>
+logiandes-rabbitmq-server-2    1/1     Running   1 (151m ago)   10h    10.244.2.6    logiandes-final-worker          <none>           <none>
+network-test-652n7             1/1     Running   2 (22m ago)    142m   10.244.2.7    logiandes-final-worker          <none>           <none>
+network-test-9sxlh             1/1     Running   2 (22m ago)    142m   10.244.1.5    logiandes-final-worker2         <none>           <none>
+network-test-rtmst             1/1     Running   2 (22m ago)    142m   10.244.0.6    logiandes-final-control-plane   <none>           <none>
+orquestador-7464c66fbb-sdd7s   2/2     Running   0              140m   10.244.1.9    logiandes-final-worker2         <none>           <none>
+outbox-5879b9b58-hfb4z         2/2     Running   0              140m   10.244.2.10   logiandes-final-worker          <none>           <none>
+pedidos-7cfbbc586-8dhfg        2/2     Running   0              140m   10.244.2.11   logiandes-final-worker          <none>           <none>
+pedidos-7cfbbc586-c96dq        2/2     Running   0              75m    10.244.1.15   logiandes-final-worker2         <none>           <none>
+rastreo-7ffbd56f7f-2g696       2/2     Running   0              140m   10.244.1.10   logiandes-final-worker2         <none>           <none>
+===== DEPLOYMENTS =====
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+credito              1/1     1            1           140m
+despacho             1/1     1            1           140m
+facturacion          1/1     1            1           140m
+facturacion-worker   0/0     0            0           140m
+gateway              1/1     1            1           139m
+keycloak             1/1     1            1           10h
+notificaciones       0/0     0            0           140m
+orquestador          1/1     1            1           140m
+outbox               1/1     1            1           140m
+pedidos              2/2     2            2           140m
+rastreo              1/1     1            1           140m
+===== HPA =====
+NAME                                 REFERENCE                       TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+api-pedidos                          Deployment/pedidos              cpu: 44%/60%, 0/2    2         3         2          75m
+keda-hpa-facturacion-worker-scaler   Deployment/facturacion-worker   <unknown>/20 (avg)   1         2         0          72m
+keda-hpa-notificaciones-scaler       Deployment/notificaciones       <unknown>/20 (avg)   1         2         0          72m
+keda-hpa-rastreo-scaler              Deployment/rastreo              0/20 (avg)           1         2         1          72m
+===== KEDA =====
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   72m
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   72m
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   72m
+===== MONITOREO =====
+NAME                                                   READY   STATUS    RESTARTS   AGE
+monitoring-grafana-5cf546cbcd-nzq7t                    3/3     Running   0          108m
+monitoring-kube-prometheus-operator-6c89f8f864-hxrr7   1/1     Running   0          108m
+monitoring-kube-state-metrics-59cc8d989-68b6b          1/1     Running   0          108m
+prometheus-adapter-5f7f7d46fb-758jf                    1/1     Running   0          80m
+prometheus-monitoring-kube-prometheus-prometheus-0     2/2     Running   0          108m
+===== ESTADO ISTIO =====
+NAME                                       CLUSTER        ISTIOD                      VERSION     SUBSCRIBED TYPES
+credito-b88dc888f-d7bph.logiandes          Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+despacho-547df9dfbf-d7fp5.logiandes        Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+facturacion-74b46cb67-mqt7x.logiandes      Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+gateway-744d848d7c-pxl7x.logiandes         Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+keycloak-579587f56-hnd7f.logiandes         Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+orquestador-7464c66fbb-sdd7s.logiandes     Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+outbox-5879b9b58-hfb4z.logiandes           Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+pedidos-7cfbbc586-8dhfg.logiandes          Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+pedidos-7cfbbc586-c96dq.logiandes          Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+rastreo-7ffbd56f7f-2g696.logiandes         Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)

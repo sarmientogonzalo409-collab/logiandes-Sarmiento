@@ -1,0 +1,44 @@
+===== RECUPERACION VAULT KES MINIO =====
+2026-12-20T11:09:47-05:00
+===== ESTADO VAULT =====
+Key                     Value
+---                     -----
+Seal Type               shamir
+Initialized             true
+Sealed                  true
+Total Shares            5
+Threshold               3
+Unseal Progress         0/3
+Unseal Nonce            n/a
+Version                 1.20.4
+Build Date              2025-09-23T13:22:38Z
+Storage Type            raft
+Removed From Cluster    false
+HA Enabled              true
+===== CONTENEDORES ALMACENAMIENTO =====
+NAMES                            STATUS
+logiandes-storage-minio4-1       Restarting (1) 41 seconds ago
+logiandes-storage-minio2-1       Restarting (1) 44 seconds ago
+logiandes-storage-minio1-1       Restarting (1) 46 seconds ago
+logiandes-storage-minio3-1       Restarting (1) 39 seconds ago
+logiandes-storage-kes-1          Restarting (1) 9 seconds ago
+logiandes-storage-vault-1        Up 2 hours
+logiandes-storage-s3-storage-1   Up 2 hours
+===== LOGS RECIENTES KES =====
+Error: Error making API request.
+
+URL: PUT https://vault:8200/v1/auth/approle/login
+Code: 503. Errors:
+
+* Vault is sealed
+Error: Error making API request.
+
+URL: PUT https://vault:8200/v1/auth/approle/login
+Code: 503. Errors:
+
+* Vault is sealed
+===== LOGS RECIENTES MINIO =====
+===== MINIO 1 =====
+===== MINIO 2 =====
+===== MINIO 3 =====
+===== MINIO 4 =====

@@ -1,0 +1,18 @@
+===== INTEGRIDAD TRAZA DISTRIBUIDA =====
+2026-12-20T19:18:04-05:00
+credito : 1 spans
+despacho : 1 spans
+facturacion : 1 spans
+notificaciones : 1 spans
+orquestador : 3 spans
+outbox : 6 spans
+pedidos : 4 spans
+rastreo : 2 spans
+
+TOTAL SERVICIOS: 8
+TOTAL SPANS: 19
+TRACE IDS: {'422d1884a6ca6138f70c7ddc1f610bbb'}
+SPANS RAIZ: 1
+SPANS HUERFANOS: 0
+DURACION TOTAL: 19.767 s
+RESULTADO: INTEGRIDAD DE TRAZA OK

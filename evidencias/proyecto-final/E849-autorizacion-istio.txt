@@ -1,0 +1,24 @@
+===== AUTORIZACION ENTRE MICROSERVICIOS =====
+2026-12-20T09:30:52-05:00
+===== IDENTIDADES DE SERVICIO =====
+DEPLOYMENT           SERVICEACCOUNT
+credito              credito
+despacho             despacho
+facturacion          facturacion
+facturacion-worker   facturacion
+gateway              gateway
+keycloak             keycloak
+notificaciones       notificaciones
+orquestador          orquestador
+outbox               outbox
+pedidos              pedidos
+rastreo              rastreo
+===== PEDIDOS A FACTURACION: PERMITIDO =====
+HTTP: 200
+{"pedido_id":"9c2719ff-b01b-40f2-8975-f950689dc76d","monto":"150.00"}
+===== CREDITO A FACTURACION: DENEGADO =====
+HTTP: 403
+RBAC: access denied
+===== CREDITO A PEDIDOS: DENEGADO =====
+HTTP: 403
+RBAC: access denied

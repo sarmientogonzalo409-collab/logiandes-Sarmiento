@@ -1,0 +1,36 @@
+=== RECURSOS WSL POST REINICIO ===
+2026-12-19T19:24:47-05:00
+               total        used        free      shared  buff/cache   available
+Mem:           9.7Gi       2.8Gi       2.8Gi        20Mi       4.4Gi       6.9Gi
+Swap:          4.0Gi          0B       4.0Gi
+8
+NAME     TYPE      SIZE USED PRIO
+/dev/sdc partition   4G   0B   -2
+CPU: 8 | Memoria: 10430861312
+CONTAINER ID   IMAGE                            COMMAND                  CREATED       STATUS                            PORTS                                         NAMES
+adb8269c2d58   kindest/node:v1.37.0             "/usr/local/bin/entr…"   6 days ago    Up 31 seconds                     127.0.0.1:41655->6443/tcp                     logiandes-control-plane
+adc648be451e   lab2-zero-trust-pedidos-api      "python app.py"          10 days ago   Up 31 seconds                     0.0.0.0:8443->8443/tcp, [::]:8443->8443/tcp   lab2-zero-trust-pedidos-api-1
+724b949f2b4e   quay.io/keycloak/keycloak:26.0   "/opt/keycloak/bin/k…"   10 days ago   Exited (143) 10 days ago                                                        lab2-zero-trust-keycloak-1
+48389b6f1ef4   lab2-zero-trust-cliente          "sleep infinity"         10 days ago   Exited (255) 6 days ago                                                         lab2-zero-trust-cliente-1
+892822e5eb8e   lab1-eventos-saga-despacho       "python despacho.py"     10 days ago   Exited (1) 6 days ago                                                           lab1-eventos-saga-despacho-1
+fabc29c34a50   lab1-eventos-saga-inventario     "python inventario.py"   10 days ago   Exited (1) 6 days ago                                                           lab1-eventos-saga-inventario-1
+abae981e3d15   lab1-eventos-saga-pedidos        "python pedidos.py"      10 days ago   Exited (137) 6 days ago                                                         lab1-eventos-saga-pedidos-1
+70d5217c3301   rabbitmq:3.13-management         "docker-entrypoint.s…"   10 days ago   Exited (0) 10 days ago                                                          lab1-eventos-saga-rabbitmq-1
+f1cc82ecdeb6   logiandes/postgres-patroni:1.0   "/bin/sh -c 'sleep i…"   12 days ago   Exited (255) 11 days ago          5432/tcp, 8008/tcp                            logiandes-data-restore-repo2-1
+ec95391e213e   logiandes/postgres-patroni:1.0   "patroni /etc/patron…"   12 days ago   Exited (0) 3 minutes ago                                                        logiandes-data-pg1-1
+4c08d6955e41   logiandes/postgres-patroni:1.0   "patroni /etc/patron…"   12 days ago   Exited (137) About a minute ago                                                 logiandes-data-pg2-1
+a5121775a663   logiandes/postgres-patroni:1.0   "patroni /etc/patron…"   12 days ago   Exited (0) 3 minutes ago                                                        logiandes-data-pg3-1
+2fe8f2f14db3   logiandes/minio:1.0              "/usr/local/bin/mini…"   12 days ago   Exited (1) 6 days ago                                                           logiandes-storage-minio4-1
+0666ac26b93b   logiandes/minio:1.0              "/usr/local/bin/mini…"   12 days ago   Exited (1) 6 days ago                                                           logiandes-storage-minio2-1
+fcc3d47c235b   logiandes/minio:1.0              "/usr/local/bin/mini…"   12 days ago   Exited (0) 6 days ago                                                           logiandes-storage-minio1-1
+c8dce6ed2d3b   logiandes/minio:1.0              "/usr/local/bin/mini…"   12 days ago   Exited (1) 6 days ago                                                           logiandes-storage-minio3-1
+4f2dbf90e454   logiandes/kes:2025-03-12         "/usr/local/bin/kes …"   12 days ago   Exited (1) 6 days ago                                                           logiandes-storage-kes-1
+accf9d4226f8   hashicorp/vault:1.20.4           "vault server -confi…"   12 days ago   Exited (0) 6 days ago                                                           logiandes-storage-vault-1
+20a08fefb50c   haproxy:3.0-alpine               "docker-entrypoint.s…"   13 days ago   Exited (0) 6 days ago                                                           logiandes-storage-s3-storage-1
+5e2b13170b8b   logiandes/postgres-patroni:1.0   "/bin/sh -c 'sleep i…"   13 days ago   Exited (255) 11 days ago          5432/tcp, 8008/tcp                            logiandes-data-pitr-1
+0ef43fcfe9e7   logiandes/minio:1.0              "/usr/local/bin/mini…"   2 weeks ago   Exited (0) About a minute ago                                                   logiandes-data-minio-1
+e00b985d8b0e   logiandes/postgres-patroni:1.0   "sleep infinity"         2 weeks ago   Exited (255) 11 days ago          5432/tcp, 8008/tcp                            logiandes-data-client-1
+aa55fc20e43f   haproxy:3.0-alpine               "docker-entrypoint.s…"   2 weeks ago   Exited (0) 3 minutes ago                                                        logiandes-data-haproxy-1
+56f1aeb8c93e   quay.io/coreos/etcd:v3.5.21      "/usr/local/bin/etcd"    2 weeks ago   Exited (0) About a minute ago                                                   logiandes-data-etcd1-1
+4667e4ab5817   quay.io/coreos/etcd:v3.5.21      "/usr/local/bin/etcd"    2 weeks ago   Exited (0) About a minute ago                                                   logiandes-data-etcd3-1
+56526d396afb   quay.io/coreos/etcd:v3.5.21      "/usr/local/bin/etcd"    2 weeks ago   Exited (0) About a minute ago                                                   logiandes-data-etcd2-1

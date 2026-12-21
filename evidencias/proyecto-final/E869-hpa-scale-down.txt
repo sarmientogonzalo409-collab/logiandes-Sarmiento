@@ -1,0 +1,146 @@
+===== VALIDACION SCALE DOWN HPA =====
+2026-12-20T10:34:39-05:00
+NAME          REFERENCE            TARGETS             MINPODS   MAXPODS   REPLICAS   AGE
+api-pedidos   Deployment/pedidos   cpu: 24%/60%, 0/2   2         3         3          19m
+Name:                                                                         api-pedidos
+Namespace:                                                                    logiandes
+Labels:                                                                       <none>
+Annotations:                                                                  <none>
+CreationTimestamp:                                                            Sun, 20 Dec 2026 10:15:37 -0500
+Reference:                                                                    Deployment/pedidos
+Metrics:                                                                      ( current / target )
+  resource cpu of container "pedidos" on pods  (as a percentage of request):  24% (48m) / 60%
+  "http_requests_per_second" on pods:                                         0 / 2
+Min replicas:                                                                 2
+Max replicas:                                                                 3
+Behavior:
+  Scale Up:
+    Stabilization Window: 0 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods  Value: 1  Period: 15 seconds
+  Scale Down:
+    Stabilization Window: 120 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods  Value: 1  Period: 60 seconds
+Deployment pods:    3 current / 3 desired
+Conditions:
+  Type            Status  Reason               Message
+  ----            ------  ------               -------
+  AbleToScale     True    ScaleDownStabilized  recent recommendations were higher than current one, applying the highest recent recommendation
+  ScaledToZero    False   NotScaledToZero      the HPA controller did not scale the workload to zero
+  ScalingActive   True    ValidMetricFound     the HPA was able to successfully calculate a replica count from cpu container resource utilization (percentage of request)
+  ScalingLimited  False   DesiredWithinRange   the desired count is within the acceptable range
+Events:
+  Type    Reason             Age    From                       Message
+  ----    ------             ----   ----                       -------
+  Normal  SuccessfulRescale  19m    horizontal-pod-autoscaler  New size: 2; reason: Current number of replicas below Spec.MinReplicas
+  Normal  SuccessfulRescale  4m59s  horizontal-pod-autoscaler  New size: 3; reason: cpu container resource utilization (percentage of request) above target
+NAME                      READY   STATUS    RESTARTS   AGE     IP            NODE                      NOMINATED NODE   READINESS GATES
+pedidos-7cfbbc586-8dhfg   2/2     Running   0          84m     10.244.2.11   logiandes-final-worker    <none>           <none>
+pedidos-7cfbbc586-c96dq   2/2     Running   0          19m     10.244.1.15   logiandes-final-worker2   <none>           <none>
+pedidos-7cfbbc586-fswjx   2/2     Running   0          4m59s   10.244.1.17   logiandes-final-worker2   <none>           <none>
+19m         Normal    ScalingReplicaSet            deployment/pedidos                         Scaled up replica set pedidos-7cfbbc586 from 1 to 2
+19m         Normal    SuccessfulRescale            horizontalpodautoscaler/api-pedidos        New size: 2; reason: Current number of replicas below Spec.MinReplicas
+4m59s       Normal    SuccessfulRescale            horizontalpodautoscaler/api-pedidos        New size: 3; reason: cpu container resource utilization (percentage of request) above target
+4m59s       Normal    ScalingReplicaSet            deployment/pedidos                         Scaled up replica set pedidos-7cfbbc586 from 2 to 3
+===== CONFIRMACION DEFINITIVA SCALE DOWN HPA =====
+2026-12-20T10:35:34-05:00
+NAME          REFERENCE            TARGETS             MINPODS   MAXPODS   REPLICAS   AGE
+api-pedidos   Deployment/pedidos   cpu: 27%/60%, 0/2   2         3         2          19m
+Name:                                                                         api-pedidos
+Namespace:                                                                    logiandes
+Labels:                                                                       <none>
+Annotations:                                                                  <none>
+CreationTimestamp:                                                            Sun, 20 Dec 2026 10:15:37 -0500
+Reference:                                                                    Deployment/pedidos
+Metrics:                                                                      ( current / target )
+  resource cpu of container "pedidos" on pods  (as a percentage of request):  27% (55m) / 60%
+  "http_requests_per_second" on pods:                                         0 / 2
+Min replicas:                                                                 2
+Max replicas:                                                                 3
+Behavior:
+  Scale Up:
+    Stabilization Window: 0 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods  Value: 1  Period: 15 seconds
+  Scale Down:
+    Stabilization Window: 120 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods  Value: 1  Period: 60 seconds
+Deployment pods:    2 current / 2 desired
+Conditions:
+  Type            Status  Reason               Message
+  ----            ------  ------               -------
+  AbleToScale     True    ScaleDownStabilized  recent recommendations were higher than current one, applying the highest recent recommendation
+  ScaledToZero    False   NotScaledToZero      the HPA controller did not scale the workload to zero
+  ScalingActive   True    ValidMetricFound     the HPA was able to successfully calculate a replica count from cpu container resource utilization (percentage of request)
+  ScalingLimited  False   DesiredWithinRange   the desired count is within the acceptable range
+Events:
+  Type    Reason             Age    From                       Message
+  ----    ------             ----   ----                       -------
+  Normal  SuccessfulRescale  19m    horizontal-pod-autoscaler  New size: 2; reason: Current number of replicas below Spec.MinReplicas
+  Normal  SuccessfulRescale  5m55s  horizontal-pod-autoscaler  New size: 3; reason: cpu container resource utilization (percentage of request) above target
+  Normal  SuccessfulRescale  24s    horizontal-pod-autoscaler  New size: 2; reason: All metrics below target
+NAME      READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos   2/2     2            2           84m
+NAME                      READY   STATUS    RESTARTS   AGE   IP            NODE                      NOMINATED NODE   READINESS GATES
+pedidos-7cfbbc586-8dhfg   2/2     Running   0          84m   10.244.2.11   logiandes-final-worker    <none>           <none>
+pedidos-7cfbbc586-c96dq   2/2     Running   0          19m   10.244.1.15   logiandes-final-worker2   <none>           <none>
+19m         Normal    SuccessfulRescale            horizontalpodautoscaler/api-pedidos        New size: 2; reason: Current number of replicas below Spec.MinReplicas
+19m         Normal    ScalingReplicaSet            deployment/pedidos                         Scaled up replica set pedidos-7cfbbc586 from 1 to 2
+5m55s       Normal    SuccessfulRescale            horizontalpodautoscaler/api-pedidos        New size: 3; reason: cpu container resource utilization (percentage of request) above target
+5m55s       Normal    ScalingReplicaSet            deployment/pedidos                         Scaled up replica set pedidos-7cfbbc586 from 2 to 3
+24s         Normal    ScalingReplicaSet            deployment/pedidos                         Scaled down replica set pedidos-7cfbbc586 from 3 to 2
+24s         Normal    SuccessfulRescale            horizontalpodautoscaler/api-pedidos        New size: 2; reason: All metrics below target
+===== SCALE DOWN HPA COMPLETADO =====
+2026-12-20T10:36:19-05:00
+NAME          REFERENCE            TARGETS             MINPODS   MAXPODS   REPLICAS   AGE
+api-pedidos   Deployment/pedidos   cpu: 27%/60%, 0/2   2         3         2          20m
+Name:                                                                         api-pedidos
+Namespace:                                                                    logiandes
+Labels:                                                                       <none>
+Annotations:                                                                  <none>
+CreationTimestamp:                                                            Sun, 20 Dec 2026 10:15:37 -0500
+Reference:                                                                    Deployment/pedidos
+Metrics:                                                                      ( current / target )
+  resource cpu of container "pedidos" on pods  (as a percentage of request):  27% (54m) / 60%
+  "http_requests_per_second" on pods:                                         0 / 2
+Min replicas:                                                                 2
+Max replicas:                                                                 3
+Behavior:
+  Scale Up:
+    Stabilization Window: 0 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods  Value: 1  Period: 15 seconds
+  Scale Down:
+    Stabilization Window: 120 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods  Value: 1  Period: 60 seconds
+Deployment pods:    2 current / 2 desired
+Conditions:
+  Type            Status  Reason               Message
+  ----            ------  ------               -------
+  AbleToScale     True    ScaleDownStabilized  recent recommendations were higher than current one, applying the highest recent recommendation
+  ScaledToZero    False   NotScaledToZero      the HPA controller did not scale the workload to zero
+  ScalingActive   True    ValidMetricFound     the HPA was able to successfully calculate a replica count from cpu container resource utilization (percentage of request)
+  ScalingLimited  False   DesiredWithinRange   the desired count is within the acceptable range
+Events:
+  Type    Reason             Age    From                       Message
+  ----    ------             ----   ----                       -------
+  Normal  SuccessfulRescale  20m    horizontal-pod-autoscaler  New size: 2; reason: Current number of replicas below Spec.MinReplicas
+  Normal  SuccessfulRescale  6m40s  horizontal-pod-autoscaler  New size: 3; reason: cpu container resource utilization (percentage of request) above target
+  Normal  SuccessfulRescale  69s    horizontal-pod-autoscaler  New size: 2; reason: All metrics below target
+NAME      READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos   2/2     2            2           85m
+20m         Normal    SuccessfulRescale            horizontalpodautoscaler/api-pedidos        New size: 2; reason: Current number of replicas below Spec.MinReplicas
+20m         Normal    ScalingReplicaSet            deployment/pedidos                         Scaled up replica set pedidos-7cfbbc586 from 1 to 2
+6m40s       Normal    SuccessfulRescale            horizontalpodautoscaler/api-pedidos        New size: 3; reason: cpu container resource utilization (percentage of request) above target
+6m40s       Normal    ScalingReplicaSet            deployment/pedidos                         Scaled up replica set pedidos-7cfbbc586 from 2 to 3
+69s         Normal    ScalingReplicaSet            deployment/pedidos                         Scaled down replica set pedidos-7cfbbc586 from 3 to 2
+69s         Normal    SuccessfulRescale            horizontalpodautoscaler/api-pedidos        New size: 2; reason: All metrics below target

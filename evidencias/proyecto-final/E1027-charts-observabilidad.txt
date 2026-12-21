@@ -1,0 +1,35 @@
+===== CHARTS OBSERVABILIDAD =====
+2026-12-20T12:24:22-05:00
+===== LOKI =====
+NAME                        	CHART VERSION	APP VERSION	DESCRIPTION                                       
+grafana/loki                	7.7.0        	3.6.20     	Helm chart for Grafana Enterprise Logs supporti...
+grafana/loki                	7.6.0        	3.6.18     	Helm chart for Grafana Enterprise Logs supporti...
+grafana/loki                	7.5.0        	3.6.16     	Helm chart for Grafana Enterprise Logs supporti...
+grafana/loki                	7.3.0        	3.6.12     	Helm chart for Grafana Enterprise Logs supporti...
+grafana/loki                	7.2.0        	3.6.11     	Helm chart for Grafana Enterprise Logs supporti...
+grafana/loki                	7.1.0        	3.6.8      	Helm chart for Grafana Enterprise Logs supporti...
+grafana/loki                	7.0.0        	3.6.7      	Helm chart for Grafana Loki and Grafana Enterpr...
+grafana/loki                	6.55.0       	3.6.7      	Helm chart for Grafana Loki and Grafana Enterpr...
+grafana/loki                	6.54.0       	3.6.7      	Helm chart for Grafana Loki and Grafana Enterpr...
+===== TEMPO =====
+NAME                     	CHART VERSION	APP VERSION	DESCRIPTION                                       
+grafana/tempo            	1.24.4       	2.9.0      	Grafana Tempo Single Binary Mode                  
+grafana/tempo            	1.24.3       	2.9.0      	Grafana Tempo Single Binary Mode                  
+grafana/tempo            	1.24.2       	2.9.0      	Grafana Tempo Single Binary Mode                  
+grafana/tempo            	1.24.1       	2.9.0      	Grafana Tempo Single Binary Mode                  
+grafana/tempo            	1.24.0       	2.9.0      	Grafana Tempo Single Binary Mode                  
+grafana/tempo            	1.23.3       	2.8.2      	Grafana Tempo Single Binary Mode                  
+grafana/tempo            	1.23.2       	2.8.1      	Grafana Tempo Single Binary Mode                  
+grafana/tempo            	1.23.1       	2.8.0      	Grafana Tempo Single Binary Mode                  
+grafana/tempo            	1.23.0       	2.8.0      	Grafana Tempo Single Binary Mode                  
+===== ALLOY =====
+NAME                  	CHART VERSION	APP VERSION	DESCRIPTION                                       
+grafana/alloy         	1.17.0       	v1.23.0    	Grafana Alloy                                     
+grafana/alloy         	1.16.1       	v1.22.1    	Grafana Alloy                                     
+grafana/alloy         	1.16.0       	v1.22.0    	Grafana Alloy                                     
+grafana/alloy         	1.15.0       	v1.21.3    	Grafana Alloy                                     
+grafana/alloy         	1.14.4       	v1.21.3    	Grafana Alloy                                     
+grafana/alloy         	1.14.3       	v1.21.2    	Grafana Alloy                                     
+grafana/alloy         	1.14.2       	v1.21.1    	Grafana Alloy                                     
+grafana/alloy         	1.14.1       	v1.21.1    	Grafana Alloy                                     
+grafana/alloy         	1.14.0       	v1.21.0    	Grafana Alloy                                     

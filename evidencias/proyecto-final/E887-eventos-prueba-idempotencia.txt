@@ -1,0 +1,45 @@
+===== EVENTOS PARA PRUEBA IDEMPOTENCIA =====
+2026-12-20T10:51:42-05:00
+===== PEDIDO SELECCIONADO =====
+                  id                  |       referencia        |   estado   | monto  
+--------------------------------------+-------------------------+------------+--------
+ 9b8444bd-0242-4860-ae06-c5758bbfcdcb | PF-KEDA-4fa995c3-NORMAL | CONFIRMADO | 150.00
+(1 row)
+
+===== EVENTOS OUTBOX =====
+              message_id              |      exchange      |     routing_key      |                                                                                                                                                                               payload                                                                                                                                                                                |         publicado_en          | intentos 
+--------------------------------------+--------------------+----------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------------+----------
+ a7430e6c-0630-4714-8b49-a89ab7c0ab2e | logiandes.events   | pedido.creado.v1     | {"data": {"monto": "150.00", "cliente": "Cliente prueba Proyecto Final", "referencia": "PF-KEDA-4fa995c3-NORMAL", "simular_fallo": null}, "type": "pedido.creado.v1", "source": "pedidos", "version": 1, "pedido_id": "9b8444bd-0242-4860-ae06-c5758bbfcdcb", "timestamp": "2026-12-20T15:25:30.556650+00:00", "message_id": "a7430e6c-0630-4714-8b49-a89ab7c0ab2e"} | 2026-12-20 15:25:30.731288+00 |        1
+ cea54494-8a34-4778-8d9a-6bf6698e468b | logiandes.commands | credito.reservar.v1  | {"data": {"monto": "150.00"}, "type": "credito.reservar.v1", "source": "orquestador", "version": 1, "pedido_id": "9b8444bd-0242-4860-ae06-c5758bbfcdcb", "timestamp": "2026-12-20T15:25:30.793109+00:00", "message_id": "cea54494-8a34-4778-8d9a-6bf6698e468b"}                                                                                                      | 2026-12-20 15:25:30.996265+00 |        1
+ fb9b998f-276b-4c88-8551-2ad3a32e3828 | logiandes.events   | credito.reservado.v1 | {"data": {"monto": "150.00"}, "type": "credito.reservado.v1", "source": "credito", "version": 1, "pedido_id": "9b8444bd-0242-4860-ae06-c5758bbfcdcb", "timestamp": "2026-12-20T15:25:31.060100+00:00", "message_id": "fb9b998f-276b-4c88-8551-2ad3a32e3828"}                                                                                                         | 2026-12-20 15:25:31.082643+00 |        1
+ b5290748-1bf9-4493-bbdb-496b6e4f3658 | logiandes.commands | vehiculo.asignar.v1  | {"data": {}, "type": "vehiculo.asignar.v1", "source": "orquestador", "version": 1, "pedido_id": "9b8444bd-0242-4860-ae06-c5758bbfcdcb", "timestamp": "2026-12-20T15:25:31.103208+00:00", "message_id": "b5290748-1bf9-4493-bbdb-496b6e4f3658"}                                                                                                                       | 2026-12-20 15:25:31.144041+00 |        1
+ 04564277-3c46-4c58-9202-2cedd308b2d6 | logiandes.events   | vehiculo.asignado.v1 | {"data": {"vehiculo": "VH-9B8444BD"}, "type": "vehiculo.asignado.v1", "source": "despacho", "version": 1, "pedido_id": "9b8444bd-0242-4860-ae06-c5758bbfcdcb", "timestamp": "2026-12-20T15:25:31.237874+00:00", "message_id": "04564277-3c46-4c58-9202-2cedd308b2d6"}                                                                                                | 2026-12-20 15:25:31.278687+00 |        1
+ 309a4e74-190b-4b05-aebc-a62d6e432475 | logiandes.events   | pedido.confirmado.v1 | {"data": {"estado": "CONFIRMADO", "motivo": null}, "type": "pedido.confirmado.v1", "source": "orquestador", "version": 1, "pedido_id": "9b8444bd-0242-4860-ae06-c5758bbfcdcb", "timestamp": "2026-12-20T15:25:31.315598+00:00", "message_id": "309a4e74-190b-4b05-aebc-a62d6e432475"}                                                                                | 2026-12-20 15:25:31.356716+00 |        1
+(6 rows)
+
+===== EVENTOS INBOX =====
+   consumidor   |              message_id              |     tipo_evento      |         procesado_en          
+----------------+--------------------------------------+----------------------+-------------------------------
+ orquestador    | a7430e6c-0630-4714-8b49-a89ab7c0ab2e | pedido.creado.v1     | 2026-12-20 15:25:30.78407+00
+ rastreo        | a7430e6c-0630-4714-8b49-a89ab7c0ab2e | pedido.creado.v1     | 2026-12-20 15:25:30.784796+00
+ credito        | cea54494-8a34-4778-8d9a-6bf6698e468b | credito.reservar.v1  | 2026-12-20 15:25:31.050505+00
+ orquestador    | fb9b998f-276b-4c88-8551-2ad3a32e3828 | credito.reservado.v1 | 2026-12-20 15:25:31.09921+00
+ despacho       | b5290748-1bf9-4493-bbdb-496b6e4f3658 | vehiculo.asignar.v1  | 2026-12-20 15:25:31.223829+00
+ orquestador    | 04564277-3c46-4c58-9202-2cedd308b2d6 | vehiculo.asignado.v1 | 2026-12-20 15:25:31.307096+00
+ rastreo        | 309a4e74-190b-4b05-aebc-a62d6e432475 | pedido.confirmado.v1 | 2026-12-20 15:25:31.370003+00
+ notificaciones | 309a4e74-190b-4b05-aebc-a62d6e432475 | pedido.confirmado.v1 | 2026-12-20 15:25:45.078048+00
+ facturacion    | 309a4e74-190b-4b05-aebc-a62d6e432475 | pedido.confirmado.v1 | 2026-12-20 15:25:45.093526+00
+(9 rows)
+
+===== FACTURA EXISTENTE =====
+  id   |              pedido_id               | monto  |              message_id              |           creado_en           
+-------+--------------------------------------+--------+--------------------------------------+-------------------------------
+ 31590 | 9b8444bd-0242-4860-ae06-c5758bbfcdcb | 150.00 | 309a4e74-190b-4b05-aebc-a62d6e432475 | 2026-12-20 15:25:45.093526+00
+(1 row)
+
+===== NOTIFICACION EXISTENTE =====
+  id   |              pedido_id               |              message_id              |     tipo     |           creado_en           
+-------+--------------------------------------+--------------------------------------+--------------+-------------------------------
+ 33901 | 9b8444bd-0242-4860-ae06-c5758bbfcdcb | 309a4e74-190b-4b05-aebc-a62d6e432475 | CONFIRMACION | 2026-12-20 15:25:45.078048+00
+(1 row)
+

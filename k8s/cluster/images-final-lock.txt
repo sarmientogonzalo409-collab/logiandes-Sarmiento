@@ -1,0 +1,44 @@
+Imagen: logiandes-services:7.0.0
+ID=sha256:a58a1e3c25d9e6dac1920a4362e72ac0b46596e14f98ac843a39102d4cc9402e Arquitectura=amd64 Digests=[]
+Imagen: owasp/modsecurity-crs:nginx
+ID=sha256:f72d5dd42849d94a9071ef4f0f4be0d875458cb879967f50362e7df939ce6acb Arquitectura=amd64 Digests=["owasp/modsecurity-crs@sha256:bdad4d1d1c2b25da84e35f2896d84dc178095a49e0e862e4860a51d2ff551c42"]
+Imagen: quay.io/keycloak/keycloak:26.8.2
+ID=sha256:606f606a94c0183c056f491c1c29c14295d5d852fc83160d5f86df39c8594971 Arquitectura=amd64 Digests=["quay.io/keycloak/keycloak@sha256:b12c63c23040beff917078db3d32acfefae21383dc96362cd4b47dd7a9e3ec43"]
+Imagen: docker.io/grafana/grafana:13.4.0-distroless
+ID=sha256:06cda26898f9a02517f00e9eaf7947c82f80039aaa9fcf0e5c478b39c409dbd9 Arquitectura=amd64 Digests=["grafana/grafana@sha256:c8375d4bd9cdcf5c1fb69c501ed108a775df732778a7e1926f8570ab2b64b88c"]
+Imagen: docker.io/istio/pilot:1.32.0
+ID=sha256:ea5af7b0d91b6a2b7f362a89a3086f19ce9ea31c5c75de31710d722793a9135f Arquitectura=amd64 Digests=["istio/pilot@sha256:5383df363d976589a51ab438831f82e9b5303dfc42128f2fb1f493b3f6acca78"]
+Imagen: docker.io/istio/proxyv2:1.32.0
+ID=sha256:15f98fa38a3010019a9d121f68ba398f39345db990afd0d53501fc462cae923b Arquitectura=amd64 Digests=["istio/proxyv2@sha256:b8d47c6d8d6e4b3fee7ae1e6f44339ec13091c24dc07f113a35efb0141a688d0"]
+Imagen: docker.io/library/rabbitmq:4.2.9-management
+ID=sha256:c81ba33abd2b83943a5b44fc383091b128bab88b4bfbb552bf1802f78a2f3be6 Arquitectura=amd64 Digests=["rabbitmq@sha256:576aeaa75079aaa056cbec02de01327105d9c4dac6ab5281fc837993d0dacc20"]
+Imagen: ghcr.io/rabbitmq/cluster-operator:2.23.3
+ID=sha256:df2d6dc36332ad143636aed70964a003d4969dff34f894b5f48224dc25547a13 Arquitectura=amd64 Digests=["ghcr.io/rabbitmq/cluster-operator@sha256:487c7566e5341f00d17e5c2fd079b76a49869dd6d51081371c396f32dbbf5c6a"]
+Imagen: quay.io/jetstack/cert-manager-cainjector:v1.21.3
+ID=sha256:b6ed72fd9725ac0724bb1337643d420556f7c58bd1b6b340e453c7a9f0124643 Arquitectura=amd64 Digests=["quay.io/jetstack/cert-manager-cainjector@sha256:083d0e906f8eb44e255fe4ff817ae54e49f9ed82e22f1011bb4e9e4f4b8a641f"]
+Imagen: quay.io/jetstack/cert-manager-controller:v1.21.3
+ID=sha256:25f8df3be27654a78b2e9f5e11bb777a700c58c97e8e911bc71f1ca8567caabf Arquitectura=amd64 Digests=["quay.io/jetstack/cert-manager-controller@sha256:9f4f96a33c7774cef24466fcd85031997531a03a8d117f151126baa8d1290dcc"]
+Imagen: quay.io/jetstack/cert-manager-webhook:v1.21.3
+ID=sha256:bc48c0f9725728e67b00fc72d2b63aa6db96fcf5c3092dd836f4e85ba6f1b777 Arquitectura=amd64 Digests=["quay.io/jetstack/cert-manager-webhook@sha256:055ac8e9de6a0ba6763794838fe38944acc650f68ebe1b01dd8be079e580f458"]
+Imagen: quay.io/kiwigrid/k8s-sidecar:2.18.0
+ID=sha256:1c9c55297bd838efc83f215d99775596dd430149324cb530022fd78e48b79d97 Arquitectura=amd64 Digests=["quay.io/kiwigrid/k8s-sidecar@sha256:50fd64ea92f7b1091c221f5185db7566ef27e39e63277ff14cec5c1bed3b41c9"]
+Imagen: registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.21.0
+ID=sha256:38366fa33519c692d195c6e5fadda8787e9143f5390a3ceea0365016395dfdef Arquitectura=amd64 Digests=["registry.k8s.io/kube-state-metrics/kube-state-metrics@sha256:f087de8d12aa88c73469aaec9e72371c299bab95ee662144ba7a31ce848b0b47"]
+Imagen: registry.k8s.io/metrics-server/metrics-server:v0.9.0
+ID=sha256:d7b01abacd67fcd2cd2f61b87cb46c850c4f090e77d3d5ae0878b9894e0fcd0f Arquitectura=amd64 Digests=["registry.k8s.io/metrics-server/metrics-server@sha256:d9862115e7c7881280d3d75ca26bda8ffc0fc213315979575bf23ce9826205c0"]
+Imagen: ghcr.io/jkroepke/kube-webhook-certgen:1.11.3
+ID=sha256:6f27bdff021622ad7754d23969995c726ebb093ee2e981942fd64c62320178d5 Arquitectura=amd64 Digests=["ghcr.io/jkroepke/kube-webhook-certgen@sha256:93ac24a189296873a8b30673649ed00da3d014d7009cb88dd817a99f84e45457"]
+Imagen: ghcr.io/kedacore/keda:2.21.2
+ID=sha256:8056b88a52f3893e0aaa10a2dade616642162e324d0602548a2ca2c567720f64 Arquitectura=amd64 Digests=["ghcr.io/kedacore/keda@sha256:23a924c8e5af169e337d6dd2615428b568e7512aeafb09cf292805ddd623a9f0"]
+Imagen: ghcr.io/kedacore/keda-admission-webhooks:2.21.2
+ID=sha256:3f5d71cb0cb9fcd1e5954ab56434deced18f6b1f379971dd3d85948520db3186 Arquitectura=amd64 Digests=["ghcr.io/kedacore/keda-admission-webhooks@sha256:6cdf87de6a64d0822bc575d6a630d77256ebc5ec64a8e4de3b3d021192ab8804"]
+Imagen: ghcr.io/kedacore/keda-metrics-apiserver:2.21.2
+ID=sha256:e6ce561482aa0cee9aca48a9b57b66347aed5a97b8b98cc8f79361901bc76c28 Arquitectura=amd64 Digests=["ghcr.io/kedacore/keda-metrics-apiserver@sha256:312450410c89ef0e0aa0d3f93457f6ffa474d34931da2050d45e4ff63fe7c3ca"]
+Imagen: quay.io/prometheus-operator/prometheus-config-reloader:v0.96.0
+ID=sha256:3bfd39929ef2f021817cd8f8a5552c5cbb203789ad9ebc59f699d2617083b087 Arquitectura=amd64 Digests=["quay.io/prometheus-operator/prometheus-config-reloader@sha256:02d6d5a3370df886addab82bc6c117c7b103899964e886d919a12bdd3a775a2d"]
+Imagen: quay.io/prometheus-operator/prometheus-operator:v0.96.0
+ID=sha256:a0548adda523f524b541a382b6ca7907c03d230982327237d2a1575ac1976bc9 Arquitectura=amd64 Digests=["quay.io/prometheus-operator/prometheus-operator@sha256:a723905fc35f36f63aad2cfbf2487d284fc0f5250ab64995581798a4750aabb0"]
+Imagen: quay.io/prometheus/prometheus:v3.17.0-distroless
+ID=sha256:b1d57578e0bfd3f073d6b78b1262584186e273847c96617b8b4470eb80f45400 Arquitectura=amd64 Digests=["quay.io/prometheus/prometheus@sha256:733d21052814f68f8d65a336342f7f6e946a9c0575cf5a61da8a5f81dec9dba7"]
+Imagen: registry.k8s.io/prometheus-adapter/prometheus-adapter:v0.12.0
+ID=sha256:3bba96c2e4e64c7706dc80500475f8a6e8db3e3db7ce3d7fcbc4688d7cf8a6cc Arquitectura=amd64 Digests=["registry.k8s.io/prometheus-adapter/prometheus-adapter@sha256:932eae60e2bcf9c4660d6442da066ef1a79b4ea7cc232c61c7303069216ca006"]

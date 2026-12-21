@@ -1,0 +1,78 @@
+===== ESTADO LOKI =====
+2026-12-20T12:29:13-05:00
+NAME         READY   STATUS    RESTARTS   AGE
+pod/loki-0   2/2     Running   0          55s
+
+NAME                      TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)             AGE
+service/loki              ClusterIP   10.96.119.117   <none>        3100/TCP,9095/TCP   57s
+service/loki-headless     ClusterIP   None            <none>        3100/TCP            57s
+service/loki-memberlist   ClusterIP   None            <none>        7946/TCP            57s
+
+NAME                                   STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/storage-loki-0   Bound    pvc-12325013-709a-48e3-8bc9-5407ddd3b28b   5Gi        RWO            standard       <unset>                 55s
+
+NAME                    READY   AGE
+statefulset.apps/loki   1/1     57s
+===== LOGS LOKI =====
+level=info ts=2026-12-20T17:28:28.505860841Z caller=ring.go:365 msg="ring doesn't exist in KV store yet"
+level=info ts=2026-12-20T17:28:28.505887464Z caller=module_service.go:82 msg=starting module=ingester
+level=info ts=2026-12-20T17:28:28.505919715Z caller=ingester.go:565 component=ingester msg="recovering from checkpoint"
+level=info ts=2026-12-20T17:28:28.505989294Z caller=recovery.go:42 component=ingester msg="no checkpoint found, treating as no-op"
+level=info ts=2026-12-20T17:28:28.506044877Z caller=module_service.go:82 msg=starting module=distributor
+level=error ts=2026-12-20T17:28:28.506103969Z caller=ratestore.go:110 msg="error getting ingester clients" err="empty ring"
+level=info ts=2026-12-20T17:28:28.506167468Z caller=module_service.go:82 msg=starting module=rule-evaluator
+level=info ts=2026-12-20T17:28:28.506198801Z caller=module_service.go:82 msg=starting module=ruler
+level=info ts=2026-12-20T17:28:28.50622284Z caller=ruler.go:536 msg="ruler up and running"
+level=info ts=2026-12-20T17:28:28.50628344Z caller=basic_lifecycler.go:321 msg="instance not found in the ring" instance=loki-0 ring=compactor
+level=info ts=2026-12-20T17:28:28.506305014Z caller=basic_lifecycler_delegates.go:63 msg="not loading tokens from file, tokens file path is empty"
+level=info ts=2026-12-20T17:28:28.506397514Z caller=basic_lifecycler.go:321 component=distributor msg="instance not found in the ring" instance=loki-0 ring=distributor
+level=info ts=2026-12-20T17:28:28.506580744Z caller=compactor.go:383 msg="waiting until compactor is JOINING in the ring"
+level=info ts=2026-12-20T17:28:28.506593147Z caller=compactor.go:387 msg="compactor is JOINING in the ring"
+level=info ts=2026-12-20T17:28:28.506618438Z caller=ingester.go:581 component=ingester msg="recovered WAL checkpoint recovery finished" elapsed=701.291µs errors=false
+level=info ts=2026-12-20T17:28:28.506629719Z caller=ingester.go:587 component=ingester msg="recovering from WAL"
+level=info ts=2026-12-20T17:28:28.528989935Z caller=ingester.go:603 component=ingester msg="WAL segment recovery finished" elapsed=23.069768ms errors=false
+level=info ts=2026-12-20T17:28:28.529037756Z caller=ingester.go:551 component=ingester msg="closing recoverer"
+level=info ts=2026-12-20T17:28:28.529087017Z caller=ingester.go:559 component=ingester msg="WAL recovery finished" time=23.159853ms
+level=info ts=2026-12-20T17:28:28.529264644Z caller=lifecycler.go:687 component=ingester msg="not loading tokens from file, tokens file path is empty"
+level=info ts=2026-12-20T17:28:28.529307344Z caller=lifecycler.go:714 component=ingester msg="instance not found in ring, adding with no tokens" ring=ingester
+level=info ts=2026-12-20T17:28:28.529519331Z caller=lifecycler.go:556 component=ingester msg="auto-joining cluster after timeout" ring=ingester
+level=info ts=2026-12-20T17:28:28.529680687Z caller=wal.go:158 msg=started component=wal
+level=info ts=2026-12-20T17:28:28.529772069Z caller=ingester.go:772 component=ingester msg="sleeping for initial delay before starting periodic flushing" delay=15.723460719s
+ts=2026-12-20T17:28:28.643415725Z caller=memberlist_logger.go:74 level=warn msg="Failed to resolve loki-memberlist.monitoring.svc.cluster.local: lookup loki-memberlist.monitoring.svc.cluster.local on 10.96.0.10:53: no such host"
+level=warn ts=2026-12-20T17:28:28.643455179Z caller=memberlist_client.go:700 phase=startup msg="joining memberlist cluster" attempts=1 max_attempts=10 err="1 error occurred:\n\t* Failed to resolve loki-memberlist.monitoring.svc.cluster.local: lookup loki-memberlist.monitoring.svc.cluster.local on 10.96.0.10:53: no such host\n\n"
+level=info ts=2026-12-20T17:28:29.508563775Z caller=compactor.go:397 msg="waiting until compactor is ACTIVE in the ring"
+level=info ts=2026-12-20T17:28:29.527532449Z caller=ringmanager.go:199 msg="waiting until scheduler is ACTIVE in the ring"
+level=info ts=2026-12-20T17:28:29.647256033Z caller=ringmanager.go:203 msg="scheduler is ACTIVE in the ring"
+level=info ts=2026-12-20T17:28:29.64737956Z caller=module_service.go:82 msg=starting module=query-scheduler
+level=info ts=2026-12-20T17:28:29.647536548Z caller=module_service.go:82 msg=starting module=querier
+level=info ts=2026-12-20T17:28:29.647581271Z caller=module_service.go:82 msg=starting module=query-frontend
+level=info ts=2026-12-20T17:28:29.70578709Z caller=compactor.go:401 msg="compactor is ACTIVE in the ring"
+level=info ts=2026-12-20T17:28:29.705921122Z caller=loki.go:599 msg="Loki started" startup_time=2.109652355s
+ts=2026-12-20T17:28:30.432077929Z caller=memberlist_logger.go:74 level=warn msg="Failed to resolve loki-memberlist.monitoring.svc.cluster.local: lookup loki-memberlist.monitoring.svc.cluster.local on 10.96.0.10:53: no such host"
+level=warn ts=2026-12-20T17:28:30.432125818Z caller=memberlist_client.go:700 phase=startup msg="joining memberlist cluster" attempts=2 max_attempts=10 err="1 error occurred:\n\t* Failed to resolve loki-memberlist.monitoring.svc.cluster.local: lookup loki-memberlist.monitoring.svc.cluster.local on 10.96.0.10:53: no such host\n\n"
+level=info ts=2026-12-20T17:28:32.650520808Z caller=worker.go:235 component=querier msg="adding connection" addr=10.244.2.32:9095
+level=info ts=2026-12-20T17:28:32.650728598Z caller=scheduler.go:652 msg="this scheduler is in the ReplicationSet, will now accept requests."
+ts=2026-12-20T17:28:33.502711442Z caller=memberlist_logger.go:74 level=warn msg="Failed to resolve loki-memberlist.monitoring.svc.cluster.local: lookup loki-memberlist.monitoring.svc.cluster.local on 10.96.0.10:53: no such host"
+level=warn ts=2026-12-20T17:28:33.502750122Z caller=memberlist_client.go:700 phase=startup msg="joining memberlist cluster" attempts=3 max_attempts=10 err="1 error occurred:\n\t* Failed to resolve loki-memberlist.monitoring.svc.cluster.local: lookup loki-memberlist.monitoring.svc.cluster.local on 10.96.0.10:53: no such host\n\n"
+level=info ts=2026-12-20T17:28:34.706210334Z caller=compactor.go:460 msg="this instance has been chosen to run the compactor, starting compactor"
+level=info ts=2026-12-20T17:28:34.706351458Z caller=tables_manager.go:70 msg="waiting 10m0s for ring to stay stable and previous compactions to finish before starting compactor"
+level=info ts=2026-12-20T17:28:39.648597318Z caller=frontend_scheduler_worker.go:106 msg="adding connection to scheduler" addr=10.244.2.32:9095
+ts=2026-12-20T17:28:41.354614656Z caller=memberlist_logger.go:74 level=warn msg="Failed to resolve loki-memberlist.monitoring.svc.cluster.local: lookup loki-memberlist.monitoring.svc.cluster.local on 10.96.0.10:53: no such host"
+level=warn ts=2026-12-20T17:28:41.354644873Z caller=memberlist_client.go:700 phase=startup msg="joining memberlist cluster" attempts=4 max_attempts=10 err="1 error occurred:\n\t* Failed to resolve loki-memberlist.monitoring.svc.cluster.local: lookup loki-memberlist.monitoring.svc.cluster.local on 10.96.0.10:53: no such host\n\n"
+ts=2026-12-20T17:28:53.967770216Z caller=memberlist_logger.go:74 level=warn msg="Failed to resolve loki-memberlist.monitoring.svc.cluster.local: lookup loki-memberlist.monitoring.svc.cluster.local on 10.96.0.10:53: no such host"
+level=warn ts=2026-12-20T17:28:53.967804541Z caller=memberlist_client.go:700 phase=startup msg="joining memberlist cluster" attempts=5 max_attempts=10 err="1 error occurred:\n\t* Failed to resolve loki-memberlist.monitoring.svc.cluster.local: lookup loki-memberlist.monitoring.svc.cluster.local on 10.96.0.10:53: no such host\n\n"
+level=info ts=2026-12-20T17:28:58.530464797Z caller=recalculate_owned_streams.go:49 msg="starting recalculate owned streams job"
+level=info ts=2026-12-20T17:28:58.530609442Z caller=recalculate_owned_streams.go:63 msg="detected ring changes, re-evaluating streams ownership"
+level=info ts=2026-12-20T17:28:58.530625943Z caller=recalculate_owned_streams.go:52 msg="completed recalculate owned streams job"
+===== CONSUMO DE RECURSOS =====
+NAME                                                   CPU(cores)   MEMORY(bytes)   
+loki-0                                                 8m           257Mi           
+monitoring-grafana-5cf546cbcd-nzq7t                    21m          656Mi           
+monitoring-kube-prometheus-operator-6c89f8f864-hxrr7   4m           60Mi            
+monitoring-kube-state-metrics-59cc8d989-68b6b          2m           57Mi            
+prometheus-adapter-5f7f7d46fb-758jf                    3m           61Mi            
+prometheus-monitoring-kube-prometheus-prometheus-0     28m          393Mi           
+===== MEMORIA WSL =====
+               total        used        free      shared  buff/cache   available
+Mem:           9.7Gi       6.3Gi       138Mi       312Mi       3.8Gi       3.4Gi
+Swap:          4.0Gi       566Mi       3.4Gi

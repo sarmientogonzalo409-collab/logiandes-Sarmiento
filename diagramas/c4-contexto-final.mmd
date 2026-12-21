@@ -1,0 +1,19 @@
+C4Context
+title LogiAndes - C4 Nivel 1 - Contexto final
+
+Person(cliente, "Cliente corporativo", "Registro y consulta de pedidos")
+Person(auditor, "Auditor", "Consulta autorizada de pedidos y facturas")
+Person(operaciones, "Operaciones TI", "Administracion y monitoreo")
+Person(conductor, "Conductor", "Actor previsto en el diseno objetivo")
+
+System(logiandes, "LogiAndes", "Plataforma distribuida de pedidos, despacho, rastreo y facturacion")
+
+System_Ext(sri, "SRI Ecuador", "Integracion tributaria prevista, no validada en laboratorio")
+
+Rel(cliente, logiandes, "Registra y consulta pedidos", "HTTPS / OAuth2")
+Rel(auditor, logiandes, "Consulta informacion autorizada", "HTTPS / PKCE")
+Rel(operaciones, logiandes, "Administra y monitorea")
+Rel(conductor, logiandes, "Envia eventos de entrega - previsto")
+Rel(logiandes, sri, "Autorizacion tributaria - prevista")
+
+UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")

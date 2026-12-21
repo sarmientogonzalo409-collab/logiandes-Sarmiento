@@ -1,0 +1,35 @@
+===== CONSOLIDACION DOCUMENTACION =====
+2026-12-20T20:07:42-05:00
+===== SECCIONES DEL MANUAL =====
+## 1. Objetivo
+## 2. Requisitos
+## 3. Preparacion del entorno
+## 4. Capa de datos PostgreSQL
+## 5. Almacenamiento seguro
+## 6. Respaldos PostgreSQL
+## 7. Kubernetes
+## 8. RabbitMQ
+## 9. Istio y seguridad
+## 10. Keycloak
+## 11. Microservicios
+## 12. Gateway HTTPS y WAF
+## 13. Observabilidad
+## 14. Escalabilidad
+## 15. Validacion final
+## 16. Alcance de reproducibilidad
+## 17. Automatizacion mediante Makefile
+## 18. Observabilidad integral
+## 19. Acceso y pruebas funcionales
+## 20. Rendimiento y FinOps
+## 21. Validacion de reproducibilidad
+===== VERSIONES DOCUMENTADAS =====
+20:- GNU Make 4.4.1.
+218:logiandes-services:8.0.0
+274:- Loki: 7.7.0
+275:- Tempo: 1.24.4
+276:- Alloy: 1.17.0
+359:PostgreSQL vigente antes de desplegar la version 8.0.0.
+383:La imagen 8.0.0 incorpora OpenTelemetry y propagacion
+432:E1133: regeneracion de nueve manifiestos version 8.0.0.
+===== VALIDACION GIT =====
+RESULTADO: DOCUMENTACION ACTUALIZADA OK

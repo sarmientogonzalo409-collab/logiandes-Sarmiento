@@ -1,0 +1,6 @@
+===== PRE FAILOVER HAPROXY =====
+2026-12-20T11:32:32-05:00
+Estado=running
+===== VALIDACION DESDE KUBERNETES =====
+Conexion TCP PostgreSQL: OK
+Tiempo ms: 93.38

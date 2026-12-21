@@ -1,0 +1,37 @@
+=== E808 ALMACENAMIENTO DISTRIBUIDO ===
+2026-12-19T23:20:11-05:00
+=== CONTENEDORES ===
+CONTAINER ID   IMAGE                      COMMAND                  CREATED       STATUS         PORTS           NAMES
+2fe8f2f14db3   logiandes/minio:1.0        "/usr/local/bin/mini…"   13 days ago   Up 2 minutes   9000-9001/tcp   logiandes-storage-minio4-1
+0666ac26b93b   logiandes/minio:1.0        "/usr/local/bin/mini…"   13 days ago   Up 2 minutes   9000-9001/tcp   logiandes-storage-minio2-1
+fcc3d47c235b   logiandes/minio:1.0        "/usr/local/bin/mini…"   13 days ago   Up 2 minutes   9000-9001/tcp   logiandes-storage-minio1-1
+c8dce6ed2d3b   logiandes/minio:1.0        "/usr/local/bin/mini…"   13 days ago   Up 2 minutes   9000-9001/tcp   logiandes-storage-minio3-1
+4f2dbf90e454   logiandes/kes:2025-03-12   "/usr/local/bin/kes …"   13 days ago   Up 2 minutes   7373/tcp        logiandes-storage-kes-1
+accf9d4226f8   hashicorp/vault:1.20.4     "vault server -confi…"   13 days ago   Up 3 minutes   8200/tcp        logiandes-storage-vault-1
+20a08fefb50c   haproxy:3.0-alpine         "docker-entrypoint.s…"   13 days ago   Up 2 minutes                   logiandes-storage-s3-storage-1
+=== ESTADO MINIO ===
+/logiandes-storage-minio1-1 | Estado: running | Reinicios: 0
+/logiandes-storage-minio2-1 | Estado: running | Reinicios: 0
+/logiandes-storage-minio3-1 | Estado: running | Reinicios: 0
+/logiandes-storage-minio4-1 | Estado: running | Reinicios: 0
+=== RECURSOS ===
+               total        used        free      shared  buff/cache   available
+Mem:           9.7Gi       5.5Gi       123Mi       127Mi       4.4Gi       4.2Gi
+Swap:          4.0Gi       880Ki       4.0Gi
+CONTAINER ID   NAME                             CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+fb0ad8b221e1   logiandes-data-minio-1           0.03%     144.5MiB / 9.714GiB   1.45%     1.99MB / 587kB    47.8MB / 6.53MB   15
+adb8269c2d58   logiandes-control-plane          170.18%   5.304GiB / 9.714GiB   54.60%    124MB / 99.2MB    5.53GB / 768MB    1304
+ec95391e213e   logiandes-data-pg1-1             6.02%     451.4MiB / 9.714GiB   4.54%     101MB / 757MB     97.3MB / 457MB    31
+4c08d6955e41   logiandes-data-pg2-1             0.01%     108.5MiB / 9.714GiB   1.09%     306MB / 5.25MB    29.8MB / 372MB    25
+a5121775a663   logiandes-data-pg3-1             0.01%     101.2MiB / 9.714GiB   1.02%     323MB / 5.35MB    26.3MB / 355MB    25
+2fe8f2f14db3   logiandes-storage-minio4-1       0.11%     107.5MiB / 9.714GiB   1.08%     3.91MB / 2.29MB   1.63MB / 1.19MB   15
+0666ac26b93b   logiandes-storage-minio2-1       0.17%     87.66MiB / 9.714GiB   0.88%     319kB / 264kB     4.99MB / 242kB    15
+fcc3d47c235b   logiandes-storage-minio1-1       0.00%     110.2MiB / 9.714GiB   1.11%     1.46MB / 1.47MB   4.33MB / 1.19MB   16
+c8dce6ed2d3b   logiandes-storage-minio3-1       0.15%     93.97MiB / 9.714GiB   0.94%     1.24MB / 1.19MB   2.47MB / 1.19MB   15
+4f2dbf90e454   logiandes-storage-kes-1          0.68%     16.49MiB / 9.714GiB   0.17%     202kB / 212kB     28.5MB / 0B       12
+accf9d4226f8   logiandes-storage-vault-1        1.40%     192.7MiB / 9.714GiB   1.94%     112kB / 168kB     355MB / 602kB     14
+20a08fefb50c   logiandes-storage-s3-storage-1   0.08%     18.51MiB / 9.714GiB   0.19%     1.81MB / 1.83MB   9.15MB / 49.2kB   9
+aa55fc20e43f   logiandes-data-haproxy-1         0.97%     20.98MiB / 9.714GiB   0.21%     236MB / 224MB     26.3MB / 541kB    9
+56f1aeb8c93e   logiandes-data-etcd1-1           0.86%     54.67MiB / 9.714GiB   0.55%     14.6MB / 14.5MB   47.2MB / 3.05MB   13
+4667e4ab5817   logiandes-data-etcd3-1           1.07%     24.27MiB / 9.714GiB   0.24%     15MB / 15.2MB     3.99MB / 3.05MB   12
+56526d396afb   logiandes-data-etcd2-1           1.20%     25.3MiB / 9.714GiB    0.25%     24.7MB / 25.4MB   4.46MB / 3.02MB   13

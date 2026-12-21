@@ -26,3 +26,5 @@ urllib3==2.8.0
 uvicorn==0.56.0
 PyJWT[crypto]==2.15.1
 cryptography==51.0.1
+opentelemetry-sdk==1.46.1
+opentelemetry-exporter-otlp-proto-http==1.46.1

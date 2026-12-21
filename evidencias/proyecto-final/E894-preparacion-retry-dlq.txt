@@ -1,0 +1,185 @@
+===== ESQUEMA DE MENSAJES =====
+import json
+import uuid
+
+from datetime import datetime, timezone
+from pathlib import Path
+
+from jsonschema import validate, FormatChecker
+from psycopg.types.json import Jsonb
+
+ROOT = Path(__file__).resolve().parents[2]
+
+SCHEMA = json.loads(
+    (ROOT / "services/schemas/message-v1.json").read_text()
+)
+
+def create_message(pedido_id, message_type, source, data):
+
+    message = {
+        "message_id": str(uuid.uuid4()),
+        "pedido_id": str(pedido_id),
+        "type": message_type,
+        "version": 1,
+        "source": source,
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "data": data
+    }
+
+    validate(
+        instance=message,
+        schema=SCHEMA,
+        format_checker=FormatChecker()
+    )
+
+    return message
+
+
+def add_outbox(
+    cursor,
+    pedido_id,
+    message_type,
+    source,
+    data,
+    exchange="logiandes.events"
+):
+
+    message = create_message(
+        pedido_id,
+        message_type,
+        source,
+        data
+    )
+
+    cursor.execute("""
+        INSERT INTO tarea5.outbox (
+            message_id,
+            pedido_id,
+            exchange,
+            routing_key,
+            payload
+        )
+        VALUES (%s, %s, %s, %s, %s)
+    """, (
+        message["message_id"],
+        str(pedido_id),
+        exchange,
+        message_type,
+        Jsonb(message)
+    ))
+
+    return message
+===== CONSUMIDOR RASTREO =====
+from services.common.consumer import run_consumer
+
+ESTADOS = {
+    "pedido.creado.v1": "PENDIENTE",
+    "pedido.confirmado.v1": "CONFIRMADO",
+    "pedido.cancelado.v1": "CANCELADO"
+}
+
+
+def handler(cur, message):
+
+    estado = ESTADOS[message["type"]]
+
+    cur.execute("""
+        INSERT INTO tarea5.rastreo (
+            pedido_id,
+            message_id,
+            estado
+        )
+        VALUES (%s, %s, %s)
+    """, (
+        message["pedido_id"],
+        message["message_id"],
+        estado
+    ))
+
+
+if __name__ == "__main__":
+    run_consumer("rastreo", handler)
+===== BINDINGS RABBITMQ =====
+Listing bindings for vhost logiandes...
+source_name	destination_name	destination_kind	routing_key
+	despacho.retry.120s	queue	despacho.retry.120s
+	despacho.retry.5s	queue	despacho.retry.5s
+	despacho.dlq	queue	despacho.dlq
+	orquestador.q	queue	orquestador.q
+	facturacion.q	queue	facturacion.q
+	rastreo.dlq	queue	rastreo.dlq
+	rastreo.retry.120s	queue	rastreo.retry.120s
+	rastreo.retry.30s	queue	rastreo.retry.30s
+	notificaciones.q	queue	notificaciones.q
+	rastreo.q	queue	rastreo.q
+	notificaciones.retry.30s	queue	notificaciones.retry.30s
+	despacho.retry.30s	queue	despacho.retry.30s
+	notificaciones.dlq	queue	notificaciones.dlq
+	credito.retry.5s	queue	credito.retry.5s
+	facturacion.dlq	queue	facturacion.dlq
+	despacho.q	queue	despacho.q
+	credito.retry.120s	queue	credito.retry.120s
+	facturacion.retry.5s	queue	facturacion.retry.5s
+	notificaciones.retry.5s	queue	notificaciones.retry.5s
+	notificaciones.retry.120s	queue	notificaciones.retry.120s
+	credito.retry.30s	queue	credito.retry.30s
+	credito.q	queue	credito.q
+	orquestador.retry.5s	queue	orquestador.retry.5s
+	facturacion.retry.120s	queue	facturacion.retry.120s
+	orquestador.retry.120s	queue	orquestador.retry.120s
+	facturacion.retry.30s	queue	facturacion.retry.30s
+	rastreo.retry.5s	queue	rastreo.retry.5s
+	orquestador.retry.30s	queue	orquestador.retry.30s
+	credito.dlq	queue	credito.dlq
+	orquestador.dlq	queue	orquestador.dlq
+logiandes.events	notificaciones.q	queue	pedido.cancelado.v1
+logiandes.commands	credito.q	queue	credito.reservar.v1
+logiandes.retry	rastreo.retry.5s	queue	rastreo.5
+logiandes.dlx	orquestador.dlq	queue	orquestador
+logiandes.dlx	credito.dlq	queue	credito
+logiandes.dlx	despacho.dlq	queue	despacho
+logiandes.retry	notificaciones.retry.120s	queue	notificaciones.120
+logiandes.resume	facturacion.q	queue	facturacion
+logiandes.retry	credito.retry.30s	queue	credito.30
+logiandes.events	rastreo.q	queue	pedido.cancelado.v1
+logiandes.commands	despacho.q	queue	vehiculo.asignar.v1
+logiandes.resume	credito.q	queue	credito
+logiandes.retry	rastreo.retry.30s	queue	rastreo.30
+logiandes.events	rastreo.q	queue	pedido.creado.v1
+logiandes.events	rastreo.q	queue	pedido.confirmado.v1
+logiandes.dlx	notificaciones.dlq	queue	notificaciones
+logiandes.retry	orquestador.retry.5s	queue	orquestador.5
+logiandes.events	orquestador.q	queue	credito.*.v1
+logiandes.events	orquestador.q	queue	pedido.creado.v1
+logiandes.retry	despacho.retry.120s	queue	despacho.120
+logiandes.retry	orquestador.retry.120s	queue	orquestador.120
+logiandes.commands	despacho.q	queue	vehiculo.liberar.v1
+logiandes.retry	notificaciones.retry.30s	queue	notificaciones.30
+logiandes.retry	rastreo.retry.120s	queue	rastreo.120
+logiandes.events	notificaciones.q	queue	pedido.confirmado.v1
+logiandes.resume	rastreo.q	queue	rastreo
+logiandes.resume	despacho.q	queue	despacho
+logiandes.dlx	rastreo.dlq	queue	rastreo
+logiandes.resume	notificaciones.q	queue	notificaciones
+logiandes.retry	credito.retry.120s	queue	credito.120
+logiandes.retry	facturacion.retry.5s	queue	facturacion.5
+logiandes.retry	facturacion.retry.120s	queue	facturacion.120
+logiandes.retry	facturacion.retry.30s	queue	facturacion.30
+logiandes.retry	orquestador.retry.30s	queue	orquestador.30
+logiandes.events	facturacion.q	queue	pedido.confirmado.v1
+logiandes.retry	notificaciones.retry.5s	queue	notificaciones.5
+logiandes.dlx	facturacion.dlq	queue	facturacion
+logiandes.resume	orquestador.q	queue	orquestador
+logiandes.retry	despacho.retry.30s	queue	despacho.30
+logiandes.commands	credito.q	queue	credito.liberar.v1
+logiandes.retry	credito.retry.5s	queue	credito.5
+logiandes.events	orquestador.q	queue	vehiculo.*.v1
+logiandes.retry	despacho.retry.5s	queue	despacho.5
+===== PERMISOS RASTREO =====
+Listing permissions for user "svc_rastreo" ...
+vhost	configure	write	read
+logiandes	^$	^logiandes\.(retry|dlx)$	^rastreo\.q$
+===== PERMISOS OUTBOX =====
+Listing permissions for user "svc_outbox" ...
+vhost	configure	write	read
+logiandes	^$	^logiandes\.(events|commands)$	^$

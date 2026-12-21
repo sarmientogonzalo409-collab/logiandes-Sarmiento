@@ -1,0 +1,14 @@
+===== VALIDACION PGBACKREST CHECK =====
+2026-12-20T11:19:31-05:00
+logiandes-data-pg1-1 recovery=f
+logiandes-data-pg2-1 recovery=t
+logiandes-data-pg3-1 recovery=t
+PRIMARIO: logiandes-data-pg1-1
+2026-12-20 16:19:31.588 P00   INFO: check command begin 2.50: --exec-id=44990-c18892fe --log-level-console=info --log-level-file=detail --log-path=/var/log/pgbackrest --pg1-path=/var/lib/postgresql/data/pgdata --pg1-port=5432 --pg1-socket-path=/var/run/postgresql --repo1-cipher-pass=<redacted> --repo2-cipher-pass=<redacted> --repo1-cipher-type=aes-256-cbc --repo2-cipher-type=aes-256-cbc --repo1-path=/pgbackrest --repo2-path=/pgbackrest --repo1-s3-bucket=logiandes-backups --repo2-s3-bucket=pg-backups --repo1-s3-endpoint=minio --repo2-s3-endpoint=s3-storage --repo1-s3-key=<redacted> --repo2-s3-key=<redacted> --repo1-s3-key-secret=<redacted> --repo2-s3-key-secret=<redacted> --repo1-s3-region=us-east-1 --repo2-s3-region=us-east-1 --repo1-s3-uri-style=path --repo2-s3-uri-style=path --repo1-storage-ca-file=/etc/postgresql/tls/ca.crt --repo2-storage-ca-file=/etc/pgbackrest/storage-ca.crt --repo1-storage-port=9000 --repo2-storage-port=9000 --repo1-storage-verify-tls --repo2-storage-verify-tls --repo1-type=s3 --repo2-type=s3 --stanza=logiandes
+2026-12-20 16:19:32.193 P00   INFO: check repo1 configuration (primary)
+2026-12-20 16:19:32.203 P00   INFO: check repo2 configuration (primary)
+2026-12-20 16:19:32.432 P00   INFO: check repo1 archive for WAL (primary)
+2026-12-20 16:19:33.091 P00   INFO: WAL segment 000000100000000200000011 successfully archived to '/pgbackrest/archive/logiandes/16-1/0000001000000002/000000100000000200000011-1404caff78e1008c5182723ec415b49d255f506b.gz' on repo1
+2026-12-20 16:19:33.091 P00   INFO: check repo2 archive for WAL (primary)
+2026-12-20 16:19:33.097 P00   INFO: WAL segment 000000100000000200000011 successfully archived to '/pgbackrest/archive/logiandes/16-1/0000001000000002/000000100000000200000011-1404caff78e1008c5182723ec415b49d255f506b.gz' on repo2
+2026-12-20 16:19:33.097 P00   INFO: check command end: completed successfully (1511ms)

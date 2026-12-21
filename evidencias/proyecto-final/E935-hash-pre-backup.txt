@@ -1,0 +1,12 @@
+BEGIN
+tarea5.compensaciones|2316|f840f34fbb4a8f4c2785c4de43cd85e4
+tarea5.creditos|33422|95ad3032b5d9073eb1c0edd777c009c3
+tarea5.facturas|31878|067cfedf8ec760394638faf43fa2aa98
+tarea5.inbox|308518|d54a190e41d9190d78571237153503f6
+tarea5.notificaciones|34194|48fc641cb4d5c1a7bce259596c3be9b8
+tarea5.outbox|208252|74ea2327b64cd45fc561886501f8abd5
+tarea5.pedidos|34194|236609766b7e78f223f6a1a5da1ff8c5
+tarea5.rastreo|68388|84876abf6402c97ade6f1bedf348b54a
+tarea5.saga_state|34194|be99ed9877ae377c89fddb4b1fcaaecf
+tarea5.vehiculos|32650|cd4d841b058eed516bb40c5a7ea9d156
+COMMIT

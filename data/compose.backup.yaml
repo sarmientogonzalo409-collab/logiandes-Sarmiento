@@ -1,6 +1,10 @@
 services:
 
   minio:
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
     image: logiandes/minio:1.0
     pull_policy: never
     hostname: minio

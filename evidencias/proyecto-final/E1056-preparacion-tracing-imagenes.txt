@@ -1,0 +1,23 @@
+===== CONSTRUCCION DE MICROSERVICIOS =====
+2026-12-20T12:48:21-05:00
+===== DOCKERFILES =====
+===== CONFIGURACION DE IMAGENES =====
+119:        "imagePullPolicy": "Never",
+250:    def local_probe(port, route, period, timeout, failures):
+253:            f"urlopen('http://127.0.0.1:{port}{route}', "
+268:        app["image"] = "logiandes-services:7.0.0"
+===== ARCHIVOS SQL =====
+services/sql/001_init_tarea5.sql
+===== DEPLOYMENTS ACTUALES =====
+NAME                 IMAGE
+credito              logiandes-services:7.0.0
+despacho             logiandes-services:7.0.0
+facturacion          logiandes-services:7.0.0
+facturacion-worker   logiandes-services:7.0.0
+gateway              owasp/modsecurity-crs:nginx
+keycloak             quay.io/keycloak/keycloak:26.8.2
+notificaciones       logiandes-services:7.0.0
+orquestador          logiandes-services:7.0.0
+outbox               logiandes-services:7.0.0
+pedidos              logiandes-services:7.0.0
+rastreo              logiandes-services:7.0.0

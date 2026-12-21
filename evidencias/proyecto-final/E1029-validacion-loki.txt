@@ -1,0 +1,14 @@
+===== VALIDACION CONFIGURACION LOKI =====
+2026-12-20T12:26:08-05:00
+-rw------- 1 gonzo gonzo 906 Dec 20 12:25 observability/loki/values.yaml
+-rw------- 1 gonzo gonzo 11K Dec 20 12:26 /tmp/loki-rendered.yaml
+===== RECURSOS GENERADOS =====
+      1 kind: ClusterRole
+      1 kind: ClusterRoleBinding
+      2 kind: ConfigMap
+      3 kind: Service
+      1 kind: ServiceAccount
+      1 kind: StatefulSet
+===== IMAGENES REQUERIDAS =====
+          image: docker.io/grafana/loki:3.6.11
+          image: docker.io/kiwigrid/k8s-sidecar:2.5.0

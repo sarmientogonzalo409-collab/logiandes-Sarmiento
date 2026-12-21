@@ -1,0 +1,32 @@
+===== RECUPERACION MINIO DISTRIBUIDO =====
+2026-12-20T11:51:33-05:00
+===== ESTADO CONTENEDORES =====
+/logiandes-storage-minio1-1 Estado=running Reinicios=135
+/logiandes-storage-minio2-1 Estado=running Reinicios=135
+/logiandes-storage-minio3-1 Estado=running Reinicios=135
+/logiandes-storage-minio4-1 Estado=running Reinicios=0
+===== LOGS MINIO 4 =====
+===== ESTADO VAULT =====
+Key                     Value
+---                     -----
+Seal Type               shamir
+Initialized             true
+Sealed                  false
+Total Shares            5
+Threshold               3
+Version                 1.20.4
+Build Date              2025-09-23T13:22:38Z
+Storage Type            raft
+Cluster Name            logiandes-vault
+Cluster ID              ab075b1d-598b-9005-ea44-138159002081
+Removed From Cluster    false
+HA Enabled              true
+HA Cluster              https://vault:8201
+HA Mode                 active
+Active Since            2026-12-20T16:10:38.644363203Z
+Raft Committed Index    421
+Raft Applied Index      421
+===== ESTADO KES =====
+Estado=running
+===== OBJETOS GENERADOS DURANTE FALLO =====
+[2026-12-20 16:51:16 UTC] 1.0MiB STANDARD failover-sse-20261220-115104/documentos.bin

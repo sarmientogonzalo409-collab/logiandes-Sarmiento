@@ -1,0 +1,7 @@
+===== VIGENCIA TOKEN JWT =====
+2026-12-20T19:11:36-05:00
+Emisor: https://api.logiandes.local:8443/realms/logiandes
+Audiencia: logiandes-api
+Expiracion: 2026-12-20 16:58:22+00:00
+Segundos restantes: -25994
+Estado: EXPIRADO

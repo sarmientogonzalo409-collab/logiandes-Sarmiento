@@ -1,0 +1,3 @@
+===== ARCHIVOS DE RECUPERACION VAULT =====
+/home/gonzo/proyectos/logiandes-entrega/storage/secrets/vault/vault-init.json
+/home/gonzo/proyectos/logiandes-entrega/storage/scripts/unseal_vault.sh

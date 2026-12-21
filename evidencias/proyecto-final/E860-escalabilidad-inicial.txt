@@ -1,0 +1,26 @@
+===== ESCALABILIDAD INICIAL HPA Y KEDA =====
+2026-12-20T10:24:11-05:00
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   4m45s
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   4m45s
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   4m45s
+NAME                                 REFERENCE                       TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+api-pedidos                          Deployment/pedidos              cpu: 23%/60%, 0/2    2         3         2          8m34s
+keda-hpa-facturacion-worker-scaler   Deployment/facturacion-worker   <unknown>/20 (avg)   1         2         0          4m45s
+keda-hpa-notificaciones-scaler       Deployment/notificaciones       <unknown>/20 (avg)   1         2         0          4m45s
+keda-hpa-rastreo-scaler              Deployment/rastreo              0/20 (avg)           1         2         1          4m44s
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+credito              1/1     1            1           73m
+despacho             1/1     1            1           73m
+facturacion          1/1     1            1           73m
+facturacion-worker   0/0     0            0           73m
+gateway              1/1     1            1           72m
+keycloak             1/1     1            1           9h
+notificaciones       0/0     0            0           73m
+orquestador          1/1     1            1           73m
+outbox               1/1     1            1           73m
+pedidos              2/2     2            2           73m
+rastreo              1/1     1            1           73m
+               total        used        free      shared  buff/cache   available
+Mem:           9.7Gi       5.6Gi       152Mi       188Mi       4.4Gi       4.1Gi
+Swap:          4.0Gi        19Mi       4.0Gi

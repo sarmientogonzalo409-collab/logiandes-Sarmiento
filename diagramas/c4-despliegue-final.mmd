@@ -1,0 +1,137 @@
+flowchart TB
+
+    USR["Cliente corporativo / Auditor"]
+    ADM["Administrador TI"]
+
+    subgraph HOST["Equipo local - WSL / Docker"]
+
+        subgraph KIND["Kubernetes KIND - v1.37.0"]
+
+            subgraph N0["Control Plane"]
+                CP["Control de Kubernetes"]
+                R0["RabbitMQ 0"]
+            end
+
+            subgraph N1["Worker 1"]
+                R1["RabbitMQ 1"]
+            end
+
+            subgraph N2["Worker 2"]
+                R2["RabbitMQ 2"]
+            end
+
+            subgraph APP["Namespace logiandes - workloads distribuidos"]
+                GW["Gateway HTTPS / WAF"]
+                KC["Keycloak"]
+                API["Pedidos API - HPA 2 a 3"]
+                MS["Microservicios Python 8.0.0"]
+                FW["Facturacion Worker - KEDA"]
+                NT["Notificaciones - KEDA"]
+                RA["Rastreo - KEDA"]
+                IST["Istio mTLS STRICT"]
+            end
+
+            subgraph MON["Namespace monitoring"]
+                PROM["Prometheus"]
+                GRAF["Grafana"]
+                LOKI["Loki"]
+                TEMPO["Tempo"]
+                ALLOY["Alloy"]
+                ADAPTER["Prometheus Adapter"]
+            end
+
+            subgraph SCALE["Control de escalabilidad"]
+                HPA["HPA / Metrics Server"]
+                KEDA["KEDA"]
+            end
+
+            R0 --- R1
+            R1 --- R2
+            R2 --- R0
+
+        end
+
+        subgraph DATA["Red Docker logiandes-data"]
+            HA["HAProxy PostgreSQL"]
+            PG1["PostgreSQL / Patroni 1"]
+            PG2["PostgreSQL / Patroni 2"]
+            PG3["PostgreSQL / Patroni 3"]
+            ETCD["etcd - 3 miembros"]
+            PGB["pgBackRest"]
+            MIN1["MinIO independiente - Repo 1"]
+            HA --> PG1
+            HA --> PG2
+            HA --> PG3
+            PG1 <-.-> PG2
+            PG2 <-.-> PG3
+            PG1 <-.-> PG3
+            ETCD --- PG1
+            ETCD --- PG2
+            ETCD --- PG3
+        end
+
+        subgraph STORAGE["Servicios de almacenamiento Docker"]
+            S3["HAProxy S3"]
+            MIN4["MinIO distribuido - 4 nodos"]
+            KES["KES"]
+            VAULT["Vault"]
+            S3 --> MIN4
+            MIN4 --> KES
+            KES --> VAULT
+        end
+
+    end
+
+    USR -->|HTTPS 18443 local| GW
+    ADM -->|Port-forward 13000| GRAF
+    GW --> KC
+    GW --> API
+    API --> MS
+    API -->|TLS 5432| HA
+    MS -->|TLS 5432| HA
+    FW --> HA
+    NT --> HA
+    RA --> HA
+
+    MS <-->|AMQPS 5671| R0
+    FW <-->|AMQPS| R0
+    NT <-->|AMQPS| R0
+    RA <-->|AMQPS| R0
+
+    PG1 -.-> PGB
+    PG2 -.-> PGB
+    PG3 -.-> PGB
+    PGB --> MIN1
+    PGB --> S3
+
+    API -.->|OTLP HTTP| TEMPO
+    MS -.->|OTLP HTTP| TEMPO
+    FW -.-> TEMPO
+    NT -.-> TEMPO
+    RA -.-> TEMPO
+
+    APP -.-> ALLOY
+    ALLOY --> LOKI
+    APP -.-> PROM
+    R0 -.-> PROM
+    R1 -.-> PROM
+    R2 -.-> PROM
+
+    GRAF --> PROM
+    GRAF --> LOKI
+    GRAF --> TEMPO
+
+    PROM --> ADAPTER
+    ADAPTER --> HPA
+    HPA -.-> API
+    KEDA -.-> FW
+    KEDA -.-> NT
+    KEDA -.-> RA
+
+    classDef security fill:#dbeafe,stroke:#2563eb,color:#111827
+    classDef data fill:#dcfce7,stroke:#16a34a,color:#111827
+    classDef monitor fill:#fef3c7,stroke:#d97706,color:#111827
+
+    class GW,KC,IST,KES,VAULT security
+    class PG1,PG2,PG3,HA,PGB,MIN1,MIN4,S3,ETCD data
+    class PROM,GRAF,LOKI,TEMPO,ALLOY,ADAPTER,HPA,KEDA monitor

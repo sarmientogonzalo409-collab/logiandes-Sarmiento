@@ -1,0 +1,76 @@
+===== ESTADO INICIAL IDEMPOTENCIA RETRY DLQ =====
+2026-12-20T10:50:38-05:00
+===== DEPLOYMENTS =====
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+credito              1/1     1            1           100m
+despacho             1/1     1            1           100m
+facturacion          1/1     1            1           100m
+facturacion-worker   0/0     0            0           100m
+gateway              1/1     1            1           98m
+keycloak             1/1     1            1           9h
+notificaciones       0/0     0            0           100m
+orquestador          1/1     1            1           100m
+outbox               1/1     1            1           100m
+pedidos              2/2     2            2           100m
+rastreo              1/1     1            1           100m
+===== COLAS RABBITMQ =====
+Timeout: 60.0 seconds ...
+Listing queues for vhost logiandes ...
+name	type	messages_ready	messages_unacknowledged	consumers
+despacho.retry.120s	quorum	0	0	0
+despacho.retry.5s	quorum	0	0	0
+despacho.dlq	quorum	0	0	0
+orquestador.q	quorum	0	0	1
+facturacion.q	quorum	0	0	0
+rastreo.dlq	quorum	0	0	0
+rastreo.retry.120s	quorum	0	0	0
+rastreo.retry.30s	quorum	0	0	0
+notificaciones.q	quorum	0	0	0
+rastreo.q	quorum	0	0	1
+notificaciones.retry.30s	quorum	0	0	0
+despacho.retry.30s	quorum	0	0	0
+notificaciones.dlq	quorum	0	0	0
+credito.retry.5s	quorum	0	0	0
+facturacion.dlq	quorum	0	0	0
+despacho.q	quorum	0	0	1
+credito.retry.120s	quorum	0	0	0
+facturacion.retry.5s	quorum	0	0	0
+notificaciones.retry.5s	quorum	0	0	0
+notificaciones.retry.120s	quorum	0	0	0
+credito.retry.30s	quorum	0	0	0
+credito.q	quorum	0	0	1
+orquestador.retry.5s	quorum	0	0	0
+facturacion.retry.120s	quorum	0	0	0
+orquestador.retry.120s	quorum	0	0	0
+facturacion.retry.30s	quorum	0	0	0
+rastreo.retry.5s	quorum	0	0	0
+orquestador.retry.30s	quorum	0	0	0
+credito.dlq	quorum	0	0	0
+orquestador.dlq	quorum	0	0	0
+===== POLITICAS RABBITMQ =====
+Listing policies for vhost "logiandes" ...
+vhost	name	pattern	apply-to	definition	priority
+logiandes	notificaciones-retry-120	^notificaciones\.retry\.120s$	quorum_queues	{"dead-letter-exchange":"logiandes.resume","dead-letter-routing-key":"notificaciones","dead-letter-strategy":"at-least-once","message-ttl":120000,"overflow":"reject-publish"}	10
+logiandes	notificaciones-retry-5	^notificaciones\.retry\.5s$	quorum_queues	{"dead-letter-exchange":"logiandes.resume","dead-letter-routing-key":"notificaciones","dead-letter-strategy":"at-least-once","message-ttl":5000,"overflow":"reject-publish"}	10
+logiandes	notificaciones-retry-30	^notificaciones\.retry\.30s$	quorum_queues	{"dead-letter-exchange":"logiandes.resume","dead-letter-routing-key":"notificaciones","dead-letter-strategy":"at-least-once","message-ttl":30000,"overflow":"reject-publish"}	10
+logiandes	facturacion-business	^facturacion\.q$	quorum_queues	{"dead-letter-exchange":"logiandes.dlx","dead-letter-routing-key":"facturacion","dead-letter-strategy":"at-least-once","delivery-limit":5,"overflow":"reject-publish"}	10
+logiandes	credito-business	^credito\.q$	quorum_queues	{"dead-letter-exchange":"logiandes.dlx","dead-letter-routing-key":"credito","dead-letter-strategy":"at-least-once","delivery-limit":5,"overflow":"reject-publish"}	10
+logiandes	notificaciones-business	^notificaciones\.q$	quorum_queues	{"dead-letter-exchange":"logiandes.dlx","dead-letter-routing-key":"notificaciones","dead-letter-strategy":"at-least-once","delivery-limit":5,"overflow":"reject-publish"}	10
+logiandes	orquestador-retry-5	^orquestador\.retry\.5s$	quorum_queues	{"dead-letter-exchange":"logiandes.resume","dead-letter-routing-key":"orquestador","dead-letter-strategy":"at-least-once","message-ttl":5000,"overflow":"reject-publish"}	10
+logiandes	credito-retry-120	^credito\.retry\.120s$	quorum_queues	{"dead-letter-exchange":"logiandes.resume","dead-letter-routing-key":"credito","dead-letter-strategy":"at-least-once","message-ttl":120000,"overflow":"reject-publish"}	10
+logiandes	orquestador-retry-30	^orquestador\.retry\.30s$	quorum_queues	{"dead-letter-exchange":"logiandes.resume","dead-letter-routing-key":"orquestador","dead-letter-strategy":"at-least-once","message-ttl":30000,"overflow":"reject-publish"}	10
+logiandes	despacho-retry-5	^despacho\.retry\.5s$	quorum_queues	{"dead-letter-exchange":"logiandes.resume","dead-letter-routing-key":"despacho","dead-letter-strategy":"at-least-once","message-ttl":5000,"overflow":"reject-publish"}	10
+logiandes	facturacion-retry-120	^facturacion\.retry\.120s$	quorum_queues	{"dead-letter-exchange":"logiandes.resume","dead-letter-routing-key":"facturacion","dead-letter-strategy":"at-least-once","message-ttl":120000,"overflow":"reject-publish"}	10
+logiandes	rastreo-retry-5	^rastreo\.retry\.5s$	quorum_queues	{"dead-letter-exchange":"logiandes.resume","dead-letter-routing-key":"rastreo","dead-letter-strategy":"at-least-once","message-ttl":5000,"overflow":"reject-publish"}	10
+logiandes	rastreo-business	^rastreo\.q$	quorum_queues	{"dead-letter-exchange":"logiandes.dlx","dead-letter-routing-key":"rastreo","dead-letter-strategy":"at-least-once","delivery-limit":5,"overflow":"reject-publish"}	10
+logiandes	orquestador-business	^orquestador\.q$	quorum_queues	{"dead-letter-exchange":"logiandes.dlx","dead-letter-routing-key":"orquestador","dead-letter-strategy":"at-least-once","delivery-limit":5,"overflow":"reject-publish"}	10
+logiandes	rastreo-retry-120	^rastreo\.retry\.120s$	quorum_queues	{"dead-letter-exchange":"logiandes.resume","dead-letter-routing-key":"rastreo","dead-letter-strategy":"at-least-once","message-ttl":120000,"overflow":"reject-publish"}	10
+logiandes	facturacion-retry-5	^facturacion\.retry\.5s$	quorum_queues	{"dead-letter-exchange":"logiandes.resume","dead-letter-routing-key":"facturacion","dead-letter-strategy":"at-least-once","message-ttl":5000,"overflow":"reject-publish"}	10
+logiandes	despacho-business	^despacho\.q$	quorum_queues	{"dead-letter-exchange":"logiandes.dlx","dead-letter-routing-key":"despacho","dead-letter-strategy":"at-least-once","delivery-limit":5,"overflow":"reject-publish"}	10
+logiandes	credito-retry-5	^credito\.retry\.5s$	quorum_queues	{"dead-letter-exchange":"logiandes.resume","dead-letter-routing-key":"credito","dead-letter-strategy":"at-least-once","message-ttl":5000,"overflow":"reject-publish"}	10
+logiandes	rastreo-retry-30	^rastreo\.retry\.30s$	quorum_queues	{"dead-letter-exchange":"logiandes.resume","dead-letter-routing-key":"rastreo","dead-letter-strategy":"at-least-once","message-ttl":30000,"overflow":"reject-publish"}	10
+logiandes	orquestador-retry-120	^orquestador\.retry\.120s$	quorum_queues	{"dead-letter-exchange":"logiandes.resume","dead-letter-routing-key":"orquestador","dead-letter-strategy":"at-least-once","message-ttl":120000,"overflow":"reject-publish"}	10
+logiandes	despacho-retry-30	^despacho\.retry\.30s$	quorum_queues	{"dead-letter-exchange":"logiandes.resume","dead-letter-routing-key":"despacho","dead-letter-strategy":"at-least-once","message-ttl":30000,"overflow":"reject-publish"}	10
+logiandes	facturacion-retry-30	^facturacion\.retry\.30s$	quorum_queues	{"dead-letter-exchange":"logiandes.resume","dead-letter-routing-key":"facturacion","dead-letter-strategy":"at-least-once","message-ttl":30000,"overflow":"reject-publish"}	10
+logiandes	credito-retry-30	^credito\.retry\.30s$	quorum_queues	{"dead-letter-exchange":"logiandes.resume","dead-letter-routing-key":"credito","dead-letter-strategy":"at-least-once","message-ttl":30000,"overflow":"reject-publish"}	10
+logiandes	despacho-retry-120	^despacho\.retry\.120s$	quorum_queues	{"dead-letter-exchange":"logiandes.resume","dead-letter-routing-key":"despacho","dead-letter-strategy":"at-least-once","message-ttl":120000,"overflow":"reject-publish"}	10

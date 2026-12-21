@@ -1,0 +1,261 @@
+===== LOGS COMPONENTES ALMACENAMIENTO =====
+2026-12-20T11:07:43-05:00
+
+===== CONTENEDOR: logiandes-data-minio-1 =====
+Estado=running Reinicios=0 ExitCode=0
+FATAL Unable to load the TLS configuration: too many open files
+FATAL Unable to load the TLS configuration: too many open files
+FATAL Unable to load the TLS configuration: too many open files
+FATAL Unable to load the TLS configuration: too many open files
+FATAL Unable to load the TLS configuration: too many open files
+FATAL Unable to load the TLS configuration: too many open files
+FATAL Unable to load the TLS configuration: too many open files
+FATAL Unable to load the TLS configuration: too many open files
+FATAL Unable to load the TLS configuration: too many open files
+FATAL Unable to load the TLS configuration: too many open files
+MinIO Object Storage Server
+Copyright: 2015-2026 MinIO, Inc.
+License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+Version: DEVELOPMENT.GOGET (go1.24.13 linux/amd64)
+
+API: https://10.0.21.30:9000  https://127.0.0.1:9000 
+WebUI: https://10.0.21.30:9001 https://127.0.0.1:9001  
+
+Docs: https://docs.min.io
+MinIO Object Storage Server
+Copyright: 2015-2026 MinIO, Inc.
+License: GNU AGPLv3 - https://www.gnu.org/licenses/agpl-3.0.html
+Version: DEVELOPMENT.GOGET (go1.24.13 linux/amd64)
+
+API: https://10.0.21.30:9000  https://127.0.0.1:9000 
+WebUI: https://10.0.21.30:9001 https://127.0.0.1:9001  
+
+Docs: https://docs.min.io
+
+===== CONTENEDOR: logiandes-storage-minio4-1 =====
+Estado=restarting Reinicios=132 ExitCode=1
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp 10.0.21.51:7373: connect: connection refused
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp 10.0.21.51:7373: connect: connection refused
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+
+===== CONTENEDOR: logiandes-storage-minio2-1 =====
+Estado=restarting Reinicios=132 ExitCode=1
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp 10.0.21.51:7373: connect: connection refused
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp 10.0.21.51:7373: connect: connection refused
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+
+===== CONTENEDOR: logiandes-storage-minio1-1 =====
+Estado=restarting Reinicios=132 ExitCode=1
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp 10.0.21.51:7373: connect: connection refused
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp 10.0.21.51:7373: connect: connection refused
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+
+===== CONTENEDOR: logiandes-storage-minio3-1 =====
+Estado=restarting Reinicios=132 ExitCode=1
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp 10.0.21.51:7373: connect: connection refused
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+FATAL Failed to connect to KMS: failed to generate data key with KMS key: kes: connection error: Post "https://kes:7373/v1/key/generate/clave-minio-interna-1": dial tcp: lookup kes on 127.0.0.11:53: server misbehaving
+
+===== CONTENEDOR: logiandes-storage-kes-1 =====
+Estado=restarting Reinicios=128 ExitCode=1
+
+URL: PUT https://vault:8200/v1/auth/approle/login
+Code: 503. Errors:
+
+* Vault is sealed
+Error: Error making API request.
+
+URL: PUT https://vault:8200/v1/auth/approle/login
+Code: 503. Errors:
+
+* Vault is sealed
+Error: Error making API request.
+
+URL: PUT https://vault:8200/v1/auth/approle/login
+Code: 503. Errors:
+
+* Vault is sealed
+Error: Error making API request.
+
+URL: PUT https://vault:8200/v1/auth/approle/login
+Code: 503. Errors:
+
+* Vault is sealed
+Error: Error making API request.
+
+URL: PUT https://vault:8200/v1/auth/approle/login
+Code: 503. Errors:
+
+* Vault is sealed
+Error: Error making API request.
+
+URL: PUT https://vault:8200/v1/auth/approle/login
+Code: 503. Errors:
+
+* Vault is sealed
+
+===== CONTENEDOR: logiandes-storage-vault-1 =====
+Estado=running Reinicios=0 ExitCode=0
+2026-12-20T05:09:50.826Z [WARN]  core.raft: skipping new raft TLS config creation, keys are pending
+2026-12-20T05:15:00.831Z [WARN]  core.raft: skipping new raft TLS config creation, keys are pending
+2026-12-20T05:20:10.832Z [WARN]  core.raft: skipping new raft TLS config creation, keys are pending
+2026-12-20T05:25:20.833Z [WARN]  core.raft: skipping new raft TLS config creation, keys are pending
+2026-12-20T05:30:30.833Z [WARN]  core.raft: skipping new raft TLS config creation, keys are pending
+2026-12-20T05:35:40.835Z [WARN]  core.raft: skipping new raft TLS config creation, keys are pending
+2026-12-20T05:40:50.837Z [WARN]  core.raft: skipping new raft TLS config creation, keys are pending
+2026-12-20T05:46:00.838Z [WARN]  core.raft: skipping new raft TLS config creation, keys are pending
+2026-12-20T05:51:10.839Z [WARN]  core.raft: skipping new raft TLS config creation, keys are pending
+2026-12-20T05:56:20.842Z [WARN]  core.raft: skipping new raft TLS config creation, keys are pending
+2026-12-20T06:01:30.843Z [WARN]  core.raft: skipping new raft TLS config creation, keys are pending
+2026-12-20T06:06:40.844Z [WARN]  core.raft: skipping new raft TLS config creation, keys are pending
+2026-12-20T06:11:50.845Z [WARN]  core.raft: skipping new raft TLS config creation, keys are pending
+==> Vault server configuration:
+
+Administrative Namespace: 
+             Api Address: https://vault:8200
+                     Cgo: disabled
+         Cluster Address: https://vault:8201
+2026-12-20T14:00:16.908Z [INFO]  proxy environment: http_proxy="" https_proxy="" no_proxy=""
+2026-12-20T14:00:16.968Z [INFO]  incrementing seal generation: generation=1
+2026-12-20T14:00:16.969Z [INFO]  core: Initializing version history cache for core
+2026-12-20T14:00:16.969Z [INFO]  events: Starting event system
+   Environment Variables: HOME, HOSTNAME, NAME, PATH, VAULT_ADDR, VAULT_CACERT, VERSION
+              Go Version: go1.24.6
+              Listener 1: tcp (addr: "0.0.0.0:8200", cluster address: "0.0.0.0:8201", disable_request_limiter: "false", max_json_array_element_count: "10000", max_json_depth: "300", max_json_object_entry_count: "10000", max_json_string_value_length: "1048576", max_request_duration: "1m30s", max_request_size: "33554432", tls: "enabled")
+               Log Level: 
+                   Mlock: supported: true, enabled: false
+           Recovery Mode: false
+                 Storage: raft (HA available)
+                 Version: Vault v1.20.4, built 2025-09-23T13:22:38Z
+             Version Sha: 55bd8f18c6c84aa89fdede4850a622c57f03bd7e
+
+==> Vault server started! Log data will stream in below:
+

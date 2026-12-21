@@ -1,0 +1,45 @@
+===== VALIDACION SSE KMS PROYECTO FINAL =====
+2026-12-20T11:13:47-05:00
+======================================
+BUCKET: pg-backups
+CLAVE ESPERADA: clave-pgbackups-1
+======================================
+===== CARGA DEL OBJETO =====
+ 0 B / ?  0 B / ?  0 B / ?  0 B / ?  0 B / ?  0 B / ?  0 B / ?  0 B / ?  0 B / ?  0 B / ?  0 B / ?  0 B / ?  0 B / ?  0 B / ?  0 B / ?  0 B / ?  1.00 MiB / ?  507.77 KiB/s 1.00 MiB / ?  478.05 KiB/s1048576 bytes -> `pgbackrest/pg-backups/proyecto-final/sse-20261220-111347/pgbackups.bin`
+===== METADATOS DEL OBJETO =====
+Name      : pgbackups.bin
+Date      : 2026-12-20 16:13:50 UTC 
+Size      : 1.0 MiB 
+ETag      : 64a53e6e8aac452609e8b1d72ef6c0d7-1 
+VersionID : 77b32dd7-433f-4b20-933c-d030e90895d9 
+Type      : file 
+Checksum  : CRC32C:RhDXGA==-1
+Encryption: SSE-KMS (arn:aws:kms:clave-pgbackups-1)
+Metadata  :
+  Content-Type: application/octet-stream 
+OK: Cifrado SSE-KMS confirmado
+OK: Clave KMS correcta
+===== RECUPERACION DEL OBJETO =====
+===== VALIDACION SHA-256 =====
+48cb6286d0958de70e87e998a5645e647b33f0b93f54eaee500cffa7112252d2  secrets/pruebas-sse/pgbackups.bin
+48cb6286d0958de70e87e998a5645e647b33f0b93f54eaee500cffa7112252d2  secrets/pruebas-sse/pgbackups-final-recuperado.bin
+OK: Integridad del objeto recuperado
+
+======================================
+BUCKET: documentos
+CLAVE ESPERADA: clave-documentos-1
+======================================
+===== CARGA DEL OBJETO =====
+ 0 B / ?  1.00 MiB / ?  7.86 MiB/s1048576 bytes -> `documentos/documentos/proyecto-final/sse-20261220-111347/documentos.bin`
+===== METADATOS DEL OBJETO =====
+Name      : documentos.bin
+Date      : 2026-12-20 16:13:53 UTC 
+Size      : 1.0 MiB 
+ETag      : 88bf6b5275f3357f71dc1fda6ec52767-1 
+VersionID : 6f9310b9-3e17-49a0-8c97-2ccf51c8f10e 
+Type      : file 
+Checksum  : CRC32C:NRcwtw==-1
+Encryption: SSE-KMS (arn:aws:kms:clave-documentos-2)
+Metadata  :
+  Content-Type: application/octet-stream 
+ERROR: Clave KMS esperada no identificada

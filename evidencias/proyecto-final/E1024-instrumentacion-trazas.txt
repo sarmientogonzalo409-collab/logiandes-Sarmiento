@@ -1,0 +1,7 @@
+===== INSTRUMENTACION DE TRAZAS =====
+2026-12-20T12:22:06-05:00
+services/requirements.txt:13:opentelemetry-api==1.46.1
+===== CONFIGURACION TELEMETRIA ISTIO =====
+No resources found
+===== DEPENDENCIAS PYTHON =====
+services/requirements.txt

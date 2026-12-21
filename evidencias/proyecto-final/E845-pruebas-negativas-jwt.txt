@@ -1,0 +1,22 @@
+==================================================
+PRUEBA: SIN TOKEN
+HTTP ESPERADO: 401
+HTTP OBTENIDO: 401
+RESULTADO: PASS
+==================================================
+PRUEBA: TOKEN INVALIDO
+HTTP ESPERADO: 401
+HTTP OBTENIDO: 401
+RESULTADO: PASS
+==================================================
+PRUEBA: FIRMA MANIPULADA
+HTTP ESPERADO: 401
+HTTP OBTENIDO: 401
+RESULTADO: PASS
+==================================================
+PRUEBA: TOKEN VALIDO
+HTTP ESPERADO: 200
+HTTP OBTENIDO: 200
+RESULTADO: PASS
+==================================================
+PRUEBAS EXITOSAS: 4/4

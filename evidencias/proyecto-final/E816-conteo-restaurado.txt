@@ -1,0 +1,11 @@
+public.pedidos_conf|2681
+tarea5.compensaciones|2307
+tarea5.creditos|33107
+tarea5.facturas|31569
+tarea5.inbox|305653
+tarea5.notificaciones|33876
+tarea5.outbox|206332
+tarea5.pedidos|33876
+tarea5.rastreo|67752
+tarea5.saga_state|33876
+tarea5.vehiculos|32338

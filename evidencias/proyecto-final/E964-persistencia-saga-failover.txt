@@ -1,0 +1,41 @@
+===== PEDIDOS GENERADOS =====
+                 referencia                 |   estado   | monto  | duracion_segundos 
+--------------------------------------------+------------+--------+-------------------
+ PF-FAILOVER-PG-ba3731b1-FALLO_CONFIRMACION | CANCELADO  | 150.00 |             3.265
+ PF-FAILOVER-PG-ba3731b1-NORMAL             | CONFIRMADO | 150.00 |             1.882
+ PF-FAILOVER-PG-ba3731b1-SIN_CREDITO        | CANCELADO  | 150.00 |             0.673
+ PF-FAILOVER-PG-ba3731b1-SIN_VEHICULO       | CANCELADO  | 150.00 |             2.953
+(4 rows)
+
+===== CREDITOS VEHICULOS Y FACTURAS =====
+                 referencia                 |  credito  | vehiculo | factura | monto_factura 
+--------------------------------------------+-----------+----------+---------+---------------
+ PF-FAILOVER-PG-ba3731b1-FALLO_CONFIRMACION | LIBERADO  | LIBERADO |         |              
+ PF-FAILOVER-PG-ba3731b1-NORMAL             | RESERVADO | ASIGNADO |   31924 |        150.00
+ PF-FAILOVER-PG-ba3731b1-SIN_CREDITO        |           |          |         |              
+ PF-FAILOVER-PG-ba3731b1-SIN_VEHICULO       | LIBERADO  |          |         |              
+(4 rows)
+
+===== COMPENSACIONES =====
+                 referencia                 |      accion      
+--------------------------------------------+------------------
+ PF-FAILOVER-PG-ba3731b1-FALLO_CONFIRMACION | LIBERAR_CREDITO
+ PF-FAILOVER-PG-ba3731b1-FALLO_CONFIRMACION | LIBERAR_VEHICULO
+ PF-FAILOVER-PG-ba3731b1-SIN_VEHICULO       | LIBERAR_CREDITO
+(3 rows)
+
+===== OUTBOX =====
+ total | publicados | pendientes 
+-------+------------+------------
+    28 |         28 |          0
+(1 row)
+
+===== NOTIFICACIONES =====
+                 referencia                 |     tipo     
+--------------------------------------------+--------------
+ PF-FAILOVER-PG-ba3731b1-FALLO_CONFIRMACION | CANCELACION
+ PF-FAILOVER-PG-ba3731b1-NORMAL             | CONFIRMACION
+ PF-FAILOVER-PG-ba3731b1-SIN_CREDITO        | CANCELACION
+ PF-FAILOVER-PG-ba3731b1-SIN_VEHICULO       | CANCELACION
+(4 rows)
+

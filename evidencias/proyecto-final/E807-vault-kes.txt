@@ -1,0 +1,44 @@
+=== E807 RECUPERACION VAULT Y KES ===
+2026-12-19T23:20:04-05:00
+=== VAULT ===
+Key                     Value
+---                     -----
+Seal Type               shamir
+Initialized             true
+Sealed                  false
+Total Shares            5
+Threshold               3
+Version                 1.20.4
+Build Date              2025-09-23T13:22:38Z
+Storage Type            raft
+Cluster Name            logiandes-vault
+Cluster ID              ab075b1d-598b-9005-ea44-138159002081
+Removed From Cluster    false
+HA Enabled              true
+HA Cluster              https://vault:8201
+HA Mode                 active
+Active Since            2026-12-20T04:17:10.81007925Z
+Raft Committed Index    311
+Raft Applied Index      311
+=== ESTADO KES ===
+Estado: running | Reinicios: 0
+=== LOGS KES ===
+URL: PUT https://vault:8200/v1/auth/approle/login
+Code: 503. Errors:
+
+* Vault is sealed
+Version                           2025-03-12T09-35-18Z    commit=3516828509b215fe55dde6676f219f79f101aea8
+Runtime                           go1.24.1 linux/amd64    compiler=gc
+License                           AGPLv3                  https://www.gnu.org/licenses/agpl-3.0.html
+Copyright                         MinIO, Inc.  2015-2026  https://min.io
+
+KMS                               Hashicorp Vault: https://vault:8200
+API                               · https://127.0.0.1:7373
+            · https://10.0.21.51:7373
+
+Docs                              https://min.io/docs/kes
+
+Logs                              error=stderr level=INFO
+
+=> Server is up and running...
+

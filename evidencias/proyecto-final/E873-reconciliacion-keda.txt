@@ -1,0 +1,43 @@
+===== RECONCILIACION CARGA MASIVA KEDA =====
+2026-12-20T10:42:22-05:00
+===== ESTADOS DE PEDIDOS =====
+   estado   | cantidad 
+------------+----------
+ CONFIRMADO |      300
+(1 row)
+
+===== DURACION SAGA =====
+ pedidos_finalizados | promedio_segundos | minimo_segundos | maximo_segundos 
+---------------------+-------------------+-----------------+-----------------
+                 300 |            42.488 |           6.154 |          48.731
+(1 row)
+
+===== FACTURAS =====
+ facturas | pedidos_facturados | monto_total 
+----------+--------------------+-------------
+      300 |                300 |    45000.00
+(1 row)
+
+===== NOTIFICACIONES =====
+     tipo     | cantidad 
+--------------+----------
+ CONFIRMACION |      300
+(1 row)
+
+===== OUTBOX =====
+ eventos | publicados | pendientes 
+---------+------------+------------
+    1800 |       1800 |          0
+(1 row)
+
+===== INBOX =====
+   consumidor   | eventos_procesados 
+----------------+--------------------
+ credito        |                300
+ despacho       |                300
+ facturacion    |                300
+ notificaciones |                300
+ orquestador    |                900
+ rastreo        |                600
+(6 rows)
+

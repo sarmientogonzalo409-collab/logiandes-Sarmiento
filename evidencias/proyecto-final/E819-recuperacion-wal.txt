@@ -1,0 +1,29 @@
+=== E819 RECUPERACION WAL ===
+2026-12-19T23:39:41-05:00
+2026-12-20 04:37:46.316 UTC [64] LOG:  starting backup recovery with redo LSN 1/D1000028, checkpoint LSN 1/D1000060, on timeline ID 15
+2026-12-20 04:37:46.350 UTC [64] LOG:  restored log file "0000000F.history" from archive
+2026-12-20 04:37:46.441 UTC [64] LOG:  restored log file "0000000F00000001000000D1" from archive
+2026-12-20 04:37:46.567 UTC [64] LOG:  restored log file "0000000F00000001000000D2" from archive
+2026-12-20 04:37:46.605 UTC [64] LOG:  completed backup recovery with redo LSN 1/D1000028 and end LSN 1/D2000088
+2026-12-20 04:37:46.605 UTC [64] LOG:  consistent recovery state reached at 1/D2000088
+2026-12-20 04:37:46.687 UTC [64] LOG:  restored log file "0000000F00000001000000D2" from archive
+2026-12-20 04:37:46.731 UTC [64] LOG:  selected new timeline ID: 16
+2026-12-20 04:37:46.822 UTC [64] LOG:  restored log file "0000000F.history" from archive
+2026-12-20 04:37:46.826 UTC [64] LOG:  archive recovery complete
+2026-12-20 04:37:46.852 UTC [61] LOG:  database system is ready to accept connections
+=== ESTADO POSTGRESQL RESTAURADO ===
+ pg_is_in_recovery | pg_last_wal_replay_lsn 
+-------------------+------------------------
+ f                 | 1/D2000088
+(1 row)
+
+ archive_mode 
+--------------
+ off
+(1 row)
+
+ listen_addresses 
+------------------
+ 
+(1 row)
+

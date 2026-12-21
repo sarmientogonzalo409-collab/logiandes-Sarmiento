@@ -1,0 +1,151 @@
+===== ESTADO DEFINITIVO LOGIANDES =====
+2026-12-20T11:54:30-05:00
+===== RECURSOS HOST =====
+               total        used        free      shared  buff/cache   available
+Mem:           9.7Gi       6.3Gi       171Mi       337Mi       3.7Gi       3.4Gi
+Swap:          4.0Gi       433Mi       3.6Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G   63G  894G   7% /
+===== NODOS KUBERNETES =====
+NAME                            STATUS   ROLES           AGE   VERSION
+logiandes-final-control-plane   Ready    control-plane   11h   v1.37.0
+logiandes-final-worker          Ready    <none>          11h   v1.37.0
+logiandes-final-worker2         Ready    <none>          11h   v1.37.0
+===== DEPLOYMENTS =====
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+credito              1/1     1            1           163m
+despacho             1/1     1            1           163m
+facturacion          1/1     1            1           163m
+facturacion-worker   1/1     1            1           163m
+gateway              1/1     1            1           162m
+keycloak             1/1     1            1           10h
+notificaciones       1/1     1            1           163m
+orquestador          1/1     1            1           163m
+outbox               1/1     1            1           163m
+pedidos              3/3     3            3           163m
+rastreo              1/1     1            1           163m
+===== PODS =====
+NAME                                  READY   STATUS    RESTARTS       AGE     IP            NODE                            NOMINATED NODE   READINESS GATES
+credito-b88dc888f-d7bph               2/2     Running   0              163m    10.244.1.6    logiandes-final-worker2         <none>           <none>
+despacho-547df9dfbf-d7fp5             2/2     Running   0              163m    10.244.1.7    logiandes-final-worker2         <none>           <none>
+facturacion-74b46cb67-mqt7x           2/2     Running   0              163m    10.244.2.8    logiandes-final-worker          <none>           <none>
+facturacion-worker-76659c4b96-9shcp   2/2     Running   0              59s     10.244.2.30   logiandes-final-worker          <none>           <none>
+gateway-744d848d7c-pxl7x              2/2     Running   0              162m    10.244.1.11   logiandes-final-worker2         <none>           <none>
+keycloak-579587f56-hnd7f              2/2     Running   2 (174m ago)   10h     10.244.1.4    logiandes-final-worker2         <none>           <none>
+logiandes-rabbitmq-server-0           1/1     Running   1 (174m ago)   11h     10.244.1.3    logiandes-final-worker2         <none>           <none>
+logiandes-rabbitmq-server-1           1/1     Running   1 (174m ago)   11h     10.244.0.5    logiandes-final-control-plane   <none>           <none>
+logiandes-rabbitmq-server-2           1/1     Running   1 (174m ago)   11h     10.244.2.6    logiandes-final-worker          <none>           <none>
+network-test-652n7                    1/1     Running   2 (45m ago)    165m    10.244.2.7    logiandes-final-worker          <none>           <none>
+network-test-9sxlh                    1/1     Running   2 (45m ago)    165m    10.244.1.5    logiandes-final-worker2         <none>           <none>
+network-test-rtmst                    1/1     Running   2 (45m ago)    165m    10.244.0.6    logiandes-final-control-plane   <none>           <none>
+notificaciones-7dd9456495-x22tr       2/2     Running   0              59s     10.244.2.29   logiandes-final-worker          <none>           <none>
+orquestador-7464c66fbb-sdd7s          2/2     Running   0              163m    10.244.1.9    logiandes-final-worker2         <none>           <none>
+outbox-5879b9b58-hfb4z                2/2     Running   0              163m    10.244.2.10   logiandes-final-worker          <none>           <none>
+pedidos-7cfbbc586-9wmtg               2/2     Running   0              7m51s   10.244.1.24   logiandes-final-worker2         <none>           <none>
+pedidos-7cfbbc586-c96dq               2/2     Running   0              98m     10.244.1.15   logiandes-final-worker2         <none>           <none>
+pedidos-7cfbbc586-nc25d               2/2     Running   0              6m55s   10.244.2.28   logiandes-final-worker          <none>           <none>
+rastreo-7ffbd56f7f-2g696              2/2     Running   0              163m    10.244.1.10   logiandes-final-worker2         <none>           <none>
+===== POSTGRESQL PATRONI =====
++ Cluster: logiandes-pg (7715891549217206304) ----+-------------+-----+------------+-----+
+| Member | Host | Role           | State     | TL | Receive LSN | Lag | Replay LSN | Lag |
++--------+------+----------------+-----------+----+-------------+-----+------------+-----+
+| pg1    | pg1  | Quorum Standby | streaming | 17 |  2/29005E10 |   0 | 2/29005E10 |   0 |
+| pg2    | pg2  | Quorum Standby | streaming | 17 |  2/29005E10 |   0 | 2/29005E10 |   0 |
+| pg3    | pg3  | Leader         | running   | 17 |             |     |            |     |
++--------+------+----------------+-----------+----+-------------+-----+------------+-----+
+===== COLAS RABBITMQ =====
+Timeout: 60.0 seconds ...
+Listing queues for vhost logiandes ...
+name	type	messages_ready	messages_unacknowledged	consumers	state
+despacho.retry.5s	quorum	0	0	0	running
+orquestador.q	quorum	0	0	1	running
+facturacion.q	quorum	0	0	1	running
+rastreo.dlq	quorum	1	0	0	running
+rastreo.retry.30s	quorum	0	0	0	running
+notificaciones.q	quorum	0	0	1	running
+notificaciones.dlq	quorum	0	0	0	running
+credito.retry.5s	quorum	0	0	0	running
+credito.retry.120s	quorum	0	0	0	running
+facturacion.retry.5s	quorum	0	0	0	running
+credito.q	quorum	0	0	1	running
+orquestador.retry.5s	quorum	0	0	0	running
+orquestador.retry.120s	quorum	0	0	0	running
+facturacion.retry.30s	quorum	0	0	0	running
+orquestador.retry.30s	quorum	0	0	0	running
+despacho.retry.120s	quorum	0	0	0	running
+despacho.dlq	quorum	0	0	0	running
+rastreo.retry.120s	quorum	0	0	0	running
+rastreo.q	quorum	0	0	1	running
+notificaciones.retry.30s	quorum	0	0	0	running
+despacho.retry.30s	quorum	0	0	0	running
+facturacion.dlq	quorum	0	0	0	running
+despacho.q	quorum	0	0	1	running
+notificaciones.retry.5s	quorum	0	0	0	running
+notificaciones.retry.120s	quorum	0	0	0	running
+credito.retry.30s	quorum	0	0	0	running
+facturacion.retry.120s	quorum	0	0	0	running
+rastreo.retry.5s	quorum	0	0	0	running
+credito.dlq	quorum	0	0	0	running
+orquestador.dlq	quorum	0	0	0	running
+===== HPA =====
+NAME                                 REFERENCE                       TARGETS               MINPODS   MAXPODS   REPLICAS   AGE
+api-pedidos                          Deployment/pedidos              cpu: 40%/60%, 15m/2   2         3         3          98m
+keda-hpa-facturacion-worker-scaler   Deployment/facturacion-worker   0/20 (avg)            1         2         1          95m
+keda-hpa-notificaciones-scaler       Deployment/notificaciones       0/20 (avg)            1         2         1          95m
+keda-hpa-rastreo-scaler              Deployment/rastreo              0/20 (avg)            1         2         1          95m
+===== KEDA =====
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   95m
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   95m
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   95m
+===== ISTIO =====
+NAME                                              CLUSTER        ISTIOD                      VERSION     SUBSCRIBED TYPES
+credito-b88dc888f-d7bph.logiandes                 Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+despacho-547df9dfbf-d7fp5.logiandes               Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+facturacion-74b46cb67-mqt7x.logiandes             Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+facturacion-worker-76659c4b96-9shcp.logiandes     Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+gateway-744d848d7c-pxl7x.logiandes                Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+keycloak-579587f56-hnd7f.logiandes                Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+notificaciones-7dd9456495-x22tr.logiandes         Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+orquestador-7464c66fbb-sdd7s.logiandes            Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+outbox-5879b9b58-hfb4z.logiandes                  Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+pedidos-7cfbbc586-9wmtg.logiandes                 Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+pedidos-7cfbbc586-c96dq.logiandes                 Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+pedidos-7cfbbc586-nc25d.logiandes                 Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+rastreo-7ffbd56f7f-2g696.logiandes                Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+===== MONITOREO =====
+NAME                                                   READY   STATUS    RESTARTS   AGE
+monitoring-grafana-5cf546cbcd-nzq7t                    3/3     Running   0          131m
+monitoring-kube-prometheus-operator-6c89f8f864-hxrr7   1/1     Running   0          131m
+monitoring-kube-state-metrics-59cc8d989-68b6b          1/1     Running   0          131m
+prometheus-adapter-5f7f7d46fb-758jf                    1/1     Running   0          103m
+prometheus-monitoring-kube-prometheus-prometheus-0     2/2     Running   0          131m
+===== ALMACENAMIENTO =====
+NAMES                            STATUS
+logiandes-storage-minio4-1       Up 3 minutes
+logiandes-storage-minio2-1       Up 43 minutes
+logiandes-storage-minio1-1       Up 43 minutes
+logiandes-storage-minio3-1       Up 43 minutes
+logiandes-storage-kes-1          Up 43 minutes
+logiandes-storage-vault-1        Up 3 hours
+logiandes-storage-s3-storage-1   Up 3 hours
+===== VAULT =====
+Key                     Value
+---                     -----
+Seal Type               shamir
+Initialized             true
+Sealed                  false
+Total Shares            5
+Threshold               3
+Version                 1.20.4
+Build Date              2025-09-23T13:22:38Z
+Storage Type            raft
+Cluster Name            logiandes-vault
+Cluster ID              ab075b1d-598b-9005-ea44-138159002081
+Removed From Cluster    false
+HA Enabled              true
+HA Cluster              https://vault:8201
+HA Mode                 active
+Active Since            2026-12-20T16:10:38.644363203Z
+Raft Committed Index    421
+Raft Applied Index      421

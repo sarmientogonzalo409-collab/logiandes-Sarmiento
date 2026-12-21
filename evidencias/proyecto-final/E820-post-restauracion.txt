@@ -1,0 +1,34 @@
+=== E820 ESTADO POST RESTAURACION ===
+2026-12-19T23:40:32-05:00
+=== PATRONI ===
++ Cluster: logiandes-pg (7715891549217206304) ----+-------------+-----+------------+-----+
+| Member | Host | Role           | State     | TL | Receive LSN | Lag | Replay LSN | Lag |
++--------+------+----------------+-----------+----+-------------+-----+------------+-----+
+| pg1    | pg1  | Leader         | running   | 15 |             |     |            |     |
+| pg2    | pg2  | Quorum Standby | streaming | 15 |  1/D4000000 |   0 | 1/D4000000 |   0 |
+| pg3    | pg3  | Quorum Standby | streaming | 15 |  1/D4000000 |   0 | 1/D4000000 |   0 |
++--------+------+----------------+-----------+----+-------------+-----+------------+-----+
+=== KUBERNETES ===
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+credito              1/1     1            1           6d13h
+despacho             1/1     1            1           6d13h
+facturacion          1/1     1            1           6d13h
+facturacion-worker   0/0     0            0           23h
+gateway              1/1     1            1           6d13h
+keycloak             1/1     1            1           6d8h
+notificaciones       0/0     0            0           6d13h
+orquestador          1/1     1            1           6d13h
+outbox               1/1     1            1           6d13h
+pedidos              3/3     3            3           6d13h
+rastreo              1/1     1            1           6d13h
+=== VOLUMENES RESTAURACION ===
+DRIVER    VOLUME NAME
+local     logiandes-data_restore-final-data
+local     logiandes-data_restore-final-logs
+local     logiandes-data_restore-final-spool
+=== RECURSOS ===
+               total        used        free      shared  buff/cache   available
+Mem:           9.7Gi       5.9Gi       592Mi       329Mi       3.7Gi       3.8Gi
+Swap:          4.0Gi        33Mi       4.0Gi
+NAME                      CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+logiandes-control-plane   1115m        13%      5213Mi          52%         

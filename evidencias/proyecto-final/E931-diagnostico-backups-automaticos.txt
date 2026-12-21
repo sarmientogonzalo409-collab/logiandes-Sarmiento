@@ -1,0 +1,181 @@
+===== DIAGNOSTICO BACKUPS AUTOMATICOS =====
+2026-12-20T11:18:25-05:00
+===== SCRIPT BACKUP =====
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+TYPE="${1:-diff}"
+
+case "$TYPE" in
+  full|diff) ;;
+  *) echo "Tipo de respaldo no valido"; exit 1 ;;
+esac
+
+DC=(bash scripts/compose-tarea4.sh)
+
+PRIMARY=""
+
+for NODE in pg1 pg2 pg3; do
+
+  if "${DC[@]}" exec -T "$NODE" \
+    curl -fsS --max-time 3 \
+    http://127.0.0.1:8008/primary \
+    >/dev/null 2>&1; then
+
+    PRIMARY="$NODE"
+    break
+
+  fi
+
+done
+
+if [ -z "$PRIMARY" ]; then
+  echo "ERROR: No se encontro un nodo primario"
+  exit 1
+fi
+
+echo "========================================"
+echo "LOGIANDES - TAREA 4"
+echo "Fecha: $(date -Iseconds)"
+echo "Primario: $PRIMARY"
+echo "Tipo de respaldo: $TYPE"
+echo "========================================"
+
+FAILED=0
+
+for REPO in 1 2; do
+
+  echo "===== RESPALDO REPO${REPO} ====="
+
+  if "${DC[@]}" exec -T "$PRIMARY" \
+    pgbackrest --stanza=logiandes \
+    --repo="$REPO" \
+    --type="$TYPE" --start-fast backup; then
+
+    echo "OK: Respaldo repo${REPO} completado"
+
+  else
+
+    echo "ERROR: Fallo respaldo repo${REPO}"
+    FAILED=1
+
+  fi
+
+done
+
+echo "===== ESTADO DE LOS REPOSITORIOS ====="
+
+if ! "${DC[@]}" exec -T "$PRIMARY" \
+  pgbackrest --stanza=logiandes info; then
+  FAILED=1
+fi
+
+if [ "$FAILED" -ne 0 ]; then
+  echo "ERROR: Uno o mas procesos fallaron"
+  exit 1
+fi
+
+echo "OK: Respaldos completados en ambos repositorios"
+===== ARCHIVOS LOG =====
+total 8.0K
+-rw-rw-r-- 1 gonzo gonzo 4.3K Dec  6 02:00 backup-full.log
+===== LOG BACKUP FULL =====
+========================================
+Fecha: 2026-12-06T02:00:01-05:00
+Primario: pg3
+Tipo de respaldo: full
+========================================
+2026-12-06 07:00:01.893 P00   INFO: backup command begin 2.50: --compress-level=3 --compress-type=gz --exec-id=13373-c748a797 --log-level-console=info --log-level-file=detail --log-path=/var/log/pgbackrest --pg1-path=/var/lib/postgresql/data/pgdata --pg1-port=5432 --pg1-socket-path=/var/run/postgresql --process-max=2 --repo1-cipher-pass=<redacted> --repo1-cipher-type=aes-256-cbc --repo1-path=/pgbackrest --repo1-retention-diff=7 --repo1-retention-full=2 --repo1-s3-bucket=logiandes-backups --repo1-s3-endpoint=minio --repo1-s3-key=<redacted> --repo1-s3-key-secret=<redacted> --repo1-s3-region=us-east-1 --repo1-s3-uri-style=path --repo1-storage-ca-file=/etc/postgresql/tls/ca.crt --repo1-storage-port=9000 --repo1-storage-verify-tls --repo1-type=s3 --stanza=logiandes --start-fast --type=full
+2026-12-06 07:00:02.609 P00   INFO: execute non-exclusive backup start: backup begins after the requested immediate checkpoint completes
+2026-12-06 07:00:03.312 P00   INFO: backup start archive = 000000030000000000000017, lsn = 0/17000028
+2026-12-06 07:00:03.312 P00   INFO: check archive for segment 000000030000000000000017
+2026-12-06 07:00:06.929 P00   INFO: execute non-exclusive backup stop and wait for all WAL segments to archive
+2026-12-06 07:00:07.129 P00   INFO: backup stop archive = 000000030000000000000018, lsn = 0/18000050
+2026-12-06 07:00:07.139 P00   INFO: check archive for segment(s) 000000030000000000000017:000000030000000000000018
+2026-12-06 07:00:07.164 P00   INFO: new backup label = 20261206-070002F
+2026-12-06 07:00:07.235 P00   INFO: full backup size = 29.8MB, file total = 1275
+2026-12-06 07:00:07.235 P00   INFO: backup command end: completed successfully (5344ms)
+2026-12-06 07:00:07.236 P00   INFO: expire command begin 2.50: --exec-id=13373-c748a797 --log-level-console=info --log-level-file=detail --log-path=/var/log/pgbackrest --repo1-cipher-pass=<redacted> --repo1-cipher-type=aes-256-cbc --repo1-path=/pgbackrest --repo1-retention-diff=7 --repo1-retention-full=2 --repo1-s3-bucket=logiandes-backups --repo1-s3-endpoint=minio --repo1-s3-key=<redacted> --repo1-s3-key-secret=<redacted> --repo1-s3-region=us-east-1 --repo1-s3-uri-style=path --repo1-storage-ca-file=/etc/postgresql/tls/ca.crt --repo1-storage-port=9000 --repo1-storage-verify-tls --repo1-type=s3 --stanza=logiandes
+2026-12-06 07:00:07.272 P00   INFO: repo1: 16-1 remove archive, start = 0000000100000000, stop = 000000020000000000000007
+2026-12-06 07:00:07.273 P00   INFO: expire command end: completed successfully (38ms)
+stanza: logiandes
+    status: ok
+    cipher: aes-256-cbc
+
+    db (current)
+        wal archive min/max (16): 000000020000000000000008/000000030000000000000018
+
+        full backup: 20261205-205212F
+            timestamp start/stop: 2026-12-05 20:52:12+00 / 2026-12-05 20:52:18+00
+            wal start/stop: 000000020000000000000008 / 000000020000000000000008
+            database size: 29.5MB, database backup size: 29.5MB
+            repo1: backup set size: 4.3MB, backup size: 4.3MB
+
+        diff backup: 20261205-205212F_20261205-205321D
+            timestamp start/stop: 2026-12-05 20:53:21+00 / 2026-12-05 20:53:22+00
+            wal start/stop: 00000002000000000000000A / 00000002000000000000000B
+            database size: 29.7MB, database backup size: 608.3KB
+            repo1: backup set size: 4.3MB, backup size: 90.4KB
+            backup reference list: 20261205-205212F
+
+        diff backup: 20261205-205212F_20261205-205645D
+            timestamp start/stop: 2026-12-05 20:56:45+00 / 2026-12-05 20:56:46+00
+            wal start/stop: 00000002000000000000000D / 00000002000000000000000D
+            database size: 29.7MB, database backup size: 608.3KB
+            repo1: backup set size: 4.3MB, backup size: 90.4KB
+            backup reference list: 20261205-205212F
+
+        full backup: 20261206-070002F
+            timestamp start/stop: 2026-12-06 07:00:02+00 / 2026-12-06 07:00:07+00
+            wal start/stop: 000000030000000000000017 / 000000030000000000000018
+            database size: 29.8MB, database backup size: 29.8MB
+            repo1: backup set size: 4.4MB, backup size: 4.4MB
+Respaldo finalizado correctamente
+===== LOG BACKUP DIFERENCIAL =====
+tail: cannot open 'data/logs/backup-diff.log' for reading: No such file or directory
+===== EVENTOS CRON =====
+Dec 19 16:17:01 DESKTOP-D4A6HA3 CRON[941665]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+Dec 19 16:17:01 DESKTOP-D4A6HA3 CRON[941663]: pam_unix(cron:session): session closed for user root
+Dec 19 17:17:01 DESKTOP-D4A6HA3 CRON[1052923]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+Dec 19 17:17:01 DESKTOP-D4A6HA3 CRON[1052926]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+Dec 19 17:17:01 DESKTOP-D4A6HA3 CRON[1052923]: pam_unix(cron:session): session closed for user root
+Dec 19 18:17:01 DESKTOP-D4A6HA3 CRON[1164319]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+Dec 19 18:17:01 DESKTOP-D4A6HA3 CRON[1164321]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+Dec 19 18:17:01 DESKTOP-D4A6HA3 CRON[1164319]: pam_unix(cron:session): session closed for user root
+Dec 19 19:17:02 DESKTOP-D4A6HA3 CRON[1275638]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+Dec 19 19:17:02 DESKTOP-D4A6HA3 CRON[1275640]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+Dec 19 19:17:02 DESKTOP-D4A6HA3 CRON[1275638]: pam_unix(cron:session): session closed for user root
+Dec 19 19:23:56 DESKTOP-D4A6HA3 systemd[1]: Stopping cron.service - Regular background program processing daemon...
+Dec 19 19:23:56 DESKTOP-D4A6HA3 systemd[1]: cron.service: Deactivated successfully.
+Dec 19 19:23:56 DESKTOP-D4A6HA3 systemd[1]: Stopped cron.service - Regular background program processing daemon.
+-- Boot 634e5c7e061745648bf06079822a3398 --
+Dec 19 19:24:15 DESKTOP-D4A6HA3 systemd[1]: Started cron.service - Regular background program processing daemon.
+Dec 19 19:24:15 DESKTOP-D4A6HA3 (cron)[140]: cron.service: Referenced but unset environment variable evaluates to an empty string: EXTRA_OPTS
+Dec 19 19:24:15 DESKTOP-D4A6HA3 cron[140]: (CRON) INFO (pidfile fd = 3)
+Dec 19 19:24:15 DESKTOP-D4A6HA3 cron[140]: (CRON) INFO (Running @reboot jobs)
+Dec 19 20:17:01 DESKTOP-D4A6HA3 CRON[121238]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+Dec 19 20:17:01 DESKTOP-D4A6HA3 CRON[121240]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+Dec 19 20:17:01 DESKTOP-D4A6HA3 CRON[121238]: pam_unix(cron:session): session closed for user root
+Dec 19 23:17:01 DESKTOP-D4A6HA3 CRON[169085]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+Dec 19 23:17:01 DESKTOP-D4A6HA3 CRON[169087]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+Dec 19 23:17:01 DESKTOP-D4A6HA3 CRON[169085]: pam_unix(cron:session): session closed for user root
+Dec 20 00:17:01 DESKTOP-D4A6HA3 CRON[303981]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+Dec 20 00:17:01 DESKTOP-D4A6HA3 CRON[303983]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+Dec 20 00:17:01 DESKTOP-D4A6HA3 CRON[303981]: pam_unix(cron:session): session closed for user root
+-- Boot 73dde00b19884d34a32d371ddc29016d --
+Dec 20 09:00:12 DESKTOP-D4A6HA3 systemd[1]: Started cron.service - Regular background program processing daemon.
+Dec 20 09:00:12 DESKTOP-D4A6HA3 (cron)[135]: cron.service: Referenced but unset environment variable evaluates to an empty string: EXTRA_OPTS
+Dec 20 09:00:12 DESKTOP-D4A6HA3 cron[135]: (CRON) INFO (pidfile fd = 3)
+Dec 20 09:00:12 DESKTOP-D4A6HA3 cron[135]: (CRON) INFO (Running @reboot jobs)
+Dec 20 09:17:01 DESKTOP-D4A6HA3 CRON[38387]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+Dec 20 09:17:01 DESKTOP-D4A6HA3 CRON[38389]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+Dec 20 09:17:01 DESKTOP-D4A6HA3 CRON[38387]: pam_unix(cron:session): session closed for user root
+Dec 20 10:17:01 DESKTOP-D4A6HA3 CRON[199131]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+Dec 20 10:17:01 DESKTOP-D4A6HA3 CRON[199133]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+Dec 20 10:17:01 DESKTOP-D4A6HA3 CRON[199131]: pam_unix(cron:session): session closed for user root
+Dec 20 11:17:01 DESKTOP-D4A6HA3 CRON[399040]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+Dec 20 11:17:01 DESKTOP-D4A6HA3 CRON[399042]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+Dec 20 11:17:01 DESKTOP-D4A6HA3 CRON[399040]: pam_unix(cron:session): session closed for user root

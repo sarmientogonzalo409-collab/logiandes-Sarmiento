@@ -1,0 +1,54 @@
+===== INSTRUMENTACION HTTP OPENTELEMETRY =====
+2026-12-20T18:59:04-05:00
+CODIGO VALIDACION: 0
+===== CAMBIOS APLICADOS =====
+diff --git a/services/facturacion/app.py b/services/facturacion/app.py
+index c04d78e..6a5c2e0 100644
+--- a/services/facturacion/app.py
++++ b/services/facturacion/app.py
+@@ -9,6 +9,11 @@ app = FastAPI(
+ )
+ 
+ 
++from services.common.tracing import instrument_http
++
++instrument_http(app, "facturacion-api")
++
++
+ @app.get("/health/live")
+ def liveness():
+     return {"status": "UP"}
+diff --git a/services/pedidos/app.py b/services/pedidos/app.py
+index 45299b1..13c3a31 100644
+--- a/services/pedidos/app.py
++++ b/services/pedidos/app.py
+@@ -31,6 +31,11 @@ class PedidoRequest(BaseModel):
+     ] | None = None
+ 
+ 
++from services.common.tracing import instrument_http, get_trace_headers
++
++instrument_http(app, "pedidos")
++
++
+ @app.get("/health/live")
+ def liveness():
+     return {"status": "UP"}
+@@ -162,7 +167,11 @@ def consultar_factura_pedido(pedido_id: uuid.UUID):
+     )
+ 
+     try:
+-        response = requests.get(url, timeout=10)
++        response = requests.get(
++            url,
++            headers=get_trace_headers(),
++            timeout=10
++        )
+ 
+     except requests.RequestException:
+         raise HTTPException(
+===== FUNCIONES TRACING =====
+22:def setup_tracing(service_name):
+81:def get_trace_headers():
+94:def extract_trace_context(headers):
+111:def instrument_http(app, service_name):

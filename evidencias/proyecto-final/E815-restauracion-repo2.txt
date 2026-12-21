@@ -1,0 +1,11 @@
+=== E815 RESTAURACION PROYECTO FINAL ===
+Inicio: 2026-12-19T23:37:14-05:00
+2026-12-20 04:37:14.577 P00   INFO: restore command begin 2.50: --archive-mode=off --exec-id=33-f5af5050 --log-level-console=info --log-level-file=detail --log-path=/var/log/pgbackrest --pg1-path=/var/lib/postgresql/data/pgdata --process-max=2 --repo=2 --repo2-cipher-pass=<redacted> --repo2-cipher-type=aes-256-cbc --repo2-path=/pgbackrest --repo2-s3-bucket=pg-backups --repo2-s3-endpoint=s3-storage --repo2-s3-key=<redacted> --repo2-s3-key-secret=<redacted> --repo2-s3-region=us-east-1 --repo2-s3-uri-style=path --repo2-storage-ca-file=/etc/pgbackrest/storage-ca.crt --repo2-storage-port=9000 --repo2-storage-verify-tls --repo2-type=s3 --set=20261220-043451F --stanza=logiandes --target-action=promote --type=immediate
+2026-12-20 04:37:14.624 P00   INFO: repo2: restore backup set 20261220-043451F, recovery will start at 2026-12-20 04:34:51
+2026-12-20 04:37:25.671 P00   INFO: write updated /var/lib/postgresql/data/pgdata/postgresql.auto.conf
+2026-12-20 04:37:25.680 P00   INFO: restore global/pg_control (performed last to ensure aborted restores cannot be started)
+2026-12-20 04:37:25.682 P00   INFO: restore size = 235.4MB, file total = 2137
+2026-12-20 04:37:25.683 P00   INFO: restore command end: completed successfully (11108ms)
+Fin: 2026-12-19T23:37:25-05:00
+Duracion segundos: 11
+Codigo de salida: 0

@@ -1,0 +1,22 @@
+===== PREPARACION SLI SLO ALERTAS =====
+2026-12-20T19:29:58-05:00
+===== PROMETHEUS =====
+NAME                                    VERSION              DESIRED   READY   RECONCILED   AVAILABLE   AGE
+monitoring-kube-prometheus-prometheus   v3.17.0-distroless   1         1       True         True        9h
+===== ALERTMANAGER =====
+No resources found in monitoring namespace.
+===== PROMETHEUS RULES =====
+No resources found
+===== CONFIGURACION OBSERVABILITY =====
+observability/alloy/values.yaml
+observability/chart-versions.txt
+observability/grafana/loki-datasource.yaml
+observability/grafana/tempo-datasource.yaml
+observability/loki/values.yaml
+observability/tempo/values.yaml
+observability/tracing/migrations/002_outbox_trace_context.sql
+observability/tracing/test-tempo.py
+===== DASHBOARDS EXISTENTES =====
+scaling/proyecto-final/grafana/logiandes-dashboard-configmap.yaml
+scaling/proyecto-final/grafana/generate_dashboard.py
+scaling/proyecto-final/grafana/logiandes-dashboard.json

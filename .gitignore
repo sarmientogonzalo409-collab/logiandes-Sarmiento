@@ -113,3 +113,20 @@ __pycache__/
 *.token
 *.p12
 *.pfx
+
+# Evidencias publicables del Proyecto Final
+!/evidencias/proyecto-final/
+/evidencias/proyecto-final/*
+!/evidencias/proyecto-final/E*.txt
+
+# Proyecto Final - Proteccion adicional de secretos
+/storage/secrets/
+*.password
+*.credentials
+*.kubeconfig
+**/vault-init.json
+
+# Proyecto Final - Evidencias graficas y resultados
+!/evidencias/proyecto-final/E*.png
+!/evidencias/proyecto-final/E*.csv
+!/evidencias/proyecto-final/SHA256SUMS

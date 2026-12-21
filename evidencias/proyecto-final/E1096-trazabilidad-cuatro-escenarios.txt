@@ -1,0 +1,10 @@
+===== TRAZABILIDAD CUATRO ESCENARIOS SAGA =====
+2026-12-20T19:21:39-05:00
+             referencia             |   estado   | eventos | eventos_con_traza | trazas_distintas | pendientes 
+------------------------------------+------------+---------+-------------------+------------------+------------
+ PF-JWT-69faff85-FALLO_CONFIRMACION | CANCELADO  |      10 |                10 |                1 |          0
+ PF-JWT-69faff85-NORMAL             | CONFIRMADO |       6 |                 6 |                1 |          0
+ PF-JWT-69faff85-SIN_CREDITO        | CANCELADO  |       4 |                 4 |                1 |          0
+ PF-JWT-69faff85-SIN_VEHICULO       | CANCELADO  |       8 |                 8 |                1 |          0
+(4 rows)
+

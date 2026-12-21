@@ -1,0 +1,31 @@
+===== OPCIONES PGBACKREST BACKUP =====
+2026-12-20 16:21:21.656 P00   INFO: backup command begin 2.50: --compress-level=3 --compress-type=gz --exec-id=45567-8d4de0c0 --log-level-console=info --log-level-file=detail --log-path=/var/log/pgbackrest --process-max=2 --repo1-cipher-pass=<redacted> --repo2-cipher-pass=<redacted> --repo1-cipher-type=aes-256-cbc --repo2-cipher-type=aes-256-cbc --repo1-path=/pgbackrest --repo2-path=/pgbackrest --repo1-retention-diff=7 --repo2-retention-diff=7 --repo1-retention-full=2 --repo2-retention-full=2 --repo1-s3-bucket=logiandes-backups --repo2-s3-bucket=pg-backups --repo1-s3-endpoint=minio --repo2-s3-endpoint=s3-storage --repo1-s3-key=<redacted> --repo2-s3-key=<redacted> --repo1-s3-key-secret=<redacted> --repo2-s3-key-secret=<redacted> --repo1-s3-region=us-east-1 --repo2-s3-region=us-east-1 --repo1-s3-uri-style=path --repo2-s3-uri-style=path --repo1-storage-ca-file=/etc/postgresql/tls/ca.crt --repo2-storage-ca-file=/etc/pgbackrest/storage-ca.crt --repo1-storage-port=9000 --repo2-storage-port=9000 --repo1-storage-verify-tls --repo2-storage-verify-tls --repo1-type=s3 --repo2-type=s3
+  --archive-check                     check that WAL segments are in the
+  --expire-auto                       automatically run the expire command
+  --start-fast                        force a checkpoint to start backup
+  --repo-retention-archive            number of backups worth of continuous WAL
+  --repo-retention-archive-type       backup type for WAL retention
+  --repo-retention-diff               number of differential backups to retain
+  --repo-retention-full               full backup retention count/time
+  --repo-retention-full-type          retention type for full backups
+  --repo-retention-history            days of backup history manifests to retain
+===== OPCION EXPIRE AUTO =====
+2026-12-20 16:21:21.756 P00   INFO: backup command begin 2.50: [expire-auto] --compress-level=3 --compress-type=gz --exec-id=45574-c05aa088 --log-level-console=info --log-level-file=detail --log-path=/var/log/pgbackrest --process-max=2 --repo1-cipher-pass=<redacted> --repo2-cipher-pass=<redacted> --repo1-cipher-type=aes-256-cbc --repo2-cipher-type=aes-256-cbc --repo1-path=/pgbackrest --repo2-path=/pgbackrest --repo1-retention-diff=7 --repo2-retention-diff=7 --repo1-retention-full=2 --repo2-retention-full=2 --repo1-s3-bucket=logiandes-backups --repo2-s3-bucket=pg-backups --repo1-s3-endpoint=minio --repo2-s3-endpoint=s3-storage --repo1-s3-key=<redacted> --repo2-s3-key=<redacted> --repo1-s3-key-secret=<redacted> --repo2-s3-key-secret=<redacted> --repo1-s3-region=us-east-1 --repo2-s3-region=us-east-1 --repo1-s3-uri-style=path --repo2-s3-uri-style=path --repo1-storage-ca-file=/etc/postgresql/tls/ca.crt --repo2-storage-ca-file=/etc/pgbackrest/storage-ca.crt --repo1-storage-port=9000 --repo2-storage-port=9000 --repo1-storage-verify-tls --repo2-storage-verify-tls --repo1-type=s3 --repo2-type=s3
+pgBackRest 2.50 - 'backup' command - 'expire-auto' option help
+
+Automatically run the expire command after a successful backup.
+
+The setting is enabled by default. Use caution when disabling this option as
+doing so will result in retaining all backups and archives indefinitely, which
+could cause your repository to run out of space. The expire command will need
+to be run regularly to prevent this from happening.
+
+default: y
+2026-12-20 16:21:21.759 P00   INFO: backup command end: completed successfully (4ms)
+===== ESPACIO DISPONIBLE =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G   62G  895G   7% /
+===== RECURSOS WSL =====
+               total        used        free      shared  buff/cache   available
+Mem:           9.7Gi       6.3Gi       305Mi       282Mi       3.7Gi       3.5Gi
+Swap:          4.0Gi       359Mi       3.6Gi

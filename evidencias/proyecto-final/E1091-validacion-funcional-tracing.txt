@@ -1,0 +1,21 @@
+===== VALIDACION FUNCIONAL SAGA 8.0.0 =====
+2026-12-20T19:12:48-05:00
+             referencia             |   estado   | facturas | notificaciones | compensaciones | eventos_procesados 
+------------------------------------+------------+----------+----------------+----------------+--------------------
+ PF-JWT-69faff85-FALLO_CONFIRMACION | CANCELADO  |        0 |              1 |              2 |                 12
+ PF-JWT-69faff85-NORMAL             | CONFIRMADO |        1 |              1 |              0 |                  9
+ PF-JWT-69faff85-SIN_CREDITO        | CANCELADO  |        0 |              1 |              0 |                  6
+ PF-JWT-69faff85-SIN_VEHICULO       | CANCELADO  |        0 |              1 |              1 |                 10
+(4 rows)
+
+===== ESTADO KEDA =====
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   8h
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   8h
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   8h
+===== ESTADO HPA =====
+NAME                                 REFERENCE                       TARGETS               MINPODS   MAXPODS   REPLICAS   AGE
+api-pedidos                          Deployment/pedidos              cpu: 34%/60%, 28m/2   2         3         2          8h
+keda-hpa-facturacion-worker-scaler   Deployment/facturacion-worker   0/20 (avg)            1         2         1          8h
+keda-hpa-notificaciones-scaler       Deployment/notificaciones       0/20 (avg)            1         2         1          8h
+keda-hpa-rastreo-scaler              Deployment/rastreo              0/20 (avg)            1         2         1          8h

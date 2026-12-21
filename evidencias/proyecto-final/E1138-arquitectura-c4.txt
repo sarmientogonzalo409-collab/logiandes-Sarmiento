@@ -1,0 +1,422 @@
+===== ARQUITECTURA C4 PROYECTO FINAL =====
+2026-12-20T20:10:19-05:00
+===== C4 CONTEXTO =====
+C4Context
+title LogiAndes — Diagrama de contexto (nivel 1)
+
+Person(cliente, "Cliente corporativo", "Registra pedidos y consulta entregas desde portal o API")
+Person(conductor, "Conductor", "Envía ubicación GPS cada 15 segundos y eventos de entrega")
+Person(operaciones, "Operaciones y facturación", "Gestiona pedidos, entregas y comprobantes")
+
+System_Boundary(logiandes, "Plataforma LogiAndes — nube pública") {
+  System(plataforma, "Plataforma LogiAndes", "Portal + API + servicios logísticos. Recibe pedidos, administra entregas, rastreo y facturación")
+}
+
+System_Ext(sri, "SRI Ecuador", "Sistema externo de autorización de comprobantes electrónicos")
+
+Rel(cliente, plataforma, "Crea pedidos y consulta estado", "HTTPS/TLS + JSON")
+Rel(conductor, plataforma, "Envía GPS y eventos de entrega", "HTTPS/TLS + JSON")
+Rel(operaciones, plataforma, "Gestiona pedidos y facturación", "HTTPS/TLS")
+Rel(plataforma, sri, "Envía comprobantes y consulta autorización; integración asíncrona", "SOAP/HTTPS según interfaz vigente")
+
+UpdateLayoutConfig($c4ShapeInRow="2", $c4BoundaryInRow="1")
+===== C4 CONTENEDORES =====
+C4Container
+title LogiAndes — Diagrama de contenedores (nivel 2)
+
+Person(cliente, "Cliente corporativo", "Portal y API")
+Person(conductor, "Conductor", "Aplicación móvil y GPS")
+Person(operaciones, "Operaciones", "Gestión y facturación")
+System_Ext(sri, "SRI Ecuador", "Autorización tributaria externa")
+
+System_Boundary(cloud, "AWS sa-east-1 — región primaria / 2 AZ") {
+  Container(edge, "WAF + Application Load Balancer", "AWS WAF + ALB", "Entrada HTTPS redundante entre zonas")
+  Container(app, "API y aplicación LogiAndes", "Contenedores ECS Fargate x2+", "Monolito modular stateless; escalado horizontal")
+  Container(workers, "Workers de integración", "ECS Fargate x2+", "Procesamiento asíncrono de facturación y reintentos")
+  ContainerDb(orders, "BD transaccional", "Amazon RDS PostgreSQL Multi-AZ", "Pedidos, clientes, estados, facturas y outbox; writer activo y standby")
+  ContainerDb(tracking, "BD de rastreo", "PostgreSQL particionado", "Posiciones GPS con retención temporal; writer activo")
+  ContainerQueue(queue, "Cola de facturas", "Amazon SQS + DLQ", "Entrega durable, reintentos y mensajes fallidos")
+  Container(cache, "Caché", "Amazon ElastiCache Redis", "Datos reconstruibles; no es fuente de verdad")
+  Container(files, "Documentos y evidencias", "Amazon S3 + versionado + KMS", "XML, RIDE y evidencias")
+  Container(obs, "Observabilidad", "CloudWatch + X-Ray", "Métricas, logs, trazas y alertas")
+}
+
+System_Boundary(dr, "AWS us-east-1 — recuperación warm standby") {
+  Container(drreplica, "Recursos de recuperación", "Capacidad mínima + réplica/backup", "Se activa según runbook y pruebas de DR")
+}
+
+Rel(cliente, edge, "Pedidos y consultas", "HTTPS")
+Rel(conductor, edge, "GPS y eventos", "HTTPS")
+Rel(operaciones, edge, "Operación y facturación", "HTTPS")
+Rel(edge, app, "Enruta solicitudes", "HTTPS interno")
+Rel(app, orders, "Lee/escribe pedidos y outbox", "TLS 5432")
+Rel(app, tracking, "Registra/consulta posiciones", "TLS 5432")
+Rel(app, cache, "Consulta caché", "TLS 6379")
+Rel(app, queue, "Publica comprobantes", "HTTPS API")
+Rel(app, files, "Almacena XML/RIDE", "HTTPS API")
+Rel(workers, queue, "Consume y confirma mensajes", "HTTPS API")
+Rel(workers, sri, "Envía comprobantes y consulta estado", "SOAP/HTTPS + backoff")
+Rel(workers, files, "Lee/escribe evidencias", "HTTPS API")
+Rel(app, obs, "Emite métricas y trazas", "HTTPS")
+Rel(workers, obs, "Emite métricas y trazas", "HTTPS")
+Rel(orders, drreplica, "Réplica/backup regional", "Servicio administrado")
+Rel(tracking, drreplica, "Backup regional", "Servicio administrado")
+Rel(files, drreplica, "Replicación de objetos", "S3 CRR")
+
+UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")
+===== C4 DESPLIEGUE AZURE =====
+flowchart TD
+    U[Usuarios de Internet]
+    A[Administrador TI]
+
+    subgraph AZ["Azure - Chile Central"]
+        subgraph VNET["VNet 10.0.0.0/16"]
+            subgraph PUB["Subred publica 10.0.1.0/24"]
+                B["Bastion + HAProxy<br/>10.0.1.4<br/>Zona 1"]
+            end
+
+            subgraph S1["Subred privada 10.0.11.0/24"]
+                APP1["App01<br/>10.0.11.4<br/>Zona 1"]
+            end
+
+            subgraph S2["Subred privada 10.0.12.0/24"]
+                APP2["App02<br/>10.0.12.4<br/>Zona 2"]
+            end
+
+            subgraph DATA["Subred aislada 10.0.21.0/24"]
+                DB["Datos - Reservada"]
+            end
+        end
+
+        ST["Azure Blob Storage<br/>Estado remoto cifrado"]
+    end
+
+    T[OpenTofu]
+
+    U -->|HTTP HTTPS| B
+    A -->|SSH 22 IP autorizada| B
+    B -->|8080 y SSH 22| APP1
+    B -->|8080 y SSH 22| APP2
+    APP1 -.->|5432 permitido| DB
+    APP2 -.->|5432 permitido| DB
+    T -->|Estado cifrado y bloqueo| ST
+===== ARQUITECTURA INTEGRADA FINAL =====
+flowchart TB
+
+    CLIENTE["Clientes corporativos / Portal auditor"]
+
+    subgraph K8S["Kubernetes Kind - 3 nodos"]
+
+        subgraph SEGURIDAD["Seguridad perimetral e identidad"]
+            GW["Gateway HTTPS
+            Nginx + ModSecurity + OWASP CRS"]
+            KC["Keycloak
+            OAuth2 / OIDC / JWT / PKCE"]
+        end
+
+        subgraph MESH["Istio - mTLS STRICT"]
+            PED["Pedidos API - HPA 2 a 3"]
+            OUT["Transactional Outbox"]
+            ORQ["Orquestador SAGA"]
+            CRE["Credito"]
+            DES["Despacho"]
+            FAC["Facturacion API"]
+            FACW["Facturacion Worker - KEDA"]
+            RAS["Rastreo - KEDA"]
+            NOT["Notificaciones - KEDA"]
+        end
+
+        subgraph RMQ["RabbitMQ - 3 nodos"]
+            R1["RabbitMQ 0"]
+            R2["RabbitMQ 1"]
+            R3["RabbitMQ 2"]
+            Q["30 colas Quorum
+            Retry / DLQ"]
+            R1 --- R2
+            R2 --- R3
+            R3 --- R1
+            R1 --- Q
+            R2 --- Q
+            R3 --- Q
+        end
+
+        subgraph OBS["Observabilidad"]
+            PROM["Prometheus"]
+            GRAF["Grafana - 22 paneles"]
+            MS["Metrics Server"]
+            PA["Prometheus Adapter"]
+            HPA["HPA"]
+            KEDA["KEDA"]
+        end
+    end
+
+    subgraph DATOS["Capa de datos - Docker"]
+        HAP["HAProxy PostgreSQL"]
+
+        PG1["PostgreSQL / Patroni PG1"]
+        PG2["PostgreSQL / Patroni PG2"]
+        PG3["PostgreSQL / Patroni PG3"]
+
+        HAP --> PG1
+        HAP --> PG2
+        HAP --> PG3
+
+        PG1 <-.-> PG2
+        PG2 <-.-> PG3
+        PG3 <-.-> PG1
+
+        PGB["pgBackRest
+        FULL / DIFF / WAL"]
+    end
+
+    subgraph STORAGE["Almacenamiento cifrado"]
+        S3LOCAL["MinIO independiente
+        Repositorio 1"]
+
+        S3HAP["HAProxy S3"]
+
+        M1["MinIO 1"]
+        M2["MinIO 2"]
+        M3["MinIO 3"]
+        M4["MinIO 4"]
+
+        KES["KES"]
+        VAULT["Vault - Raft"]
+
+        S3HAP --> M1
+        S3HAP --> M2
+        S3HAP --> M3
+        S3HAP --> M4
+
+        M1 --> KES
+        M2 --> KES
+        M3 --> KES
+        M4 --> KES
+
+        KES --> VAULT
+    end
+
+    CLIENTE -->|HTTPS| GW
+    GW --> KC
+    GW --> PED
+    PED -->|JWKS| KC
+    PED -->|mTLS| FAC
+    PED -->|PostgreSQL TLS| HAP
+
+    OUT --> HAP
+    OUT -->|AMQP TLS| Q
+
+    Q <--> ORQ
+    Q <--> CRE
+    Q <--> DES
+    Q <--> FACW
+    Q <--> RAS
+    Q <--> NOT
+
+    ORQ --> HAP
+    CRE --> HAP
+    DES --> HAP
+    FAC --> HAP
+    FACW --> HAP
+    RAS --> HAP
+    NOT --> HAP
+
+    PG1 -.-> PGB
+    PG2 -.-> PGB
+    PG3 -.-> PGB
+
+    PGB -->|Repositorio 1| S3LOCAL
+    PGB -->|Repositorio 2| S3HAP
+
+    PROM -.-> MESH
+    PROM -.-> RMQ
+
+    PROM --> GRAF
+    PROM --> PA
+    PA --> HPA
+    MS --> HPA
+    HPA -.-> PED
+
+    RMQ -.-> KEDA
+    KEDA -.-> FACW
+    KEDA -.-> NOT
+    KEDA -.-> RAS
+
+    classDef security fill:#dbeafe,stroke:#2563eb,color:#111827
+    classDef data fill:#dcfce7,stroke:#16a34a,color:#111827
+    classDef monitor fill:#fef3c7,stroke:#d97706,color:#111827
+    classDef service fill:#f1f5f9,stroke:#64748b,color:#111827
+
+    class GW,KC,KES,VAULT security
+    class PG1,PG2,PG3,PGB,M1,M2,M3,M4,S3LOCAL,HAP,S3HAP data
+    class PROM,GRAF,MS,PA,HPA,KEDA monitor
+    class PED,OUT,ORQ,CRE,DES,FAC,FACW,RAS,NOT service
+===== DOCUMENTO ARQUITECTURA =====
+# Arquitectura integral - LogiAndes
+
+## 1. Estilo arquitectonico
+
+Arquitectura distribuida basada en microservicios,
+comunicacion orientada a eventos y servicios
+desplegados sobre Kubernetes.
+
+## 2. Infraestructura
+
+El entorno integrado utiliza WSL, Docker y Kind.
+
+Kubernetes:
+- Un nodo de control.
+- Dos nodos de trabajo.
+- Contexto kind-logiandes-final.
+- Namespace logiandes.
+
+## 3. Capa de presentacion y acceso
+
+- Gateway Nginx HTTPS.
+- ModSecurity y OWASP CRS.
+- Rate limiting.
+- Keycloak como proveedor de identidad.
+- OAuth2 y OpenID Connect.
+- JWT RS256.
+- PKCE S256 para el cliente portal.
+
+## 4. Capa de microservicios
+
+| Servicio | Responsabilidad |
+|---|---|
+| Pedidos | Recepcion y consulta de pedidos |
+| Outbox | Publicacion confiable de eventos |
+| Orquestador | Coordinacion de la SAGA |
+| Credito | Reserva y liberacion de credito |
+| Despacho | Asignacion y liberacion de vehiculos |
+| Facturacion API | Consulta de facturas |
+| Facturacion Worker | Generacion de facturas |
+| Rastreo | Registro de estados |
+| Notificaciones | Generacion de notificaciones |
+
+## 5. Consistencia distribuida
+
+- SAGA mediante orquestacion.
+- Transactional Outbox.
+- Transactional Inbox.
+- Consumidores idempotentes.
+- Compensaciones de operaciones de negocio.
+- Confirmaciones de publicacion RabbitMQ.
+
+## 6. Mensajeria
+
+RabbitMQ con tres nodos.
+
+Topologia:
+- 6 colas de negocio.
+- 18 colas de reintentos.
+- 6 colas DLQ.
+- 30 colas Quorum.
+- 5 exchanges.
+- 43 bindings.
+- 24 politicas.
+
+Reintentos:
+- 5 segundos.
+- 30 segundos.
+- 120 segundos.
+
+Comunicacion AMQP mediante TLS.
+
+## 7. Persistencia
+
+PostgreSQL con tres nodos administrados mediante
+Patroni y acceso mediante HAProxy.
+
+Replicacion sincrona por quorum y seleccion
+automatica de lider.
+
+Las aplicaciones utilizan el esquema tarea5,
+que contiene diez tablas de negocio y control.
+
+## 8. Almacenamiento y criptografia
+
+- MinIO independiente para repositorio 1.
+- MinIO distribuido de cuatro nodos para repositorio 2.
+- HAProxy para acceso S3 distribuido.
+- KES para operaciones criptograficas.
+- Vault como gestor de claves.
+- Cifrado SSE-KMS.
+- Politicas IAM diferenciadas.
+
+## 9. Respaldo y recuperacion
+
+pgBackRest con dos repositorios S3.
+
+- Respaldos FULL.
+- Respaldos DIFF.
+- Archivado WAL.
+- Cifrado AES-256-CBC.
+- Restauracion aislada.
+- Verificacion de integridad mediante hashes.
+
+## 10. Zero Trust
+
+- Istio mTLS STRICT.
+- Excepcion de mTLS en el puerto HTTPS externo
+  del Gateway.
+- Identidades mediante ServiceAccounts.
+- Politicas de autorizacion entre servicios.
+- Validacion JWT en la aplicacion.
+- RBAC para clientes corporativos y auditores.
+- Proteccion WAF perimetral.
+
+## 11. Escalabilidad
+
+| Componente | Mecanismo | Minimo | Maximo |
+|---|---|---:|---:|
+| Pedidos | HPA | 2 | 3 |
+| Facturacion Worker | KEDA | 0 | 2 |
+| Notificaciones | KEDA | 0 | 2 |
+| Rastreo | KEDA | 1 | 2 |
+
+Los maximos representan limites configurados,
+no necesariamente replicas alcanzadas durante
+todas las pruebas.
+
+## 12. Observabilidad
+
+- Metrics Server.
+- Prometheus.
+- Prometheus Adapter.
+- Grafana.
+- Metricas Istio.
+- Metricas RabbitMQ.
+- 22 paneles de monitoreo.
+- 25 consultas PromQL validadas.
+
+## 13. Diagrama integral
+
+Consultar:
+
+../../diagramas/arquitectura-proyecto-final.mmd
+
+## 14. Alcance
+
+La arquitectura representa el laboratorio integrado,
+no una infraestructura productiva desplegada
+completamente en Azure.
+
+Consultar LIMITACIONES.md y RESULTADOS.md
+para conocer los resultados experimentales y
+las restricciones del entorno.
+
+===== CONFIGURACION KIND =====
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+
+nodes:
+  - role: control-plane
+    image: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
+
+  - role: worker
+    image: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
+
+  - role: worker
+    image: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
+===== HERRAMIENTA MERMAID =====

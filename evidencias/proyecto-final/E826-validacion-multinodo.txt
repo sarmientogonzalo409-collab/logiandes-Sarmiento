@@ -1,0 +1,61 @@
+=== E826 VALIDACION KUBERNETES MULTINODO ===
+2026-12-20T00:28:27-05:00
+=== CLUSTERS ===
+logiandes
+logiandes-final
+=== NODOS ===
+NAME                            STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION                              CONTAINER-RUNTIME
+logiandes-final-control-plane   Ready    control-plane   76s   v1.37.0   172.21.0.4    <none>        Debian GNU/Linux 13 (trixie)   6.18.58.1-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+logiandes-final-worker          Ready    <none>          65s   v1.37.0   172.21.0.2    <none>        Debian GNU/Linux 13 (trixie)   6.18.58.1-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+logiandes-final-worker2         Ready    <none>          65s   v1.37.0   172.21.0.3    <none>        Debian GNU/Linux 13 (trixie)   6.18.58.1-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+=== PODS ===
+NAMESPACE            NAME                                                    READY   STATUS    RESTARTS   AGE
+kube-system          coredns-559f6c778d-5jkkd                                1/1     Running   0          66s
+kube-system          coredns-559f6c778d-pknv6                                1/1     Running   0          66s
+kube-system          etcd-logiandes-final-control-plane                      1/1     Running   0          73s
+kube-system          kindnet-2t8jh                                           1/1     Running   0          65s
+kube-system          kindnet-crfxh                                           1/1     Running   0          65s
+kube-system          kindnet-xdbqw                                           1/1     Running   0          66s
+kube-system          kube-apiserver-logiandes-final-control-plane            1/1     Running   0          73s
+kube-system          kube-controller-manager-logiandes-final-control-plane   1/1     Running   0          73s
+kube-system          kube-proxy-mjbv8                                        1/1     Running   0          65s
+kube-system          kube-proxy-ppjrm                                        1/1     Running   0          65s
+kube-system          kube-proxy-r6gng                                        1/1     Running   0          66s
+kube-system          kube-scheduler-logiandes-final-control-plane            1/1     Running   0          73s
+local-path-storage   local-path-provisioner-75f7fc7dc5-s7g9v                 1/1     Running   0          66s
+=== CONTENEDORES ===
+NAMES                            STATUS
+logiandes-final-worker           Up About a minute
+logiandes-final-control-plane    Up About a minute
+logiandes-final-worker2          Up About a minute
+logiandes-data-restore-final-1   Exited (137) 48 minutes ago
+logiandes-data-minio-1           Up 5 hours
+logiandes-control-plane          Exited (130) About a minute ago
+lab2-zero-trust-pedidos-api-1    Exited (137) 5 hours ago
+lab2-zero-trust-keycloak-1       Exited (143) 11 days ago
+lab2-zero-trust-cliente-1        Exited (255) 6 days ago
+lab1-eventos-saga-despacho-1     Exited (1) 6 days ago
+lab1-eventos-saga-inventario-1   Exited (1) 6 days ago
+lab1-eventos-saga-pedidos-1      Exited (137) 6 days ago
+lab1-eventos-saga-rabbitmq-1     Exited (0) 10 days ago
+logiandes-data-restore-repo2-1   Exited (255) 12 days ago
+logiandes-data-pg1-1             Up 5 hours
+logiandes-data-pg2-1             Up 5 hours
+logiandes-data-pg3-1             Up 5 hours
+logiandes-storage-minio4-1       Up About an hour
+logiandes-storage-minio2-1       Up About an hour
+logiandes-storage-minio1-1       Up About an hour
+logiandes-storage-minio3-1       Up About an hour
+logiandes-storage-kes-1          Up About an hour
+logiandes-storage-vault-1        Up About an hour
+logiandes-storage-s3-storage-1   Up About an hour
+logiandes-data-pitr-1            Exited (255) 12 days ago
+logiandes-data-client-1          Exited (255) 12 days ago
+logiandes-data-haproxy-1         Up 5 hours
+logiandes-data-etcd1-1           Up 5 hours
+logiandes-data-etcd3-1           Up 5 hours
+logiandes-data-etcd2-1           Up 5 hours
+=== RECURSOS ===
+               total        used        free      shared  buff/cache   available
+Mem:           9.7Gi       2.6Gi       160Mi       282Mi       7.5Gi       7.1Gi
+Swap:          4.0Gi       136Mi       3.9Gi

@@ -3,6 +3,13 @@ import time
 import logging
 import pika
 
+from opentelemetry import trace
+from services.common.tracing import (
+    setup_tracing,
+    extract_trace_context,
+    get_trace_headers
+)
+
 from jsonschema import validate, FormatChecker
 from services.common.messages import SCHEMA
 from services.common.db import get_connection
@@ -14,6 +21,18 @@ logging.basicConfig(
 )
 
 logging.getLogger("pika").setLevel(logging.WARNING)
+
+for handler in logging.getLogger().handlers:
+    handler.setFormatter(logging.Formatter(
+        "%(asctime)s %(levelname)s "
+        "trace_id=%(trace_id)s "
+        "span_id=%(span_id)s %(message)s",
+        defaults={
+            "trace_id": "-",
+            "span_id": "-"
+        }
+    ))
+
 
 RETRY_DELAYS = [5, 30, 120]
 
@@ -58,6 +77,7 @@ def run_consumer(service, handler):
     health.start()
 
     logger = logging.getLogger(service)
+    tracer = setup_tracing(service)
 
     while True:
 
@@ -71,7 +91,7 @@ def run_consumer(service, handler):
             channel.basic_qos(prefetch_count=20)
             channel.confirm_delivery()
 
-            def callback(ch, method, properties, body):
+            def process_delivery(ch, method, properties, body):
 
                 headers = dict(properties.headers or {})
                 attempt = int(headers.get("x-retry-count", 0))
@@ -117,11 +137,16 @@ def run_consumer(service, handler):
                         exc
                     )
 
+                    trace.get_current_span().set_status(
+                        trace.StatusCode.ERROR
+                    )
+
                     if attempt < len(RETRY_DELAYS):
 
                         delay = RETRY_DELAYS[attempt]
 
                         headers["x-retry-count"] = attempt + 1
+                        headers.update(get_trace_headers())
 
                         ch.basic_publish(
                             exchange="logiandes.retry",
@@ -160,6 +185,38 @@ def run_consumer(service, handler):
                             "DLQ id=%s reintentos agotados",
                             properties.message_id
                         )
+
+            def callback(ch, method, properties, body):
+
+                parent = extract_trace_context(
+                    properties.headers or {}
+                )
+
+                with tracer.start_as_current_span(
+                    f"rabbitmq.consume {service}",
+                    context=parent,
+                    kind=trace.SpanKind.CONSUMER,
+                    record_exception=False,
+                    set_status_on_exception=True
+                ) as span:
+
+                    span.set_attribute(
+                        "messaging.system", "rabbitmq"
+                    )
+
+                    span.set_attribute(
+                        "messaging.destination.name",
+                        f"{service}.q"
+                    )
+
+                    span.set_attribute(
+                        "messaging.operation.name",
+                        "process"
+                    )
+
+                    process_delivery(
+                        ch, method, properties, body
+                    )
 
             channel.basic_consume(
                 queue=f"{service}.q",

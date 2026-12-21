@@ -1,0 +1,28 @@
+===== ESTABILIDAD POST PRUEBAS CRIPTOGRAFICAS =====
+2026-12-20T11:14:03-05:00
+/logiandes-storage-vault-1 Estado=running Reinicios=0 Inicio=2026-12-20T14:00:15.503155678Z
+/logiandes-storage-kes-1 Estado=running Reinicios=130 Inicio=2026-12-20T16:10:38.171934839Z
+/logiandes-storage-minio1-1 Estado=running Reinicios=135 Inicio=2026-12-20T16:11:04.105080298Z
+/logiandes-storage-minio2-1 Estado=running Reinicios=135 Inicio=2026-12-20T16:11:06.128281683Z
+/logiandes-storage-minio3-1 Estado=running Reinicios=135 Inicio=2026-12-20T16:11:10.420817976Z
+/logiandes-storage-minio4-1 Estado=running Reinicios=135 Inicio=2026-12-20T16:11:08.410282795Z
+/logiandes-storage-s3-storage-1 Estado=running Reinicios=0 Inicio=2026-12-20T14:00:15.481855188Z
+Key                     Value
+---                     -----
+Seal Type               shamir
+Initialized             true
+Sealed                  false
+Total Shares            5
+Threshold               3
+Version                 1.20.4
+Build Date              2025-09-23T13:22:38Z
+Storage Type            raft
+Cluster Name            logiandes-vault
+Cluster ID              ab075b1d-598b-9005-ea44-138159002081
+Removed From Cluster    false
+HA Enabled              true
+HA Cluster              https://vault:8201
+HA Mode                 active
+Active Since            2026-12-20T16:10:38.644363203Z
+Raft Committed Index    396
+Raft Applied Index      396

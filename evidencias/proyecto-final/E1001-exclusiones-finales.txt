@@ -1,0 +1,9 @@
+===== VALIDACION EXCLUSIONES FINALES =====
+2026-12-20T11:57:27-05:00
+storage/.gitignore:17:secrets/	storage/secrets/vault/vault-init.json
+storage/.gitignore:17:secrets/	storage/secrets/mc-config/config.json
+.gitignore:94:/security/keycloak/secrets/	security/keycloak/secrets/integraciones.secret
+.gitignore:94:/security/keycloak/secrets/	security/keycloak/secrets/integraciones.jwt
+data/.gitignore:1:.env.repo2	data/.env.repo2
+.gitignore:66:/messaging/secrets/	messaging/secrets/prueba.password
+===== SECRETOS DE ALMACENAMIENTO YA VERSIONADOS =====

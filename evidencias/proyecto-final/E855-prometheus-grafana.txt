@@ -1,0 +1,32 @@
+===== IMPLEMENTACION PROMETHEUS Y GRAFANA =====
+2026-12-20T10:02:00-05:00
+NAME      	NAMESPACE 	REVISION	UPDATED                                	STATUS  	CHART                       	APP VERSION
+monitoring	monitoring	1       	2026-12-20 09:42:51.540194186 -0500 -05	deployed	kube-prometheus-stack-96.8.2	v0.96.0    
+NAME                                                   READY   STATUS    RESTARTS   AGE   IP            NODE                      NOMINATED NODE   READINESS GATES
+monitoring-grafana-5cf546cbcd-nzq7t                    3/3     Running   0          19m   10.244.2.15   logiandes-final-worker    <none>           <none>
+monitoring-kube-prometheus-operator-6c89f8f864-hxrr7   1/1     Running   0          19m   10.244.2.13   logiandes-final-worker    <none>           <none>
+monitoring-kube-state-metrics-59cc8d989-68b6b          1/1     Running   0          19m   10.244.2.14   logiandes-final-worker    <none>           <none>
+prometheus-monitoring-kube-prometheus-prometheus-0     2/2     Running   0          18m   10.244.1.13   logiandes-final-worker2   <none>           <none>
+NAME                                  READY   UP-TO-DATE   AVAILABLE   AGE
+monitoring-grafana                    1/1     1            1           19m
+monitoring-kube-prometheus-operator   1/1     1            1           19m
+monitoring-kube-state-metrics         1/1     1            1           19m
+NAME                                               READY   AGE
+prometheus-monitoring-kube-prometheus-prometheus   1/1     19m
+NAME                                    TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)             AGE
+monitoring-grafana                      ClusterIP   10.96.172.43   <none>        80/TCP              19m
+monitoring-kube-prometheus-operator     ClusterIP   10.96.208.95   <none>        443/TCP             19m
+monitoring-kube-prometheus-prometheus   ClusterIP   10.96.177.63   <none>        9090/TCP,8080/TCP   19m
+monitoring-kube-state-metrics           ClusterIP   10.96.251.42   <none>        8080/TCP            19m
+prometheus-operated                     ClusterIP   None           <none>        9090/TCP            19m
+POD                                                    NAME                     CPU(cores)   MEMORY(bytes)   
+monitoring-grafana-5cf546cbcd-nzq7t                    grafana                  15m          616Mi           
+monitoring-grafana-5cf546cbcd-nzq7t                    grafana-sc-dashboard     1m           101Mi           
+monitoring-grafana-5cf546cbcd-nzq7t                    grafana-sc-datasources   1m           85Mi            
+monitoring-kube-prometheus-operator-6c89f8f864-hxrr7   kube-prometheus-stack    3m           67Mi            
+monitoring-kube-state-metrics-59cc8d989-68b6b          kube-state-metrics       2m           56Mi            
+prometheus-monitoring-kube-prometheus-prometheus-0     config-reloader          1m           38Mi            
+prometheus-monitoring-kube-prometheus-prometheus-0     prometheus               15m          231Mi           
+               total        used        free      shared  buff/cache   available
+Mem:           9.7Gi       5.3Gi        82Mi       191Mi       4.7Gi       4.4Gi
+Swap:          4.0Gi       2.8Mi       4.0Gi

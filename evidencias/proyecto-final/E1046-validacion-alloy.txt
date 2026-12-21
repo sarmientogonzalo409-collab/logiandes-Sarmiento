@@ -1,0 +1,71 @@
+===== VALIDACION CONFIGURACION ALLOY =====
+2026-12-20T12:40:09-05:00
+===== RECURSOS GENERADOS =====
+      1 kind: ConfigMap
+      1 kind: Deployment
+      1 kind: Role
+      1 kind: RoleBinding
+      1 kind: Service
+      1 kind: ServiceAccount
+===== IMAGENES REQUERIDAS =====
+          image: docker.io/grafana/alloy:v1.23.0
+          image: quay.io/prometheus-operator/prometheus-config-reloader:v0.94.2@sha256:a1897c67478bc23434534e91ad3855280771196b1daf17144db9dbcb655bef71
+===== PERMISOS RBAC =====
+kind: Role
+metadata:
+  name: alloy
+  namespace: logiandes
+  labels:
+    helm.sh/chart: alloy-1.17.0
+    app.kubernetes.io/name: alloy
+    app.kubernetes.io/instance: alloy
+    app.kubernetes.io/version: "v1.23.0"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: alloy
+    app.kubernetes.io/component: rbac
+rules:
+  - apiGroups:
+    - ""
+    resources:
+    - pods
+    verbs:
+    - get
+    - list
+    - watch
+  - apiGroups:
+    - ""
+    resources:
+    - pods/log
+    verbs:
+    - get
+
+---
+# Source: alloy/templates/rbac.yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: alloy
+  namespace: logiandes
+  labels:
+    helm.sh/chart: alloy-1.17.0
+    app.kubernetes.io/name: alloy
+    app.kubernetes.io/instance: alloy
+    app.kubernetes.io/version: "v1.23.0"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: alloy
+    app.kubernetes.io/component: rbac
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: alloy
+subjects:
+  - kind: ServiceAccount
+    name: alloy
+    namespace: monitoring
+===== SERVER DRY RUN =====
+serviceaccount/alloy created (server dry run)
+configmap/alloy created (server dry run)
+role.rbac.authorization.k8s.io/alloy created (server dry run)
+rolebinding.rbac.authorization.k8s.io/alloy created (server dry run)
+service/alloy created (server dry run)
+deployment.apps/alloy created (server dry run)

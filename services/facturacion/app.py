@@ -9,6 +9,11 @@ app = FastAPI(
 )
 
 
+from services.common.tracing import instrument_http
+
+instrument_http(app, "facturacion-api")
+
+
 @app.get("/health/live")
 def liveness():
     return {"status": "UP"}

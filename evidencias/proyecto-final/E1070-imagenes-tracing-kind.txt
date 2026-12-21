@@ -1,0 +1,11 @@
+===== IMAGENES LOGIANDES EN KIND =====
+2026-12-20T19:03:01-05:00
+===== logiandes-final-worker =====
+docker.io/library/logiandes-services                     7.0.0                a58a1e3c25d9e       207MB
+docker.io/library/logiandes-services                     8.0.0                82f54aa6e0db5       215MB
+===== logiandes-final-control-plane =====
+docker.io/library/logiandes-services                     7.0.0                a58a1e3c25d9e       207MB
+docker.io/library/logiandes-services                     8.0.0                82f54aa6e0db5       215MB
+===== logiandes-final-worker2 =====
+docker.io/library/logiandes-services                     7.0.0                a58a1e3c25d9e       207MB
+docker.io/library/logiandes-services                     8.0.0                82f54aa6e0db5       215MB

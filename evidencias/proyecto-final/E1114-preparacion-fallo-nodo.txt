@@ -1,0 +1,36 @@
+===== PREPARACION EXPERIMENTO FALLO NODO =====
+2026-12-20T19:38:35-05:00
+===== NODOS KUBERNETES =====
+NAME                            STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION                              CONTAINER-RUNTIME
+logiandes-final-control-plane   Ready    control-plane   19h   v1.37.0   172.21.0.3    <none>        Debian GNU/Linux 13 (trixie)   6.18.58.1-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+logiandes-final-worker          Ready    <none>          19h   v1.37.0   172.21.0.4    <none>        Debian GNU/Linux 13 (trixie)   6.18.58.1-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+logiandes-final-worker2         Ready    <none>          19h   v1.37.0   172.21.0.2    <none>        Debian GNU/Linux 13 (trixie)   6.18.58.1-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+===== DISTRIBUCION MICROSERVICIOS =====
+NAME                           READY   STATUS    RESTARTS       AGE   IP            NODE                            NOMINATED NODE   READINESS GATES
+credito-588fd589f6-g4bnn       2/2     Running   0              34m   10.244.1.28   logiandes-final-worker2         <none>           <none>
+despacho-68697bf5b6-272zj      2/2     Running   0              34m   10.244.2.33   logiandes-final-worker          <none>           <none>
+facturacion-675975dc48-cbgt7   2/2     Running   0              32m   10.244.1.31   logiandes-final-worker2         <none>           <none>
+gateway-744d848d7c-pxl7x       2/2     Running   0              10h   10.244.1.11   logiandes-final-worker2         <none>           <none>
+keycloak-579587f56-hnd7f       2/2     Running   2 (10h ago)    18h   10.244.1.4    logiandes-final-worker2         <none>           <none>
+logiandes-rabbitmq-server-0    1/1     Running   1 (10h ago)    18h   10.244.1.3    logiandes-final-worker2         <none>           <none>
+logiandes-rabbitmq-server-1    1/1     Running   1 (10h ago)    18h   10.244.0.5    logiandes-final-control-plane   <none>           <none>
+logiandes-rabbitmq-server-2    1/1     Running   1 (10h ago)    18h   10.244.2.6    logiandes-final-worker          <none>           <none>
+network-test-652n7             1/1     Running   10 (29m ago)   10h   10.244.2.7    logiandes-final-worker          <none>           <none>
+network-test-9sxlh             1/1     Running   10 (29m ago)   10h   10.244.1.5    logiandes-final-worker2         <none>           <none>
+network-test-rtmst             1/1     Running   10 (29m ago)   10h   10.244.0.6    logiandes-final-control-plane   <none>           <none>
+orquestador-6f95b9679f-j4mv2   2/2     Running   0              34m   10.244.1.29   logiandes-final-worker2         <none>           <none>
+outbox-5d456bb6b7-mgq6l        2/2     Running   0              32m   10.244.1.30   logiandes-final-worker2         <none>           <none>
+pedidos-ff4d9dcff-48747        2/2     Running   0              32m   10.244.2.35   logiandes-final-worker          <none>           <none>
+pedidos-ff4d9dcff-7sbpk        2/2     Running   0              32m   10.244.1.32   logiandes-final-worker2         <none>           <none>
+pedidos-ff4d9dcff-hmlz7        2/2     Running   0              24m   10.244.1.34   logiandes-final-worker2         <none>           <none>
+rastreo-b597c47d-gm76c         2/2     Running   0              34m   10.244.2.34   logiandes-final-worker          <none>           <none>
+===== DISTRIBUCION MONITORING =====
+NAME                                                   READY   STATUS    RESTARTS   AGE     IP            NODE                      NOMINATED NODE   READINESS GATES
+alloy-7c8b847bc5-8j6qx                                 2/2     Running   0          6h55m   10.244.1.27   logiandes-final-worker2   <none>           <none>
+loki-0                                                 2/2     Running   0          7h10m   10.244.2.32   logiandes-final-worker    <none>           <none>
+monitoring-grafana-5cf546cbcd-nzq7t                    3/3     Running   0          9h      10.244.2.15   logiandes-final-worker    <none>           <none>
+monitoring-kube-prometheus-operator-6c89f8f864-hxrr7   1/1     Running   0          9h      10.244.2.13   logiandes-final-worker    <none>           <none>
+monitoring-kube-state-metrics-59cc8d989-68b6b          1/1     Running   0          9h      10.244.2.14   logiandes-final-worker    <none>           <none>
+prometheus-adapter-5f7f7d46fb-758jf                    1/1     Running   0          9h      10.244.2.16   logiandes-final-worker    <none>           <none>
+prometheus-monitoring-kube-prometheus-prometheus-0     2/2     Running   0          9h      10.244.1.13   logiandes-final-worker2   <none>           <none>
+tempo-0                                                1/1     Running   0          7h3m    10.244.1.26   logiandes-final-worker2   <none>           <none>

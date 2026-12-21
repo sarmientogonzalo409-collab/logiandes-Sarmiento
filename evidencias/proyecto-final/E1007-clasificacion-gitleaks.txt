@@ -1,0 +1,345 @@
+
+=================================================================
+REPORTE: historial.json
+=================================================================
+TOTAL HALLAZGOS: 25
+
+HALLAZGO 1
+Archivo: evidencias/tarea6/E660-saga-version-definitiva.txt
+Linea: 5
+Regla: generic-api-key
+Commit: 84281d657044
+
+HALLAZGO 2
+Archivo: evidencias/tarea6/E661-cierre-nodeport-rabbitmq.txt
+Linea: 25
+Regla: generic-api-key
+Commit: 84281d657044
+
+HALLAZGO 3
+Archivo: evidencias/tarea6/E654-regresion-saga-jwt.txt
+Linea: 6
+Regla: generic-api-key
+Commit: 84281d657044
+
+HALLAZGO 4
+Archivo: evidencias/tarea6/E642-emision-jwt-integraciones.txt
+Linea: 6
+Regla: generic-api-key
+Commit: 84281d657044
+
+HALLAZGO 5
+Archivo: evidencias/tarea6/E643-validacion-firma-jwt.txt
+Linea: 11
+Regla: generic-api-key
+Commit: 84281d657044
+
+HALLAZGO 6
+Archivo: evidencias/tarea6/E644-autenticacion-api-pedidos.txt
+Linea: 25
+Regla: generic-api-key
+Commit: 84281d657044
+
+HALLAZGO 7
+Archivo: evidencias/tarea6/E645-pruebas-jwt-invalidos.txt
+Linea: 6
+Regla: generic-api-key
+Commit: 84281d657044
+
+HALLAZGO 8
+Archivo: evidencias/tarea6/E645-pruebas-jwt-invalidos.txt
+Linea: 41
+Regla: generic-api-key
+Commit: 84281d657044
+
+HALLAZGO 9
+Archivo: evidencias/tarea6/E645-pruebas-jwt-invalidos.txt
+Linea: 50
+Regla: generic-api-key
+Commit: 84281d657044
+
+HALLAZGO 10
+Archivo: evidencias/tarea6/E645-pruebas-jwt-invalidos.txt
+Linea: 57
+Regla: generic-api-key
+Commit: 84281d657044
+
+HALLAZGO 11
+Archivo: evidencias/tarea6/E651-autorizacion-rbac-auditor.txt
+Linea: 26
+Regla: generic-api-key
+Commit: 84281d657044
+
+HALLAZGO 12
+Archivo: evidencias/tarea6/E651-autorizacion-rbac-auditor.txt
+Linea: 27
+Regla: generic-api-key
+Commit: 84281d657044
+
+HALLAZGO 13
+Archivo: evidencias/tarea6/E651-autorizacion-rbac-auditor.txt
+Linea: 28
+Regla: generic-api-key
+Commit: 84281d657044
+
+HALLAZGO 14
+Archivo: evidencias/tarea6/E651-autorizacion-rbac-auditor.txt
+Linea: 29
+Regla: generic-api-key
+Commit: 84281d657044
+
+HALLAZGO 15
+Archivo: evidencias/tarea6/E651-autorizacion-rbac-auditor.txt
+Linea: 30
+Regla: generic-api-key
+Commit: 84281d657044
+
+HALLAZGO 16
+Archivo: evidencias/tarea6/E651-autorizacion-rbac-auditor.txt
+Linea: 33
+Regla: generic-api-key
+Commit: 84281d657044
+
+HALLAZGO 17
+Archivo: evidencias/tarea6/E651-autorizacion-rbac-auditor.txt
+Linea: 34
+Regla: generic-api-key
+Commit: 84281d657044
+
+HALLAZGO 18
+Archivo: messaging/definitions/definitions.json
+Linea: 458
+Regla: generic-api-key
+Commit: 5a3b30d9c437
+
+HALLAZGO 19
+Archivo: messaging/definitions/definitions.json
+Linea: 466
+Regla: generic-api-key
+Commit: 5a3b30d9c437
+
+HALLAZGO 20
+Archivo: messaging/definitions/definitions.json
+Linea: 522
+Regla: generic-api-key
+Commit: 5a3b30d9c437
+
+HALLAZGO 21
+Archivo: messaging/definitions/definitions.json
+Linea: 578
+Regla: generic-api-key
+Commit: 5a3b30d9c437
+
+HALLAZGO 22
+Archivo: messaging/definitions/definitions.json
+Linea: 586
+Regla: generic-api-key
+Commit: 5a3b30d9c437
+
+HALLAZGO 23
+Archivo: messaging/definitions/definitions.json
+Linea: 650
+Regla: generic-api-key
+Commit: 5a3b30d9c437
+
+HALLAZGO 24
+Archivo: messaging/definitions/definitions.json
+Linea: 658
+Regla: generic-api-key
+Commit: 5a3b30d9c437
+
+HALLAZGO 25
+Archivo: messaging/definitions/definitions.json
+Linea: 698
+Regla: generic-api-key
+Commit: 5a3b30d9c437
+
+===== RESUMEN POR REGLA =====
+generic-api-key : 25
+
+===== RESUMEN POR ARCHIVO =====
+messaging/definitions/definitions.json : 8
+evidencias/tarea6/E651-autorizacion-rbac-auditor.txt : 7
+evidencias/tarea6/E645-pruebas-jwt-invalidos.txt : 4
+evidencias/tarea6/E660-saga-version-definitiva.txt : 1
+evidencias/tarea6/E661-cierre-nodeport-rabbitmq.txt : 1
+evidencias/tarea6/E654-regresion-saga-jwt.txt : 1
+evidencias/tarea6/E642-emision-jwt-integraciones.txt : 1
+evidencias/tarea6/E643-validacion-firma-jwt.txt : 1
+evidencias/tarea6/E644-autenticacion-api-pedidos.txt : 1
+
+=================================================================
+REPORTE: archivos-finales.json
+=================================================================
+TOTAL HALLAZGOS: 26
+
+HALLAZGO 1
+Archivo: /tmp/tmp.DY1phTwNQB/evidencias/proyecto-final/E838-client-credentials.txt
+Linea: 3
+Regla: generic-api-key
+Commit: 
+
+HALLAZGO 2
+Archivo: /tmp/tmp.DY1phTwNQB/evidencias/tarea6/E643-validacion-firma-jwt.txt
+Linea: 11
+Regla: generic-api-key
+Commit: 
+
+HALLAZGO 3
+Archivo: /tmp/tmp.DY1phTwNQB/evidencias/tarea6/E642-emision-jwt-integraciones.txt
+Linea: 6
+Regla: generic-api-key
+Commit: 
+
+HALLAZGO 4
+Archivo: /tmp/tmp.DY1phTwNQB/evidencias/tarea6/E654-regresion-saga-jwt.txt
+Linea: 6
+Regla: generic-api-key
+Commit: 
+
+HALLAZGO 5
+Archivo: /tmp/tmp.DY1phTwNQB/evidencias/tarea6/E644-autenticacion-api-pedidos.txt
+Linea: 25
+Regla: generic-api-key
+Commit: 
+
+HALLAZGO 6
+Archivo: /tmp/tmp.DY1phTwNQB/evidencias/tarea6/E660-saga-version-definitiva.txt
+Linea: 5
+Regla: generic-api-key
+Commit: 
+
+HALLAZGO 7
+Archivo: /tmp/tmp.DY1phTwNQB/evidencias/tarea6/E661-cierre-nodeport-rabbitmq.txt
+Linea: 25
+Regla: generic-api-key
+Commit: 
+
+HALLAZGO 8
+Archivo: /tmp/tmp.DY1phTwNQB/evidencias/tarea6/E651-autorizacion-rbac-auditor.txt
+Linea: 26
+Regla: generic-api-key
+Commit: 
+
+HALLAZGO 9
+Archivo: /tmp/tmp.DY1phTwNQB/evidencias/tarea6/E651-autorizacion-rbac-auditor.txt
+Linea: 27
+Regla: generic-api-key
+Commit: 
+
+HALLAZGO 10
+Archivo: /tmp/tmp.DY1phTwNQB/evidencias/tarea6/E651-autorizacion-rbac-auditor.txt
+Linea: 28
+Regla: generic-api-key
+Commit: 
+
+HALLAZGO 11
+Archivo: /tmp/tmp.DY1phTwNQB/evidencias/tarea6/E651-autorizacion-rbac-auditor.txt
+Linea: 29
+Regla: generic-api-key
+Commit: 
+
+HALLAZGO 12
+Archivo: /tmp/tmp.DY1phTwNQB/evidencias/tarea6/E651-autorizacion-rbac-auditor.txt
+Linea: 30
+Regla: generic-api-key
+Commit: 
+
+HALLAZGO 13
+Archivo: /tmp/tmp.DY1phTwNQB/evidencias/tarea6/E651-autorizacion-rbac-auditor.txt
+Linea: 33
+Regla: generic-api-key
+Commit: 
+
+HALLAZGO 14
+Archivo: /tmp/tmp.DY1phTwNQB/evidencias/tarea6/E651-autorizacion-rbac-auditor.txt
+Linea: 34
+Regla: generic-api-key
+Commit: 
+
+HALLAZGO 15
+Archivo: /tmp/tmp.DY1phTwNQB/evidencias/tarea6/E645-pruebas-jwt-invalidos.txt
+Linea: 6
+Regla: generic-api-key
+Commit: 
+
+HALLAZGO 16
+Archivo: /tmp/tmp.DY1phTwNQB/evidencias/tarea6/E645-pruebas-jwt-invalidos.txt
+Linea: 41
+Regla: generic-api-key
+Commit: 
+
+HALLAZGO 17
+Archivo: /tmp/tmp.DY1phTwNQB/evidencias/tarea6/E645-pruebas-jwt-invalidos.txt
+Linea: 50
+Regla: generic-api-key
+Commit: 
+
+HALLAZGO 18
+Archivo: /tmp/tmp.DY1phTwNQB/evidencias/tarea6/E645-pruebas-jwt-invalidos.txt
+Linea: 57
+Regla: generic-api-key
+Commit: 
+
+HALLAZGO 19
+Archivo: /tmp/tmp.DY1phTwNQB/messaging/definitions/definitions.json
+Linea: 458
+Regla: generic-api-key
+Commit: 
+
+HALLAZGO 20
+Archivo: /tmp/tmp.DY1phTwNQB/messaging/definitions/definitions.json
+Linea: 466
+Regla: generic-api-key
+Commit: 
+
+HALLAZGO 21
+Archivo: /tmp/tmp.DY1phTwNQB/messaging/definitions/definitions.json
+Linea: 522
+Regla: generic-api-key
+Commit: 
+
+HALLAZGO 22
+Archivo: /tmp/tmp.DY1phTwNQB/messaging/definitions/definitions.json
+Linea: 578
+Regla: generic-api-key
+Commit: 
+
+HALLAZGO 23
+Archivo: /tmp/tmp.DY1phTwNQB/messaging/definitions/definitions.json
+Linea: 586
+Regla: generic-api-key
+Commit: 
+
+HALLAZGO 24
+Archivo: /tmp/tmp.DY1phTwNQB/messaging/definitions/definitions.json
+Linea: 650
+Regla: generic-api-key
+Commit: 
+
+HALLAZGO 25
+Archivo: /tmp/tmp.DY1phTwNQB/messaging/definitions/definitions.json
+Linea: 658
+Regla: generic-api-key
+Commit: 
+
+HALLAZGO 26
+Archivo: /tmp/tmp.DY1phTwNQB/messaging/definitions/definitions.json
+Linea: 698
+Regla: generic-api-key
+Commit: 
+
+===== RESUMEN POR REGLA =====
+generic-api-key : 26
+
+===== RESUMEN POR ARCHIVO =====
+/tmp/tmp.DY1phTwNQB/messaging/definitions/definitions.json : 8
+/tmp/tmp.DY1phTwNQB/evidencias/tarea6/E651-autorizacion-rbac-auditor.txt : 7
+/tmp/tmp.DY1phTwNQB/evidencias/tarea6/E645-pruebas-jwt-invalidos.txt : 4
+/tmp/tmp.DY1phTwNQB/evidencias/proyecto-final/E838-client-credentials.txt : 1
+/tmp/tmp.DY1phTwNQB/evidencias/tarea6/E643-validacion-firma-jwt.txt : 1
+/tmp/tmp.DY1phTwNQB/evidencias/tarea6/E642-emision-jwt-integraciones.txt : 1
+/tmp/tmp.DY1phTwNQB/evidencias/tarea6/E654-regresion-saga-jwt.txt : 1
+/tmp/tmp.DY1phTwNQB/evidencias/tarea6/E644-autenticacion-api-pedidos.txt : 1
+/tmp/tmp.DY1phTwNQB/evidencias/tarea6/E660-saga-version-definitiva.txt : 1
+/tmp/tmp.DY1phTwNQB/evidencias/tarea6/E661-cierre-nodeport-rabbitmq.txt : 1

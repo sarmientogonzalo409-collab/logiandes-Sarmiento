@@ -1,0 +1,6 @@
+===== IMPLEMENTACION SLO LOGIANDES =====
+2026-12-20T19:33:40-05:00
+prometheusrule.monitoring.coreos.com/logiandes-slo created (server dry run)
+prometheusrule.monitoring.coreos.com/logiandes-slo created
+NAME            AGE
+logiandes-slo   0s

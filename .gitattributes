@@ -6,3 +6,5 @@ evidencias/tarea7/*.txt -whitespace
 evidencias/tarea7/*.csv -text whitespace=cr-at-eol
 evidencias/tarea7/*.txt -text -whitespace
 evidencias/tarea7/*.json -text
+
+*.pdf binary

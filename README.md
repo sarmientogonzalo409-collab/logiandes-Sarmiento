@@ -1,3 +1,129 @@
+# LogiAndes - Proyecto Final
+
+## Información académica
+
+| Campo | Descripción |
+|---|---|
+| Proyecto | LogiAndes |
+| Estudiante | Gonzalo Sarmiento |
+| Actividad | Proyecto Final Integrador |
+| Entorno | WSL, Docker y Kubernetes Kind |
+| Fecha | 20 de diciembre de 2026 |
+| Estado técnico | Implementado y validado |
+
+## 1. Descripción
+
+LogiAndes es una solución académica de arquitectura
+distribuida orientada a procesos comerciales y logísticos,
+con énfasis en disponibilidad, seguridad, escalabilidad,
+resiliencia y continuidad operativa.
+
+El proyecto final integra los componentes desarrollados
+durante las siete actividades académicas anteriores.
+
+## 2. Arquitectura implementada
+
+- Kubernetes Kind con tres nodos.
+- PostgreSQL con Patroni y HAProxy.
+- RabbitMQ con tres nodos y treinta colas Quorum.
+- Microservicios con patrón SAGA.
+- Transactional Outbox e Inbox.
+- Istio con mTLS y políticas de autorización.
+- Keycloak con OAuth2, OIDC, JWT y PKCE.
+- Gateway HTTPS con ModSecurity y OWASP CRS.
+- Autoescalado mediante HPA y KEDA.
+- Prometheus y Grafana.
+- MinIO distribuido con cuatro nodos.
+- Gestión de claves mediante KES y Vault.
+- Respaldos pgBackRest en dos repositorios S3.
+
+## 3. Diagrama de arquitectura
+
+![Arquitectura integral LogiAndes](diagramas/arquitectura-proyecto-final.png)
+
+Formatos disponibles:
+
+- [Codigo fuente Mermaid](diagramas/arquitectura-proyecto-final.mmd)
+- [Diagrama vectorial SVG](diagramas/arquitectura-proyecto-final.svg)
+- [Imagen PNG](diagramas/arquitectura-proyecto-final.png)
+
+## 4. Resultados principales
+
+| Indicador | Resultado observado |
+|---|---:|
+| Nodos Kubernetes disponibles | 3/3 |
+| Nodos PostgreSQL disponibles | 3/3 |
+| Nodos RabbitMQ disponibles | 3/3 |
+| Colas Quorum operativas | 30/30 |
+| Nodos MinIO disponibles | 4/4 |
+| Registros restaurados y validados | 788006 |
+| Tablas verificadas mediante hash | 10 |
+| Solicitudes exitosas en prueba HPA | 2700 |
+| Pedidos confirmados en prueba de volumen | 300 |
+| Paneles Grafana | 22 |
+| Consultas PromQL validadas | 25 |
+| Escenarios SAGA finales correctos | 4/4 |
+| Eventos Outbox finales publicados | 28/28 |
+| Eventos Outbox pendientes | 0 |
+| Duplicados Inbox detectados | 0 |
+
+## 5. Pruebas de resiliencia
+
+| Componente | Resultado experimental |
+|---|---|
+| PostgreSQL | Elección de líder observada en 3 segundos |
+| PostgreSQL API | Recuperación observable en 9 segundos |
+| RabbitMQ | Elección de líderes en 4 segundos |
+| Kubernetes | Capacidad mínima recuperada en 5 segundos |
+| MinIO | Operación degradada validada durante 37 segundos |
+| SAGA | Cuatro escenarios finales exitosos |
+
+Los tiempos corresponden a mediciones experimentales
+realizadas en el laboratorio y no constituyen garantías
+de disponibilidad ni RTO productivos.
+
+## 6. Documentación y evidencias
+
+| Directorio | Contenido |
+|---|---|
+| adr/ | Decisiones arquitectónicas |
+| diagramas/ | Diagramas de arquitectura |
+| docs/proyecto-final/ | Documentación consolidada |
+| evidencias/proyecto-final/ | Evidencias técnicas y gráficas |
+| infra/ | Infraestructura como código |
+| data/ | PostgreSQL y respaldos |
+| messaging/ | RabbitMQ y mensajería |
+| services/ | Microservicios |
+| security/ | Seguridad y autenticación |
+| scaling/ | Escalabilidad y observabilidad |
+| storage/ | Almacenamiento y cifrado |
+| informe/ | Informes académicos |
+
+## 7. Seguridad
+
+Las credenciales operativas, claves privadas, tokens,
+archivos de entorno y material de recuperación de Vault
+se conservan fuera del control de versiones.
+
+La auditoría Gitleaks forma parte del procedimiento
+de revisión previo a la publicación del proyecto.
+
+## 8. Alcance y limitaciones
+
+El entorno final integrado se ejecuta sobre WSL,
+Docker y Kubernetes Kind en un único equipo anfitrión.
+
+Las pruebas demuestran resiliencia ante fallos
+controlados de componentes, pero no representan
+tolerancia ante la pérdida del anfitrión completo.
+
+La infraestructura Azure corresponde a las actividades
+previas de diseño e infraestructura como código.
+
+---
+
+# Documentación histórica de las tareas anteriores
+
 # LogiAndes: propuesta de arquitectura de solución
 
 ## Información académica
@@ -739,3 +865,101 @@ de seguridad para produccion.
 - Fecha: 13 de diciembre de 2026.
 - Rama: tarea-6.
 - Tag previsto: entregable-6.
+
+
+## Automatizacion y observabilidad del proyecto final
+
+Version final: logiandes-services:8.0.0
+
+Comandos principales:
+
+- make help
+- make validate
+- make status
+- make test
+
+Documentacion complementaria:
+
+- [Despliegue](docs/proyecto-final/DESPLIEGUE.md)
+- [Resultados](docs/proyecto-final/RESULTADOS.md)
+- [Limitaciones](docs/proyecto-final/LIMITACIONES.md)
+- [Runbook SLO](observability/runbooks/SLO-ALERTAS.md)
+- [Modelo FinOps](docs/finops/escenarios-costos.csv)
+
+El Makefile requiere infraestructura previamente preparada.
+
+---
+
+# Entrega final - LogiAndes
+
+## Informacion academica
+
+- Estudiante: Gonzalo Sarmiento
+- Proyecto: LogiAndes
+- Entregable: Proyecto Final
+- Rama: proyecto-final
+- Etiqueta prevista: proyecto-final
+- Fecha: 20 de diciembre de 2026
+
+## Informe final
+
+- [Informe final PDF](informe/Sarmiento_Gonzalo_ProyectoFinal.pdf)
+
+## Documentacion consolidada
+
+- [Arquitectura final](docs/proyecto-final/ARQUITECTURA.md)
+- [Manual de despliegue](docs/proyecto-final/DESPLIEGUE.md)
+- [Manual de operacion](docs/proyecto-final/MANUAL-OPERACION.md)
+- [Resultados experimentales](docs/proyecto-final/RESULTADOS.md)
+- [Indice de ADR](adr/INDICE.md)
+- [Evaluacion Well-Architected](docs/proyecto-final/WELL-ARCHITECTED-FINAL.md)
+- [Matriz de riesgos](docs/proyecto-final/MATRIZ-WELL-ARCHITECTED.csv)
+- [Auditoria de seguridad](docs/proyecto-final/AUDITORIA-SEGURIDAD.md)
+- [Indice de evidencias](docs/proyecto-final/INDICE-EVIDENCIAS.md)
+- [Inventario de evidencias](docs/proyecto-final/INVENTARIO-EVIDENCIAS.md)
+- [Limitaciones](docs/proyecto-final/LIMITACIONES.md)
+
+## Diagramas C4
+
+- [Contexto](diagramas/c4-contexto-final.svg)
+- [Contenedores](diagramas/c4-contenedores-final.svg)
+- [Despliegue](diagramas/c4-despliegue-final.svg)
+
+## Resultados destacados
+
+- Kubernetes KIND con tres nodos.
+- PostgreSQL con Patroni y replicacion por quorum.
+- RabbitMQ con tres brokers y treinta colas Quorum.
+- MinIO distribuido con KES y Vault.
+- Restauracion verificada de 788006 registros.
+- Cuatro escenarios SAGA validados.
+- Seguridad mediante JWT, Istio mTLS y WAF.
+- Escalabilidad mediante HPA y KEDA.
+- 300 pedidos confirmados y facturados.
+- OpenTelemetry, Prometheus, Grafana, Loki y Tempo.
+- Trece decisiones arquitectonicas.
+- Veinticinco registros Well-Architected.
+
+## Comandos de administracion
+
+    make help
+    make validate
+    make status
+    make test
+
+Consultar el manual de despliegue para conocer
+los requisitos y procedimientos de instalacion.
+
+## Video demostrativo
+
+Pendiente de grabacion y publicacion.
+
+## Alcance y limitaciones
+
+Los resultados corresponden a un laboratorio academico.
+
+No se ha demostrado la recuperacion integral del sitio,
+el tiempo de despliegue desde cero ni todos los escenarios
+de resiliencia bajo carga transaccional sostenida.
+
+Consultar la documentacion de limitaciones.

@@ -1,0 +1,36 @@
+===== RECONCILIACION TRANSACCIONAL SAGA =====
+2026-12-20T09:21:17-05:00
+BEGIN
+===== ESTADO CONSOLIDADO DE PEDIDOS =====
+     escenario      |   pedido   |    saga    |   credito    |   vehiculo   |   factura   
+--------------------+------------+------------+--------------+--------------+-------------
+ FALLO_CONFIRMACION | CANCELADO  | CANCELADO  | LIBERADO     | LIBERADO     | NO GENERADA
+ NORMAL             | CONFIRMADO | CONFIRMADO | RESERVADO    | ASIGNADO     | GENERADA
+ SIN_CREDITO        | CANCELADO  | CANCELADO  | SIN REGISTRO | SIN REGISTRO | NO GENERADA
+ SIN_VEHICULO       | CANCELADO  | CANCELADO  | LIBERADO     | SIN REGISTRO | NO GENERADA
+(4 rows)
+
+===== COMPENSACIONES EJECUTADAS =====
+             referencia             |      accion      |         ejecutado_en          
+------------------------------------+------------------+-------------------------------
+ PF-JWT-e94572fb-FALLO_CONFIRMACION | LIBERAR_VEHICULO | 2026-12-20 14:18:19.99265+00
+ PF-JWT-e94572fb-FALLO_CONFIRMACION | LIBERAR_CREDITO  | 2026-12-20 14:18:20.530633+00
+ PF-JWT-e94572fb-SIN_VEHICULO       | LIBERAR_CREDITO  | 2026-12-20 14:18:19.971505+00
+(3 rows)
+
+===== ESTADO FINAL SAGA =====
+             referencia             |   estado   |       motivo       |         finalizado_en         
+------------------------------------+------------+--------------------+-------------------------------
+ PF-JWT-e94572fb-FALLO_CONFIRMACION | CANCELADO  | FALLO_CONFIRMACION | 2026-12-20 14:18:20.771019+00
+ PF-JWT-e94572fb-NORMAL             | CONFIRMADO |                    | 2026-12-20 14:18:19.84464+00
+ PF-JWT-e94572fb-SIN_CREDITO        | CANCELADO  | SIN_CREDITO        | 2026-12-20 14:18:19.742197+00
+ PF-JWT-e94572fb-SIN_VEHICULO       | CANCELADO  | SIN_VEHICULO       | 2026-12-20 14:18:20.251653+00
+(4 rows)
+
+===== FACTURACION =====
+       referencia       | factura_id | monto  |           creado_en           
+------------------------+------------+--------+-------------------------------
+ PF-JWT-e94572fb-NORMAL |      31583 | 150.00 | 2026-12-20 14:18:19.910431+00
+(1 row)
+
+COMMIT

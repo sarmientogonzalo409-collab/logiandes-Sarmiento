@@ -1,0 +1,68 @@
+===== RECONCILIACION DEFINITIVA POST DLQ =====
+2026-12-20T11:06:46-05:00
+===== PEDIDOS Y OPERACIONES ASOCIADAS =====
+               referencia                |   estado   | monto  | facturas | notificaciones | rastreo | compensaciones 
+-----------------------------------------+------------+--------+----------+----------------+---------+----------------
+ PF-POST-DLQ-6fd93e51-NORMAL             | CONFIRMADO | 150.00 |        1 |              1 |       2 |              0
+ PF-POST-DLQ-6fd93e51-SIN_CREDITO        | CANCELADO  | 150.00 |        0 |              1 |       2 |              0
+ PF-POST-DLQ-6fd93e51-SIN_VEHICULO       | CANCELADO  | 150.00 |        0 |              1 |       2 |              1
+ PF-POST-DLQ-6fd93e51-FALLO_CONFIRMACION | CANCELADO  | 150.00 |        0 |              1 |       2 |              2
+(4 rows)
+
+===== FACTURA GENERADA =====
+         referencia          |  id   | monto  
+-----------------------------+-------+--------
+ PF-POST-DLQ-6fd93e51-NORMAL | 31891 | 150.00
+(1 row)
+
+===== OUTBOX =====
+ total | publicados | pendientes 
+-------+------------+------------
+    28 |         28 |          0
+(1 row)
+
+===== ESTADO KEDA =====
+NAME                                             SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+scaledobject.keda.sh/facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   47m
+scaledobject.keda.sh/notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   47m
+scaledobject.keda.sh/rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   47m
+
+NAME                                                                     REFERENCE                       TARGETS             MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/api-pedidos                          Deployment/pedidos              cpu: 48%/60%, 0/2   2         3         3          51m
+horizontalpodautoscaler.autoscaling/keda-hpa-facturacion-worker-scaler   Deployment/facturacion-worker   0/20 (avg)          1         2         1          47m
+horizontalpodautoscaler.autoscaling/keda-hpa-notificaciones-scaler       Deployment/notificaciones       0/20 (avg)          1         2         1          47m
+horizontalpodautoscaler.autoscaling/keda-hpa-rastreo-scaler              Deployment/rastreo              0/20 (avg)          1         2         1          47m
+===== ESTADO FINAL COLAS =====
+Timeout: 60.0 seconds ...
+Listing queues for vhost logiandes ...
+name	messages_ready	messages_unacknowledged	consumers
+despacho.retry.120s	0	0	0
+despacho.retry.5s	0	0	0
+despacho.dlq	0	0	0
+orquestador.q	0	0	1
+facturacion.q	0	0	1
+rastreo.dlq	1	0	0
+rastreo.retry.120s	0	0	0
+rastreo.retry.30s	0	0	0
+notificaciones.q	0	0	1
+rastreo.q	0	0	1
+notificaciones.retry.30s	0	0	0
+despacho.retry.30s	0	0	0
+notificaciones.dlq	0	0	0
+credito.retry.5s	0	0	0
+facturacion.dlq	0	0	0
+despacho.q	0	0	1
+credito.retry.120s	0	0	0
+facturacion.retry.5s	0	0	0
+notificaciones.retry.5s	0	0	0
+notificaciones.retry.120s	0	0	0
+credito.retry.30s	0	0	0
+credito.q	0	0	1
+orquestador.retry.5s	0	0	0
+facturacion.retry.120s	0	0	0
+orquestador.retry.120s	0	0	0
+facturacion.retry.30s	0	0	0
+rastreo.retry.5s	0	0	0
+orquestador.retry.30s	0	0	0
+credito.dlq	0	0	0
+orquestador.dlq	0	0	0

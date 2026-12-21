@@ -1,0 +1,26 @@
+===== RECUPERACION DEFINITIVA FACTURACION =====
+2026-12-20T19:50:16-05:00
+SET
+             referencia             |   estado   |         fecha_pedido          | factura | monto  |        fecha_factura         | segundos_totales | segundos_recuperacion 
+------------------------------------+------------+-------------------------------+---------+--------+------------------------------+------------------+-----------------------
+ PF-JWT-9b90c951-FALLO_CONFIRMACION | CANCELADO  | 2026-12-20 19:48:25.990825-05 |         |        |                              |                  |                      
+ PF-JWT-9b90c951-NORMAL             | CONFIRMADO | 2026-12-20 19:48:25.640247-05 |   31930 | 150.00 | 2026-12-20 19:49:25.59329-05 |           59.953 |                 9.593
+ PF-JWT-9b90c951-SIN_CREDITO        | CANCELADO  | 2026-12-20 19:48:25.736524-05 |         |        |                              |                  |                      
+ PF-JWT-9b90c951-SIN_VEHICULO       | CANCELADO  | 2026-12-20 19:48:25.827619-05 |         |        |                              |                  |                      
+(4 rows)
+
+             referencia             | facturas 
+------------------------------------+----------
+ PF-JWT-9b90c951-FALLO_CONFIRMACION |        0
+ PF-JWT-9b90c951-NORMAL             |        1
+ PF-JWT-9b90c951-SIN_CREDITO        |        0
+ PF-JWT-9b90c951-SIN_VEHICULO       |        0
+(4 rows)
+
+===== ESTADO KEDA =====
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   9h
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   9h
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   9h
+===== COLA FACTURACION POSTERIOR =====
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{},"value":[1797814216.789,"0"]}]}}

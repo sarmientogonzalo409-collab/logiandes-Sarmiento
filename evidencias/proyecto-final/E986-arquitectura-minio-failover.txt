@@ -1,0 +1,31 @@
+===== BALANCEADOR S3 =====
+2026-12-20T11:49:45-05:00
+services:
+  s3-storage:
+    image: haproxy:3.0-alpine
+    pull_policy: never
+    hostname: s3-storage
+    restart: unless-stopped
+
+    volumes:
+      - ./haproxy/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+
+    networks:
+      data-net:
+        ipv4_address: 10.0.21.45
+===== ARCHIVOS HAPROXY =====
+find: ‘storage/secrets/mc-config/share’: Permission denied
+storage/evidencias/E05_Cluster_Con_HAProxy.txt
+storage/haproxy/haproxy.cfg
+storage/compose.haproxy.yaml
+storage/evidencias-tarea4/E05_Cluster_Con_HAProxy.txt
+===== MONTAJES BALANCEADOR =====
+/home/gonzo/proyectos/logiandes-entrega/storage/haproxy/haproxy.cfg -> /usr/local/etc/haproxy/haproxy.cfg
+
+===== CONFIGURACION DISTRIBUIDA MINIO =====
+["server","--console-address",":9001","--certs-dir","/certs","https://minio{1...4}:9000/data"]
+===== VOLUMENES MINIO 4 =====
+/home/gonzo/proyectos/logiandes-entrega/storage/tls/minio4 -> /certs
+/var/lib/docker/volumes/logiandes-storage_minio4-data/_data -> /data
+/home/gonzo/proyectos/logiandes-entrega/storage/tls/minio-kes-client -> /kms
+

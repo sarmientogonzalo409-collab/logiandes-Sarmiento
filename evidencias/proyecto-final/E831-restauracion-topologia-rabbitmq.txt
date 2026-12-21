@@ -1,0 +1,21 @@
+=== E831 RESTAURACION TOPOLOGIA RABBITMQ ===
+2026-12-20T00:49:32-05:00
+=== USUARIOS ===
+Listing users ...
+user	tags
+default_user_agzxLOefKkWKsJCkYKR	[administrator]
+=== VHOSTS ===
+Listing vhosts ...
+name
+/
+=== COLAS QUORUM ===
+Timeout: 60.0 seconds ...
+Listing queues for vhost logiandes ...
+=== POLITICAS ===
+Listing policies for vhost "logiandes" ...
+Virtual host 'logiandes' does not exist
+command terminated with exit code 65
+=== PERMISOS ===
+Listing permissions for vhost "logiandes" ...
+Virtual host 'logiandes' does not exist
+command terminated with exit code 65

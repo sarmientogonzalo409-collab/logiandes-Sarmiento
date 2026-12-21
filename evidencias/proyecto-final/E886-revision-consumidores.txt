@@ -1,0 +1,39 @@
+===== SCRIPTS EXISTENTES =====
+messaging/scripts/check_dlq.sh
+services/common/consumer.py
+services/tests/test_idempotencia.py
+services/tests/test_retry_dlq.py
+===== PRUEBAS DISPONIBLES =====
+total 40K
+drwxr-xr-x 2 gonzo gonzo 4.0K Dec 13 09:30 __pycache__
+-rwxr-xr-x 1 gonzo gonzo 1.4K Dec 13 09:00 fault_test.sh
+-rw-r--r-- 1 gonzo gonzo 3.5K Dec 13 08:57 load_test.py
+-rw-r--r-- 1 gonzo gonzo 9.1K Dec 13 09:30 reconcile_load.py
+-rw-r--r-- 1 gonzo gonzo 2.1K Dec 13 08:50 test_autorizacion.py
+-rw-r--r-- 1 gonzo gonzo 1.7K Dec 13 09:23 test_contracts.py
+-rw-r--r-- 1 gonzo gonzo 1.4K Dec 13 08:49 test_idempotencia.py
+-rw-r--r-- 1 gonzo gonzo 1.2K Dec 13 08:51 test_retry_dlq.py
+===== MODULOS COMUNES =====
+total 32K
+-rw------- 1 gonzo gonzo    0 Dec 13 08:15 __init__.py
+drwx------ 2 gonzo gonzo 4.0K Dec 19 12:09 __pycache__
+-rw------- 1 gonzo gonzo 3.0K Dec 13 15:59 auth.py
+-rw-r--r-- 1 gonzo gonzo 5.6K Dec 18 23:50 consumer.py
+-rw------- 1 gonzo gonzo  549 Dec 13 08:15 db.py
+-rw------- 1 gonzo gonzo 1.4K Dec 13 08:17 messages.py
+-rw-r--r-- 1 gonzo gonzo 1.1K Dec 13 08:26 rabbitmq.py
+-rw-r--r-- 1 gonzo gonzo 1.5K Dec 19 12:09 worker_health.py
+===== IMPLEMENTACION IDEMPOTENCIA =====
+services/orquestador/worker.py:74:            ON CONFLICT (pedido_id) DO NOTHING
+services/credito/worker.py:42:            ON CONFLICT (pedido_id) DO NOTHING
+services/credito/worker.py:68:            ON CONFLICT (pedido_id, accion) DO NOTHING
+services/common/consumer.py:27:                INSERT INTO tarea5.inbox (
+services/common/consumer.py:34:                ON CONFLICT (
+services/common/consumer.py:77:                attempt = int(headers.get("x-retry-count", 0))
+services/common/consumer.py:96:                    ch.basic_ack(
+services/common/consumer.py:124:                        headers["x-retry-count"] = attempt + 1
+services/common/consumer.py:141:                        ch.basic_ack(
+services/common/consumer.py:154:                        ch.basic_nack(
+services/despacho/worker.py:44:            ON CONFLICT (pedido_id) DO NOTHING
+services/despacho/worker.py:70:            ON CONFLICT (pedido_id, accion) DO NOTHING
+services/tests/test_retry_dlq.py:35:            headers={"x-retry-count": 0}

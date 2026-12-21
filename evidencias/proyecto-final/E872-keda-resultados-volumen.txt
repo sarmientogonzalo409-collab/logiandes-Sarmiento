@@ -1,0 +1,83 @@
+===== RESULTADOS KEDA POR VOLUMEN =====
+2026-12-20T10:40:47-05:00
+NAME                                             SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+scaledobject.keda.sh/facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    True     False      False    rabbitmq   rabbitmq-tls-auth   21m
+scaledobject.keda.sh/notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    True     False      False    rabbitmq   rabbitmq-tls-auth   21m
+scaledobject.keda.sh/rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   21m
+
+NAME                                                                     REFERENCE                       TARGETS                MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/api-pedidos                          Deployment/pedidos              cpu: 82%/60%, 665m/2   2         3         2          25m
+horizontalpodautoscaler.autoscaling/keda-hpa-facturacion-worker-scaler   Deployment/facturacion-worker   4/20 (avg)             1         2         1          21m
+horizontalpodautoscaler.autoscaling/keda-hpa-notificaciones-scaler       Deployment/notificaciones       4/20 (avg)             1         2         1          21m
+horizontalpodautoscaler.autoscaling/keda-hpa-rastreo-scaler              Deployment/rastreo              27/20 (avg)            1         2         1          21m
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+credito              1/1     1            1           90m
+despacho             1/1     1            1           90m
+facturacion          1/1     1            1           90m
+facturacion-worker   0/1     1            0           90m
+gateway              1/1     1            1           88m
+keycloak             1/1     1            1           9h
+notificaciones       0/1     1            0           90m
+orquestador          1/1     1            1           90m
+outbox               1/1     1            1           90m
+pedidos              2/3     3            2           90m
+rastreo              1/2     2            1           90m
+===== EVENTOS DE ESCALAMIENTO =====
+25m         Normal    ScalingReplicaSet            deployment/pedidos                                Scaled up replica set pedidos-7cfbbc586 from 1 to 2
+25m         Normal    SuccessfulRescale            horizontalpodautoscaler/api-pedidos               New size: 2; reason: Current number of replicas below Spec.MinReplicas
+13m         Normal    ScalingReplicaSet            deployment/notificaciones                         Scaled down replica set notificaciones-7dd9456495 from 1 to 0
+21m         Normal    KEDAScaleTargetDeactivated   scaledobject/facturacion-worker-scaler            Deactivated apps/v1.Deployment logiandes/facturacion-worker from 1 to 0
+13m         Normal    ScalingReplicaSet            deployment/facturacion-worker                     Scaled down replica set facturacion-worker-76659c4b96 from 1 to 0
+21m         Normal    KEDAScaleTargetDeactivated   scaledobject/notificaciones-scaler                Deactivated apps/v1.Deployment logiandes/notificaciones from 1 to 0
+6s          Normal    ScalingReplicaSet            deployment/notificaciones                         Scaled up replica set notificaciones-7dd9456495 from 0 to 1
+6s          Normal    ScalingReplicaSet            deployment/facturacion-worker                     Scaled up replica set facturacion-worker-76659c4b96 from 0 to 1
+15m         Normal    KEDAScaleTargetActivated     scaledobject/facturacion-worker-scaler            Scaled apps/v1.Deployment logiandes/facturacion-worker from 0 to 1, triggered by s0-rabbitmq-facturacion-q
+15m         Normal    KEDAScaleTargetActivated     scaledobject/notificaciones-scaler                Scaled apps/v1.Deployment logiandes/notificaciones from 0 to 1, triggered by s0-rabbitmq-notificaciones-q
+13m         Normal    KEDAScaleTargetDeactivated   scaledobject/facturacion-worker-scaler            Deactivated apps/v1.Deployment logiandes/facturacion-worker from 1 to 0
+13m         Normal    KEDAScaleTargetDeactivated   scaledobject/notificaciones-scaler                Deactivated apps/v1.Deployment logiandes/notificaciones from 1 to 0
+7s          Normal    SuccessfulRescale            horizontalpodautoscaler/api-pedidos               New size: 3; reason: cpu container resource utilization (percentage of request) above target
+6s          Normal    ScalingReplicaSet            deployment/pedidos                                Scaled up replica set pedidos-7cfbbc586 from 2 to 3
+5m37s       Normal    ScalingReplicaSet            deployment/pedidos                                Scaled down replica set pedidos-7cfbbc586 from 3 to 2
+5m37s       Normal    SuccessfulRescale            horizontalpodautoscaler/api-pedidos               New size: 2; reason: All metrics below target
+14s         Normal    SuccessfulRescale            horizontalpodautoscaler/keda-hpa-rastreo-scaler   New size: 2; reason: external metric s0-rabbitmq-rastreo-q(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: rastreo-scaler,},MatchExpressions:[]LabelSelectorRequirement{},}) above target
+14s         Normal    ScalingReplicaSet            deployment/rastreo                                Scaled up replica set rastreo-7ffbd56f7f from 1 to 2
+6s          Normal    KEDAScaleTargetActivated     scaledobject/notificaciones-scaler                Scaled apps/v1.Deployment logiandes/notificaciones from 0 to 1, triggered by s0-rabbitmq-notificaciones-q
+6s          Normal    KEDAScaleTargetActivated     scaledobject/facturacion-worker-scaler            Scaled apps/v1.Deployment logiandes/facturacion-worker from 0 to 1, triggered by s0-rabbitmq-facturacion-q
+===== ESTADO COLAS =====
+Timeout: 60.0 seconds ...
+Listing queues for vhost logiandes ...
+name	messages_ready	messages_unacknowledged	consumers
+despacho.retry.120s	0	0	0
+despacho.retry.5s	0	0	0
+despacho.dlq	0	0	0
+orquestador.q	257	20	1
+facturacion.q	15	0	0
+rastreo.dlq	0	0	0
+rastreo.retry.120s	0	0	0
+rastreo.retry.30s	0	0	0
+notificaciones.q	15	0	0
+rastreo.q	0	0	2
+notificaciones.retry.30s	0	0	0
+despacho.retry.30s	0	0	0
+notificaciones.dlq	0	0	0
+credito.retry.5s	0	0	0
+facturacion.dlq	0	0	0
+despacho.q	0	0	1
+credito.retry.120s	0	0	0
+facturacion.retry.5s	0	0	0
+notificaciones.retry.5s	0	0	0
+notificaciones.retry.120s	0	0	0
+credito.retry.30s	0	0	0
+credito.q	0	6	1
+orquestador.retry.5s	0	0	0
+facturacion.retry.120s	0	0	0
+orquestador.retry.120s	0	0	0
+facturacion.retry.30s	0	0	0
+rastreo.retry.5s	0	0	0
+orquestador.retry.30s	0	0	0
+credito.dlq	0	0	0
+orquestador.dlq	0	0	0
+===== RECURSOS DISPONIBLES =====
+               total        used        free      shared  buff/cache   available
+Mem:           9.7Gi       6.1Gi       172Mi       233Mi       3.9Gi       3.6Gi
+Swap:          4.0Gi        65Mi       3.9Gi

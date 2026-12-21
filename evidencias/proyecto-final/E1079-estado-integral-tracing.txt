@@ -1,0 +1,85 @@
+===== ESTADO INTEGRAL OPENTELEMETRY =====
+2026-12-20T19:07:05-05:00
+NAME                 READY    IMAGE
+credito              1        logiandes-services:8.0.0
+despacho             1        logiandes-services:8.0.0
+facturacion          1        logiandes-services:8.0.0
+facturacion-worker   <none>   logiandes-services:8.0.0
+gateway              1        owasp/modsecurity-crs:nginx
+keycloak             1        quay.io/keycloak/keycloak:26.8.2
+notificaciones       <none>   logiandes-services:8.0.0
+orquestador          1        logiandes-services:8.0.0
+outbox               1        logiandes-services:8.0.0
+pedidos              2        logiandes-services:8.0.0
+rastreo              1        logiandes-services:8.0.0
+===== ESTADO PODS =====
+NAME                           READY   STATUS    RESTARTS      AGE
+credito-588fd589f6-g4bnn       2/2     Running   0             3m
+despacho-68697bf5b6-272zj      2/2     Running   0             2m48s
+facturacion-675975dc48-cbgt7   2/2     Running   0             73s
+gateway-744d848d7c-pxl7x       2/2     Running   0             9h
+keycloak-579587f56-hnd7f       2/2     Running   2 (10h ago)   17h
+logiandes-rabbitmq-server-0    1/1     Running   1 (10h ago)   18h
+logiandes-rabbitmq-server-1    1/1     Running   1 (10h ago)   18h
+logiandes-rabbitmq-server-2    1/1     Running   1 (10h ago)   18h
+network-test-652n7             1/1     Running   9 (57m ago)   9h
+network-test-9sxlh             1/1     Running   9 (57m ago)   9h
+network-test-rtmst             1/1     Running   9 (57m ago)   9h
+orquestador-6f95b9679f-j4mv2   2/2     Running   0             2m36s
+outbox-5d456bb6b7-mgq6l        2/2     Running   0             88s
+pedidos-ff4d9dcff-48747        2/2     Running   0             44s
+pedidos-ff4d9dcff-7sbpk        2/2     Running   0             57s
+rastreo-b597c47d-gm76c         2/2     Running   0             2m29s
+===== LOGS OUTBOX =====
+2026-12-21 00:05:44,697 INFO trace_id=- span_id=- INICIANDO OUTBOX RELAY
+2026-12-21 00:05:44,717 INFO trace_id=- span_id=- PUBLISHER CONFIRMS HABILITADOS
+===== LOGS PEDIDOS =====
+Found 2 pods, using pod/pedidos-ff4d9dcff-7sbpk
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8050 (Press CTRL+C to quit)
+INFO:     127.0.0.1:57478 - "GET /health/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57488 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57506 - "GET /health/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52312 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45952 - "GET /health/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45962 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51756 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51774 - "GET /health/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33114 - "GET /health HTTP/1.1" 200 OK
+===== LOGS FACTURACION =====
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8051 (Press CTRL+C to quit)
+INFO:     127.0.0.1:57376 - "GET /health/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57388 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43396 - "GET /health/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43400 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39042 - "GET /health/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39054 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44744 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44760 - "GET /health/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55874 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56876 - "GET /health/live HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56878 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33356 - "GET /health HTTP/1.1" 200 OK
+===== HPA =====
+NAME                                 REFERENCE                       TARGETS                     MINPODS   MAXPODS   REPLICAS   AGE
+api-pedidos                          Deployment/pedidos              cpu: 32%/60%, <unknown>/2   2         3         2          8h
+keda-hpa-facturacion-worker-scaler   Deployment/facturacion-worker   <unknown>/20 (avg)          1         2         0          8h
+keda-hpa-notificaciones-scaler       Deployment/notificaciones       <unknown>/20 (avg)          1         2         0          8h
+keda-hpa-rastreo-scaler              Deployment/rastreo              0/20 (avg)                  1         2         1          8h
+===== KEDA =====
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   8h
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   8h
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   8h
+===== CONSUMO RECURSOS =====
+NAME                            CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+logiandes-final-control-plane   240m         3%       1669Mi          16%         
+logiandes-final-worker          290m         3%       2367Mi          23%         
+logiandes-final-worker2         769m         9%       2747Mi          27%         
+               total        used        free      shared  buff/cache   available
+Mem:           9.7Gi       6.3Gi       181Mi       113Mi       3.5Gi       3.4Gi
+Swap:          4.0Gi       946Mi       3.1Gi

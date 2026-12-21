@@ -1,0 +1,59 @@
+=== AMPLIACION RECURSOS WSL ===
+2026-12-19T19:18:20-05:00
+=== MEMORIA ANTES DEL REINICIO ===
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       4.9Gi       103Mi        68Mi       2.9Gi       2.7Gi
+Swap:          2.0Gi       913Mi       1.1Gi
+=== CONFIGURACION NUEVA ===
+[wsl2]
+memory=10GB
+processors=8
+swap=4GB
+networkingMode=nat
+dnsTunneling=true
+autoProxy=true
+=== VOLUMENES DOCKER ===
+DRIVER    VOLUME NAME
+local     4cac60ee80ea19dbb208e0cd08f618e76982e259afcdd8bf8d9b2ec89d7a3320
+local     3290aaf248e53d1247b0be7e7a334706a4065e8aa0e69ac8bc64288f75af7a9c
+local     8704544a338e1c1d279e2becbd11980cb9a02eddd5f012e83afac182f9af1517
+local     c9bdd975d4791bc2884f18b9ddf52ecf89181049bec7d22ee5af0ea77b73c0a1
+local     logiandes-data_etcd1-data
+local     logiandes-data_etcd2-data
+local     logiandes-data_etcd3-data
+local     logiandes-data_minio-data
+local     logiandes-data_pg1-backup-logs
+local     logiandes-data_pg1-data
+local     logiandes-data_pg1-spool
+local     logiandes-data_pg2-backup-logs
+local     logiandes-data_pg2-data
+local     logiandes-data_pg2-spool
+local     logiandes-data_pg3-backup-logs
+local     logiandes-data_pg3-data
+local     logiandes-data_pg3-spool
+local     logiandes-data_pitr-data
+local     logiandes-data_pitr-logs
+local     logiandes-data_pitr-spool
+local     logiandes-data_restore-repo2-data
+local     logiandes-data_restore-repo2-logs
+local     logiandes-data_restore-repo2-spool
+local     logiandes-storage_minio1-data
+local     logiandes-storage_minio2-data
+local     logiandes-storage_minio3-data
+local     logiandes-storage_minio4-data
+local     logiandes-storage_vault-data
+=== VOLUMENES KUBERNETES ===
+NAMESPACE   NAME                                      STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+logiandes   persistence-logiandes-rabbitmq-server-0   Bound    pvc-7100444d-7326-424d-957d-0ddae0a6f7ef   5Gi        RWO            standard       <unset>                 6d11h
+logiandes   persistence-logiandes-rabbitmq-server-1   Bound    pvc-f2871ceb-1a8c-480f-bdbb-429865eed6ec   5Gi        RWO            standard       <unset>                 6d11h
+logiandes   persistence-logiandes-rabbitmq-server-2   Bound    pvc-70172c9a-781a-4f33-93b8-ee231a0d9546   5Gi        RWO            standard       <unset>                 6d11h
+=== POLITICAS DE REINICIO ===
+/logiandes-control-plane | Restart: on-failure
+/logiandes-data-pg1-1 | Restart: unless-stopped
+/logiandes-data-pg2-1 | Restart: unless-stopped
+/logiandes-data-pg3-1 | Restart: unless-stopped
+/logiandes-data-minio-1 | Restart: unless-stopped
+/logiandes-data-haproxy-1 | Restart: unless-stopped
+/logiandes-data-etcd1-1 | Restart: unless-stopped
+/logiandes-data-etcd3-1 | Restart: unless-stopped
+/logiandes-data-etcd2-1 | Restart: unless-stopped

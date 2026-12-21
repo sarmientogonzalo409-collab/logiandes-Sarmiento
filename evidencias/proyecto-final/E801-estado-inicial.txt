@@ -1,0 +1,69 @@
+=== PROYECTO FINAL LOGIANDES ===
+2026-12-19T12:29:15-05:00
+=== REPOSITORIO ===
+proyecto-final
+27e9372 Tarea 7: Autoescalado HPA y KEDA, pruebas de carga, optimizacion y evidencias
+entregable-2
+entregable-3
+entregable-4
+entregable-5
+entregable-6
+entregable-7
+=== KUBERNETES ===
+kind-logiandes
+NAME                      STATUS   ROLES           AGE    VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION                              CONTAINER-RUNTIME
+logiandes-control-plane   Ready    control-plane   6d4h   v1.37.0   172.21.0.2    <none>        Debian GNU/Linux 13 (trixie)   6.18.58.1-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+NAMESPACE            NAME                                  READY   UP-TO-DATE   AVAILABLE   AGE
+cert-manager         cert-manager                          1/1     1            1           6d4h
+cert-manager         cert-manager-cainjector               1/1     1            1           6d4h
+cert-manager         cert-manager-webhook                  1/1     1            1           6d4h
+istio-system         istiod                                1/1     1            1           5d21h
+keda                 keda-admission-webhooks               1/1     1            1           13h
+keda                 keda-operator                         1/1     1            1           13h
+keda                 keda-operator-metrics-apiserver       1/1     1            1           13h
+kube-system          coredns                               2/2     2            2           6d4h
+kube-system          metrics-server                        1/1     1            1           14h
+local-path-storage   local-path-provisioner                1/1     1            1           6d4h
+logiandes            credito                               1/1     1            1           6d2h
+logiandes            despacho                              1/1     1            1           6d2h
+logiandes            facturacion                           1/1     1            1           6d2h
+logiandes            facturacion-worker                    0/0     0            0           12h
+logiandes            gateway                               1/1     1            1           6d2h
+logiandes            keycloak                              1/1     1            1           5d20h
+logiandes            notificaciones                        0/0     0            0           6d2h
+logiandes            orquestador                           1/1     1            1           6d2h
+logiandes            outbox                                1/1     1            1           6d2h
+logiandes            pedidos                               2/2     2            2           6d2h
+logiandes            rastreo                               1/1     1            1           6d2h
+monitoring           monitoring-grafana                    1/1     1            1           14h
+monitoring           monitoring-kube-prometheus-operator   1/1     1            1           14h
+monitoring           monitoring-kube-state-metrics         1/1     1            1           14h
+monitoring           prometheus-adapter                    1/1     1            1           13h
+rabbitmq-system      rabbitmq-cluster-operator             1/1     1            1           6d4h
+NAME                                 REFERENCE                       TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+api-pedidos                          Deployment/pedidos              cpu: 25%/60%, 0/2    2         3         3          12h
+keda-hpa-facturacion-worker-scaler   Deployment/facturacion-worker   <unknown>/20 (avg)   1         2         0          12h
+keda-hpa-notificaciones-scaler       Deployment/notificaciones       <unknown>/20 (avg)   1         2         0          12h
+keda-hpa-rastreo-scaler              Deployment/rastreo              0/20 (avg)           1         2         1          12h
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   12h
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   12h
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   12h
+=== DOCKER ===
+CONTAINER ID   IMAGE                            COMMAND                  CREATED       STATUS       PORTS                       NAMES
+adb8269c2d58   kindest/node:v1.37.0             "/usr/local/bin/entr…"   6 days ago    Up 2 hours   127.0.0.1:41655->6443/tcp   logiandes-control-plane
+ec95391e213e   logiandes/postgres-patroni:1.0   "patroni /etc/patron…"   12 days ago   Up 2 hours   5432/tcp, 8008/tcp          logiandes-data-pg1-1
+4c08d6955e41   logiandes/postgres-patroni:1.0   "patroni /etc/patron…"   12 days ago   Up 2 hours   5432/tcp, 8008/tcp          logiandes-data-pg2-1
+a5121775a663   logiandes/postgres-patroni:1.0   "patroni /etc/patron…"   12 days ago   Up 2 hours   5432/tcp, 8008/tcp          logiandes-data-pg3-1
+0ef43fcfe9e7   logiandes/minio:1.0              "/usr/local/bin/mini…"   13 days ago   Up 2 hours   9000-9001/tcp               logiandes-data-minio-1
+aa55fc20e43f   haproxy:3.0-alpine               "docker-entrypoint.s…"   13 days ago   Up 2 hours                               logiandes-data-haproxy-1
+56f1aeb8c93e   quay.io/coreos/etcd:v3.5.21      "/usr/local/bin/etcd"    13 days ago   Up 2 hours   2379-2380/tcp               logiandes-data-etcd1-1
+4667e4ab5817   quay.io/coreos/etcd:v3.5.21      "/usr/local/bin/etcd"    13 days ago   Up 2 hours   2379-2380/tcp               logiandes-data-etcd3-1
+56526d396afb   quay.io/coreos/etcd:v3.5.21      "/usr/local/bin/etcd"    13 days ago   Up 2 hours   2379-2380/tcp               logiandes-data-etcd2-1
+=== CAPACIDAD ===
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       4.9Gi       108Mi        79Mi       2.9Gi       2.7Gi
+Swap:          2.0Gi       993Mi       1.0Gi
+8
+NAME                      CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+logiandes-control-plane   1343m        16%      5646Mi          72%         

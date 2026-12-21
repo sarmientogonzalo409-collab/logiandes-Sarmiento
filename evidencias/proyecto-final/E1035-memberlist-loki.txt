@@ -1,0 +1,14 @@
+===== VALIDACION MEMBERLIST LOKI =====
+2026-12-20T12:29:46-05:00
+NAME                    ADDRESSTYPE   PORTS   ENDPOINTS     AGE
+loki-memberlist-88fn7   IPv4          7946    10.244.2.32   90s
+===== LOGS RECIENTES =====
+ts=2026-12-20T17:28:53.967770216Z caller=memberlist_logger.go:74 level=warn msg="Failed to resolve loki-memberlist.monitoring.svc.cluster.local: lookup loki-memberlist.monitoring.svc.cluster.local on 10.96.0.10:53: no such host"
+level=warn ts=2026-12-20T17:28:53.967804541Z caller=memberlist_client.go:700 phase=startup msg="joining memberlist cluster" attempts=5 max_attempts=10 err="1 error occurred:\n\t* Failed to resolve loki-memberlist.monitoring.svc.cluster.local: lookup loki-memberlist.monitoring.svc.cluster.local on 10.96.0.10:53: no such host\n\n"
+level=info ts=2026-12-20T17:28:58.530464797Z caller=recalculate_owned_streams.go:49 msg="starting recalculate owned streams job"
+level=info ts=2026-12-20T17:28:58.530609442Z caller=recalculate_owned_streams.go:63 msg="detected ring changes, re-evaluating streams ownership"
+level=info ts=2026-12-20T17:28:58.530625943Z caller=recalculate_owned_streams.go:52 msg="completed recalculate owned streams job"
+level=info ts=2026-12-20T17:29:13.867800695Z caller=memberlist_client.go:673 phase=startup msg="joining memberlist cluster succeeded" reached_nodes=1 elapsed_time=45.363536924s
+level=info ts=2026-12-20T17:29:28.040990814Z caller=table_manager.go:136 index-store=tsdb-2026-01-01 msg="uploading tables"
+level=info ts=2026-12-20T17:29:28.530893358Z caller=recalculate_owned_streams.go:49 msg="starting recalculate owned streams job"
+level=info ts=2026-12-20T17:29:28.530975793Z caller=recalculate_owned_streams.go:52 msg="completed recalculate owned streams job"

@@ -1,0 +1,60 @@
+===== VALIDACION POST FALLO KUBERNETES =====
+2026-12-20T11:47:44-05:00
+NAME                      READY   STATUS    RESTARTS   AGE   IP            NODE                      NOMINATED NODE   READINESS GATES
+pedidos-7cfbbc586-9wmtg   2/2     Running   0          64s   10.244.1.24   logiandes-final-worker2   <none>           <none>
+pedidos-7cfbbc586-c96dq   2/2     Running   0          92m   10.244.1.15   logiandes-final-worker2   <none>           <none>
+pedidos-7cfbbc586-nc25d   1/2     Running   0          8s    10.244.2.28   logiandes-final-worker    <none>           <none>
+NAME      READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos   2/3     3            2           157m
+NAME                                 REFERENCE                       TARGETS               MINPODS   MAXPODS   REPLICAS   AGE
+api-pedidos                          Deployment/pedidos              cpu: 38%/60%, 76m/2   2         3         3          92m
+keda-hpa-facturacion-worker-scaler   Deployment/facturacion-worker   <unknown>/20 (avg)    1         2         0          88m
+keda-hpa-notificaciones-scaler       Deployment/notificaciones       <unknown>/20 (avg)    1         2         0          88m
+keda-hpa-rastreo-scaler              Deployment/rastreo              0/20 (avg)            1         2         1          88m
+===== EVENTOS PEDIDOS =====
+17m         Warning   Unhealthy                    pod/pedidos-7cfbbc586-7z624                Readiness probe errored and resulted in unknown state: rpc error: code = Unknown desc = failed to exec in container: container is in CONTAINER_EXITED state
+12m         Warning   Unhealthy                    pod/pedidos-7cfbbc586-c96dq                Readiness probe failed: command timed out: "python -c from urllib.request import urlopen; urlopen('http://127.0.0.1:8050/health', timeout=5).close()" timed out after 6s
+65s         Normal    SuccessfulCreate             replicaset/pedidos-7cfbbc586               Created pod: pedidos-7cfbbc586-9wmtg
+65s         Normal    Scheduled                    pod/pedidos-7cfbbc586-9wmtg                Successfully assigned logiandes/pedidos-7cfbbc586-9wmtg to logiandes-final-worker2
+64s         Normal    Started                      pod/pedidos-7cfbbc586-9wmtg                Container started
+64s         Warning   Unhealthy                    pod/pedidos-7cfbbc586-9wmtg                Startup probe failed: Get "http://10.244.1.24:15021/healthz/ready": dial tcp 10.244.1.24:15021: connect: connection refused
+64s         Normal    Pulled                       pod/pedidos-7cfbbc586-9wmtg                Container image "docker.io/istio/proxyv2:1.32.0" already present on machine and can be accessed by the pod
+64s         Normal    Created                      pod/pedidos-7cfbbc586-9wmtg                Container created
+64s         Normal    Started                      pod/pedidos-7cfbbc586-9wmtg                Container started
+64s         Normal    Pulled                       pod/pedidos-7cfbbc586-9wmtg                Container image "docker.io/istio/proxyv2:1.32.0" already present on machine and can be accessed by the pod
+64s         Normal    Created                      pod/pedidos-7cfbbc586-9wmtg                Container created
+62s         Normal    Started                      pod/pedidos-7cfbbc586-9wmtg                Container started
+62s         Normal    Pulled                       pod/pedidos-7cfbbc586-9wmtg                Container image "logiandes-services:7.0.0" already present on machine and can be accessed by the pod
+62s         Normal    Created                      pod/pedidos-7cfbbc586-9wmtg                Container created
+58s         Warning   Unhealthy                    pod/pedidos-7cfbbc586-9wmtg                Startup probe failed: Traceback (most recent call last):...
+9s          Normal    Scheduled                    pod/pedidos-7cfbbc586-nc25d                Successfully assigned logiandes/pedidos-7cfbbc586-nc25d to logiandes-final-worker
+9s          Normal    SuccessfulCreate             replicaset/pedidos-7cfbbc586               Created pod: pedidos-7cfbbc586-nc25d
+9s          Normal    Killing                      pod/pedidos-7cfbbc586-8dhfg                Stopping container istio-proxy
+9s          Normal    Killing                      pod/pedidos-7cfbbc586-8dhfg                Stopping container pedidos
+8s          Normal    Created                      pod/pedidos-7cfbbc586-nc25d                Container created
+8s          Normal    Started                      pod/pedidos-7cfbbc586-nc25d                Container started
+8s          Normal    Pulled                       pod/pedidos-7cfbbc586-nc25d                Container image "docker.io/istio/proxyv2:1.32.0" already present on machine and can be accessed by the pod
+6s          Warning   Unhealthy                    pod/pedidos-7cfbbc586-nc25d                Startup probe failed: Get "http://10.244.2.28:15021/healthz/ready": dial tcp 10.244.2.28:15021: connect: connection refused
+7s          Normal    Started                      pod/pedidos-7cfbbc586-nc25d                Container started
+7s          Normal    Created                      pod/pedidos-7cfbbc586-nc25d                Container created
+7s          Normal    Pulled                       pod/pedidos-7cfbbc586-nc25d                Container image "docker.io/istio/proxyv2:1.32.0" already present on machine and can be accessed by the pod
+4s          Normal    Started                      pod/pedidos-7cfbbc586-nc25d                Container started
+4s          Normal    Created                      pod/pedidos-7cfbbc586-nc25d                Container created
+4s          Normal    Pulled                       pod/pedidos-7cfbbc586-nc25d                Container image "logiandes-services:7.0.0" already present on machine and can be accessed by the pod
+1s          Warning   Unhealthy                    pod/pedidos-7cfbbc586-nc25d                Startup probe failed: Traceback (most recent call last):...
+===== ESTADO ISTIO =====
+NAME                                       CLUSTER        ISTIOD                      VERSION     SUBSCRIBED TYPES
+credito-b88dc888f-d7bph.logiandes          Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+despacho-547df9dfbf-d7fp5.logiandes        Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+facturacion-74b46cb67-mqt7x.logiandes      Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+gateway-744d848d7c-pxl7x.logiandes         Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+keycloak-579587f56-hnd7f.logiandes         Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+orquestador-7464c66fbb-sdd7s.logiandes     Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+outbox-5879b9b58-hfb4z.logiandes           Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+pedidos-7cfbbc586-9wmtg.logiandes          Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+pedidos-7cfbbc586-c96dq.logiandes          Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+pedidos-7cfbbc586-nc25d.logiandes          Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+rastreo-7ffbd56f7f-2g696.logiandes         Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+===== API POST RECUPERACION =====
+{"status":"UP"}
+HTTP=200 Tiempo=0.030262s

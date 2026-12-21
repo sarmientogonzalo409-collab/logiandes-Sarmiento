@@ -1,0 +1,71 @@
+===== VALIDACIONES PREVIAS RABBITMQ =====
+2026-12-20T11:42:23-05:00
+===== POSTGRESQL =====
++ Cluster: logiandes-pg (7715891549217206304) ----+-------------+-----+------------+-----+
+| Member | Host | Role           | State     | TL | Receive LSN | Lag | Replay LSN | Lag |
++--------+------+----------------+-----------+----+-------------+-----+------------+-----+
+| pg1    | pg1  | Quorum Standby | streaming | 17 |  2/220000D8 |   0 | 2/220000D8 |   0 |
+| pg2    | pg2  | Quorum Standby | streaming | 17 |  2/220000D8 |   0 | 2/220000D8 |   0 |
+| pg3    | pg3  | Leader         | running   | 17 |             |     |            |     |
++--------+------+----------------+-----------+----+-------------+-----+------------+-----+
+ application_name |   state   | sync_state | lag_bytes 
+------------------+-----------+------------+-----------
+ pg2              | streaming | quorum     |         0
+ pg1              | streaming | quorum     |         0
+(2 rows)
+
+===== SONDAS RABBITMQ SERVER 2 =====
+rabbitmq
+
+{"failureThreshold":3,"initialDelaySeconds":10,"periodSeconds":10,"successThreshold":1,"tcpSocket":{"port":"amqps"},"timeoutSeconds":5}
+{"failureThreshold":30,"httpGet":{"path":"/api/health/checks/reached-target-cluster-size","port":"management-tls","scheme":"HTTPS"},"initialDelaySeconds":10,"periodSeconds":10,"successThreshold":1,"timeoutSeconds":5}
+===== INTEGRIDAD POST FAILOVER PG =====
+===== INTEGRIDAD POST FAILOVER =====
+2026-12-20T11:37:33-05:00
+b9542d7c96567694c98cc61e22d34e8c7fb3a60537488e5b0f7a20a36d814eef  evidencias/proyecto-final/E942-integridad-post-backup.txt
+b9542d7c96567694c98cc61e22d34e8c7fb3a60537488e5b0f7a20a36d814eef  evidencias/proyecto-final/E960-integridad-post-failover.txt
+===== TOTAL REGISTROS =====
+788006
+RESULTADO: INTEGRIDAD POST FAILOVER OK
+===== PERSISTENCIA SAGA POST FAILOVER PG =====
+===== PEDIDOS GENERADOS =====
+                 referencia                 |   estado   | monto  | duracion_segundos 
+--------------------------------------------+------------+--------+-------------------
+ PF-FAILOVER-PG-ba3731b1-FALLO_CONFIRMACION | CANCELADO  | 150.00 |             3.265
+ PF-FAILOVER-PG-ba3731b1-NORMAL             | CONFIRMADO | 150.00 |             1.882
+ PF-FAILOVER-PG-ba3731b1-SIN_CREDITO        | CANCELADO  | 150.00 |             0.673
+ PF-FAILOVER-PG-ba3731b1-SIN_VEHICULO       | CANCELADO  | 150.00 |             2.953
+(4 rows)
+
+===== CREDITOS VEHICULOS Y FACTURAS =====
+                 referencia                 |  credito  | vehiculo | factura | monto_factura 
+--------------------------------------------+-----------+----------+---------+---------------
+ PF-FAILOVER-PG-ba3731b1-FALLO_CONFIRMACION | LIBERADO  | LIBERADO |         |              
+ PF-FAILOVER-PG-ba3731b1-NORMAL             | RESERVADO | ASIGNADO |   31924 |        150.00
+ PF-FAILOVER-PG-ba3731b1-SIN_CREDITO        |           |          |         |              
+ PF-FAILOVER-PG-ba3731b1-SIN_VEHICULO       | LIBERADO  |          |         |              
+(4 rows)
+
+===== COMPENSACIONES =====
+                 referencia                 |      accion      
+--------------------------------------------+------------------
+ PF-FAILOVER-PG-ba3731b1-FALLO_CONFIRMACION | LIBERAR_CREDITO
+ PF-FAILOVER-PG-ba3731b1-FALLO_CONFIRMACION | LIBERAR_VEHICULO
+ PF-FAILOVER-PG-ba3731b1-SIN_VEHICULO       | LIBERAR_CREDITO
+(3 rows)
+
+===== OUTBOX =====
+ total | publicados | pendientes 
+-------+------------+------------
+    28 |         28 |          0
+(1 row)
+
+===== NOTIFICACIONES =====
+                 referencia                 |     tipo     
+--------------------------------------------+--------------
+ PF-FAILOVER-PG-ba3731b1-FALLO_CONFIRMACION | CANCELACION
+ PF-FAILOVER-PG-ba3731b1-NORMAL             | CONFIRMACION
+ PF-FAILOVER-PG-ba3731b1-SIN_CREDITO        | CANCELACION
+ PF-FAILOVER-PG-ba3731b1-SIN_VEHICULO       | CANCELACION
+(4 rows)
+

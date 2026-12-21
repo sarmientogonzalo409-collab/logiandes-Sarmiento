@@ -1,0 +1,12 @@
+===== SALUD INDIVIDUAL MINIO =====
+2026-12-20T11:53:02-05:00
+===== MINIO 1 =====
+HTTP=200 Tiempo=0.006573s
+===== MINIO 2 =====
+HTTP=200 Tiempo=0.006872s
+===== MINIO 3 =====
+HTTP=200 Tiempo=0.008807s
+===== MINIO 4 =====
+HTTP=200 Tiempo=0.009186s
+===== SALUD CLUSTER MINIO =====
+HTTP=200 Tiempo=0.007049s

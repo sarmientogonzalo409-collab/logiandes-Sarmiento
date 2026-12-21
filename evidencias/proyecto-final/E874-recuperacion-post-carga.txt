@@ -1,0 +1,102 @@
+===== RECUPERACION POST CARGA KEDA =====
+2026-12-20T10:42:32-05:00
+NAME                                             SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+scaledobject.keda.sh/facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   23m
+scaledobject.keda.sh/notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   23m
+scaledobject.keda.sh/rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   23m
+
+NAME                                                                     REFERENCE                       TARGETS                MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/api-pedidos                          Deployment/pedidos              cpu: 39%/60%, 747m/2   2         3         3          26m
+horizontalpodautoscaler.autoscaling/keda-hpa-facturacion-worker-scaler   Deployment/facturacion-worker   0/20 (avg)             1         2         1          23m
+horizontalpodautoscaler.autoscaling/keda-hpa-notificaciones-scaler       Deployment/notificaciones       0/20 (avg)             1         2         1          23m
+horizontalpodautoscaler.autoscaling/keda-hpa-rastreo-scaler              Deployment/rastreo              0/20 (avg)             1         2         1          23m
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+credito              1/1     1            1           91m
+despacho             1/1     1            1           91m
+facturacion          1/1     1            1           91m
+facturacion-worker   1/1     1            1           91m
+gateway              1/1     1            1           90m
+keycloak             1/1     1            1           9h
+notificaciones       1/1     1            1           91m
+orquestador          1/1     1            1           91m
+outbox               1/1     1            1           91m
+pedidos              3/3     3            3           91m
+rastreo              1/1     1            1           91m
+===== COLAS RABBITMQ =====
+Timeout: 60.0 seconds ...
+Listing queues for vhost logiandes ...
+name	messages_ready	messages_unacknowledged	consumers
+despacho.retry.120s	0	0	0
+despacho.retry.5s	0	0	0
+despacho.dlq	0	0	0
+orquestador.q	0	0	1
+facturacion.q	0	0	1
+rastreo.dlq	0	0	0
+rastreo.retry.120s	0	0	0
+rastreo.retry.30s	0	0	0
+notificaciones.q	0	0	1
+rastreo.q	0	0	1
+notificaciones.retry.30s	0	0	0
+despacho.retry.30s	0	0	0
+notificaciones.dlq	0	0	0
+credito.retry.5s	0	0	0
+facturacion.dlq	0	0	0
+despacho.q	0	0	1
+credito.retry.120s	0	0	0
+facturacion.retry.5s	0	0	0
+notificaciones.retry.5s	0	0	0
+notificaciones.retry.120s	0	0	0
+credito.retry.30s	0	0	0
+credito.q	0	0	1
+orquestador.retry.5s	0	0	0
+facturacion.retry.120s	0	0	0
+orquestador.retry.120s	0	0	0
+facturacion.retry.30s	0	0	0
+rastreo.retry.5s	0	0	0
+orquestador.retry.30s	0	0	0
+credito.dlq	0	0	0
+orquestador.dlq	0	0	0
+===== EVENTOS ESCALAMIENTO =====
+26m         Normal    SuccessfulRescale            horizontalpodautoscaler/api-pedidos               New size: 2; reason: Current number of replicas below Spec.MinReplicas
+26m         Normal    ScalingReplicaSet            deployment/pedidos                                Scaled up replica set pedidos-7cfbbc586 from 1 to 2
+14m         Normal    ScalingReplicaSet            deployment/notificaciones                         Scaled down replica set notificaciones-7dd9456495 from 1 to 0
+23m         Normal    KEDAScaleTargetDeactivated   scaledobject/facturacion-worker-scaler            Deactivated apps/v1.Deployment logiandes/facturacion-worker from 1 to 0
+14m         Normal    ScalingReplicaSet            deployment/facturacion-worker                     Scaled down replica set facturacion-worker-76659c4b96 from 1 to 0
+23m         Normal    KEDAScaleTargetDeactivated   scaledobject/notificaciones-scaler                Deactivated apps/v1.Deployment logiandes/notificaciones from 1 to 0
+16m         Normal    KEDAScaleTargetActivated     scaledobject/facturacion-worker-scaler            Scaled apps/v1.Deployment logiandes/facturacion-worker from 0 to 1, triggered by s0-rabbitmq-facturacion-q
+113s        Normal    ScalingReplicaSet            deployment/notificaciones                         Scaled up replica set notificaciones-7dd9456495 from 0 to 1
+113s        Normal    ScalingReplicaSet            deployment/facturacion-worker                     Scaled up replica set facturacion-worker-76659c4b96 from 0 to 1
+16m         Normal    KEDAScaleTargetActivated     scaledobject/notificaciones-scaler                Scaled apps/v1.Deployment logiandes/notificaciones from 0 to 1, triggered by s0-rabbitmq-notificaciones-q
+14m         Normal    KEDAScaleTargetDeactivated   scaledobject/notificaciones-scaler                Deactivated apps/v1.Deployment logiandes/notificaciones from 1 to 0
+14m         Normal    KEDAScaleTargetDeactivated   scaledobject/facturacion-worker-scaler            Deactivated apps/v1.Deployment logiandes/facturacion-worker from 1 to 0
+113s        Normal    ScalingReplicaSet            deployment/pedidos                                Scaled up replica set pedidos-7cfbbc586 from 2 to 3
+114s        Normal    SuccessfulRescale            horizontalpodautoscaler/api-pedidos               New size: 3; reason: cpu container resource utilization (percentage of request) above target
+7m24s       Normal    ScalingReplicaSet            deployment/pedidos                                Scaled down replica set pedidos-7cfbbc586 from 3 to 2
+7m24s       Normal    SuccessfulRescale            horizontalpodautoscaler/api-pedidos               New size: 2; reason: All metrics below target
+2m1s        Normal    SuccessfulRescale            horizontalpodautoscaler/keda-hpa-rastreo-scaler   New size: 2; reason: external metric s0-rabbitmq-rastreo-q(&LabelSelector{MatchLabels:map[string]string{scaledobject.keda.sh/name: rastreo-scaler,},MatchExpressions:[]LabelSelectorRequirement{},}) above target
+2m1s        Normal    ScalingReplicaSet            deployment/rastreo                                Scaled up replica set rastreo-7ffbd56f7f from 1 to 2
+113s        Normal    KEDAScaleTargetActivated     scaledobject/notificaciones-scaler                Scaled apps/v1.Deployment logiandes/notificaciones from 0 to 1, triggered by s0-rabbitmq-notificaciones-q
+113s        Normal    KEDAScaleTargetActivated     scaledobject/facturacion-worker-scaler            Scaled apps/v1.Deployment logiandes/facturacion-worker from 0 to 1, triggered by s0-rabbitmq-facturacion-q
+45s         Normal    SuccessfulRescale            horizontalpodautoscaler/keda-hpa-rastreo-scaler   New size: 1; reason: All metrics below target
+45s         Normal    ScalingReplicaSet            deployment/rastreo                                Scaled down replica set rastreo-7ffbd56f7f from 2 to 1
+===== RECURSOS =====
+               total        used        free      shared  buff/cache   available
+Mem:           9.7Gi       6.0Gi       153Mi       280Mi       4.0Gi       3.7Gi
+Swap:          4.0Gi        97Mi       3.9Gi
+===== ESTADO FINAL POST CARGA =====
+2026-12-20T10:43:48-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos              3/3     3            3           93m
+facturacion-worker   0/0     0            0           93m
+notificaciones       0/0     0            0           93m
+rastreo              1/1     1            1           93m
+NAME                                             SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+scaledobject.keda.sh/facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   24m
+scaledobject.keda.sh/notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   24m
+scaledobject.keda.sh/rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   24m
+
+NAME                                                                     REFERENCE                       TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/api-pedidos                          Deployment/pedidos              cpu: 32%/60%, 0/2    2         3         3          28m
+horizontalpodautoscaler.autoscaling/keda-hpa-facturacion-worker-scaler   Deployment/facturacion-worker   <unknown>/20 (avg)   1         2         0          24m
+horizontalpodautoscaler.autoscaling/keda-hpa-notificaciones-scaler       Deployment/notificaciones       <unknown>/20 (avg)   1         2         0          24m
+horizontalpodautoscaler.autoscaling/keda-hpa-rastreo-scaler              Deployment/rastreo              0/20 (avg)           1         2         1          24m

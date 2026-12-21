@@ -1,0 +1,70 @@
+===== ESTADO ALLOY =====
+2026-12-20T12:43:25-05:00
+NAME                         READY   STATUS    RESTARTS   AGE
+pod/alloy-7c8b847bc5-8j6qx   2/2     Running   0          38s
+
+NAME            TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)     AGE
+service/alloy   ClusterIP   10.96.187.253   <none>        12345/TCP   39s
+
+NAME                    READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/alloy   1/1     1            1           39s
+===== LOGS ALLOY =====
+ts=2026-12-20T17:43:03.971491784Z level=info msg="opened log stream" component_path=/ component_id=loki.source.kubernetes.logiandes target=logiandes/credito-b88dc888f-d7bph:istio-init start_time=0001-01-01T00:00:00.000Z
+ts=2026-12-20T17:43:04.170289451Z level=info msg="opened log stream" component_path=/ component_id=loki.source.kubernetes.logiandes target=logiandes/outbox-5879b9b58-hfb4z:outbox start_time=0001-01-01T00:00:00.000Z
+ts=2026-12-20T17:43:04.363598386Z level=info msg="opened log stream" component_path=/ component_id=loki.source.kubernetes.logiandes target=logiandes/rastreo-7ffbd56f7f-2g696:rastreo start_time=0001-01-01T00:00:00.000Z
+ts=2026-12-20T17:43:04.567799926Z level=info msg="opened log stream" component_path=/ component_id=loki.source.kubernetes.logiandes target=logiandes/rastreo-7ffbd56f7f-2g696:istio-proxy start_time=0001-01-01T00:00:00.000Z
+ts=2026-12-20T17:43:04.76751066Z level=info msg="opened log stream" component_path=/ component_id=loki.source.kubernetes.logiandes target=logiandes/gateway-744d848d7c-pxl7x:istio-proxy start_time=0001-01-01T00:00:00.000Z
+ts=2026-12-20T17:43:04.968244457Z level=info msg="opened log stream" component_path=/ component_id=loki.source.kubernetes.logiandes target=logiandes/outbox-5879b9b58-hfb4z:istio-init start_time=0001-01-01T00:00:00.000Z
+ts=2026-12-20T17:43:05.171387067Z level=info msg="opened log stream" component_path=/ component_id=loki.source.kubernetes.logiandes target=logiandes/pedidos-7cfbbc586-c96dq:istio-proxy start_time=0001-01-01T00:00:00.000Z
+ts=2026-12-20T17:43:05.438899606Z level=info msg="opened log stream" component_path=/ component_id=loki.source.kubernetes.logiandes target=logiandes/despacho-547df9dfbf-d7fp5:istio-init start_time=0001-01-01T00:00:00.000Z
+ts=2026-12-20T17:43:05.564247041Z level=info msg="opened log stream" component_path=/ component_id=loki.source.kubernetes.logiandes target=logiandes/facturacion-74b46cb67-mqt7x:istio-init start_time=0001-01-01T00:00:00.000Z
+ts=2026-12-20T17:43:05.764223661Z level=info msg="opened log stream" component_path=/ component_id=loki.source.kubernetes.logiandes target=logiandes/orquestador-7464c66fbb-sdd7s:istio-init start_time=0001-01-01T00:00:00.000Z
+ts=2026-12-20T17:43:05.962847373Z level=info msg="opened log stream" component_path=/ component_id=loki.source.kubernetes.logiandes target=logiandes/facturacion-74b46cb67-mqt7x:istio-proxy start_time=0001-01-01T00:00:00.000Z
+ts=2026-12-20T17:43:06.162592907Z level=info msg="opened log stream" component_path=/ component_id=loki.source.kubernetes.logiandes target=logiandes/gateway-744d848d7c-pxl7x:istio-init start_time=0001-01-01T00:00:00.000Z
+ts=2026-12-20T17:43:06.360697053Z level=info msg="container finished, stopping tailer" component_path=/ component_id=loki.source.kubernetes.logiandes target=logiandes/pedidos-7cfbbc586-nc25d:istio-init
+ts=2026-12-20T17:43:06.360787002Z level=info msg="tailer exited" component_path=/ component_id=loki.source.kubernetes.logiandes target=logiandes/pedidos-7cfbbc586-nc25d:istio-init
+ts=2026-12-20T17:43:06.560677958Z level=info msg="container finished, stopping tailer" component_path=/ component_id=loki.source.kubernetes.logiandes target=logiandes/logiandes-rabbitmq-server-2:setup-container
+ts=2026-12-20T17:43:06.560735245Z level=info msg="tailer exited" component_path=/ component_id=loki.source.kubernetes.logiandes target=logiandes/logiandes-rabbitmq-server-2:setup-container
+ts=2026-12-20T17:43:06.766129182Z level=info msg="container finished, stopping tailer" component_path=/ component_id=loki.source.kubernetes.logiandes target=logiandes/pedidos-7cfbbc586-c96dq:istio-init
+ts=2026-12-20T17:43:06.766181347Z level=info msg="tailer exited" component_path=/ component_id=loki.source.kubernetes.logiandes target=logiandes/pedidos-7cfbbc586-c96dq:istio-init
+ts=2026-12-20T17:43:06.962197636Z level=info msg="container finished, stopping tailer" component_path=/ component_id=loki.source.kubernetes.logiandes target=logiandes/rastreo-7ffbd56f7f-2g696:istio-init
+ts=2026-12-20T17:43:06.962252677Z level=info msg="tailer exited" component_path=/ component_id=loki.source.kubernetes.logiandes target=logiandes/rastreo-7ffbd56f7f-2g696:istio-init
+ts=2026-12-20T17:43:07.16903591Z level=info msg="container finished, stopping tailer" component_path=/ component_id=loki.source.kubernetes.logiandes target=logiandes/keycloak-579587f56-hnd7f:istio-init
+ts=2026-12-20T17:43:07.169093279Z level=info msg="tailer exited" component_path=/ component_id=loki.source.kubernetes.logiandes target=logiandes/keycloak-579587f56-hnd7f:istio-init
+ts=2026-12-20T17:43:07.36550195Z level=info msg="container finished, stopping tailer" component_path=/ component_id=loki.source.kubernetes.logiandes target=logiandes/logiandes-rabbitmq-server-0:setup-container
+ts=2026-12-20T17:43:07.365575141Z level=info msg="tailer exited" component_path=/ component_id=loki.source.kubernetes.logiandes target=logiandes/logiandes-rabbitmq-server-0:setup-container
+ts=2026-12-20T17:43:07.577942185Z level=info msg="container finished, stopping tailer" component_path=/ component_id=loki.source.kubernetes.logiandes target=logiandes/logiandes-rabbitmq-server-1:setup-container
+ts=2026-12-20T17:43:07.577989667Z level=info msg="tailer exited" component_path=/ component_id=loki.source.kubernetes.logiandes target=logiandes/logiandes-rabbitmq-server-1:setup-container
+ts=2026-12-20T17:43:07.775153152Z level=info msg="container finished, stopping tailer" component_path=/ component_id=loki.source.kubernetes.logiandes target=logiandes/pedidos-7cfbbc586-9wmtg:istio-init
+ts=2026-12-20T17:43:07.775203863Z level=info msg="tailer exited" component_path=/ component_id=loki.source.kubernetes.logiandes target=logiandes/pedidos-7cfbbc586-9wmtg:istio-init
+ts=2026-12-20T17:43:07.965342557Z level=info msg="container finished, stopping tailer" component_path=/ component_id=loki.source.kubernetes.logiandes target=logiandes/credito-b88dc888f-d7bph:istio-init
+ts=2026-12-20T17:43:07.965406641Z level=info msg="tailer exited" component_path=/ component_id=loki.source.kubernetes.logiandes target=logiandes/credito-b88dc888f-d7bph:istio-init
+ts=2026-12-20T17:43:08.162064045Z level=info msg="container finished, stopping tailer" component_path=/ component_id=loki.source.kubernetes.logiandes target=logiandes/outbox-5879b9b58-hfb4z:istio-init
+ts=2026-12-20T17:43:08.162220901Z level=info msg="tailer exited" component_path=/ component_id=loki.source.kubernetes.logiandes target=logiandes/outbox-5879b9b58-hfb4z:istio-init
+ts=2026-12-20T17:43:08.36709104Z level=info msg="container finished, stopping tailer" component_path=/ component_id=loki.source.kubernetes.logiandes target=logiandes/despacho-547df9dfbf-d7fp5:istio-init
+ts=2026-12-20T17:43:08.367139558Z level=info msg="tailer exited" component_path=/ component_id=loki.source.kubernetes.logiandes target=logiandes/despacho-547df9dfbf-d7fp5:istio-init
+ts=2026-12-20T17:43:08.574119158Z level=info msg="container finished, stopping tailer" component_path=/ component_id=loki.source.kubernetes.logiandes target=logiandes/facturacion-74b46cb67-mqt7x:istio-init
+ts=2026-12-20T17:43:08.574171472Z level=info msg="tailer exited" component_path=/ component_id=loki.source.kubernetes.logiandes target=logiandes/facturacion-74b46cb67-mqt7x:istio-init
+ts=2026-12-20T17:43:08.777496439Z level=info msg="container finished, stopping tailer" component_path=/ component_id=loki.source.kubernetes.logiandes target=logiandes/orquestador-7464c66fbb-sdd7s:istio-init
+ts=2026-12-20T17:43:08.777555935Z level=info msg="tailer exited" component_path=/ component_id=loki.source.kubernetes.logiandes target=logiandes/orquestador-7464c66fbb-sdd7s:istio-init
+ts=2026-12-20T17:43:08.973628234Z level=info msg="container finished, stopping tailer" component_path=/ component_id=loki.source.kubernetes.logiandes target=logiandes/gateway-744d848d7c-pxl7x:istio-init
+ts=2026-12-20T17:43:08.973690413Z level=info msg="tailer exited" component_path=/ component_id=loki.source.kubernetes.logiandes target=logiandes/gateway-744d848d7c-pxl7x:istio-init
+===== PERMISO LECTURA PODS =====
+yes
+===== PERMISO LECTURA LOGS =====
+yes
+===== PERMISO LECTURA SECRETOS =====
+no
+===== CONSUMO MONITOREO =====
+NAME                                                   CPU(cores)   MEMORY(bytes)   
+alloy-7c8b847bc5-8j6qx                                 109m         290Mi           
+loki-0                                                 40m          232Mi           
+monitoring-grafana-5cf546cbcd-nzq7t                    43m          612Mi           
+monitoring-kube-prometheus-operator-6c89f8f864-hxrr7   18m          79Mi            
+monitoring-kube-state-metrics-59cc8d989-68b6b          8m           65Mi            
+prometheus-adapter-5f7f7d46fb-758jf                    11m          34Mi            
+prometheus-monitoring-kube-prometheus-prometheus-0     44m          471Mi           
+tempo-0                                                13m          81Mi            
+               total        used        free      shared  buff/cache   available
+Mem:           9.7Gi       6.2Gi       165Mi       138Mi       3.7Gi       3.5Gi
+Swap:          4.0Gi       1.0Gi       3.0Gi

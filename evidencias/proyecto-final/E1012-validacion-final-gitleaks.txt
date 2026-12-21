@@ -1,0 +1,57 @@
+
+===== historial.json =====
+evidencias/tarea6/E660-saga-version-definitiva.txt:5 | IDENTIFICADOR JWT
+evidencias/tarea6/E661-cierre-nodeport-rabbitmq.txt:25 | IDENTIFICADOR JWT
+evidencias/tarea6/E654-regresion-saga-jwt.txt:6 | IDENTIFICADOR JWT
+evidencias/tarea6/E642-emision-jwt-integraciones.txt:6 | IDENTIFICADOR JWT
+evidencias/tarea6/E643-validacion-firma-jwt.txt:11 | IDENTIFICADOR JWT
+evidencias/tarea6/E644-autenticacion-api-pedidos.txt:25 | REVISAR COINCIDENCIA REDACTADA
+evidencias/tarea6/E645-pruebas-jwt-invalidos.txt:6 | IDENTIFICADOR JWT
+evidencias/tarea6/E645-pruebas-jwt-invalidos.txt:41 | REVISAR COINCIDENCIA REDACTADA
+evidencias/tarea6/E645-pruebas-jwt-invalidos.txt:50 | REVISAR COINCIDENCIA REDACTADA
+evidencias/tarea6/E645-pruebas-jwt-invalidos.txt:57 | REVISAR COINCIDENCIA REDACTADA
+evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:26 | REVISAR COINCIDENCIA REDACTADA
+evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:27 | REVISAR COINCIDENCIA REDACTADA
+evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:28 | REVISAR COINCIDENCIA REDACTADA
+evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:29 | REVISAR COINCIDENCIA REDACTADA
+evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:30 | REVISAR COINCIDENCIA REDACTADA
+evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:33 | REVISAR COINCIDENCIA REDACTADA
+evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:34 | REVISAR COINCIDENCIA REDACTADA
+messaging/definitions/definitions.json:458 | ROUTING KEY
+messaging/definitions/definitions.json:466 | ROUTING KEY
+messaging/definitions/definitions.json:522 | ROUTING KEY
+messaging/definitions/definitions.json:578 | ROUTING KEY
+messaging/definitions/definitions.json:586 | ROUTING KEY
+messaging/definitions/definitions.json:650 | ROUTING KEY
+messaging/definitions/definitions.json:658 | ROUTING KEY
+messaging/definitions/definitions.json:698 | ROUTING KEY
+TOTAL: 25
+
+===== archivos-finales.json =====
+/tmp/tmp.DY1phTwNQB/evidencias/proyecto-final/E838-client-credentials.txt:3 | IDENTIFICADOR JWT
+/tmp/tmp.DY1phTwNQB/evidencias/tarea6/E643-validacion-firma-jwt.txt:11 | IDENTIFICADOR JWT
+/tmp/tmp.DY1phTwNQB/evidencias/tarea6/E642-emision-jwt-integraciones.txt:6 | IDENTIFICADOR JWT
+/tmp/tmp.DY1phTwNQB/evidencias/tarea6/E654-regresion-saga-jwt.txt:6 | IDENTIFICADOR JWT
+/tmp/tmp.DY1phTwNQB/evidencias/tarea6/E644-autenticacion-api-pedidos.txt:25 | REVISAR COINCIDENCIA REDACTADA
+/tmp/tmp.DY1phTwNQB/evidencias/tarea6/E660-saga-version-definitiva.txt:5 | IDENTIFICADOR JWT
+/tmp/tmp.DY1phTwNQB/evidencias/tarea6/E661-cierre-nodeport-rabbitmq.txt:25 | IDENTIFICADOR JWT
+/tmp/tmp.DY1phTwNQB/evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:26 | REVISAR COINCIDENCIA REDACTADA
+/tmp/tmp.DY1phTwNQB/evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:27 | REVISAR COINCIDENCIA REDACTADA
+/tmp/tmp.DY1phTwNQB/evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:28 | REVISAR COINCIDENCIA REDACTADA
+/tmp/tmp.DY1phTwNQB/evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:29 | REVISAR COINCIDENCIA REDACTADA
+/tmp/tmp.DY1phTwNQB/evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:30 | REVISAR COINCIDENCIA REDACTADA
+/tmp/tmp.DY1phTwNQB/evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:33 | REVISAR COINCIDENCIA REDACTADA
+/tmp/tmp.DY1phTwNQB/evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:34 | REVISAR COINCIDENCIA REDACTADA
+/tmp/tmp.DY1phTwNQB/evidencias/tarea6/E645-pruebas-jwt-invalidos.txt:6 | IDENTIFICADOR JWT
+/tmp/tmp.DY1phTwNQB/evidencias/tarea6/E645-pruebas-jwt-invalidos.txt:41 | REVISAR COINCIDENCIA REDACTADA
+/tmp/tmp.DY1phTwNQB/evidencias/tarea6/E645-pruebas-jwt-invalidos.txt:50 | REVISAR COINCIDENCIA REDACTADA
+/tmp/tmp.DY1phTwNQB/evidencias/tarea6/E645-pruebas-jwt-invalidos.txt:57 | REVISAR COINCIDENCIA REDACTADA
+/tmp/tmp.DY1phTwNQB/messaging/definitions/definitions.json:458 | ROUTING KEY
+/tmp/tmp.DY1phTwNQB/messaging/definitions/definitions.json:466 | ROUTING KEY
+/tmp/tmp.DY1phTwNQB/messaging/definitions/definitions.json:522 | ROUTING KEY
+/tmp/tmp.DY1phTwNQB/messaging/definitions/definitions.json:578 | ROUTING KEY
+/tmp/tmp.DY1phTwNQB/messaging/definitions/definitions.json:586 | ROUTING KEY
+/tmp/tmp.DY1phTwNQB/messaging/definitions/definitions.json:650 | ROUTING KEY
+/tmp/tmp.DY1phTwNQB/messaging/definitions/definitions.json:658 | ROUTING KEY
+/tmp/tmp.DY1phTwNQB/messaging/definitions/definitions.json:698 | ROUTING KEY
+TOTAL: 26

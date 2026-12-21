@@ -1,0 +1,10 @@
+===== USUARIOS RABBITMQ =====
+TOTAL USUARIOS: 0
+
+===== TOPOLOGIA =====
+vhosts : 1
+permissions : 0
+queues : 30
+exchanges : 5
+bindings : 43
+policies : 24

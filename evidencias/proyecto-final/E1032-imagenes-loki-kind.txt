@@ -1,0 +1,14 @@
+===== IMAGENES LOKI EN KIND =====
+2026-12-20T12:28:08-05:00
+===== logiandes-final-worker =====
+docker.io/grafana/loki                                   3.6.11               fa5f8fa461df0       138MB
+docker.io/kiwigrid/k8s-sidecar                           2.5.0                0f78c965ff6c0       85.9MB
+quay.io/kiwigrid/k8s-sidecar                             2.18.0               1c9c55297bd83       108MB
+===== logiandes-final-control-plane =====
+docker.io/grafana/loki                                   3.6.11               fa5f8fa461df0       138MB
+docker.io/kiwigrid/k8s-sidecar                           2.5.0                0f78c965ff6c0       85.9MB
+quay.io/kiwigrid/k8s-sidecar                             2.18.0               1c9c55297bd83       108MB
+===== logiandes-final-worker2 =====
+docker.io/grafana/loki                                   3.6.11               fa5f8fa461df0       138MB
+docker.io/kiwigrid/k8s-sidecar                           2.5.0                0f78c965ff6c0       85.9MB
+quay.io/kiwigrid/k8s-sidecar                             2.18.0               1c9c55297bd83       108MB

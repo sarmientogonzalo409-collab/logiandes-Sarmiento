@@ -1,0 +1,40 @@
+===== VALIDACION REGLAS SLO =====
+2026-12-20T19:34:59-05:00
+===== SELECTORES PROMETHEUS =====
+{"matchLabels":{"release":"monitoring"}}
+{}
+===== REGLAS CARGADAS =====
+GRUPO: logiandes.alerts
+LogiAndesSLOBurnRateCritical | HEALTH: ok | STATE: inactive | ERROR: 
+LogiAndesSLOBurnRateHigh | HEALTH: ok | STATE: inactive | ERROR: 
+LogiAndesSLOBurnRateModerate | HEALTH: ok | STATE: inactive | ERROR: 
+LogiAndesSLOBurnRateSustained | HEALTH: ok | STATE: inactive | ERROR: 
+LogiAndesAPIHighLatency | HEALTH: ok | STATE: inactive | ERROR: 
+LogiAndesAPIUnavailable | HEALTH: ok | STATE: inactive | ERROR: 
+LogiAndesReplicasUnavailable | HEALTH: ok | STATE: inactive | ERROR: 
+LogiAndesRabbitMQBacklog | HEALTH: ok | STATE: inactive | ERROR: 
+LogiAndesRabbitMQNoConsumers | HEALTH: ok | STATE: inactive | ERROR: 
+LogiAndesDLQIncrease | HEALTH: ok | STATE: inactive | ERROR: 
+GRUPO: logiandes.sli
+logiandes:http_error_ratio:5m | HEALTH: ok | STATE: recording | ERROR: 
+logiandes:http_burn_rate:5m | HEALTH: ok | STATE: recording | ERROR: 
+logiandes:http_error_ratio:30m | HEALTH: ok | STATE: recording | ERROR: 
+logiandes:http_burn_rate:30m | HEALTH: ok | STATE: recording | ERROR: 
+logiandes:http_error_ratio:1h | HEALTH: ok | STATE: recording | ERROR: 
+logiandes:http_burn_rate:1h | HEALTH: ok | STATE: recording | ERROR: 
+logiandes:http_error_ratio:2h | HEALTH: ok | STATE: recording | ERROR: 
+logiandes:http_burn_rate:2h | HEALTH: ok | STATE: recording | ERROR: 
+logiandes:http_error_ratio:6h | HEALTH: ok | STATE: recording | ERROR: 
+logiandes:http_burn_rate:6h | HEALTH: ok | STATE: recording | ERROR: 
+logiandes:http_error_ratio:24h | HEALTH: ok | STATE: recording | ERROR: 
+logiandes:http_burn_rate:24h | HEALTH: ok | STATE: recording | ERROR: 
+logiandes:http_error_ratio:3d | HEALTH: ok | STATE: recording | ERROR: 
+logiandes:http_burn_rate:3d | HEALTH: ok | STATE: recording | ERROR: 
+logiandes:http_error_ratio:30d | HEALTH: ok | STATE: recording | ERROR: 
+logiandes:http_burn_rate:30d | HEALTH: ok | STATE: recording | ERROR: 
+logiandes:http_availability:30d | HEALTH: ok | STATE: recording | ERROR: 
+logiandes:http_error_budget_remaining:30d | HEALTH: ok | STATE: recording | ERROR: 
+logiandes:api_latency_p95:5m | HEALTH: ok | STATE: recording | ERROR: 
+logiandes:api_latency_p99:5m | HEALTH: ok | STATE: recording | ERROR: 
+TOTAL GRUPOS: 2
+TOTAL REGLAS: 30

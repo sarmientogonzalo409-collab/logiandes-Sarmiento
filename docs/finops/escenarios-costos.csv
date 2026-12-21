@@ -1,0 +1,4 @@
+escenario,replicas,vcpu,ram_mib,pedidos_segundo_supuesto,usd_aplicaciones_hora,usd_total_hora,usd_mes,usd_1000_pedidos
+Minimo,10,1.575,1472,5,0.07019,0.57019,416.24,0.03168
+Medio,12,1.725,1600,10,0.07681,0.57681,421.07,0.01602
+Pico,16,2.2,1888,15,0.09722,0.59722,435.97,0.01106

@@ -1,0 +1,11 @@
+===== EVIDENCIAS GRAFICAS GRAFANA =====
+2026-12-20T12:04:47-05:00
+-rw-r--r-- 1 gonzo gonzo 306K Dec 20  2026 evidencias/proyecto-final/E879-disponibilidad-servicios.png
+-rw-r--r-- 1 gonzo gonzo 306K Dec 20  2026 evidencias/proyecto-final/E880-trafico-http.png
+-rw-r--r-- 1 gonzo gonzo 376K Dec 20  2026 evidencias/proyecto-final/E880B-latencia-errores-http.png
+-rw-r--r-- 1 gonzo gonzo 502K Dec 20  2026 evidencias/proyecto-final/E881-consumo-recursos.png
+-rw-r--r-- 1 gonzo gonzo 409K Dec 20  2026 evidencias/proyecto-final/E882B-retry-dlq-consumidores.png
+-rw-r--r-- 1 gonzo gonzo 331K Dec 20  2026 evidencias/proyecto-final/E883-escalabilidad-hpa-keda.png
+-rw-r--r-- 1 gonzo gonzo 444K Dec 20  2026 evidencias/proyecto-final/E883B-disponibilidad-targets.png
+===== CANTIDAD DE CAPTURAS =====
+7

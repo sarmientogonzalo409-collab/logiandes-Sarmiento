@@ -1,0 +1,18 @@
+===== VERSION MINIO CLIENT =====
+mc version DEVELOPMENT.GOGET (commit-id=DEVELOPMENT.GOGET)
+Runtime: go1.24.13 linux/amd64
+Copyright (c) 2015-0000 MinIO, Inc.
+License GNU AGPLv3 <https://www.gnu.org/licenses/agpl-3.0.html>
+===== ALIAS CONFIGURADOS =====
+  URL       : https://s3-storage:9000
+documentos
+  URL       : https://s3-storage:9000
+evidencias
+  URL       : https://s3-storage:9000
+  URL       : https://storage.googleapis.com
+  URL       : http://localhost:9000
+pgbackrest
+  URL       : https://s3-storage:9000
+  URL       : https://play.min.io
+  URL       : https://s3.amazonaws.com
+  URL       : https://s3-storage:9000

@@ -1,0 +1,33 @@
+===== VALIDACION DEPENDENCIAS OPENTELEMETRY =====
+2026-12-20T18:56:18-05:00
+Defaulting to user installation because normal site-packages is not writeable
+Requirement already satisfied: opentelemetry-api==1.46.1 in /usr/local/lib/python3.14/site-packages (1.46.1)
+Collecting opentelemetry-sdk==1.46.1
+  Downloading opentelemetry_sdk-1.46.1-py3-none-any.whl.metadata (1.7 kB)
+Collecting opentelemetry-exporter-otlp-proto-http==1.46.1
+  Downloading opentelemetry_exporter_otlp_proto_http-1.46.1-py3-none-any.whl.metadata (3.1 kB)
+Requirement already satisfied: typing-extensions>=4.5.0 in /usr/local/lib/python3.14/site-packages (from opentelemetry-api==1.46.1) (4.16.0)
+Collecting opentelemetry-semantic-conventions==0.67b1 (from opentelemetry-sdk==1.46.1)
+  Downloading opentelemetry_semantic_conventions-0.67b1-py3-none-any.whl.metadata (2.5 kB)
+Collecting googleapis-common-protos~=1.52 (from opentelemetry-exporter-otlp-proto-http==1.46.1)
+  Downloading googleapis_common_protos-1.76.0-py3-none-any.whl.metadata (8.5 kB)
+Collecting opentelemetry-exporter-http-transport==0.67b1 (from opentelemetry-exporter-http-transport[requests]==0.67b1->opentelemetry-exporter-otlp-proto-http==1.46.1)
+  Downloading opentelemetry_exporter_http_transport-0.67b1-py3-none-any.whl.metadata (2.9 kB)
+Collecting opentelemetry-exporter-otlp-common==0.67b1 (from opentelemetry-exporter-otlp-proto-http==1.46.1)
+  Downloading opentelemetry_exporter_otlp_common-0.67b1-py3-none-any.whl.metadata (2.0 kB)
+Collecting opentelemetry-exporter-otlp-proto-common==1.46.1 (from opentelemetry-exporter-otlp-proto-http==1.46.1)
+  Downloading opentelemetry_exporter_otlp_proto_common-1.46.1-py3-none-any.whl.metadata (1.9 kB)
+Collecting opentelemetry-proto==1.46.1 (from opentelemetry-exporter-otlp-proto-http==1.46.1)
+  Downloading opentelemetry_proto-1.46.1-py3-none-any.whl.metadata (2.4 kB)
+Requirement already satisfied: requests~=2.7 in /usr/local/lib/python3.14/site-packages (from opentelemetry-exporter-otlp-proto-http==1.46.1) (2.34.2)
+Collecting protobuf<8.0,>=5.0 (from opentelemetry-proto==1.46.1->opentelemetry-exporter-otlp-proto-http==1.46.1)
+  Downloading protobuf-7.37.1-cp310-abi3-manylinux2014_x86_64.whl.metadata (587 bytes)
+Requirement already satisfied: charset_normalizer<4,>=2 in /usr/local/lib/python3.14/site-packages (from requests~=2.7->opentelemetry-exporter-otlp-proto-http==1.46.1) (3.5.3)
+Requirement already satisfied: idna<4,>=2.5 in /usr/local/lib/python3.14/site-packages (from requests~=2.7->opentelemetry-exporter-otlp-proto-http==1.46.1) (3.22)
+Requirement already satisfied: urllib3<3,>=1.26 in /usr/local/lib/python3.14/site-packages (from requests~=2.7->opentelemetry-exporter-otlp-proto-http==1.46.1) (2.8.0)
+Requirement already satisfied: certifi>=2023.5.7 in /usr/local/lib/python3.14/site-packages (from requests~=2.7->opentelemetry-exporter-otlp-proto-http==1.46.1) (2026.11.20)
+Would install googleapis-common-protos-1.76.0 opentelemetry-exporter-http-transport-0.67b1 opentelemetry-exporter-otlp-common-0.67b1 opentelemetry-exporter-otlp-proto-common-1.46.1 opentelemetry-exporter-otlp-proto-http-1.46.1 opentelemetry-proto-1.46.1 opentelemetry-sdk-1.46.1 opentelemetry-semantic-conventions-0.67b1 protobuf-7.37.1
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+CODIGO DE SALIDA: 0

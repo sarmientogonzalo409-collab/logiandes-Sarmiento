@@ -1,0 +1,6 @@
+===== ACTUALIZACION OUTBOX 8.0.0 =====
+2026-12-20T19:05:37-05:00
+deployment.apps/outbox image updated
+Waiting for deployment "outbox" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "outbox" rollout to finish: 1 old replicas are pending termination...
+deployment "outbox" successfully rolled out

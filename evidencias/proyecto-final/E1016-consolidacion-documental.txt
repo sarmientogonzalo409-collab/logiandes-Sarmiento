@@ -1,0 +1,72 @@
+===== DOCUMENTACION PROYECTO FINAL =====
+2026-12-20T12:12:55-05:00
+total 12K
+-rw------- 1 gonzo gonzo 1.5K Dec 20 12:12 INDICE-EVIDENCIAS.md
+-rw------- 1 gonzo gonzo 2.6K Dec 20 12:12 LIMITACIONES.md
+-rw------- 1 gonzo gonzo 2.1K Dec 20 12:11 RESULTADOS.md
+===== CLASIFICACION DEFINITIVA GITLEAKS =====
+
+===== historial.json =====
+evidencias/tarea6/E660-saga-version-definitiva.txt:5 | PENDIENTE
+evidencias/tarea6/E661-cierre-nodeport-rabbitmq.txt:25 | PENDIENTE
+evidencias/tarea6/E654-regresion-saga-jwt.txt:6 | PENDIENTE
+evidencias/tarea6/E642-emision-jwt-integraciones.txt:6 | PENDIENTE
+evidencias/tarea6/E643-validacion-firma-jwt.txt:11 | PENDIENTE
+evidencias/tarea6/E644-autenticacion-api-pedidos.txt:25 | PENDIENTE
+evidencias/tarea6/E645-pruebas-jwt-invalidos.txt:6 | PENDIENTE
+evidencias/tarea6/E645-pruebas-jwt-invalidos.txt:41 | PENDIENTE
+evidencias/tarea6/E645-pruebas-jwt-invalidos.txt:50 | PENDIENTE
+evidencias/tarea6/E645-pruebas-jwt-invalidos.txt:57 | PENDIENTE
+evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:26 | PENDIENTE
+evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:27 | PENDIENTE
+evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:28 | PENDIENTE
+evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:29 | PENDIENTE
+evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:30 | PENDIENTE
+evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:33 | PENDIENTE
+evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:34 | PENDIENTE
+messaging/definitions/definitions.json:458 | PENDIENTE
+messaging/definitions/definitions.json:466 | PENDIENTE
+messaging/definitions/definitions.json:522 | PENDIENTE
+messaging/definitions/definitions.json:578 | PENDIENTE
+messaging/definitions/definitions.json:586 | PENDIENTE
+messaging/definitions/definitions.json:650 | PENDIENTE
+messaging/definitions/definitions.json:658 | PENDIENTE
+messaging/definitions/definitions.json:698 | PENDIENTE
+
+===== RESUMEN =====
+PENDIENTE : 25
+
+===== archivos-finales.json =====
+evidencias/proyecto-final/E838-client-credentials.txt:3 | PENDIENTE
+evidencias/tarea6/E643-validacion-firma-jwt.txt:11 | PENDIENTE
+evidencias/tarea6/E642-emision-jwt-integraciones.txt:6 | PENDIENTE
+evidencias/tarea6/E654-regresion-saga-jwt.txt:6 | PENDIENTE
+evidencias/tarea6/E644-autenticacion-api-pedidos.txt:25 | PENDIENTE
+evidencias/tarea6/E660-saga-version-definitiva.txt:5 | PENDIENTE
+evidencias/tarea6/E661-cierre-nodeport-rabbitmq.txt:25 | PENDIENTE
+evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:26 | PENDIENTE
+evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:27 | PENDIENTE
+evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:28 | PENDIENTE
+evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:29 | PENDIENTE
+evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:30 | PENDIENTE
+evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:33 | PENDIENTE
+evidencias/tarea6/E651-autorizacion-rbac-auditor.txt:34 | PENDIENTE
+evidencias/tarea6/E645-pruebas-jwt-invalidos.txt:6 | PENDIENTE
+evidencias/tarea6/E645-pruebas-jwt-invalidos.txt:41 | PENDIENTE
+evidencias/tarea6/E645-pruebas-jwt-invalidos.txt:50 | PENDIENTE
+evidencias/tarea6/E645-pruebas-jwt-invalidos.txt:57 | PENDIENTE
+messaging/definitions/definitions.json:458 | PENDIENTE
+messaging/definitions/definitions.json:466 | PENDIENTE
+messaging/definitions/definitions.json:522 | PENDIENTE
+messaging/definitions/definitions.json:578 | PENDIENTE
+messaging/definitions/definitions.json:586 | PENDIENTE
+messaging/definitions/definitions.json:650 | PENDIENTE
+messaging/definitions/definitions.json:658 | PENDIENTE
+messaging/definitions/definitions.json:698 | PENDIENTE
+
+===== RESUMEN =====
+PENDIENTE : 26
+===== ESTADO DOCUMENTACION GIT =====
+ M README.md
+?? diagramas/arquitectura-proyecto-final.mmd
+?? docs/

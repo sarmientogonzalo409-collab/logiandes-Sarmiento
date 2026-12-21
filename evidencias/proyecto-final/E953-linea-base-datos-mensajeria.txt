@@ -1,0 +1,173 @@
+===== LINEA BASE POSTGRESQL RABBITMQ =====
+2026-12-20T11:31:35-05:00
+===== POSTGRESQL PG1 =====
+ pg_is_in_recovery |   rol   
+-------------------+---------
+ f                 | PRIMARY
+(1 row)
+
+===== POSTGRESQL PG2 =====
+ pg_is_in_recovery |   rol   
+-------------------+---------
+ t                 | REPLICA
+(1 row)
+
+===== POSTGRESQL PG3 =====
+ pg_is_in_recovery |   rol   
+-------------------+---------
+ t                 | REPLICA
+(1 row)
+
+===== CLUSTER RABBITMQ =====
+Defaulted container "rabbitmq" out of: rabbitmq, setup-container (init)
+Cluster status of node rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes ...
+Basics
+
+Cluster name: logiandes-rabbitmq
+Total CPU cores available cluster-wide: 24
+
+Cluster Tags
+
+(none)
+
+Disk Nodes
+
+rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes
+rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes
+rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes
+
+Running Nodes
+
+rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes
+rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes
+rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes
+
+Versions
+
+rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes: RabbitMQ 4.2.9 on Erlang 27.3.4.20
+rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes: RabbitMQ 4.2.9 on Erlang 27.3.4.20
+rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes: RabbitMQ 4.2.9 on Erlang 27.3.4.20
+
+CPU Cores
+
+Node: rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, available CPU cores: 8
+Node: rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, available CPU cores: 8
+Node: rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes, available CPU cores: 8
+
+Maintenance status
+
+Node: rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, status: not under maintenance
+Node: rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, status: not under maintenance
+Node: rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes, status: not under maintenance
+
+Alarms
+
+(none)
+
+Network Partitions
+
+(none)
+
+Listeners
+
+Node: rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 15671, protocol: https, purpose: HTTP API over TLS (HTTPS)
+Node: rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 15692, protocol: http/prometheus, purpose: Prometheus exporter API over HTTP
+Node: rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 15691, protocol: https/prometheus, purpose: Prometheus exporter API over TLS (HTTPS)
+Node: rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 25672, protocol: clustering, purpose: inter-node and CLI tool communication
+Node: rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 5671, protocol: amqp/ssl, purpose: AMQP 0-9-1 and AMQP 1.0 over TLS
+Node: rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 15671, protocol: https, purpose: HTTP API over TLS (HTTPS)
+Node: rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 15692, protocol: http/prometheus, purpose: Prometheus exporter API over HTTP
+Node: rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 15691, protocol: https/prometheus, purpose: Prometheus exporter API over TLS (HTTPS)
+Node: rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 25672, protocol: clustering, purpose: inter-node and CLI tool communication
+Node: rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 5671, protocol: amqp/ssl, purpose: AMQP 0-9-1 and AMQP 1.0 over TLS
+Node: rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 15671, protocol: https, purpose: HTTP API over TLS (HTTPS)
+Node: rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 15692, protocol: http/prometheus, purpose: Prometheus exporter API over HTTP
+Node: rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 15691, protocol: https/prometheus, purpose: Prometheus exporter API over TLS (HTTPS)
+Node: rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 25672, protocol: clustering, purpose: inter-node and CLI tool communication
+Node: rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 5671, protocol: amqp/ssl, purpose: AMQP 0-9-1 and AMQP 1.0 over TLS
+
+Feature flags
+
+Flag: classic_mirrored_queue_version, state: enabled
+Flag: classic_queue_type_delivery_support, state: enabled
+Flag: detailed_queues_endpoint, state: enabled
+Flag: direct_exchange_routing_v2, state: enabled
+Flag: drop_unroutable_metric, state: enabled
+Flag: empty_basic_get_metric, state: enabled
+Flag: feature_flags_v2, state: enabled
+Flag: implicit_default_bindings, state: enabled
+Flag: khepri_db, state: enabled
+Flag: listener_records_in_ets, state: enabled
+Flag: maintenance_mode_status, state: enabled
+Flag: message_containers, state: enabled
+Flag: message_containers_deaths_v2, state: enabled
+Flag: quorum_queue, state: enabled
+Flag: quorum_queue_non_voters, state: enabled
+Flag: rabbit_exchange_type_local_random, state: enabled
+Flag: rabbitmq_4.0.0, state: enabled
+Flag: rabbitmq_4.1.0, state: enabled
+Flag: rabbitmq_4.2.0, state: enabled
+Flag: restart_streams, state: enabled
+Flag: stream_filtering, state: enabled
+Flag: stream_queue, state: enabled
+Flag: stream_sac_coordinator_unblock_group, state: enabled
+Flag: stream_single_active_consumer, state: enabled
+Flag: stream_update_config_command, state: enabled
+Flag: tracking_records_in_ets, state: enabled
+Flag: user_limits, state: enabled
+Flag: virtual_host_metadata, state: enabled
+===== COLAS RABBITMQ =====
+Defaulted container "rabbitmq" out of: rabbitmq, setup-container (init)
+Timeout: 60.0 seconds ...
+Listing queues for vhost logiandes ...
+name	type	messages_ready	messages_unacknowledged	consumers	state
+despacho.retry.120s	quorum	0	0	0	running
+despacho.retry.5s	quorum	0	0	0	running
+despacho.dlq	quorum	0	0	0	running
+orquestador.q	quorum	0	0	1	running
+facturacion.q	quorum	0	0	0	running
+rastreo.dlq	quorum	1	0	0	running
+rastreo.retry.120s	quorum	0	0	0	running
+rastreo.retry.30s	quorum	0	0	0	running
+notificaciones.q	quorum	0	0	0	running
+rastreo.q	quorum	0	0	1	running
+notificaciones.retry.30s	quorum	0	0	0	running
+despacho.retry.30s	quorum	0	0	0	running
+notificaciones.dlq	quorum	0	0	0	running
+credito.retry.5s	quorum	0	0	0	running
+facturacion.dlq	quorum	0	0	0	running
+despacho.q	quorum	0	0	1	running
+credito.retry.120s	quorum	0	0	0	running
+facturacion.retry.5s	quorum	0	0	0	running
+notificaciones.retry.5s	quorum	0	0	0	running
+notificaciones.retry.120s	quorum	0	0	0	running
+credito.retry.30s	quorum	0	0	0	running
+credito.q	quorum	0	0	1	running
+orquestador.retry.5s	quorum	0	0	0	running
+facturacion.retry.120s	quorum	0	0	0	running
+orquestador.retry.120s	quorum	0	0	0	running
+facturacion.retry.30s	quorum	0	0	0	running
+rastreo.retry.5s	quorum	0	0	0	running
+orquestador.retry.30s	quorum	0	0	0	running
+credito.dlq	quorum	0	0	0	running
+orquestador.dlq	quorum	0	0	0	running
+===== ESTADO VAULT =====
+Key                     Value
+---                     -----
+Seal Type               shamir
+Initialized             true
+Sealed                  false
+Total Shares            5
+Threshold               3
+Version                 1.20.4
+Build Date              2025-09-23T13:22:38Z
+Storage Type            raft
+Cluster Name            logiandes-vault
+Cluster ID              ab075b1d-598b-9005-ea44-138159002081
+Removed From Cluster    false
+HA Enabled              true
+HA Cluster              https://vault:8201
+HA Mode                 active
+Active Since            2026-12-20T16:10:38.644363203Z
+Raft Committed Index    408
+Raft Applied Index      408

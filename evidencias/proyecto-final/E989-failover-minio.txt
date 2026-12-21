@@ -1,0 +1,115 @@
+===== FAILOVER MINIO DISTRIBUIDO =====
+2026-12-20T11:50:51-05:00
+===== VALIDACION INICIAL =====
+MinIO 1: running
+MinIO 2: running
+MinIO 3: running
+MinIO 4: running
+===== DETENCION CONTROLADA MINIO 4 =====
+2026-12-20T11:50:51-05:00
+logiandes-storage-minio4-1
+===== ESTADO DEGRADADO =====
+/logiandes-storage-minio1-1 Estado=running
+/logiandes-storage-minio2-1 Estado=running
+/logiandes-storage-minio3-1 Estado=running
+/logiandes-storage-minio4-1 Estado=exited
+===== LECTURA OBJETO HISTORICO =====
+Name      : documentos.bin
+Date      : 2026-12-07 02:06:06 UTC 
+Size      : 1.0 MiB 
+ETag      : a781506db1515e60888aaf38362159f5-1 
+VersionID : 88f7d7c5-e2e2-49a4-ac25-b94bbf592565 
+Type      : file 
+Checksum  : CRC32C:NRcwtw==-1
+Encryption: SSE-KMS (arn:aws:kms:clave-documentos-1)
+Metadata  :
+  Content-Type: application/octet-stream 
+
+f70b0448247580084f30992c8c09c62a82dbd6d6cd0a73bb59ed48b858eb2184  secrets/pruebas-sse/documentos.bin
+f70b0448247580084f30992c8c09c62a82dbd6d6cd0a73bb59ed48b858eb2184  secrets/pruebas-sse/documentos-historico-failover.bin
+RESULTADO: LECTURA HISTORICA OK
+===== ESCRITURA Y LECTURA SSE-KMS =====
+======================================
+BUCKET: pg-backups
+CLAVE ESPERADA: clave-pgbackups-1
+======================================
+===== CARGA DEL OBJETO =====
+ 0 B / ?  1.00 MiB / ?  7.93 MiB/s1048576 bytes -> `pgbackrest/pg-backups/proyecto-final/failover-sse-20261220-115104/pgbackups.bin`
+===== METADATOS DEL OBJETO =====
+Name      : pgbackups.bin
+Date      : 2026-12-20 16:51:04 UTC 
+Size      : 1.0 MiB 
+ETag      : f12cf0c685d035e2a7d7f46551654be3-1 
+VersionID : 35bf8d80-9255-45dc-b726-367409aab469 
+Type      : file 
+Checksum  : CRC32C:RhDXGA==-1
+Encryption: SSE-KMS (arn:aws:kms:clave-pgbackups-1)
+Metadata  :
+  Content-Type: application/octet-stream 
+OK: Cifrado SSE-KMS confirmado
+OK: Clave KMS correcta
+===== RECUPERACION DEL OBJETO =====
+===== VALIDACION SHA-256 =====
+48cb6286d0958de70e87e998a5645e647b33f0b93f54eaee500cffa7112252d2  secrets/pruebas-sse/pgbackups.bin
+48cb6286d0958de70e87e998a5645e647b33f0b93f54eaee500cffa7112252d2  secrets/pruebas-sse/pgbackups-failover-recuperado.bin
+OK: Integridad del objeto recuperado
+
+======================================
+BUCKET: documentos
+CLAVE ESPERADA: clave-documentos-2
+======================================
+===== CARGA DEL OBJETO =====
+ 0 B / ? 1048576 bytes -> `documentos/documentos/proyecto-final/failover-sse-20261220-115104/documentos.bin`
+===== METADATOS DEL OBJETO =====
+Name      : documentos.bin
+Date      : 2026-12-20 16:51:16 UTC 
+Size      : 1.0 MiB 
+ETag      : 36c933d1c001ecf2e85f1687c63f3fb5-1 
+VersionID : fcf7f3a5-3302-4bae-b318-f4f8a4cf36e8 
+Type      : file 
+Checksum  : CRC32C:NRcwtw==-1
+Encryption: SSE-KMS (arn:aws:kms:clave-documentos-2)
+Metadata  :
+  Content-Type: application/octet-stream 
+OK: Cifrado SSE-KMS confirmado
+OK: Clave KMS correcta
+===== RECUPERACION DEL OBJETO =====
+===== VALIDACION SHA-256 =====
+f70b0448247580084f30992c8c09c62a82dbd6d6cd0a73bb59ed48b858eb2184  secrets/pruebas-sse/documentos.bin
+f70b0448247580084f30992c8c09c62a82dbd6d6cd0a73bb59ed48b858eb2184  secrets/pruebas-sse/documentos-failover-recuperado.bin
+OK: Integridad del objeto recuperado
+
+======================================
+BUCKET: evidencias
+CLAVE ESPERADA: clave-evidencias-1
+======================================
+===== CARGA DEL OBJETO =====
+ 0 B / ? 1048576 bytes -> `evidencias/evidencias/proyecto-final/failover-sse-20261220-115104/evidencias.bin`
+===== METADATOS DEL OBJETO =====
+Name      : evidencias.bin
+Date      : 2026-12-20 16:51:27 UTC 
+Size      : 1.0 MiB 
+ETag      : 7e2c138d11fc58cd5082ec30c71772f4-1 
+Type      : file 
+Checksum  : CRC32C:higLIA==-1
+Encryption: SSE-KMS (arn:aws:kms:clave-evidencias-1)
+Metadata  :
+  Content-Type: application/octet-stream 
+OK: Cifrado SSE-KMS confirmado
+OK: Clave KMS correcta
+===== RECUPERACION DEL OBJETO =====
+===== VALIDACION SHA-256 =====
+5c04f7f8c9c514d4d9c50993cdb4f6de4992010edc6f93f5e02bacb5cb20b5e2  secrets/pruebas-sse/evidencias.bin
+5c04f7f8c9c514d4d9c50993cdb4f6de4992010edc6f93f5e02bacb5cb20b5e2  secrets/pruebas-sse/evidencias-failover-recuperado.bin
+OK: Integridad del objeto recuperado
+
+======================================
+RESULTADO: 3/3 BUCKETS SSE-KMS VALIDADOS
+======================================
+===== VALIDACION MINIO 4 DETENIDO =====
+Estado MinIO 4: exited
+Duracion prueba: 37 segundos
+RESULTADO: PRUEBA MINIO DEGRADADO EXITOSA
+===== RECUPERACION MINIO 4 =====
+2026-12-20T11:51:28-05:00
+logiandes-storage-minio4-1

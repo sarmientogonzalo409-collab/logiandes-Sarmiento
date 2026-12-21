@@ -1,0 +1,86 @@
+===== DESPLIEGUE MICROSERVICIOS =====
+2026-12-20T09:11:43-05:00
+===== DEPLOYMENTS =====
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+credito              1/1     1            1           67s
+despacho             1/1     1            1           67s
+facturacion          1/1     1            1           67s
+facturacion-worker   1/1     1            1           67s
+keycloak             1/1     1            1           8h
+notificaciones       1/1     1            1           67s
+orquestador          1/1     1            1           67s
+outbox               1/1     1            1           67s
+pedidos              1/1     1            1           66s
+rastreo              1/1     1            1           66s
+===== PODS =====
+NAME                                  READY   STATUS    RESTARTS      AGE     IP            NODE                            NOMINATED NODE   READINESS GATES
+credito-b88dc888f-d7bph               2/2     Running   0             67s     10.244.1.6    logiandes-final-worker2         <none>           <none>
+despacho-547df9dfbf-d7fp5             2/2     Running   0             67s     10.244.1.7    logiandes-final-worker2         <none>           <none>
+facturacion-74b46cb67-mqt7x           2/2     Running   0             67s     10.244.2.8    logiandes-final-worker          <none>           <none>
+facturacion-worker-76659c4b96-snzvm   2/2     Running   0             67s     10.244.1.8    logiandes-final-worker2         <none>           <none>
+keycloak-579587f56-hnd7f              2/2     Running   2 (11m ago)   8h      10.244.1.4    logiandes-final-worker2         <none>           <none>
+logiandes-rabbitmq-server-0           1/1     Running   1 (11m ago)   8h      10.244.1.3    logiandes-final-worker2         <none>           <none>
+logiandes-rabbitmq-server-1           1/1     Running   1 (11m ago)   8h      10.244.0.5    logiandes-final-control-plane   <none>           <none>
+logiandes-rabbitmq-server-2           1/1     Running   1 (11m ago)   8h      10.244.2.6    logiandes-final-worker          <none>           <none>
+network-test-652n7                    1/1     Running   0             2m21s   10.244.2.7    logiandes-final-worker          <none>           <none>
+network-test-9sxlh                    1/1     Running   0             2m21s   10.244.1.5    logiandes-final-worker2         <none>           <none>
+network-test-rtmst                    1/1     Running   0             2m21s   10.244.0.6    logiandes-final-control-plane   <none>           <none>
+notificaciones-7dd9456495-hl786       2/2     Running   0             67s     10.244.2.9    logiandes-final-worker          <none>           <none>
+orquestador-7464c66fbb-sdd7s          2/2     Running   0             67s     10.244.1.9    logiandes-final-worker2         <none>           <none>
+outbox-5879b9b58-hfb4z                2/2     Running   0             66s     10.244.2.10   logiandes-final-worker          <none>           <none>
+pedidos-7cfbbc586-8dhfg               2/2     Running   0             66s     10.244.2.11   logiandes-final-worker          <none>           <none>
+rastreo-7ffbd56f7f-2g696              2/2     Running   0             66s     10.244.1.10   logiandes-final-worker2         <none>           <none>
+===== SERVICIOS =====
+NAME                       TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)                        AGE
+facturacion                ClusterIP   10.96.37.71     <none>        8051/TCP                       68s
+keycloak                   ClusterIP   10.96.82.69     <none>        8080/TCP                       8h
+logiandes-rabbitmq         ClusterIP   10.96.183.162   <none>        5671/TCP,15671/TCP,15691/TCP   8h
+logiandes-rabbitmq-nodes   ClusterIP   None            <none>        4369/TCP,25672/TCP             8h
+pedidos                    ClusterIP   10.96.124.228   <none>        8050/TCP                       68s
+===== ISTIO PROXIES =====
+NAME                                              CLUSTER        ISTIOD                      VERSION     SUBSCRIBED TYPES
+credito-b88dc888f-d7bph.logiandes                 Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+despacho-547df9dfbf-d7fp5.logiandes               Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+facturacion-74b46cb67-mqt7x.logiandes             Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+facturacion-worker-76659c4b96-snzvm.logiandes     Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+keycloak-579587f56-hnd7f.logiandes                Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+notificaciones-7dd9456495-hl786.logiandes         Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+orquestador-7464c66fbb-sdd7s.logiandes            Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+outbox-5879b9b58-hfb4z.logiandes                  Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+pedidos-7cfbbc586-8dhfg.logiandes                 Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+rastreo-7ffbd56f7f-2g696.logiandes                Kubernetes     istiod-54cc7597d8-prggh     1.32.0      4 (CDS,LDS,EDS,RDS)
+===== CONSUMIDORES RABBITMQ =====
+Defaulted container "rabbitmq" out of: rabbitmq, setup-container (init)
+Timeout: 60.0 seconds ...
+Listing queues for vhost logiandes ...
+name	consumers	messages	state
+despacho.retry.120s	0	0	running
+despacho.retry.5s	0	0	running
+despacho.dlq	0	0	running
+orquestador.q	1	0	running
+facturacion.q	1	0	running
+rastreo.dlq	0	0	running
+rastreo.retry.120s	0	0	running
+rastreo.retry.30s	0	0	running
+notificaciones.q	1	0	running
+rastreo.q	1	0	running
+notificaciones.retry.30s	0	0	running
+despacho.retry.30s	0	0	running
+notificaciones.dlq	0	0	running
+credito.retry.5s	0	0	running
+facturacion.dlq	0	0	running
+despacho.q	1	0	running
+credito.retry.120s	0	0	running
+facturacion.retry.5s	0	0	running
+notificaciones.retry.5s	0	0	running
+notificaciones.retry.120s	0	0	running
+credito.retry.30s	0	0	running
+credito.q	1	0	running
+orquestador.retry.5s	0	0	running
+facturacion.retry.120s	0	0	running
+orquestador.retry.120s	0	0	running
+facturacion.retry.30s	0	0	running
+rastreo.retry.5s	0	0	running
+orquestador.retry.30s	0	0	running
+credito.dlq	0	0	running
+orquestador.dlq	0	0	running

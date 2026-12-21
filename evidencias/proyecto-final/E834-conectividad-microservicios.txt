@@ -1,0 +1,15 @@
+===== VALIDACION DE CONECTIVIDAD =====
+2026-12-20T09:10:26-05:00
+NAME                 READY   STATUS    RESTARTS   AGE   IP           NODE                            NOMINATED NODE   READINESS GATES
+network-test-652n7   1/1     Running   0          64s   10.244.2.7   logiandes-final-worker          <none>           <none>
+network-test-9sxlh   1/1     Running   0          64s   10.244.1.5   logiandes-final-worker2         <none>           <none>
+network-test-rtmst   1/1     Running   0          64s   10.244.0.6   logiandes-final-control-plane   <none>           <none>
+===== network-test-652n7 =====
+PostgreSQL: CONEXION OK
+RabbitMQ: CONEXION OK
+===== network-test-9sxlh =====
+PostgreSQL: CONEXION OK
+RabbitMQ: CONEXION OK
+===== network-test-rtmst =====
+PostgreSQL: CONEXION OK
+RabbitMQ: CONEXION OK

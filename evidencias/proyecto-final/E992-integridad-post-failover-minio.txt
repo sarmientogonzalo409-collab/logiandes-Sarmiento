@@ -1,0 +1,44 @@
+===== INTEGRIDAD POST FAILOVER MINIO =====
+2026-12-20T11:52:53-05:00
+===== BUCKET pg-backups =====
+Name      : pgbackups.bin
+Date      : 2026-12-20 16:51:04 UTC 
+Size      : 1.0 MiB 
+ETag      : f12cf0c685d035e2a7d7f46551654be3-1 
+VersionID : 35bf8d80-9255-45dc-b726-367409aab469 
+Type      : file 
+Checksum  : CRC32C:RhDXGA==-1
+Encryption: SSE-KMS (arn:aws:kms:clave-pgbackups-1)
+Metadata  :
+  Content-Type: application/octet-stream 
+48cb6286d0958de70e87e998a5645e647b33f0b93f54eaee500cffa7112252d2  secrets/pruebas-sse/pgbackups.bin
+48cb6286d0958de70e87e998a5645e647b33f0b93f54eaee500cffa7112252d2  secrets/pruebas-sse/pgbackups-post-failover.bin
+RESULTADO: INTEGRIDAD OK
+===== BUCKET documentos =====
+Name      : documentos.bin
+Date      : 2026-12-20 16:51:16 UTC 
+Size      : 1.0 MiB 
+ETag      : 36c933d1c001ecf2e85f1687c63f3fb5-1 
+VersionID : fcf7f3a5-3302-4bae-b318-f4f8a4cf36e8 
+Type      : file 
+Checksum  : CRC32C:NRcwtw==-1
+Encryption: SSE-KMS (arn:aws:kms:clave-documentos-2)
+Metadata  :
+  Content-Type: application/octet-stream 
+f70b0448247580084f30992c8c09c62a82dbd6d6cd0a73bb59ed48b858eb2184  secrets/pruebas-sse/documentos.bin
+f70b0448247580084f30992c8c09c62a82dbd6d6cd0a73bb59ed48b858eb2184  secrets/pruebas-sse/documentos-post-failover.bin
+RESULTADO: INTEGRIDAD OK
+===== BUCKET evidencias =====
+Name      : evidencias.bin
+Date      : 2026-12-20 16:51:27 UTC 
+Size      : 1.0 MiB 
+ETag      : 7e2c138d11fc58cd5082ec30c71772f4-1 
+Type      : file 
+Checksum  : CRC32C:higLIA==-1
+Encryption: SSE-KMS (arn:aws:kms:clave-evidencias-1)
+Metadata  :
+  Content-Type: application/octet-stream 
+5c04f7f8c9c514d4d9c50993cdb4f6de4992010edc6f93f5e02bacb5cb20b5e2  secrets/pruebas-sse/evidencias.bin
+5c04f7f8c9c514d4d9c50993cdb4f6de4992010edc6f93f5e02bacb5cb20b5e2  secrets/pruebas-sse/evidencias-post-failover.bin
+RESULTADO: INTEGRIDAD OK
+RESULTADO: 3/3 OBJETOS POST FAILOVER OK

@@ -1,0 +1,36 @@
+===== RABBITMQ POST SAGA =====
+2026-12-20T09:19:21-05:00
+Defaulted container "rabbitmq" out of: rabbitmq, setup-container (init)
+Timeout: 60.0 seconds ...
+Listing queues for vhost logiandes ...
+name	type	consumers	messages_ready	messages_unacknowledged	state
+despacho.retry.120s	quorum	0	0	0	running
+despacho.retry.5s	quorum	0	0	0	running
+despacho.dlq	quorum	0	0	0	running
+orquestador.q	quorum	1	0	0	running
+facturacion.q	quorum	1	0	0	running
+rastreo.dlq	quorum	0	0	0	running
+rastreo.retry.120s	quorum	0	0	0	running
+rastreo.retry.30s	quorum	0	0	0	running
+notificaciones.q	quorum	1	0	0	running
+rastreo.q	quorum	1	0	0	running
+notificaciones.retry.30s	quorum	0	0	0	running
+despacho.retry.30s	quorum	0	0	0	running
+notificaciones.dlq	quorum	0	0	0	running
+credito.retry.5s	quorum	0	0	0	running
+facturacion.dlq	quorum	0	0	0	running
+despacho.q	quorum	1	0	0	running
+credito.retry.120s	quorum	0	0	0	running
+facturacion.retry.5s	quorum	0	0	0	running
+notificaciones.retry.5s	quorum	0	0	0	running
+notificaciones.retry.120s	quorum	0	0	0	running
+credito.retry.30s	quorum	0	0	0	running
+credito.q	quorum	1	0	0	running
+orquestador.retry.5s	quorum	0	0	0	running
+facturacion.retry.120s	quorum	0	0	0	running
+orquestador.retry.120s	quorum	0	0	0	running
+facturacion.retry.30s	quorum	0	0	0	running
+rastreo.retry.5s	quorum	0	0	0	running
+orquestador.retry.30s	quorum	0	0	0	running
+credito.dlq	quorum	0	0	0	running
+orquestador.dlq	quorum	0	0	0	running

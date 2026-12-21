@@ -1,0 +1,45 @@
+===== DATASOURCES GRAFANA =====
+2026-12-20T19:25:01-05:00
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: logiandes-loki-datasource
+  namespace: monitoring
+  labels:
+    grafana_datasource: "1"
+data:
+  loki.yaml: |
+    apiVersion: 1
+    datasources:
+      - name: Loki
+        type: loki
+        uid: loki
+        access: proxy
+        url: http://loki.monitoring.svc.cluster.local:3100
+        isDefault: false
+        editable: false
+        version: 1
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: logiandes-tempo-datasource
+  namespace: monitoring
+  labels:
+    grafana_datasource: "1"
+data:
+  tempo.yaml: |
+    apiVersion: 1
+    datasources:
+      - name: Tempo
+        type: tempo
+        uid: tempo
+        access: proxy
+        url: http://tempo.monitoring.svc.cluster.local:3200
+        isDefault: false
+        editable: false
+        version: 1
+===== CONFIGMAPS DATASOURCES =====
+NAME                                            DATA   AGE
+logiandes-loki-datasource                       1      6h54m
+logiandes-tempo-datasource                      1      6h48m
+monitoring-kube-prometheus-grafana-datasource   1      9h

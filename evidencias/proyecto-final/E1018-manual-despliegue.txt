@@ -1,0 +1,12 @@
+===== DOCUMENTACION Y ARQUITECTURA =====
+2026-12-20T12:15:01-05:00
+total 28K
+-rw------- 1 gonzo gonzo 1.5K Dec 20 12:13 AUDITORIA-SEGURIDAD.md
+-rw------- 1 gonzo gonzo 6.8K Dec 20 12:14 DESPLIEGUE.md
+-rw------- 1 gonzo gonzo 1.5K Dec 20 12:12 INDICE-EVIDENCIAS.md
+-rw------- 1 gonzo gonzo 2.6K Dec 20 12:12 LIMITACIONES.md
+-rw------- 1 gonzo gonzo 2.8K Dec 20 12:13 MANUAL-OPERACION.md
+-rw------- 1 gonzo gonzo 2.1K Dec 20 12:11 RESULTADOS.md
+===== DIAGRAMA INTEGRAL =====
+-rw------- 1 gonzo gonzo 3.3K Dec 20 12:14 diagramas/arquitectura-proyecto-final.mmd
+===== HERRAMIENTAS MERMAID =====

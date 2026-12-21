@@ -1,0 +1,21 @@
+==================================================
+PRUEBA: AUDITOR CONSULTA PEDIDO
+HTTP ESPERADO: 200
+HTTP OBTENIDO: 200
+RESPUESTA: {"pedido_id":"9c2719ff-b01b-40f2-8975-f950689dc76d","referencia":"PF-JWT-e94572fb-NORMAL","cliente":"Cliente prueba Proyecto Final","monto":"150.00","estado":"CONFIRMADO"}
+RESULTADO: PASS
+==================================================
+PRUEBA: AUDITOR CONSULTA FACTURA
+HTTP ESPERADO: 200
+HTTP OBTENIDO: 200
+RESPUESTA: {"pedido_id":"9c2719ff-b01b-40f2-8975-f950689dc76d","monto":"150.00"}
+RESULTADO: PASS
+==================================================
+PRUEBA: AUDITOR INTENTA CREAR PEDIDO
+HTTP ESPERADO: 403
+HTTP OBTENIDO: 403
+RESPUESTA: {"detail":"Permisos insuficientes"}
+RESULTADO: PASS
+==================================================
+REFERENCIA PRUEBA: PF-RBAC-AUDITOR-1d651099
+PRUEBAS EXITOSAS: 3/3

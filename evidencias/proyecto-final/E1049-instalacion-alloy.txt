@@ -1,0 +1,12 @@
+===== INSTALACION ALLOY =====
+2026-12-20T12:42:43-05:00
+Release "alloy" does not exist. Installing it now.
+NAME: alloy
+LAST DEPLOYED: Sun Dec 20 12:42:46 2026
+NAMESPACE: monitoring
+STATUS: deployed
+REVISION: 1
+DESCRIPTION: Install complete
+TEST SUITE: None
+NOTES:
+Welcome to Grafana Alloy!

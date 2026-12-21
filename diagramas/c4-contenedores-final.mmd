@@ -1,0 +1,78 @@
+C4Container
+title LogiAndes - C4 Nivel 2 - Contenedores
+
+Person(cliente, "Cliente corporativo", "Pedidos mediante API")
+Person(auditor, "Auditor", "Consultas autorizadas")
+Person(admin, "Operaciones TI", "Monitoreo y administracion")
+
+System_Boundary(logiandes, "Plataforma LogiAndes") {
+
+    Container(gateway, "Gateway", "Nginx / ModSecurity", "HTTPS, WAF y rate limiting")
+    Container(keycloak, "Keycloak", "OAuth2 / OIDC", "Identidad, JWT y PKCE")
+
+    Container(pedidos, "Pedidos API", "Python / FastAPI", "Registro y consulta de pedidos")
+    Container(outbox, "Outbox", "Python", "Publicacion confiable de eventos")
+    Container(orquestador, "Orquestador", "Python", "Coordinacion SAGA")
+    Container(credito, "Credito", "Python", "Reserva y liberacion")
+    Container(despacho, "Despacho", "Python", "Asignacion de vehiculos")
+    Container(facturacion, "Facturacion API", "Python / FastAPI", "Consulta de facturas")
+    Container(factworker, "Facturacion Worker", "Python / KEDA", "Generacion de facturas")
+    Container(rastreo, "Rastreo", "Python / KEDA", "Registro de estados")
+    Container(notificaciones, "Notificaciones", "Python / KEDA", "Registro de notificaciones")
+
+    ContainerQueue(rabbit, "RabbitMQ", "3 nodos / 30 colas Quorum", "Eventos, comandos, Retry y DLQ")
+
+    ContainerDb(postgres, "PostgreSQL", "Patroni / HAProxy", "Persistencia, Outbox e Inbox")
+    Container(backup, "pgBackRest", "FULL / DIFF / WAL", "Respaldo y restauracion")
+    ContainerDb(minio, "MinIO", "S3 / SSE-KMS", "Almacenamiento y respaldos")
+    Container(kes, "KES", "Gestion criptografica", "Operaciones de cifrado")
+    Container(vault, "Vault", "Raft / AppRole", "Gestion de claves")
+
+    Container(prometheus, "Prometheus", "PromQL", "Metricas, SLI y alertas")
+    Container(loki, "Loki", "Logs centralizados", "Consulta de registros")
+    Container(tempo, "Tempo", "OpenTelemetry", "Trazabilidad distribuida")
+    Container(alloy, "Alloy", "Recolector", "Recoleccion de logs")
+    Container(grafana, "Grafana", "Dashboards", "Metricas, logs y trazas")
+}
+
+Rel(cliente, gateway, "Registra pedidos", "HTTPS")
+Rel(auditor, gateway, "Consulta pedidos y facturas", "HTTPS")
+Rel(gateway, keycloak, "Autenticacion")
+Rel(gateway, pedidos, "Enruta solicitudes")
+Rel(pedidos, keycloak, "Consulta JWKS")
+Rel(pedidos, facturacion, "Consulta facturas", "mTLS")
+Rel(pedidos, postgres, "Persiste pedido y evento", "TLS")
+Rel(outbox, postgres, "Lee eventos pendientes", "TLS")
+Rel(outbox, rabbit, "Publica eventos", "AMQPS")
+
+Rel(orquestador, rabbit, "Coordina SAGA", "AMQPS")
+Rel(credito, rabbit, "Procesa comandos", "AMQPS")
+Rel(despacho, rabbit, "Procesa comandos", "AMQPS")
+Rel(factworker, rabbit, "Consume eventos", "AMQPS")
+Rel(rastreo, rabbit, "Consume eventos", "AMQPS")
+Rel(notificaciones, rabbit, "Consume eventos", "AMQPS")
+
+Rel(orquestador, postgres, "Persiste estado")
+Rel(credito, postgres, "Persiste reservas")
+Rel(despacho, postgres, "Persiste asignaciones")
+Rel(facturacion, postgres, "Consulta facturas")
+Rel(factworker, postgres, "Persiste facturas")
+Rel(rastreo, postgres, "Persiste estados")
+Rel(notificaciones, postgres, "Persiste notificaciones")
+
+Rel(backup, postgres, "Respalda datos y WAL")
+Rel(backup, minio, "Dos repositorios S3")
+Rel(minio, kes, "Cifrado SSE-KMS distribuido")
+Rel(kes, vault, "Gestiona claves")
+
+Rel(prometheus, rabbit, "Recolecta metricas")
+Rel(prometheus, pedidos, "Metricas mediante Istio")
+Rel(pedidos, tempo, "Exporta trazas OTLP")
+Rel(outbox, tempo, "Exporta trazas asincronas")
+Rel(alloy, loki, "Envia logs")
+Rel(grafana, prometheus, "Consulta metricas")
+Rel(grafana, loki, "Consulta logs")
+Rel(grafana, tempo, "Consulta trazas")
+Rel(admin, grafana, "Monitorea")
+
+UpdateLayoutConfig($c4ShapeInRow="4", $c4BoundaryInRow="1")

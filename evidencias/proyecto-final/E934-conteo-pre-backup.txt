@@ -1,0 +1,12 @@
+BEGIN
+tarea5.compensaciones|2316
+tarea5.creditos|33422
+tarea5.facturas|31878
+tarea5.inbox|308518
+tarea5.notificaciones|34194
+tarea5.outbox|208252
+tarea5.pedidos|34194
+tarea5.rastreo|68388
+tarea5.saga_state|34194
+tarea5.vehiculos|32650
+COMMIT

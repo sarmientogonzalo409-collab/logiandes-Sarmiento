@@ -1,0 +1,56 @@
+===== OBJETIVOS SLO RTO RPO =====
+2026-12-20T12:22:12-05:00
+README.md:83:de disponibilidad ni RTO productivos.
+README.md:166:- **Informe académico:** presenta el alcance, las características arquitectónicas, los indicadores SLI/SLO, objetivos de recuperación, evaluación Well-Architected, conclusiones y próximos pasos.
+README.md:177:Este repositorio contiene un diseño de referencia con fines académicos; no representa una infraestructura desplegada ni evidencia de pruebas operativas. Los valores de SLI/SLO, RTO/RPO y disponibilidad son objetivos de diseño que deberán validarse mediante pruebas, monitoreo y datos reales de operación.
+README.md:359:| RTO (s) | 23.833 | 21.437 | 26.090 |
+README.md:362:| p95 baseline SQL (ms) | 33.076 | 31.244 | 29.944 |
+README.md:363:| p95 failover SQL (ms) | 30.640 | 32.078 | 30.123 |
+README.md:522:- No se midieron nuevamente los objetivos RTO/RPO.
+README.md:589:| Latencia p95 HTTP | 230.22 ms |
+README.md:690:- No se midió nuevamente el RTO y RPO global.
+README.md:727:incorporando autenticacion, autorizacion,
+README.md:772:| Operacion | Cliente corporativo | Despachador | Auditor |
+README.md:811:- Latencia p95 general: 283.11 ms.
+README.md:812:- Latencia p95 aceptadas: 559.52 ms.
+adr/0004-modo-de-replicacion.md:14:- RTO menor o igual a 30 minutos.
+adr/0004-modo-de-replicacion.md:15:- RPO menor o igual a 1 minuto.
+adr/0004-modo-de-replicacion.md:16:- Latencia p95 de API inferior a 400 ms.
+adr/0004-modo-de-replicacion.md:38:- RPO dependiente del retraso de replicación.
+adr/0004-modo-de-replicacion.md:91:| RTO (s) | 23.833 | 21.437 | 26.090 |
+adr/0004-modo-de-replicacion.md:94:| p95 baseline SQL (ms) | 33.076 | 31.244 | 29.944 |
+adr/0004-modo-de-replicacion.md:95:| p95 failover SQL (ms) | 30.640 | 32.078 | 30.123 |
+adr/0004-modo-de-replicacion.md:98:observados de RTO y RPO para la carga evaluada.
+adr/0004-modo-de-replicacion.md:160:- La reincorporación de antiguos primarios puede
+adr/0005-residencia-de-datos.md:14:incorpora PostgreSQL, Patroni, etcd, HAProxy
+adr/0005-residencia-de-datos.md:24:- RTO menor o igual a 30 minutos.
+adr/0005-residencia-de-datos.md:25:- RPO menor o igual a 1 minuto.
+adr/0005-residencia-de-datos.md:26:- Latencia p95 de API inferior a 400 ms.
+adr/0005-residencia-de-datos.md:95:Incorporar KES y Vault para gestionar las
+adr/0005-residencia-de-datos.md:99:e incorporar un segundo repositorio sobre
+adr/0005-residencia-de-datos.md:252:de incorporar el procedimiento de desellado
+adr/0005-residencia-de-datos.md:284:- No se midió nuevamente el RTO, RPO ni la
+adr/0006-coordinacion-saga.md:14:La arquitectura incorpora PostgreSQL con Patroni,
+adr/0006-coordinacion-saga.md:190:| Latencia p95 HTTP | 230.22 ms |
+adr/0006-coordinacion-saga.md:252:- No se midió nuevamente el RTO y RPO global.
+adr/0007-malla-de-servicios.md:29:El puerto HTTPS externo del Gateway utiliza
+adr/0008-estrategia-de-escalado.md:28:- Latencia p95 inferior a 400 ms.
+adr/0008-estrategia-de-escalado.md:124:aplicacion, evitando incorporar directamente el
+adr/0008-estrategia-de-escalado.md:202:| Prueba | Pedidos aceptados | p95 ms | Errores | Descartados |
+adr/0008-estrategia-de-escalado.md:225:- Reduccion de latencia p95: 32,73 %.
+adr/0008-estrategia-de-escalado.md:285:- Cumplimiento de los SLO en la prueba optimizada.
+adr/0008-estrategia-de-escalado.md:395:No se incorpora una sonda liveness adicional al
+adr/0008-estrategia-de-escalado.md:415:Se incorporo una sonda startup al contenedor NGINX
+adr/0009-nivel-paranoia-waf.md:45:Se incorporaron dos exclusiones condicionadas
+adr/ADR-001-estilo-arquitectonico.md:25:- Ejecutar pruebas de carga con al menos 3× la demanda promedio estimada y verificar el objetivo p95 de la API de pedidos (<400 ms) desde Ecuador.
+adr/ADR-002-recuperacion-desastres.md:11:Adoptar **Multi-AZ en la región primaria y warm standby en una segunda región**, con replicación/respaldos regionales, copias punto en el tiempo, versionado de objetos y runbooks de failover/failback. Objetivos iniciales: base transaccional RTO ≤30 min y RPO ≤1 min local / ≤5 min regional; rastreo RTO ≤2 h y RPO ≤5 min; documentos RTO ≤4 h y RPO ≤15 min. Estos objetivos deben validarse mediante ejercicios.
+adr/ADR-002-recuperacion-desastres.md:14:1. **Backup/restore:** menor costo permanente, pero recuperación más lenta y mayor RTO.
+adr/ADR-002-recuperacion-desastres.md:22:- La réplica no sustituye pruebas de restauración ni garantiza por sí sola RTO/RPO.
+adr/ADR-002-recuperacion-desastres.md:26:- Medir el tiempo real de recuperación y la antigüedad de los datos recuperados; comparar los resultados con los RTO/RPO definidos para cada almacén.
+adr/ADR-003-modelo-despliegue.md:15:2. **Modelo híbrido:** permite conservar ciertos datos/sistemas localmente y usar nube para elasticidad; reduce algunos riesgos de residencia, pero añade complejidad de integración y operación.
+adr/ADR-003-modelo-despliegue.md:21:- Se deben medir p95/p99 desde las tres ciudades y realizar estimación de costos por entorno.
+adr/ADR-003-modelo-despliegue.md:26:- Medir latencia p95/p99 desde Quito, Guayaquil y Cuenca y comparar con los objetivos de rendimiento.
+===== ALERTAS PROMETHEUS EXISTENTES =====
+No resources found
+===== ALERTMANAGER =====
+No resources found

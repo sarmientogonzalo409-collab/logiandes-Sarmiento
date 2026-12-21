@@ -1,0 +1,61 @@
+
+===== E644-autenticacion-api-pedidos.txt =====
+Linea: 25
+Campos JSON: []
+Contiene UUID: True
+Contiene JWT: False
+---
+
+===== E651-autorizacion-rbac-auditor.txt =====
+Linea: 26
+Campos JSON: []
+Contiene UUID: True
+Contiene JWT: False
+---
+Linea: 27
+Campos JSON: []
+Contiene UUID: True
+Contiene JWT: False
+---
+Linea: 28
+Campos JSON: []
+Contiene UUID: True
+Contiene JWT: False
+---
+Linea: 29
+Campos JSON: []
+Contiene UUID: True
+Contiene JWT: False
+---
+Linea: 30
+Campos JSON: []
+Contiene UUID: True
+Contiene JWT: False
+---
+Linea: 33
+Campos JSON: []
+Contiene UUID: True
+Contiene JWT: False
+---
+Linea: 34
+Campos JSON: []
+Contiene UUID: True
+Contiene JWT: False
+---
+
+===== E645-pruebas-jwt-invalidos.txt =====
+Linea: 41
+Campos JSON: []
+Contiene UUID: True
+Contiene JWT: False
+---
+Linea: 50
+Campos JSON: []
+Contiene UUID: True
+Contiene JWT: False
+---
+Linea: 57
+Campos JSON: []
+Contiene UUID: True
+Contiene JWT: False
+---

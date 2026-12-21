@@ -1,0 +1,37 @@
+===== RECONCILIACION POST IDEMPOTENCIA =====
+2026-12-20T10:55:51-05:00
+   indicador    | cantidad | esperado | resultado 
+----------------+----------+----------+-----------
+ COMPENSACIONES |        0 |        0 | OK
+ FACTURAS       |        1 |        1 | OK
+ INBOX          |        9 |        9 | OK
+ NOTIFICACIONES |        1 |        1 | OK
+ OUTBOX         |        6 |        6 | OK
+ PEDIDOS        |        1 |        1 | OK
+ RASTREO        |        2 |        2 | OK
+(7 rows)
+
+===== ESTADO DEL PEDIDO =====
+       referencia        |   estado   | monto  
+-------------------------+------------+--------
+ PF-KEDA-4fa995c3-NORMAL | CONFIRMADO | 150.00
+(1 row)
+
+===== FACTURA FINAL =====
+  id   | monto  |              message_id              
+-------+--------+--------------------------------------
+ 31590 | 150.00 | 309a4e74-190b-4b05-aebc-a62d6e432475
+(1 row)
+
+===== NOTIFICACION FINAL =====
+  id   |     tipo     |              message_id              
+-------+--------------+--------------------------------------
+ 33901 | CONFIRMACION | 309a4e74-190b-4b05-aebc-a62d6e432475
+(1 row)
+
+===== OUTBOX PENDIENTES =====
+ pendientes 
+------------
+          0
+(1 row)
+

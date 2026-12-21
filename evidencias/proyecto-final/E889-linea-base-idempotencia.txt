@@ -1,0 +1,13 @@
+===== LINEA BASE IDEMPOTENCIA =====
+2026-12-20T10:52:43-05:00
+   indicador    | cantidad 
+----------------+----------
+ COMPENSACIONES |        0
+ FACTURAS       |        1
+ PEDIDOS        |        1
+ NOTIFICACIONES |        1
+ RASTREO        |        2
+ INBOX          |        9
+ OUTBOX         |        6
+(7 rows)
+

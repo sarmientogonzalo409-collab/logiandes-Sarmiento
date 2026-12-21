@@ -6,6 +6,7 @@ from pathlib import Path
 
 from jsonschema import validate, FormatChecker
 from psycopg.types.json import Jsonb
+from services.common.tracing import get_trace_headers
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -56,15 +57,17 @@ def add_outbox(
             pedido_id,
             exchange,
             routing_key,
-            payload
+            payload,
+            trace_context
         )
-        VALUES (%s, %s, %s, %s, %s)
+        VALUES (%s, %s, %s, %s, %s, %s)
     """, (
         message["message_id"],
         str(pedido_id),
         exchange,
         message_type,
-        Jsonb(message)
+        Jsonb(message),
+        Jsonb(get_trace_headers())
     ))
 
     return message

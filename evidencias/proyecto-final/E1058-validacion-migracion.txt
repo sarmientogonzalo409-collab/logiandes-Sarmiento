@@ -1,0 +1,12 @@
+===== VALIDACION MIGRACION =====
+2026-12-20T12:49:08-05:00
+  column_name  | data_type | is_nullable | column_default 
+---------------+-----------+-------------+----------------
+ trace_context | jsonb     | NO          | '{}'::jsonb
+(1 row)
+
+ total  | pendientes | contexto_vacio 
+--------+------------+----------------
+ 208336 |          0 |         208336
+(1 row)
+

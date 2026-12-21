@@ -1,0 +1,8 @@
+===== VALIDACION CICLO RETRY DLQ =====
+2026-12-20T11:01:26-05:00
+[pod/rastreo-7ffbd56f7f-2g696/rastreo] 2026-12-20 16:00:24,728 ERROR ERROR PROCESAMIENTO id=65785270-e3b3-4523-850d-b54118e9af4c error=message_id inconsistente
+[pod/rastreo-7ffbd56f7f-2g696/rastreo] 2026-12-20 16:00:24,817 WARNING RETRY 5s id=65785270-e3b3-4523-850d-b54118e9af4c intento=1
+[pod/rastreo-7ffbd56f7f-2g696/rastreo] 2026-12-20 16:00:29,831 ERROR ERROR PROCESAMIENTO id=65785270-e3b3-4523-850d-b54118e9af4c error=message_id inconsistente
+[pod/rastreo-7ffbd56f7f-2g696/rastreo] 2026-12-20 16:00:29,842 WARNING RETRY 30s id=65785270-e3b3-4523-850d-b54118e9af4c intento=2
+[pod/rastreo-7ffbd56f7f-2g696/rastreo] 2026-12-20 16:00:59,857 ERROR ERROR PROCESAMIENTO id=65785270-e3b3-4523-850d-b54118e9af4c error=message_id inconsistente
+[pod/rastreo-7ffbd56f7f-2g696/rastreo] 2026-12-20 16:00:59,866 WARNING RETRY 120s id=65785270-e3b3-4523-850d-b54118e9af4c intento=3

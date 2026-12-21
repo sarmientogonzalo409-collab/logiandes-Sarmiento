@@ -1,0 +1,5 @@
+===== EXPERIMENTO FALLO FACTURACION =====
+2026-12-20T19:44:47-05:00
+===== SUSPENSION CONSUMIDOR =====
+Error from server (NotFound): scaledobjects.keda.sh "facturacion-worker" not found
+Error from server (NotFound): scaledobjects.keda.sh "facturacion-worker" not found

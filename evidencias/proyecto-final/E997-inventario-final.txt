@@ -1,0 +1,229 @@
+===== INVENTARIO FINAL =====
+2026-12-20T11:54:41-05:00
+===== RAMA GIT =====
+proyecto-final
+===== ESTADO REPOSITORIO =====
+ M .gitignore
+ M data/compose.backup.yaml
+?? data/compose.restore-final-v2.yaml
+?? data/compose.restore-final.yaml
+?? data/scripts/hash-integrity-final.sh
+?? data/scripts/proyecto-final/
+?? data/scripts/validate-integrity-final.sh
+?? evidencias/proyecto-final/
+?? k8s/cluster/
+?? messaging/k8s/rabbitmq-cluster-final.yaml
+?? messaging/k8s/storageclass-final.yaml
+?? scaling/proyecto-final/
+?? security/tests/proyecto-final/
+?? services/tests/proyecto-final/
+?? storage/scripts/test_kes_crypto_final.sh
+?? storage/scripts/test_sse_kms_failover_final.sh
+?? storage/scripts/test_sse_kms_final.sh
+===== ULTIMOS COMMITS =====
+27e9372 Tarea 7: Autoescalado HPA y KEDA, pruebas de carga, optimizacion y evidencias
+84281d6 Tarea 6: seguridad de microservicios, WAF, Istio mTLS, Keycloak y Zero Trust
+5a3b30d Entrega Tarea 5 - RabbitMQ, Transactional Outbox y SAGA
+48fb0cb Tarea 4: documentacion final, residencia de datos, evidencias y validacion de respaldos distribuidos
+148116b Tarea 4: almacenamiento distribuido MinIO, KES, Vault e integracion pgBackRest
+===== CANTIDAD DE EVIDENCIAS =====
+196
+===== TAMANO EVIDENCIAS =====
+3.6M	evidencias/proyecto-final
+===== INVENTARIO DE ARCHIVOS =====
+E801-estado-inicial.txt
+E802-recursos-wsl.txt
+E803-patroni-pre-reinicio.txt
+E804-recursos-post-reinicio.txt
+E805-recuperacion-minio.txt
+E806-validacion-backups.txt
+E807-vault-kes.txt
+E808-storage-distribuido.txt
+E809-repositorios-backup.txt
+E810-pre-restauracion.txt
+E811-conteo-original.txt
+E812-hash-original.txt
+E813-pre-backup.txt
+E814A-conteo-referencia.txt
+E814B-hash-referencia.txt
+E814C-punto-referencia.txt
+E814D-info-backup-repo2.txt
+E814E-hash-post-backup.txt
+E814-respaldo-full-repo2.txt
+E815B-tiempo-recuperacion.txt
+E815-restauracion-repo2.txt
+E816-conteo-restaurado.txt
+E817-hash-restaurado.txt
+E818-validacion-integridad.txt
+E819-recuperacion-wal.txt
+E820-post-restauracion.txt
+E821-inventario-kubernetes.txt
+E824-respaldo-rabbitmq.txt
+E825-creacion-cluster.txt
+E826-validacion-multinodo.txt
+E827-carga-imagenes.txt
+E828-imagenes-por-nodo.txt
+E829-conectividad-pods.txt
+E830-rabbitmq-multinodo.txt
+E831B-restauracion-rabbitmq.txt
+E831-restauracion-topologia-rabbitmq.txt
+E832-instalacion-istio.txt
+E833-recuperacion-keycloak.txt
+E834-conectividad-microservicios.txt
+E835-despliegue-microservicios.txt
+E836-gateway-waf.txt
+E837-validacion-https-api.txt
+E838-client-credentials.txt
+E839-validacion-firma-jwt.txt
+E840-saga-jwt-final.txt
+E841-rabbitmq-post-saga.txt
+E842-pedidos-post-saga.txt
+E843-compensaciones-saga.txt
+E844-outbox-inbox-final.txt
+E845-pruebas-negativas-jwt.txt
+E846-mtls-acceso-directo.txt
+E847-portal-pkce-auditor.txt
+E848-rbac-auditor-final.txt
+E849-autorizacion-istio.txt
+E850-waf-bloqueos.txt
+E851-waf-trafico-legitimo.txt
+E852-modsecurity-bloqueos.txt
+E853-diagnostico-observabilidad.txt
+E854-metrics-server-final.txt
+E855-prometheus-grafana.txt
+E856-prometheus-targets.txt
+E857-metricas-logiandes.txt
+E858-prometheus-adapter.txt
+E859-instalacion-keda.txt
+E860-escalabilidad-inicial.txt
+E861-keda-reactivacion.txt
+E862-saga-keda.txt
+E863-eventos-keda.txt
+E864-persistencia-keda.txt
+E865-keda-retorno-cero.txt
+E866-hpa-monitoreo.txt
+E867-hpa-prueba-carga.txt
+E868-hpa-resultados.txt
+E869-hpa-scale-down.txt
+E870-keda-monitoreo-volumen.txt
+E871-keda-prueba-volumen.txt
+E872-keda-resultados-volumen.txt
+E873-reconciliacion-keda.txt
+E874-recuperacion-post-carga.txt
+E875-metricas-dashboard.txt
+E876-validacion-promql.txt
+E877-dashboard-grafana.txt
+E878-validacion-dashboard.txt
+E884-estado-inicial-idempotencia.txt
+E885-restricciones-idempotencia.txt
+E886-revision-consumidores.txt
+E887-eventos-prueba-idempotencia.txt
+E888-mecanismo-publicacion.txt
+E889-linea-base-idempotencia.txt
+E890-revision-pruebas-mensajeria.txt
+E891-publicacion-duplicados.txt
+E892-ack-duplicados.txt
+E893-reconciliacion-idempotencia.txt
+E894-preparacion-retry-dlq.txt
+E895-logs-retry-dlq.txt
+E896-monitoreo-retry-dlq.txt
+E897-publicacion-retry-dlq.txt
+E898-resultado-retry-dlq.txt
+E899-validacion-ciclo-retry.txt
+E900-integridad-post-retry-dlq.txt
+E901-validacion-definitiva-dlq.txt
+E902-saga-post-dlq.txt
+E903-integridad-final-mensajeria.txt
+E905-reconciliacion-definitiva.txt
+E906-diagnostico-almacenamiento.txt
+E907-logs-almacenamiento.txt
+E908-estado-vault.txt
+E909-localizacion-claves-vault.txt
+E910-validacion-claves-vault.txt
+E911-recuperacion-vault-kes-minio.txt
+E912-vault-post-unseal.txt
+E913-recuperacion-minio-kes.txt
+E914-herramientas-almacenamiento.txt
+E915-estabilidad-almacenamiento.txt
+E916-minio-client.txt
+E917-revision-pruebas-criptograficas.txt
+E918-validacion-criptografica-kes.txt
+E919-recuperacion-objetos-historicos.txt
+E920-validacion-sse-kms.txt
+E921-estabilidad-post-criptografia.txt
+E922-validacion-rotacion-claves.txt
+E923-validacion-cinco-claves.txt
+E924-validacion-rotacion-kms.txt
+E925-validacion-definitiva-sse-kms.txt
+E926-diagnostico-pgbackrest.txt
+E927-postgresql-archivado-wal.txt
+E928-programacion-backups.txt
+E929-check-pgbackrest.txt
+E930-check-pgbackrest-corregido.txt
+E931-diagnostico-backups-automaticos.txt
+E932-diagnostico-restauracion.txt
+E933-preparacion-restauracion-final.txt
+E934-conteo-pre-backup.txt
+E935-hash-pre-backup.txt
+E936-opciones-backup.txt
+E937-revision-restauracion-previa.txt
+E938-integridad-pre-backup.txt
+E939-full-backup-repo1.txt
+E940-full-backup-repo2.txt
+E941-info-backups-finales.txt
+E942-integridad-post-backup.txt
+E943-comparacion-pre-post-backup.txt
+E944-entorno-restore-final-v2.txt
+E945-restauracion-final-v2.txt
+E946-preparacion-postgresql-restaurado.txt
+E947-arranque-postgresql-restaurado.txt
+E948-recuperacion-wal-final.txt
+E949-integridad-restaurada-final.txt
+E950-validacion-integridad-final.txt
+E951-cierre-restauracion.txt
+E952-linea-base-resiliencia.txt
+E953-linea-base-datos-mensajeria.txt
+E954-pre-failover-postgresql.txt
+E955-pre-failover-haproxy.txt
+E956-api-pre-failover.txt
+E957-monitoreo-api-failover.txt
+E958-failover-postgresql.txt
+E959-validacion-post-failover.txt
+E960-integridad-post-failover.txt
+E961-validacion-integridad-failover.txt
+E962-analisis-disponibilidad-failover.txt
+E963-saga-failover-postgresql.txt
+E964-persistencia-saga-failover.txt
+E965-reincorporacion-pg1.txt
+E966-estado-final-patroni.txt
+E967-sincronizacion-final-patroni.txt
+E968-consolidacion-failover-postgresql.txt
+E969-pre-failover-rabbitmq.txt
+E970-quorum-colas-negocio.txt
+E971-validaciones-previas-rabbitmq.txt
+E972-comandos-control-rabbitmq.txt
+E973-failover-rabbitmq.txt
+E974-recuperacion-rabbitmq.txt
+E975-resumen-failover-rabbitmq.txt
+E976-persistencia-saga-rabbitmq.txt
+E977-raft-post-failover.txt
+E978-pre-failover-kubernetes.txt
+E979-monitoreo-api-kubernetes.txt
+E980-recuperacion-pod-pedidos.txt
+E981-validacion-post-fallo-kubernetes.txt
+E982-estabilizacion-kubernetes.txt
+E983-resumen-resiliencia.txt
+E984-pre-fallo-minio.txt
+E985-preparacion-prueba-minio.txt
+E986-arquitectura-minio-failover.txt
+E987-integridad-minio-pre-fallo.txt
+E988-haproxy-minio.txt
+E989-failover-minio.txt
+E990-recuperacion-minio.txt
+E991-consolidacion-resiliencia.txt
+E992-integridad-post-failover-minio.txt
+E993-salud-final-minio.txt
+E994-saga-integral-final.txt
+E995-persistencia-integral-final.txt
+E996-estado-definitivo-logiandes.txt
+E997-inventario-final.txt

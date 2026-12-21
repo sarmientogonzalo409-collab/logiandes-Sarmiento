@@ -1,0 +1,32 @@
+PRUEBA 1
+CLIENTE: Empresa Logistica Ecuador
+HTTP: 201
+RESPUESTA: {"pedido_id":"aa600cba-70cb-47f9-972e-528fe3ae9cb9","message_id":"75d5faf5-06d1-4a1d-9bbd-7925f746137c","estado":"PENDIENTE","referencia":"PF-WAF-774f3741-1"}
+------------------------------------------------------------
+PRUEBA 2
+CLIENTE: Transportes del Austro S.A.
+HTTP: 201
+RESPUESTA: {"pedido_id":"2f896b95-bfda-4bd8-8fe6-2502ef760d9f","message_id":"24ff0946-40d9-4ef3-aae4-36c670e7c2ad","estado":"PENDIENTE","referencia":"PF-WAF-774f3741-2"}
+------------------------------------------------------------
+PRUEBA 3
+CLIENTE: Distribuidora O'Connor
+HTTP: 201
+RESPUESTA: {"pedido_id":"0269a4ed-4bf2-4b20-baf3-a18b62b64fe1","message_id":"f6b37c6a-6609-4916-8f84-4aee1dc86803","estado":"PENDIENTE","referencia":"PF-WAF-774f3741-3"}
+------------------------------------------------------------
+PRUEBA 4
+CLIENTE: Comercial Norte & Sur
+HTTP: 201
+RESPUESTA: {"pedido_id":"2a96295c-3c64-4a6b-9abc-36bda82cbcc2","message_id":"e648df69-0e76-4a17-aafa-ecc1497cc7a8","estado":"PENDIENTE","referencia":"PF-WAF-774f3741-4"}
+------------------------------------------------------------
+PRUEBA 5
+CLIENTE: Importadora Internacional S.A.
+HTTP: 201
+RESPUESTA: {"pedido_id":"c66e45a3-9920-4838-82f3-b5b0d5aeecd1","message_id":"e7141cf2-9912-4383-9594-41636e2ee302","estado":"PENDIENTE","referencia":"PF-WAF-774f3741-5"}
+------------------------------------------------------------
+PRUEBA 6
+CLIENTE: Distribuciones - Quito (Sucursal 02)
+HTTP: 201
+RESPUESTA: {"pedido_id":"b9002c74-b89c-4a5f-81bb-41228c92d9ab","message_id":"4b658a9b-80fc-4e47-ac41-989e7eae6a09","estado":"PENDIENTE","referencia":"PF-WAF-774f3741-6"}
+------------------------------------------------------------
+PREFIJO: PF-WAF-774f3741
+PRUEBAS EXITOSAS: 6 / 6

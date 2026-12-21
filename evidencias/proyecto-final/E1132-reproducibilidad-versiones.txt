@@ -1,0 +1,76 @@
+===== VERSIONES MICRO SERVICIOS =====
+2026-12-20T20:00:25-05:00
+===== GENERADOR DEPLOYMENTS =====
+118:        "image": "logiandes-services:6.0.2",
+119:        "imagePullPolicy": "Never",
+253:            f"urlopen('http://127.0.0.1:{port}{route}', "
+268:        app["image"] = "logiandes-services:7.0.0"
+===== MANIFIESTOS KUBERNETES =====
+k8s/cluster/network-test.yaml:24:          image: logiandes-services:7.0.0
+===== IMAGENES EN EJECUCION =====
+DEPLOYMENT           IMAGEN
+credito              logiandes-services:8.0.0
+despacho             logiandes-services:8.0.0
+facturacion          logiandes-services:8.0.0
+facturacion-worker   logiandes-services:8.0.0
+gateway              owasp/modsecurity-crs:nginx
+keycloak             quay.io/keycloak/keycloak:26.8.2
+notificaciones       logiandes-services:8.0.0
+orquestador          logiandes-services:8.0.0
+outbox               logiandes-services:8.0.0
+pedidos              logiandes-services:8.0.0
+rastreo              logiandes-services:8.0.0
+===== MIGRACION SQL =====
+BEGIN;
+
+SET LOCAL lock_timeout = '5s';
+SET LOCAL statement_timeout = '30s';
+
+ALTER TABLE tarea5.outbox
+ADD COLUMN IF NOT EXISTS trace_context JSONB
+NOT NULL DEFAULT '{}'::jsonb;
+
+COMMENT ON COLUMN tarea5.outbox.trace_context IS
+'Contexto W3C OpenTelemetry para propagacion asincrona de trazas';
+
+COMMIT;
+===== ESQUEMA SQL ORIGINAL =====
+    actualizado_en TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS tarea5.outbox (
+    message_id UUID PRIMARY KEY,
+    pedido_id UUID NOT NULL REFERENCES tarea5.pedidos(id),
+    exchange VARCHAR(100) NOT NULL,
+    routing_key VARCHAR(100) NOT NULL,
+    payload JSONB NOT NULL,
+    creado_en TIMESTAMPTZ NOT NULL DEFAULT now(),
+    publicado_en TIMESTAMPTZ,
+    intentos INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE INDEX IF NOT EXISTS idx_outbox_pendientes
+ON tarea5.outbox (creado_en)
+WHERE publicado_en IS NULL;
+
+CREATE TABLE IF NOT EXISTS tarea5.inbox (
+    consumidor VARCHAR(50) NOT NULL,
+    message_id UUID NOT NULL,
+    pedido_id UUID NOT NULL,
+    tipo_evento VARCHAR(100) NOT NULL,
+    procesado_en TIMESTAMPTZ NOT NULL DEFAULT now(),
+    PRIMARY KEY (consumidor, message_id)
+);
+
+CREATE TABLE IF NOT EXISTS tarea5.saga_state (
+    pedido_id UUID PRIMARY KEY REFERENCES tarea5.pedidos(id),
+    estado VARCHAR(50) NOT NULL,
+    motivo TEXT,
+    iniciado_en TIMESTAMPTZ NOT NULL DEFAULT now(),
+    actualizado_en TIMESTAMPTZ NOT NULL DEFAULT now(),
+    finalizado_en TIMESTAMPTZ
+);
+
+CREATE TABLE IF NOT EXISTS tarea5.creditos (
+    pedido_id UUID PRIMARY KEY REFERENCES tarea5.pedidos(id),
+    monto NUMERIC(12,2) NOT NULL,

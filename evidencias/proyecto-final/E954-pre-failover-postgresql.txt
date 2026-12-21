@@ -1,0 +1,67 @@
+===== PRE FAILOVER POSTGRESQL =====
+2026-12-20T11:32:23-05:00
+===== ESTADO REPLICACION =====
+ application_name | client_addr |   state   | sync_state |  sent_lsn  | write_lsn  | flush_lsn  | replay_lsn | lag_bytes 
+------------------+-------------+-----------+------------+------------+------------+------------+------------+-----------
+ pg2              | 10.0.21.12  | streaming | quorum     | 2/1A000000 | 2/1A000000 | 2/1A000000 | 2/1A000000 |         0
+ pg3              | 10.0.21.13  | streaming | quorum     | 2/1A000000 | 2/1A000000 | 2/1A000000 | 2/1A000000 |         0
+(2 rows)
+
+===== CONFIGURACION SINCRONIZACION =====
+ synchronous_commit 
+--------------------
+ on
+(1 row)
+
+ synchronous_standby_names 
+---------------------------
+ ANY 1 (pg2,pg3)
+(1 row)
+
+===== ESTADO PATRONI =====
++ Cluster: logiandes-pg (7715891549217206304) ----+-------------+-----+------------+-----+
+| Member | Host | Role           | State     | TL | Receive LSN | Lag | Replay LSN | Lag |
++--------+------+----------------+-----------+----+-------------+-----+------------+-----+
+| pg1    | pg1  | Leader         | running   | 16 |             |     |            |     |
+| pg2    | pg2  | Quorum Standby | streaming | 16 |  2/1A000000 |   0 | 2/1A000000 |   0 |
+| pg3    | pg3  | Quorum Standby | streaming | 16 |  2/1A000000 |   0 | 2/1A000000 |   0 |
++--------+------+----------------+-----------+----+-------------+-----+------------+-----+
+===== CONFIGURACION DINAMICA =====
+loop_wait: 10
+maximum_lag_on_failover: 1048576
+postgresql:
+  parameters:
+    archive_command: /usr/bin/pgbackrest --stanza=logiandes archive-push %p
+    archive_mode: 'on'
+    archive_timeout: 60s
+    hot_standby: 'on'
+    max_connections: 100
+    max_replication_slots: 10
+    max_wal_senders: 10
+    password_encryption: scram-sha-256
+    shared_buffers: 128MB
+    synchronous_commit: 'on'
+    wal_keep_size: 128MB
+    wal_level: replica
+    wal_log_hints: 'on'
+  pg_hba:
+  - local all all peer
+  - hostssl all postgres 127.0.0.1/32 scram-sha-256
+  - hostssl all postgres ::1/128 scram-sha-256
+  - hostssl replication replicator 127.0.0.1/32 scram-sha-256
+  - hostssl replication replicator ::1/128 scram-sha-256
+  - hostssl replication replicator 10.0.21.0/24 scram-sha-256
+  - hostssl all rewind_user 10.0.21.0/24 scram-sha-256
+  - hostssl all postgres 10.0.21.0/24 scram-sha-256
+  - hostssl logi logiapp 10.0.21.10/32 scram-sha-256
+  - hostssl keycloak keycloak 10.0.21.10/32 scram-sha-256
+  - host all all 0.0.0.0/0 reject
+  - host all all ::/0 reject
+  use_pg_rewind: true
+  use_slots: true
+retry_timeout: 10
+synchronous_mode: quorum
+synchronous_mode_strict: true
+synchronous_node_count: 1
+ttl: 30
+

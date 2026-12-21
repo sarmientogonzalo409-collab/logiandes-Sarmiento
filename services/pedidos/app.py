@@ -31,6 +31,11 @@ class PedidoRequest(BaseModel):
     ] | None = None
 
 
+from services.common.tracing import instrument_http, get_trace_headers
+
+instrument_http(app, "pedidos")
+
+
 @app.get("/health/live")
 def liveness():
     return {"status": "UP"}
@@ -162,7 +167,11 @@ def consultar_factura_pedido(pedido_id: uuid.UUID):
     )
 
     try:
-        response = requests.get(url, timeout=10)
+        response = requests.get(
+            url,
+            headers=get_trace_headers(),
+            timeout=10
+        )
 
     except requests.RequestException:
         raise HTTPException(

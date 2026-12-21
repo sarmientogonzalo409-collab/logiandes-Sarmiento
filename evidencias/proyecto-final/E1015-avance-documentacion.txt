@@ -1,0 +1,10 @@
+===== AVANCE DOCUMENTACION FINAL =====
+2026-12-20T12:12:00-05:00
+-rw------- 1 gonzo gonzo 26K Dec 20 12:11 README.md
+-rw------- 1 gonzo gonzo 3.2K Dec 20 12:10 diagramas/arquitectura-proyecto-final.mmd
+total 4.0K
+-rw------- 1 gonzo gonzo 2.1K Dec 20 12:11 RESULTADOS.md
+ .gitignore               |  18 +++++++
+ README.md                | 120 +++++++++++++++++++++++++++++++++++++++++++++++
+ data/compose.backup.yaml |   4 ++
+ 3 files changed, 142 insertions(+)

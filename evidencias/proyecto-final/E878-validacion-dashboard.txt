@@ -1,0 +1,78 @@
+===== VALIDACION INTEGRAL DASHBOARD =====
+2026-12-20T10:49:32-05:00
+
+PANEL: Targets UP - Istio
+CONSULTA: A | OK | SERIES: 1
+
+PANEL: Targets UP - RabbitMQ
+CONSULTA: A | OK | SERIES: 1
+
+PANEL: Mensajes DLQ
+CONSULTA: A | OK | SERIES: 1
+
+PANEL: Replicas disponibles
+CONSULTA: A | OK | SERIES: 1
+
+PANEL: Solicitudes por segundo - Pedidos
+CONSULTA: A | OK | SERIES: 1
+
+PANEL: Porcentaje de respuestas HTTP 2xx
+CONSULTA: A | OK | SERIES: 1
+
+PANEL: Latencia P50 / P95 / P99
+CONSULTA: A | OK | SERIES: 1
+CONSULTA: B | OK | SERIES: 1
+CONSULTA: C | OK | SERIES: 1
+
+PANEL: Respuestas HTTP por codigo
+CONSULTA: A | OK | SERIES: 4
+
+PANEL: Errores HTTP 4xx y 5xx
+CONSULTA: A | OK | SERIES: 1
+CONSULTA: B | OK | SERIES: 1
+
+PANEL: Solicitudes por pod de Pedidos
+CONSULTA: A | OK | SERIES: 2
+
+PANEL: CPU por contenedor
+CONSULTA: A | OK | SERIES: 12
+
+PANEL: Memoria por contenedor
+CONSULTA: A | OK | SERIES: 12
+
+PANEL: Mensajes pendientes - colas de negocio
+CONSULTA: A | OK | SERIES: 6
+
+PANEL: Mensajes sin confirmar
+CONSULTA: A | OK | SERIES: 6
+
+PANEL: Mensajes en colas Retry
+CONSULTA: A | OK | SERIES: 18
+
+PANEL: Mensajes en Dead Letter Queues
+CONSULTA: A | OK | SERIES: 6
+
+PANEL: Consumidores activos por cola
+CONSULTA: A | OK | SERIES: 6
+
+PANEL: Replicas disponibles HPA y KEDA
+CONSULTA: A | OK | SERIES: 4
+
+PANEL: HPA - Replicas actuales
+CONSULTA: A | OK | SERIES: 4
+
+PANEL: HPA - Replicas deseadas
+CONSULTA: A | OK | SERIES: 4
+
+PANEL: Disponibilidad targets Istio
+CONSULTA: A | OK | SERIES: 11
+
+PANEL: Disponibilidad targets RabbitMQ
+CONSULTA: A | OK | SERIES: 3
+
+===== RESULTADO FINAL =====
+PANELES: 22
+CONSULTAS: 25
+CORRECTAS: 25
+ERRORES: 0
+CONSULTAS SIN SERIES: 0

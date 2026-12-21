@@ -1,0 +1,52 @@
+===== PEDIDOS FINALES =====
+                  referencia                   |   estado   | monto  | duracion_segundos 
+-----------------------------------------------+------------+--------+-------------------
+ PF-INTEGRAL-FINAL-999e58eb-FALLO_CONFIRMACION | CANCELADO  | 150.00 |             1.356
+ PF-INTEGRAL-FINAL-999e58eb-NORMAL             | CONFIRMADO | 150.00 |             1.212
+ PF-INTEGRAL-FINAL-999e58eb-SIN_CREDITO        | CANCELADO  | 150.00 |             0.662
+ PF-INTEGRAL-FINAL-999e58eb-SIN_VEHICULO       | CANCELADO  | 150.00 |             1.088
+(4 rows)
+
+===== CREDITOS VEHICULOS FACTURAS =====
+                  referencia                   |  credito  | vehiculo | factura | monto_factura 
+-----------------------------------------------+-----------+----------+---------+---------------
+ PF-INTEGRAL-FINAL-999e58eb-FALLO_CONFIRMACION | LIBERADO  | LIBERADO |         |              
+ PF-INTEGRAL-FINAL-999e58eb-NORMAL             | RESERVADO | ASIGNADO |   31926 |        150.00
+ PF-INTEGRAL-FINAL-999e58eb-SIN_CREDITO        |           |          |         |              
+ PF-INTEGRAL-FINAL-999e58eb-SIN_VEHICULO       | LIBERADO  |          |         |              
+(4 rows)
+
+===== COMPENSACIONES =====
+                  referencia                   |      accion      
+-----------------------------------------------+------------------
+ PF-INTEGRAL-FINAL-999e58eb-FALLO_CONFIRMACION | LIBERAR_CREDITO
+ PF-INTEGRAL-FINAL-999e58eb-FALLO_CONFIRMACION | LIBERAR_VEHICULO
+ PF-INTEGRAL-FINAL-999e58eb-SIN_VEHICULO       | LIBERAR_CREDITO
+(3 rows)
+
+===== OUTBOX =====
+ total | publicados | pendientes 
+-------+------------+------------
+    28 |         28 |          0
+(1 row)
+
+===== NOTIFICACIONES =====
+                  referencia                   |     tipo     
+-----------------------------------------------+--------------
+ PF-INTEGRAL-FINAL-999e58eb-FALLO_CONFIRMACION | CANCELACION
+ PF-INTEGRAL-FINAL-999e58eb-NORMAL             | CONFIRMACION
+ PF-INTEGRAL-FINAL-999e58eb-SIN_CREDITO        | CANCELACION
+ PF-INTEGRAL-FINAL-999e58eb-SIN_VEHICULO       | CANCELACION
+(4 rows)
+
+===== DUPLICADOS INBOX =====
+ consumidor | message_id | count 
+------------+------------+-------
+(0 rows)
+
+===== OUTBOX GLOBAL PENDIENTE =====
+ pendientes 
+------------
+          0
+(1 row)
+

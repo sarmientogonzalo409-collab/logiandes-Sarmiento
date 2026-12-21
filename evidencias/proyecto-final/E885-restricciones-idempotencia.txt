@@ -1,0 +1,46 @@
+===== RESTRICCIONES DE IDEMPOTENCIA =====
+2026-12-20T10:50:45-05:00
+===== PRIMARY KEY Y UNIQUE =====
+         tabla         |             restriccion             |              definicion              
+-----------------------+-------------------------------------+--------------------------------------
+ tarea5.compensaciones | compensaciones_message_id_key       | UNIQUE (message_id)
+ tarea5.compensaciones | compensaciones_pedido_id_accion_key | UNIQUE (pedido_id, accion)
+ tarea5.compensaciones | compensaciones_pkey                 | PRIMARY KEY (id)
+ tarea5.creditos       | creditos_pkey                       | PRIMARY KEY (pedido_id)
+ tarea5.facturas       | facturas_message_id_key             | UNIQUE (message_id)
+ tarea5.facturas       | facturas_pedido_id_key              | UNIQUE (pedido_id)
+ tarea5.facturas       | facturas_pkey                       | PRIMARY KEY (id)
+ tarea5.inbox          | inbox_pkey                          | PRIMARY KEY (consumidor, message_id)
+ tarea5.notificaciones | notificaciones_message_id_key       | UNIQUE (message_id)
+ tarea5.notificaciones | notificaciones_pedido_id_tipo_key   | UNIQUE (pedido_id, tipo)
+ tarea5.notificaciones | notificaciones_pkey                 | PRIMARY KEY (id)
+ tarea5.outbox         | outbox_pkey                         | PRIMARY KEY (message_id)
+ tarea5.pedidos        | pedidos_pkey                        | PRIMARY KEY (id)
+ tarea5.pedidos        | pedidos_referencia_key              | UNIQUE (referencia)
+ tarea5.rastreo        | rastreo_message_id_key              | UNIQUE (message_id)
+ tarea5.rastreo        | rastreo_pkey                        | PRIMARY KEY (id)
+ tarea5.saga_state     | saga_state_pkey                     | PRIMARY KEY (pedido_id)
+ tarea5.vehiculos      | vehiculos_pkey                      | PRIMARY KEY (pedido_id)
+(18 rows)
+
+===== DUPLICADOS INBOX =====
+ consumidor | message_id | count 
+------------+------------+-------
+(0 rows)
+
+===== DUPLICADOS FACTURAS =====
+ pedido_id | count 
+-----------+-------
+(0 rows)
+
+===== DUPLICADOS NOTIFICACIONES =====
+ pedido_id | tipo | count 
+-----------+------+-------
+(0 rows)
+
+===== EVENTOS OUTBOX PENDIENTES =====
+ pendientes 
+------------
+          0
+(1 row)
+

@@ -1,0 +1,17 @@
+===== RESULTADOS RESILIENCIA KUBERNETES =====
+2026-12-20T11:48:44-05:00
+===== TIEMPO RECUPERACION =====
+Pod seleccionado: pedidos-7cfbbc586-8dhfg
+UID anterior: 55f62a1d-f1c6-4d81-95ce-efa31da36ec8
+Tiempo observado: 5 segundos
+RESULTADO: RECREACION EXITOSA
+===== DISTRIBUCION CODIGOS HTTP =====
+     78 HTTP=200
+===== SOLICITUDES FALLIDAS =====
+===== RESUMEN PENDIENTE RABBITMQ =====
+Colas con nuevo lider: 30
+Tiempo observado: 4 segundos
+PREFIJO DE PRUEBA: PF-FAILOVER-RMQ-d6cbabb7
+RESULTADO: 4 DE 4 PRUEBAS EXITOSAS
+PREFIJO: PF-FAILOVER-RMQ-d6cbabb7
+Server 2 no responde a check_running

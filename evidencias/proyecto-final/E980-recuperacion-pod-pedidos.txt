@@ -1,0 +1,42 @@
+===== RESILIENCIA KUBERNETES =====
+2026-12-20T11:47:35-05:00
+===== ESTADO INICIAL =====
+NAME                      READY   STATUS    RESTARTS   AGE    IP            NODE                      NOMINATED NODE   READINESS GATES
+pedidos-7cfbbc586-8dhfg   2/2     Running   0          156m   10.244.2.11   logiandes-final-worker    <none>           <none>
+pedidos-7cfbbc586-9wmtg   2/2     Running   0          55s    10.244.1.24   logiandes-final-worker2   <none>           <none>
+pedidos-7cfbbc586-c96dq   2/2     Running   0          91m    10.244.1.15   logiandes-final-worker2   <none>           <none>
+pod/pedidos-7cfbbc586-8dhfg condition met
+Pod seleccionado: pedidos-7cfbbc586-8dhfg
+UID anterior: 55f62a1d-f1c6-4d81-95ce-efa31da36ec8
+===== ELIMINACION CONTROLADA =====
+2026-12-20T11:47:36-05:00
+pod "pedidos-7cfbbc586-8dhfg" deleted from logiandes namespace
+===== RECREACION AUTOMATICA =====
+2026-12-20T11:47:36-05:00
+NAME                      READY   STATUS        RESTARTS   AGE    IP            NODE                      NOMINATED NODE   READINESS GATES
+pedidos-7cfbbc586-8dhfg   2/2     Terminating   0          156m   10.244.2.11   logiandes-final-worker    <none>           <none>
+pedidos-7cfbbc586-9wmtg   2/2     Running       0          56s    10.244.1.24   logiandes-final-worker2   <none>           <none>
+pedidos-7cfbbc586-c96dq   2/2     Running       0          91m    10.244.1.15   logiandes-final-worker2   <none>           <none>
+pedidos-7cfbbc586-nc25d   0/2     Init:0/2      0          0s     <none>        logiandes-final-worker    <none>           <none>
+2026-12-20T11:47:38-05:00
+NAME                      READY   STATUS      RESTARTS   AGE    IP            NODE                      NOMINATED NODE   READINESS GATES
+pedidos-7cfbbc586-8dhfg   0/2     Completed   0          157m   10.244.2.11   logiandes-final-worker    <none>           <none>
+pedidos-7cfbbc586-9wmtg   2/2     Running     0          59s    10.244.1.24   logiandes-final-worker2   <none>           <none>
+pedidos-7cfbbc586-c96dq   2/2     Running     0          92m    10.244.1.15   logiandes-final-worker2   <none>           <none>
+pedidos-7cfbbc586-nc25d   0/2     Init:1/2    0          3s     10.244.2.28   logiandes-final-worker    <none>           <none>
+2026-12-20T11:47:41-05:00
+NAME                      READY   STATUS            RESTARTS   AGE   IP            NODE                      NOMINATED NODE   READINESS GATES
+pedidos-7cfbbc586-9wmtg   2/2     Running           0          61s   10.244.1.24   logiandes-final-worker2   <none>           <none>
+pedidos-7cfbbc586-c96dq   2/2     Running           0          92m   10.244.1.15   logiandes-final-worker2   <none>           <none>
+pedidos-7cfbbc586-nc25d   1/2     PodInitializing   0          5s    10.244.2.28   logiandes-final-worker    <none>           <none>
+===== RESULTADO RECUPERACION =====
+Tiempo observado: 5 segundos
+NAME                      READY   STATUS    RESTARTS   AGE   IP            NODE                      NOMINATED NODE   READINESS GATES
+pedidos-7cfbbc586-9wmtg   2/2     Running   0          61s   10.244.1.24   logiandes-final-worker2   <none>           <none>
+pedidos-7cfbbc586-c96dq   2/2     Running   0          92m   10.244.1.15   logiandes-final-worker2   <none>           <none>
+pedidos-7cfbbc586-nc25d   1/2     Running   0          5s    10.244.2.28   logiandes-final-worker    <none>           <none>
+NAME      READY   UP-TO-DATE   AVAILABLE   AGE
+pedidos   2/3     3            2           157m
+NAME            ADDRESSTYPE   PORTS   ENDPOINTS                             AGE
+pedidos-x6wkr   IPv4          8050    10.244.1.15,10.244.1.24,10.244.2.28   157m
+RESULTADO: RECREACION EXITOSA

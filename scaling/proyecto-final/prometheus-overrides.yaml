@@ -1,0 +1,23 @@
+grafana:
+  testFramework:
+    enabled: false
+
+  image:
+    pullPolicy: IfNotPresent
+
+  sidecar:
+    image:
+      pullPolicy: IfNotPresent
+
+prometheusOperator:
+  image:
+    pullPolicy: IfNotPresent
+
+  admissionWebhooks:
+    patch:
+      image:
+        pullPolicy: IfNotPresent
+
+kube-state-metrics:
+  image:
+    pullPolicy: IfNotPresent

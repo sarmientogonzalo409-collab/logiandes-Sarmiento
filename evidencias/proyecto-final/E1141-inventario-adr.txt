@@ -1,0 +1,2040 @@
+===== CONSOLIDACION ADR PROYECTO FINAL =====
+2026-12-20T20:16:26-05:00
+
+========================================
+ARCHIVO: adr/0004-modo-de-replicacion.md
+========================================
+# ADR-0004: Modo de replicación PostgreSQL
+
+- **Estado:** Aceptado y validado experimentalmente en laboratorio.
+- **Fecha:** 2026-12-06
+- **Responsable:** Gonzalo Sarmiento
+
+## Contexto
+
+LogiAndes requiere garantizar la disponibilidad,
+durabilidad y recuperación de los pedidos confirmados.
+
+Los objetivos del servicio transaccional son:
+
+- RTO menor o igual a 30 minutos.
+- RPO menor o igual a 1 minuto.
+- Latencia p95 de API inferior a 400 ms.
+
+Se implementó un clúster PostgreSQL 16.15 con
+Patroni 4.1.5, etcd y HAProxy, compuesto por
+un nodo primario y dos réplicas.
+
+Se realizaron pruebas de carga, failover,
+recuperación de antiguos primarios y restauración PITR.
+
+## Alternativas consideradas
+
+### Replicación asíncrona (ASYNC)
+
+El primario confirma las transacciones sin esperar
+la confirmación de las réplicas.
+
+Ventajas:
+- Menor dependencia de la latencia de replicación.
+- Mayor disponibilidad de escritura.
+
+Desventajas:
+- Posible pérdida de transacciones confirmadas.
+- RPO dependiente del retraso de replicación.
+
+### Replicación síncrona por prioridad (SYNC)
+
+El primario espera la confirmación de una réplica
+síncrona seleccionada según prioridad.
+
+Ventajas:
+- Mayor protección de las transacciones confirmadas.
+- Reducción del riesgo de pérdida de información.
+
+Desventajas:
+- Dependencia de la réplica síncrona seleccionada.
+- Posibles interrupciones durante su sustitución.
+
+### Replicación síncrona por quórum (QUORUM)
+
+El primario espera la confirmación de al menos
+una de las réplicas síncronas elegibles.
+
+Ventajas:
+- Mayor flexibilidad en la confirmación.
+- Protección de los pedidos confirmados.
+- Menor dependencia de una réplica específica.
+
+Desventajas:
+- Mayor complejidad operativa.
+- Posible bloqueo de escrituras cuando ninguna
+  réplica síncrona elegible está disponible.
+
+## Decisión
+
+Adoptar replicación síncrona estricta por quórum
+ANY 1 para la base de datos transaccional.
+
+Configuración de Patroni:
+
+- synchronous_mode: quorum
+- synchronous_mode_strict: true
+- synchronous_node_count: 1
+- synchronous_commit: on
+
+Patroni administrará dinámicamente las réplicas
+síncronas y la promoción de nuevos primarios.
+
+La decisión prioriza la durabilidad de los pedidos
+confirmados frente a la disponibilidad absoluta
+de escritura.
+
+## Resultados experimentales
+
+| Indicador | ASYNC | SYNC | QUORUM |
+|---|---:|---:|---:|
+| RTO (s) | 23.833 | 21.437 | 26.090 |
+| ACK perdidos | 0 | 0 | 0 |
+| Transacciones confirmadas | 427 | 438 | 415 |
+| p95 baseline SQL (ms) | 33.076 | 31.244 | 29.944 |
+| p95 failover SQL (ms) | 30.640 | 32.078 | 30.123 |
+
+Los tres experimentos cumplieron los objetivos
+observados de RTO y RPO para la carga evaluada.
+
+No se observaron pérdidas de transacciones
+confirmadas. Este resultado no garantiza ausencia
+de pérdidas en todos los escenarios.
+
+Las mediciones SQL no equivalen directamente
+a la latencia extremo a extremo de la API.
+
+## Restauración PITR
+
+Se implementó pgBackRest 2.50 con almacenamiento
+S3 compatible mediante MinIO, cifrado AES-256-CBC
+y archivado continuo de WAL.
+
+Resultados obtenidos:
+
+- Experimento: PITR-1796599846.
+- Respaldo: 20261206-232618F.
+- Timeline: 7.
+- Tiempo registrado de copia: 17.669 segundos.
+- Pausa manual: 81.080 segundos.
+- Arranque y validación: 46.855 segundos.
+- Tiempo total: 145.604 segundos.
+- Pedidos antes del borrado: 2781.
+- Pedidos después del borrado: 2681.
+- Pedidos restaurados: 2781.
+- Registros recuperados: 100 de 100.
+- Registros de prueba perdidos: 0.
+- Coincidencia exacta de referencias: 100%.
+- Distancia del objetivo al borrado: 71.451186 s.
+- Distancia de la última transacción al objetivo:
+  22.846371 segundos.
+
+La recuperación se realizó en un contenedor
+independiente, sin sobrescribir los volúmenes
+del clúster original.
+
+La instancia restaurada permaneció en modo
+de solo lectura y recuperación pausada.
+
+El tiempo total incluye pausas manuales.
+
+No se observaron pérdidas de registros de prueba,
+aunque la distancia temporal entre el objetivo
+y el incidente supera los 60 segundos.
+
+## Consecuencias positivas
+
+- Mayor protección de los pedidos confirmados.
+- Conmutación automatizada mediante Patroni.
+- Acceso mediante HAProxy.
+- Flexibilidad en la selección de réplicas.
+- Recuperación independiente ante errores lógicos.
+- Configuración reproducible mediante Docker Compose.
+
+## Riesgos y limitaciones
+
+- Posible bloqueo de escrituras cuando no existe
+  una réplica síncrona elegible.
+- Dependencia de la disponibilidad de etcd.
+- La replicación no sustituye los respaldos.
+- La reincorporación de antiguos primarios puede
+  requerir intervención manual.
+- Se realizó un experimento por modalidad.
+- Las pruebas se ejecutaron mediante Docker sobre WSL.
+- No se validó la distribución real de PostgreSQL
+  en distintas zonas de disponibilidad de Azure.
+- HAProxy y MinIO constituyen puntos únicos de fallo
+  dentro del laboratorio.
+- No se evaluó el retorno a producción desde PITR.
+- No se validó la latencia extremo a extremo de API.
+
+## Cumplimiento y controles
+
+- Monitorear el estado y retraso de replicación.
+- Verificar el archivado continuo de WAL.
+- Mantener respaldos completos y diferenciales.
+- Ejecutar pruebas periódicas de restauración.
+- Documentar procedimientos de failover y rejoin.
+- Evaluar fallos simultáneos de componentes.
+- Repetir pruebas con cargas representativas.
+- Validar la arquitectura distribuida en Azure
+  antes de una implementación productiva.
+
+## Relación con decisiones anteriores
+
+Este ADR complementa:
+
+- ADR-002: Estrategia de recuperación ante desastres.
+- ADR-003: Modelo de despliegue.
+- ADR-004: Implementación de infraestructura en Azure.
+
+La numeración 0004 mantiene el nombre solicitado
+para la Tarea 3 sin reemplazar decisiones anteriores.
+
+## Referencias
+
+- https://patroni.readthedocs.io/en/latest/replication_modes.html
+- https://patroni.readthedocs.io/en/latest/dynamic_configuration.html
+- https://www.postgresql.org/docs/16/warm-standby.html
+- https://pgbackrest.org/user-guide.html
+
+## Evidencias
+
+- data/evidencias/ASYNC-1796514425/
+- data/evidencias/SYNC-1796596182/
+- data/evidencias/QUORUM-1796599006/
+- data/evidencias/E12B_Comparacion_Baselines.txt
+- data/evidencias/E13X_Resultados_Finales_PITR.txt
+- data/evidencias/E13Y_Validacion_Aislamiento_PITR.txt
+- data/evidencias/E13Z_Cluster_Final_Post_PITR.txt
+
+========================================
+ARCHIVO: adr/0005-residencia-de-datos.md
+========================================
+# ADR-0005: Residencia de datos, almacenamiento distribuido y gestión de claves
+
+- **Estado:** Aceptado y validado experimentalmente en laboratorio.
+- **Fecha:** 2026-12-07
+- **Responsable:** Gonzalo Sarmiento
+
+## Contexto
+
+LogiAndes requiere garantizar la disponibilidad,
+integridad, confidencialidad y recuperación de
+la información almacenada.
+
+La arquitectura implementada en la Tarea 3
+incorpora PostgreSQL, Patroni, etcd, HAProxy
+y pgBackRest con almacenamiento compatible S3.
+
+El repositorio original utiliza una instancia
+MinIO que representa un punto único de fallo
+para dicho almacenamiento.
+
+Los objetivos de continuidad definidos
+previamente son:
+
+- RTO menor o igual a 30 minutos.
+- RPO menor o igual a 1 minuto.
+- Latencia p95 de API inferior a 400 ms.
+
+La Tarea 4 busca complementar esta arquitectura
+mediante almacenamiento distribuido, gestión
+centralizada de claves y un segundo repositorio
+de respaldos.
+
+## Alternativas consideradas
+
+### Almacenamiento MinIO de nodo único
+
+Mantener el almacenamiento original mediante
+una única instancia MinIO.
+
+Ventajas:
+- Menor complejidad operativa.
+- Menor consumo de recursos.
+- Facilidad de configuración y mantenimiento.
+
+Desventajas:
+- Punto único de fallo.
+- Dependencia de una sola instancia.
+- Menor tolerancia a fallos del almacenamiento.
+
+### Almacenamiento distribuido sin KMS externo
+
+Implementar varios nodos MinIO con mecanismos
+de redundancia y gestión de acceso.
+
+Ventajas:
+- Mayor tolerancia a fallos de nodos.
+- Distribución de los objetos.
+- Capacidad de crecimiento.
+
+Desventajas:
+- Mayor complejidad de administración.
+- Ausencia de gestión centralizada externa
+  de claves criptográficas.
+- Menor separación entre almacenamiento
+  y gestión criptográfica.
+
+### Almacenamiento distribuido con KES y Vault
+
+Implementar MinIO distribuido con HAProxy,
+cifrado SSE-KMS y gestión centralizada de
+claves mediante KES y Vault.
+
+Ventajas:
+- Tolerancia a fallos de nodos.
+- Separación de responsabilidades.
+- Gestión centralizada de claves.
+- Control de acceso mediante IAM.
+- Posibilidad de rotación de claves.
+- Integración con pgBackRest.
+
+Desventajas:
+- Mayor complejidad operativa.
+- Dependencia de KES y Vault.
+- Necesidad de procedimientos de recuperación.
+- Mayor consumo de recursos.
+
+## Decisión
+
+Adoptar almacenamiento distribuido compatible
+con S3 mediante cuatro nodos MinIO.
+
+Utilizar HAProxy como punto de acceso al
+almacenamiento distribuido.
+
+Incorporar KES y Vault para gestionar las
+claves utilizadas en el cifrado SSE-KMS.
+
+Mantener el repositorio original de pgBackRest
+e incorporar un segundo repositorio sobre
+MinIO distribuido.
+
+Componentes seleccionados:
+
+- MinIO distribuido: cuatro nodos.
+- HAProxy: endpoint s3-storage.
+- Vault: versión 1.20.4.
+- Vault: almacenamiento persistente Raft.
+- Vault: mecanismo de sellado Shamir.
+- KES: integración criptográfica con Vault.
+- pgBackRest: versión 2.50.
+- PostgreSQL: clúster existente con Patroni.
+- Docker Compose: despliegue reproducible.
+
+La decisión prioriza la protección de los
+datos y la tolerancia a fallos, aceptando
+una mayor complejidad de operación.
+
+## Seguridad del almacenamiento
+
+Implementar los siguientes controles:
+
+- Comunicación cifrada mediante TLS.
+- Políticas IAM diferenciadas.
+- Principio de mínimo privilegio.
+- Versionado y cuotas de almacenamiento.
+- Cifrado del lado del servidor SSE-KMS.
+- Gestión de claves mediante KES y Vault.
+- Rotación de claves criptográficas.
+- Cifrado AES-256-CBC de pgBackRest.
+- Exclusión de secretos del repositorio Git.
+
+Las credenciales y el material criptográfico
+se mantienen fuera del código versionado.
+
+## Estrategia de respaldos
+
+| Característica | repo1 | repo2 |
+|---|---|---|
+| Tecnología | MinIO original | MinIO distribuido |
+| Bucket | logiandes-backups | pg-backups |
+| Endpoint | minio | s3-storage |
+| Protocolo | S3 | S3 |
+| Cifrado | AES-256-CBC | AES-256-CBC |
+| Verificación TLS | Sí | Sí |
+| Retención full | 2 | 2 |
+| Retención diff | 7 | 7 |
+
+El script backup.sh identifica automáticamente
+el nodo primario mediante Patroni y ejecuta
+respaldos en ambos repositorios.
+
+Programación:
+
+- Respaldo completo: domingo a las 02:00.
+- Respaldo diferencial: lunes a sábado a las 02:00.
+
+La retención y expiración son administradas
+mediante pgBackRest.
+
+Los valores de retención corresponden a
+cantidades de respaldos, no a días.
+
+## Resultados experimentales
+
+Se realizaron pruebas relacionadas con:
+
+- Disponibilidad del almacenamiento distribuido.
+- Interrupción controlada de un nodo MinIO.
+- Lectura y escritura durante la degradación.
+- Integridad posterior a la recuperación.
+- Políticas IAM.
+- Cifrado SSE-KMS.
+- Persistencia de claves.
+- Rotación de claves.
+- Integración de pgBackRest con repo2.
+- Restauración en una instancia aislada.
+
+### Restauración desde repo2
+
+Tabla evaluada: public.pedidos_conf.
+
+| Indicador | Resultado |
+|---|---:|
+| Registros originales | 2681 |
+| Registros restaurados | 2681 |
+| Diferencia de registros | 0 |
+| Validación funcional | Exitosa |
+| Coincidencia SHA-256 | Sí |
+
+SHA-256 original:
+
+fbf86f2d15030568d39bf0dbcbdb3ec1cf2a3b6e088e3b13db1430a4c84f4897
+
+SHA-256 restaurado:
+
+fbf86f2d15030568d39bf0dbcbdb3ec1cf2a3b6e088e3b13db1430a4c84f4897
+
+La coincidencia de hashes demuestra la
+igualdad del contenido evaluado.
+
+La restauración se realizó en una instancia
+independiente del clúster original.
+
+### Respaldo automatizado
+
+Fecha: 2026-12-07.
+
+Nodo primario identificado: pg2.
+
+| Indicador | repo1 | repo2 |
+|---|---:|---:|
+| Duración (s) | 3.263 | 2.708 |
+| Datos diferenciales (KB) | 938.6 | 554.6 |
+| Espacio del respaldo (KB) | 175.9 | 119 |
+| Resultado | Exitoso | Exitoso |
+
+Código de salida del script: 0.
+
+La prueba se realizó mediante el mismo script
+utilizado por cron, deshabilitando temporalmente
+la expiración automática.
+
+La opción temporal fue retirada al finalizar.
+
+Las mediciones corresponden a una ejecución
+experimental y no constituyen una comparación
+estadística del rendimiento de ambos repositorios.
+
+## Recuperación posterior a reinicio
+
+Durante el reinicio del entorno se identificó
+que Vault permanecía sellado.
+
+KES presentó un error HTTP 503 durante
+la autenticación mediante AppRole.
+
+Los cuatro nodos MinIO también presentaron
+reinicios continuos.
+
+Vault utiliza cinco fragmentos de desellado
+con un umbral de tres.
+
+Después de ejecutar unseal_vault.sh:
+
+- Vault quedó desellado y activo.
+- KES recuperó su funcionamiento.
+- Los cuatro nodos MinIO iniciaron automáticamente.
+- Ambos repositorios reportaron status: ok.
+- PostgreSQL mantuvo su replicación por quórum.
+
+Este comportamiento demuestra la necesidad
+de incorporar el procedimiento de desellado
+al proceso de recuperación operativa.
+
+## Consecuencias positivas
+
+- Mayor tolerancia a fallos de almacenamiento.
+- Gestión centralizada de claves criptográficas.
+- Protección de los respaldos mediante cifrado.
+- Separación lógica de los repositorios.
+- Automatización de respaldos en dos destinos.
+- Recuperación independiente del clúster original.
+- Validación de integridad mediante SHA-256.
+- Configuración reproducible con Docker Compose.
+- Conservación de la arquitectura de la Tarea 3.
+
+## Riesgos y limitaciones
+
+- Dependencia de Vault y KES.
+- Necesidad de desellado después de reinicios.
+- HAProxy constituye un punto único de acceso.
+- Vault no cuenta con alta disponibilidad
+  multinodo demostrada en este laboratorio.
+- Los componentes comparten el equipo anfitrión.
+- No existe separación geográfica demostrada.
+- La replicación no sustituye los respaldos.
+- El versionado no garantiza inmutabilidad.
+- La expiración automática no fue evaluada
+  durante la última prueba controlada.
+- La ejecución mediante cron depende de la
+  disponibilidad de WSL y Docker.
+- No se validaron fallos simultáneos de varios
+  componentes en todos los escenarios posibles.
+- No se midió nuevamente el RTO, RPO ni la
+  latencia extremo a extremo de la API.
+
+## Cumplimiento y controles
+
+- Monitorear la disponibilidad de MinIO.
+- Verificar periódicamente el estado de Vault.
+- Monitorear la disponibilidad de KES.
+- Mantener políticas IAM de mínimo privilegio.
+- Proteger los fragmentos de desellado.
+- Conservar respaldos protegidos de Vault.
+- Gestionar el ciclo de vida de las claves.
+- No eliminar claves necesarias para descifrar
+  objetos y respaldos históricos.
+- Verificar el archivado continuo de WAL.
+- Revisar la ejecución programada de respaldos.
+- Ejecutar pruebas periódicas de restauración.
+- Verificar la retención efectiva de respaldos.
+- Mantener evidencias de las pruebas realizadas.
+- Evaluar una separación física y geográfica
+  antes de una implementación productiva.
+
+## Relación con decisiones anteriores
+
+Este ADR complementa:
+
+- ADR-002: Estrategia de recuperación ante desastres.
+- ADR-003: Modelo de despliegue.
+- ADR-004: Implementación de infraestructura en Azure.
+- ADR-0004: Modo de replicación PostgreSQL.
+
+La decisión no reemplaza la replicación
+síncrona por quórum definida anteriormente.
+
+## Documentación relacionada
+
+- storage/README.md
+- storage/POLITICA_RETENCION.md
+- storage/evidencias-tarea4/README.md
+- data/pgbackrest/pgbackrest-tarea4.conf
+- data/scripts/backup.sh
+- data/scripts/compose-tarea4.sh
+
+## Referencias
+
+- https://min.io/docs/
+- https://min.io/docs/kes/
+- https://developer.hashicorp.com/vault/docs
+- https://pgbackrest.org/user-guide.html
+- https://patroni.readthedocs.io/
+
+## Evidencias
+
+- E06: Estado del clúster distribuido.
+- E13: Clúster degradado.
+- E17: Clúster recuperado.
+- E18: Integridad posterior a recuperación.
+- E27B: Pruebas IAM validadas.
+- E47: Validación criptográfica KES.
+- E57: Pruebas de cifrado SSE-KMS.
+- E64: Prueba de rotación de claves KMS.
+- E108: Restauración desde repo2.
+- E113: Aislamiento de instancia restaurada.
+- E117: Conteo original.
+- E118: Conteo restaurado.
+- E119: Validación funcional.
+- E120: Integridad SHA-256.
+- E123: Recuperación de Vault.
+- E124: Contenedores recuperados.
+- E125: Disponibilidad de repo1.
+- E126: Disponibilidad de repo2.
+- E127: Respaldo automatizado en ambos repositorios.
+
+Las evidencias se encuentran en:
+
+storage/evidencias-tarea4/
+
+
+## Residencia y soberanía de los datos
+
+### Contexto regulatorio
+
+LogiAndes procesa información relacionada con
+clientes, entregas, facturación y pedidos.
+
+Esta información puede contener datos personales
+sujetos a la Ley Orgánica de Protección de Datos
+Personales del Ecuador (LOPDP).
+
+La ubicación de los datos debe considerar:
+
+- Protección de datos personales.
+- Soberanía y jurisdicción aplicable.
+- Latencia de acceso.
+- Costos de infraestructura.
+- Continuidad del negocio.
+- Recuperación ante desastres.
+- Custodia de claves criptográficas.
+- Transferencias internacionales.
+
+### Alternativa A: Residencia exclusiva en Ecuador
+
+Mantener documentos, evidencias, respaldos y claves
+criptográficas dentro del territorio ecuatoriano.
+
+Ventajas:
+- Mayor control sobre la ubicación de los datos.
+- Menor exposición a transferencias internacionales.
+- Potencialmente menor latencia para usuarios locales.
+
+Desventajas:
+- Menor diversidad geográfica.
+- Dependencia de proveedores nacionales.
+- Posible incremento del costo de infraestructura.
+- Necesidad de un segundo centro de datos nacional.
+
+### Alternativa B: Residencia en nube extranjera
+
+Alojar los datos en una región de nube internacional,
+considerando Chile como región candidata.
+
+Ventajas:
+- Disponibilidad de servicios de infraestructura.
+- Posibilidad de utilizar zonas de disponibilidad.
+- Escalabilidad y automatización.
+
+Desventajas:
+- Dependencia de conectividad internacional.
+- Costos asociados a almacenamiento y transferencia.
+- Necesidad de evaluar la jurisdicción aplicable.
+- Obligaciones relacionadas con transferencias
+  internacionales de datos personales.
+
+### Alternativa C: Esquema híbrido
+
+Mantener los datos operativos y documentos principales
+en Ecuador y disponer de copias de contingencia
+cifradas en una ubicación geográfica independiente.
+
+Ventajas:
+- Equilibrio entre residencia y continuidad.
+- Menor exposición de los datos operativos.
+- Mayor protección frente a desastres del sitio.
+- Flexibilidad para seleccionar proveedores.
+
+Desventajas:
+- Mayor complejidad de administración.
+- Costos de almacenamiento y transferencia.
+- Necesidad de gestionar la recuperación de claves.
+- Obligaciones legales para copias internacionales.
+
+### Decisión de residencia
+
+Adoptar como arquitectura objetivo un esquema híbrido.
+
+Los documentos y datos operativos principales
+residirán preferentemente en Ecuador.
+
+Las copias externas de contingencia podrán ubicarse
+en Chile, siempre que se aprueben previamente
+las condiciones técnicas, económicas, contractuales
+y de protección de datos personales.
+
+Si no se cumplen estas condiciones, se utilizará
+una ubicación secundaria dentro de Ecuador.
+
+Esta decisión complementa los ADR anteriores.
+Cualquier cambio respecto a las regiones cloud
+previamente seleccionadas deberá evaluarse
+y documentarse antes del despliegue productivo.
+
+La ubicación internacional constituye una propuesta
+de arquitectura y no una implementación validada.
+
+## Inventario de residencia de datos
+
+| Dato | Bucket | Clave KMS | Datos personales | Retención propuesta | Ubicación objetivo |
+|---|---|---|---|---|---|
+| Guías y facturas | documentos | clave-documentos-2 | Sí | 7 años para comprobantes electrónicos; demás documentos según obligación aplicable | Ecuador |
+| Documentos históricos | documentos | clave-documentos-1 | Sí | Según naturaleza documental | Ecuador |
+| Fotografías y firmas de entrega | evidencias | clave-evidencias-1 | Sí | 1 año propuesto, sujeto a validación legal y operativa | Ecuador |
+| Respaldos PostgreSQL | pg-backups | clave-pgbackups-1 | Potencialmente sí | 2 full y retención diff de 7, más WAL según configuración | Ecuador y copia externa autorizada |
+| Objetos de prueba | pruebas-ha | No verificada | No previstos | Hasta finalizar las pruebas | Laboratorio |
+
+Los plazos propuestos para documentos y evidencias
+deberán validarse antes de su aplicación productiva.
+
+La conservación de siete años corresponde a
+comprobantes electrónicos según normativa tributaria.
+
+El plazo de un año para fotografías y firmas
+constituye una propuesta de diseño, no una obligación
+legal identificada ni una política automatizada.
+
+## Custodia de claves criptográficas
+
+Las claves utilizadas para cifrar los objetos
+se administrarán mediante Vault y KES.
+
+LogiAndes mantendrá el control de:
+
+- Administración de claves.
+- Políticas de acceso.
+- Fragmentos de desellado.
+- Respaldos protegidos de Vault.
+- Procedimientos de recuperación.
+- Rotación de claves.
+- Revocación y eliminación autorizada.
+
+Las claves históricas deben mantenerse disponibles
+mientras existan objetos que dependan de ellas.
+
+Claves identificadas en el laboratorio:
+
+- clave-documentos-1: clave histórica.
+- clave-documentos-2: clave activa de documentos.
+- clave-evidencias-1: evidencias de entrega.
+- clave-pgbackups-1: respaldos PostgreSQL.
+- clave-minio-interna-1: dominio interno previsto.
+
+La rotación del bucket documentos se realizó
+mediante la activación de una nueva clave KMS,
+conservando la clave anterior.
+
+No se presupone el recifrado automático
+de todos los objetos históricos.
+
+La recuperación fuera del sitio deberá contemplar
+también los secretos y claves necesarios para
+descifrar los respaldos.
+
+## Transferencias internacionales y LOPDP
+
+Antes de almacenar información personal fuera
+del Ecuador se deberá:
+
+1. Identificar categorías de datos y titulares.
+2. Determinar las finalidades del tratamiento.
+3. Evaluar el mecanismo legal de transferencia.
+4. Verificar las condiciones del proveedor.
+5. Formalizar los acuerdos contractuales aplicables.
+6. Evaluar riesgos de seguridad y privacidad.
+7. Documentar la ubicación de los datos.
+8. Mantener control sobre las claves criptográficas.
+9. Verificar la normativa de la jurisdicción destino.
+10. Autorizar formalmente el despliegue.
+
+Se considerarán los principios de finalidad,
+minimización, proporcionalidad, conservación,
+seguridad y responsabilidad proactiva.
+
+La transferencia internacional se evaluará conforme
+a los artículos 55 y siguientes de la LOPDP
+y la normativa aplicable.
+
+El cifrado no elimina por sí solo las obligaciones
+legales relacionadas con los datos personales.
+
+## Latencia y costos
+
+La ubicación primaria en Ecuador busca reducir
+la dependencia de conexiones internacionales
+para el procesamiento operativo.
+
+La ubicación secundaria deberá evaluarse mediante:
+
+- Latencia de red.
+- Rendimiento de transferencia.
+- Tiempo de recuperación.
+- Costos de almacenamiento.
+- Costos de salida de datos.
+- Costos de gestión de claves.
+- Costos de infraestructura y operación.
+
+Estas variables no fueron medidas en un despliegue
+geográfico real durante la Tarea 4.
+
+## Recuperación fuera del sitio
+
+La arquitectura objetivo contempla una copia
+externa de contingencia siguiendo el principio
+de separación de dominios de fallo.
+
+Se deberá evaluar una estrategia 3-2-1,
+incluyendo copias independientes y recuperación
+periódicamente verificada.
+
+El laboratorio actual dispone de dos repositorios
+con separación lógica sobre un mismo anfitrión.
+
+Por tanto, no se considera validada una estrategia
+de recuperación ante pérdida completa del sitio.
+
+## Referencias regulatorias
+
+- Ecuador. Ley Orgánica de Protección de Datos
+  Personales. Registro Oficial 459, 26 de mayo de 2021.
+- Reglamento General a la LOPDP.
+- Servicio de Rentas Internas.
+  Resolución NAC-DGERCGC18-00000233, artículo 11.
+- Reglamento de Comprobantes de Venta,
+  Retención y Documentos Complementarios,
+  artículo 41.
+
+## Evidencias de residencia y gestión de claves
+
+- E46: Claves KMS definitivas.
+- E56: Configuración SSE-KMS.
+- E60: Claves posteriores a la rotación.
+- E62: Nueva clave del bucket documentos.
+- E64: Prueba de rotación de claves.
+- E65: Respaldo de Vault posterior a la rotación.
+
+
+========================================
+ARCHIVO: adr/0006-coordinacion-saga.md
+========================================
+# ADR-0006: Coordinación de transacciones distribuidas mediante SAGA
+
+- **Estado:** Aceptado y validado experimentalmente en laboratorio.
+- **Fecha:** 2026-12-13
+- **Responsable:** Gonzalo Sarmiento
+
+## Contexto
+
+LogiAndes requiere coordinar el procesamiento
+de pedidos entre diferentes servicios,
+manteniendo la consistencia de las operaciones
+ante fallos parciales.
+
+La arquitectura incorpora PostgreSQL con Patroni,
+RabbitMQ y servicios independientes para pedidos,
+crédito, despacho, rastreo, facturación y
+notificaciones.
+
+La ejecución de una operación empresarial requiere
+reservar crédito, asignar un vehículo y confirmar
+el pedido.
+
+Cuando una operación no puede completarse,
+se deben ejecutar acciones compensatorias.
+
+## Alternativas consideradas
+
+### Transacciones distribuidas mediante Two-Phase Commit
+
+Ventajas:
+
+- Coordinación transaccional centralizada.
+- Garantías de atomicidad entre participantes compatibles.
+
+Desventajas:
+
+- Mayor acoplamiento entre componentes.
+- Posibilidad de bloqueo de recursos.
+- Dependencia de participantes compatibles.
+- Menor autonomía de los servicios.
+
+### SAGA mediante coreografía
+
+Ventajas:
+
+- Menor dependencia de un coordinador central.
+- Comunicación mediante eventos.
+- Autonomía de los participantes.
+- Escalabilidad independiente.
+
+Desventajas:
+
+- Mayor dificultad de seguimiento del proceso.
+- Complejidad para identificar dependencias.
+- Compensaciones distribuidas.
+- Mayor dificultad de diagnóstico y trazabilidad.
+
+### SAGA mediante orquestación
+
+Ventajas:
+
+- Coordinación explícita del proceso empresarial.
+- Estados y transiciones identificables.
+- Gestión centralizada de compensaciones.
+- Mayor facilidad de auditoría.
+- Seguimiento de operaciones pendientes.
+- Posibilidad de escalar el coordinador.
+
+Desventajas:
+
+- Mayor dependencia lógica del orquestador.
+- Posible cuello de botella.
+- Complejidad en la gestión de estados.
+- Necesidad de persistencia y recuperación.
+
+## Decisión
+
+Adoptar el patrón SAGA mediante orquestación
+para coordinar el ciclo de vida de los pedidos.
+
+Utilizar RabbitMQ como intermediario de mensajes
+y PostgreSQL como almacenamiento persistente
+de estados y operaciones.
+
+Implementar Transactional Outbox para garantizar
+la atomicidad entre las operaciones locales
+y la generación de mensajes.
+
+Implementar consumidores idempotentes mediante
+el patrón Inbox y confirmaciones manuales.
+
+## Clasificación arquitectónica
+
+Según las dimensiones de coordinación de
+workflows descritas por Ford y colaboradores,
+la solución presenta:
+
+- Comunicación predominantemente asíncrona.
+- Coordinación mediante orquestación.
+- Consistencia eventual entre operaciones.
+- Recuperación mediante compensaciones.
+
+Las transacciones locales mantienen atomicidad
+en PostgreSQL.
+
+No se implementa una transacción ACID distribuida
+entre todos los servicios.
+
+## Flujo principal
+
+1. Registrar el pedido en estado PENDIENTE.
+2. Generar el evento pedido.creado.v1.
+3. Solicitar la reserva de crédito.
+4. Solicitar la asignación de vehículo.
+5. Confirmar el pedido.
+6. Actualizar rastreo.
+7. Generar el registro de facturación.
+8. Generar el registro de notificación.
+
+## Acciones compensatorias
+
+### Crédito insuficiente
+
+Cancelar el pedido sin reservar crédito
+ni asignar vehículo.
+
+### Vehículo no disponible
+
+Liberar el crédito previamente reservado
+y cancelar el pedido.
+
+### Fallo de confirmación
+
+Liberar el vehículo asignado.
+
+Liberar el crédito reservado.
+
+Cancelar el pedido.
+
+Las compensaciones se registran en PostgreSQL
+para mantener trazabilidad.
+
+## Garantías de mensajería
+
+- Mensajes persistentes.
+- Quorum queues con tres réplicas.
+- Publisher Confirms.
+- ACK manual posterior al commit.
+- Identificación mediante message_id.
+- Idempotencia por consumidor.
+- Transactional Outbox.
+- Reintentos de 5, 30 y 120 segundos.
+- Dead Letter Queue por dominio.
+- Entrega al menos una vez.
+
+La arquitectura no garantiza entrega exactamente
+una vez por parte del broker.
+
+La idempotencia evita repetir los efectos
+transaccionales asociados a un mismo mensaje.
+
+## Seguridad
+
+- Comunicación AMQP mediante TLS.
+- Validación del certificado del servidor.
+- Usuarios independientes por servicio.
+- Restricciones de acceso a colas y exchanges.
+- Principio de mínimo privilegio.
+- Exclusión de credenciales del repositorio Git.
+- Conexiones PostgreSQL con sslmode verify-full.
+
+## Resultados experimentales
+
+| Indicador | Resultado |
+|---|---:|
+| Escenarios funcionales validados | 4 |
+| Compensaciones en pruebas funcionales | 3 |
+| Publicaciones duplicadas intencionales | 5 |
+| Entregas duplicadas ignoradas | 15 |
+| Efectos duplicados observados | 0 |
+| Pruebas de autorización reportadas correctas | 15/15 |
+| Pedidos persistidos después de rollback | 0 |
+| Eventos persistidos después de rollback | 0 |
+| Reintentos configurados | 5, 30 y 120 s |
+| Mensajes intencionales en DLQ | 1 |
+| Pedidos procesados en prueba piloto | 100 |
+| Solicitudes aceptadas en carga definitiva | 15000 |
+| Tasa efectiva de aceptación HTTP | 49.99 pedidos/s |
+| Latencia media HTTP | 81.22 ms |
+| Latencia p95 HTTP | 230.22 ms |
+| Interrupción programada de facturación | 65 s |
+| Brokers recreados durante la carga | 1 |
+
+La prueba definitiva mantuvo la generación de
+pedidos durante aproximadamente cinco minutos.
+
+La conciliación final de todos los pedidos
+y mensajes fue completada sin diferencias.
+
+## Escalamiento horizontal
+
+Durante el procesamiento se identificó una
+acumulación de mensajes en el orquestador.
+
+Se incrementaron las instancias de consumidores
+sin eliminar mensajes existentes.
+
+Distribución final:
+
+| Consumidor | Instancias |
+|---|---:|
+| Orquestador | 4 |
+| Despacho | 3 |
+| Crédito | 2 |
+| Rastreo | 2 |
+| Facturación | 1 |
+| Notificaciones | 1 |
+
+La velocidad observada pasó inicialmente de
+1.36 a 4.13 pedidos finalizados por segundo.
+
+El factor de mejora observado fue de 3.04.
+
+Las mediciones se realizaron durante diferentes
+etapas del vaciado de las colas y no constituyen
+una comparación estadística controlada.
+
+## Consecuencias positivas
+
+- Separación de responsabilidades.
+- Persistencia de estados de la SAGA.
+- Recuperación mediante compensaciones.
+- Trazabilidad de eventos y comandos.
+- Desacoplamiento temporal de los servicios.
+- Capacidad de escalamiento horizontal.
+- Protección frente a efectos duplicados.
+- Recuperación de consumidores interrumpidos.
+
+## Riesgos y limitaciones
+
+- Consistencia eventual de los pedidos.
+- Acumulación de mensajes durante cargas elevadas.
+- Dependencia lógica del orquestador.
+- Conexiones PostgreSQL nuevas por mensaje.
+- Confirmación individual de publicaciones.
+- Los servicios comparten una base de datos.
+- Los brokers comparten un nodo Kubernetes.
+- No existe tolerancia demostrada a la pérdida
+  completa del equipo anfitrión.
+- Los procesos de crédito, vehículos, facturación
+  y notificaciones son simulaciones de laboratorio.
+- No se midió nuevamente el RTO y RPO global.
+- No se determinó el tiempo exacto de recuperación
+  del broker debido a una condición Ready observada
+  mientras el pod anterior estaba terminando.
+- La prueba de publicación no autorizada requiere
+  una comprobación específica con confirmaciones.
+- Los permisos de escritura en exchanges directos
+  compartidos no aíslan individualmente cada
+  routing key por consumidor.
+
+## Cumplimiento y controles
+
+- Monitorear mensajes pendientes por cola.
+- Monitorear mensajes sin ACK.
+- Monitorear el crecimiento de la DLQ.
+- Verificar la disponibilidad de los brokers.
+- Conciliar pedidos, Outbox e Inbox.
+- Verificar la ejecución de compensaciones.
+- Revisar periódicamente los permisos.
+- Evaluar reutilización de conexiones PostgreSQL.
+- Evaluar escalamiento automático de consumidores.
+- Mantener contratos JSON versionados.
+- Ejecutar pruebas periódicas de resiliencia.
+
+## Relación con decisiones anteriores
+
+Este ADR complementa:
+
+- ADR-001: Estilo arquitectónico.
+- ADR-002: Recuperación ante desastres.
+- ADR-003: Modelo de despliegue.
+- ADR-0004: Modo de replicación.
+- ADR-0005: Residencia de datos y almacenamiento.
+
+No reemplaza las decisiones anteriores relacionadas
+con replicación, almacenamiento y recuperación.
+
+## Referencias
+
+- Ford et al. Software Architecture: The Hard Parts.
+  O'Reilly Media, 2021.
+- https://www.rabbitmq.com/docs/confirms
+- https://www.rabbitmq.com/docs/quorum-queues
+- https://www.rabbitmq.com/docs/dlx
+- https://microservices.io/patterns/data/saga.html
+- https://microservices.io/patterns/data/transactional-outbox.html
+- https://microservices.io/patterns/communication-style/idempotent-consumer.html
+
+## Evidencias
+
+- E512: SAGA exitosa.
+- E513: Acciones compensatorias.
+- E514: Idempotencia.
+- E515: Autorización.
+- E516: Rollback transaccional.
+- E517: Reintentos y DLQ.
+- E519: Prueba piloto de carga.
+- E520: Conciliación piloto.
+- E521: Carga definitiva.
+- E522: Resiliencia.
+- E523: Estado del procesamiento.
+- E524: Rendimiento inicial.
+- E525: Escalamiento horizontal.
+- E526: Rendimiento posterior al escalamiento.
+- E527: Escalamiento de despacho.
+
+Las evidencias se encuentran en:
+
+evidencias/tarea5/
+
+## Conciliación definitiva de la prueba de carga
+
+Fecha: 2026-12-13 09:30:17 (UTC-5).
+
+| Indicador | Resultado |
+|---|---:|
+| Pedidos registrados | 15000 |
+| Pedidos confirmados | 12750 |
+| Pedidos cancelados | 2250 |
+| Pedidos pendientes | 0 |
+| Estados SAGA | 15000 |
+| Créditos registrados | 14250 |
+| Vehículos registrados | 13500 |
+| Registros de rastreo | 30000 |
+| Facturas | 12750 |
+| Notificaciones | 15000 |
+| Compensaciones | 2250 |
+| Eventos y comandos Outbox | 93000 |
+| Entregas Inbox | 135750 |
+| Entregas faltantes | 0 |
+| Entregas inesperadas | 0 |
+| Efectos duplicados detectados | 0 |
+| Créditos pendientes de liberar | 0 |
+| Vehículos pendientes de liberar | 0 |
+| Inconsistencias SAGA | 0 |
+| Outbox pendientes | 0 |
+| Errores de conciliación | 0 |
+
+La conciliación individual mediante message_id
+y consumidor confirma la correspondencia entre
+las entregas esperadas y las procesadas.
+
+El experimento demuestra consistencia eventual
+y ausencia de pérdidas de entregas detectadas
+en el conjunto evaluado.
+
+La tasa de aceptación HTTP no equivale a la tasa
+de finalización de la SAGA.
+
+Fue necesario escalar horizontalmente los
+consumidores para acelerar el vaciado de las colas.
+
+La primera conciliación presentó una interrupción
+SSL durante una consulta correlacionada y se
+realizó mientras existían notificaciones pendientes.
+
+Se optimizó la consulta mediante agrupación
+y se ejecutó nuevamente sin diferencias.
+
+## Evidencias definitivas
+
+- E529: Conciliación definitiva.
+- E530: Estado final de las colas RabbitMQ.
+- E531: Validación definitiva de contratos JSON.
+
+
+========================================
+ARCHIVO: adr/0007-malla-de-servicios.md
+========================================
+# ADR-007: Malla de servicios
+
+- **Estado:** Aceptado para laboratorio
+- **Fecha:** 2026-12-13
+- **Responsable:** Gonzalo Sarmiento
+
+## Contexto
+
+LogiAndes utiliza microservicios desplegados
+en Kubernetes que requieren autenticacion
+mutua, cifrado de comunicaciones internas
+y autorizacion basada en identidad.
+
+## Decision
+
+Implementar Istio 1.32.0 con proxies Envoy,
+ServiceAccounts independientes y mTLS STRICT
+en el namespace logiandes.
+
+Aplicar AuthorizationPolicy para permitir
+exclusivamente las comunicaciones autorizadas
+en los servicios protegidos:
+
+- Gateway hacia Pedidos.
+- Gateway hacia endpoints OIDC de Keycloak.
+- Pedidos hacia Facturacion.
+- Pedidos hacia JWKS de Keycloak.
+
+El puerto HTTPS externo del Gateway utiliza
+TLS administrado por Nginx.
+
+RabbitMQ conserva AMQPS y PostgreSQL conserva
+TLS fuera de la malla.
+
+## Alternativas consideradas
+
+1. Sin malla: TLS y autorizacion implementados
+   individualmente en cada servicio.
+
+2. Linkerd: malla ligera con autenticacion
+   mutua y politicas de autorizacion.
+
+3. Istio: malla con identidad SPIFFE,
+   AuthorizationPolicy y telemetria integrada.
+
+## Justificacion
+
+Istio permite centralizar las politicas de
+seguridad del trafico entre servicios y
+verificar las identidades mediante metricas
+y registros de Envoy.
+
+## Consecuencias
+
+- Incremento del consumo de recursos.
+- Mayor complejidad operativa.
+- Gestion automatizada de identidades y certificados.
+- Separacion entre seguridad de transporte
+  y logica de negocio.
+- Necesidad de administrar politicas y
+  excepciones de comunicacion.
+
+## Cumplimiento
+
+- E626: Comunicacion mTLS validada.
+- E629: Autorizacion Gateway hacia Pedidos.
+- E631: Pedidos hacia Facturacion autorizado.
+- E632: Notificaciones hacia Facturacion rechazado.
+- E633: Conexion sin mTLS rechazada.
+- E634: Registros y metricas de autorizacion.
+- E646: JWKS protegido mediante mTLS.
+- E660: Regresion SAGA exitosa.
+
+## Riesgo residual
+
+El cluster Kind posee un unico nodo.
+No se garantiza alta disponibilidad del plano
+de control ni aislamiento completo de red.
+
+========================================
+ARCHIVO: adr/0008-estrategia-de-escalado.md
+========================================
+# ADR 0008 - Estrategia de escalado de LogiAndes
+
+## Estado
+
+Aceptado.
+
+## Fecha
+
+19 de diciembre de 2026.
+
+## Contexto
+
+LogiAndes utiliza una arquitectura de microservicios
+desplegada sobre Kubernetes, con comunicaciones
+sincronas mediante APIs REST y procesamiento
+asincrono mediante RabbitMQ.
+
+La plataforma debe responder a variaciones de carga
+sin comprometer la disponibilidad, el rendimiento
+ni la integridad de las operaciones de negocio.
+
+El entorno experimental utiliza un cluster Kubernetes
+de un nodo, con 8 CPU y aproximadamente 7,6 GiB
+de memoria disponible.
+
+Se establecen los siguientes objetivos:
+
+- Latencia p95 inferior a 400 ms.
+- Tasa de errores inferior al 0,1 %.
+- Procesamiento integro de los pedidos aceptados.
+- Reduccion de recursos durante periodos de inactividad.
+- Escalado automatico de los consumidores de eventos.
+- Evitar oscilaciones innecesarias de replicas.
+
+## Alternativas consideradas
+
+### Alternativa 1: Escalado manual
+
+Configurar un numero fijo de replicas y realizar
+ajustes manuales ante incrementos de demanda.
+
+Ventajas:
+
+- Implementacion sencilla.
+- Comportamiento predecible.
+
+Desventajas:
+
+- Requiere intervencion operativa.
+- Desaprovecha recursos durante periodos de inactividad.
+- No responde automaticamente ante picos de demanda.
+
+### Alternativa 2: HPA basado exclusivamente en CPU
+
+Utilizar Horizontal Pod Autoscaler para incrementar
+o reducir replicas segun el consumo de CPU.
+
+Ventajas:
+
+- Integracion nativa con Kubernetes.
+- Configuracion relativamente sencilla.
+
+Desventajas:
+
+- La CPU no representa necesariamente la demanda real.
+- No considera directamente las solicitudes HTTP.
+- No identifica adecuadamente la acumulacion de
+  mensajes en los consumidores asincronos.
+
+### Alternativa 3: HPA multimetricas y KEDA
+
+Utilizar HPA con metricas de CPU y solicitudes HTTP
+para el servicio de Pedidos, complementado con KEDA
+para los consumidores de RabbitMQ.
+
+Ventajas:
+
+- Escalado segun la naturaleza de cada servicio.
+- Integracion con metricas tecnicas y de demanda.
+- Escalado a cero para consumidores seleccionados.
+- Mayor aprovechamiento de recursos.
+- Posibilidad de ajustar ventanas de estabilizacion.
+
+Desventajas:
+
+- Mayor complejidad operativa.
+- Dependencia de Metrics Server, Prometheus Adapter
+  y KEDA.
+- Arranques en frio para servicios escalados a cero.
+- Necesidad de monitorear y ajustar los umbrales.
+
+## Decision
+
+Se selecciona la alternativa 3, combinando HPA
+multimetricas y KEDA.
+
+### Escalado del servicio de Pedidos
+
+Se utiliza HPA autoscaling/v2 con dos metricas:
+
+- ContainerResource CPU del contenedor pedidos.
+- Solicitudes HTTP por segundo por pod, obtenidas
+  mediante Istio, Prometheus y Prometheus Adapter.
+
+Configuracion definitiva:
+
+| Parametro | Valor |
+|---|---|
+| Replicas minimas | 2 |
+| Replicas maximas | 3 |
+| CPU request | 200m |
+| CPU limit | 500m |
+| Memory request | 96Mi |
+| Memory limit | 256Mi |
+| Objetivo CPU | 60 % |
+| Objetivo RPS por pod | 2 |
+| Estabilizacion Scale Up | 0 segundos |
+| Estabilizacion Scale Down | 120 segundos |
+
+El escalado utiliza la recomendacion de replicas
+mas alta obtenida de las metricas disponibles.
+
+La metrica de CPU corresponde al contenedor de
+aplicacion, evitando incorporar directamente el
+consumo del proxy Istio.
+
+Se mantienen dos replicas minimas para reducir
+el impacto de los arranques en frio de la API.
+
+### Escalado de consumidores mediante KEDA
+
+Se utiliza la longitud de las colas RabbitMQ
+como indicador de demanda asincrona.
+
+| Servicio | Cola | Minimo | Maximo |
+|---|---|---:|---:|
+| Facturacion Worker | facturacion.q | 0 | 2 |
+| Notificaciones | notificaciones.q | 0 | 2 |
+| Rastreo | rastreo.q | 1 | 2 |
+
+El objetivo de escalado es de 20 mensajes por
+replica, considerando mensajes pendientes y
+mensajes sin confirmacion.
+
+Facturacion Worker y Notificaciones utilizan:
+
+- Polling interval: 5 segundos.
+- Cooldown period: 120 segundos.
+- Activacion ante una longitud de cola superior a cero.
+
+Rastreo conserva una replica minima para evitar
+arranques en frio y favorecer la continuidad del
+procesamiento de eventos de seguimiento.
+
+La API de Facturacion se mantiene separada de su
+consumidor asincrono, permitiendo escalar el worker
+a cero sin afectar la disponibilidad de la API.
+
+### Seguridad
+
+La conexion de KEDA con RabbitMQ utiliza HTTPS
+y validacion del certificado TLS.
+
+Las credenciales se administran mediante un Secret
+de Kubernetes y TriggerAuthentication.
+
+Se utiliza una cuenta de monitoreo con permisos
+restringidos, sin acceso de publicacion o consumo
+de mensajes.
+
+### Gestion de recursos y salud
+
+Se definen requests y limits para los contenedores
+de aplicacion y recursos de los componentes
+de infraestructura seleccionados.
+
+Se implementan sondas startup, readiness y
+liveness en los microservicios.
+
+Las sondas liveness no dependen directamente de
+la disponibilidad de PostgreSQL o RabbitMQ.
+
+Las replicas de los Deployments autoscalados son
+administradas por HPA y KEDA.
+
+## Validacion experimental
+
+Se ejecutaron pruebas de carga a traves del
+Gateway HTTPS, utilizando autenticacion JWT.
+
+La linea base establecio una demanda de 2 RPS.
+
+Se ejecutaron perfiles de rampa hasta 6 RPS,
+picos de hasta 12 RPS y carga sostenida de
+6 RPS durante 20 minutos.
+
+Posteriormente se repitio el perfil sostenido
+con los parametros de autoescalado optimizados.
+
+### Resultados de rendimiento
+
+| Prueba | Pedidos aceptados | p95 ms | Errores | Descartados |
+|---|---:|---:|---:|---:|
+| Linea base | 360 | 158,00 | 0 % | N/A |
+| Smoke | 61 | 171,27 | 0 % | 0 |
+| Rampa | 2700 | 227,59 | 0 % | 0 |
+| Pico | 1189 | 256,73 | 0 % | 0 |
+| Sostenida original | 7197 | 364,36 | 0 % | 4 |
+| Sostenida optimizada | 7201 | 245,11 | 0 % | 0 |
+
+### Ajustes realizados
+
+| Parametro | Original | Optimizado |
+|---|---:|---:|
+| CPU request Pedidos | 100m | 200m |
+| HPA Scale Down | 300 s | 120 s |
+| Cooldown Facturacion | 60 s | 120 s |
+| Cooldown Notificaciones | 60 s | 120 s |
+
+Se mantuvieron los objetivos de escalado, los
+limites de replicas y la configuracion de k6.
+
+### Resultados comparativos
+
+- Reduccion de latencia p95: 32,73 %.
+- Reduccion de latencia promedio: 21,76 %.
+- Reduccion de latencia p99: aproximadamente 35 %.
+- Iteraciones descartadas: de cuatro a cero.
+- Transiciones observadas de KEDA: de 22 a 12.
+- Reduccion de transiciones KEDA: 45,45 %.
+- Replicas de Pedidos en reposo: de tres a dos.
+
+### Comportamiento de RabbitMQ
+
+| Cola | Promedio original | Promedio optimizado |
+|---|---:|---:|
+| Facturacion | 1,38 | 1,15 |
+| Notificaciones | 1,18 | 0,81 |
+| Rastreo | 8,07 | 4,85 |
+
+Los picos de mensajes durante la prueba optimizada
+fueron 36, 51 y 64, respectivamente.
+
+Aunque algunos picos aumentaron, la acumulacion
+promedio disminuyo y las colas principales y de
+reintentos finalizaron sin mensajes pendientes.
+
+### Integridad de datos
+
+La validacion en PostgreSQL confirmo:
+
+- 18708 pedidos registrados.
+- 18708 pedidos confirmados.
+- 18708 pedidos facturados.
+- Cero facturas duplicadas.
+- Cero eventos Outbox pendientes asociados.
+
+Se mantuvo un mensaje en rastreo.dlq que ya
+estaba registrado en la linea base, sin incremento
+neto de mensajes en las DLQ.
+
+### Observabilidad
+
+Se utilizaron:
+
+- Metrics Server.
+- Prometheus.
+- Prometheus Adapter.
+- Grafana.
+- KEDA.
+- Metricas de Istio.
+- Metricas de RabbitMQ.
+- k6.
+
+Se exportaron 14851 muestras de Prometheus y
+227 intervalos de metricas k6 con granularidad
+temporal de 15 segundos.
+
+## Consecuencias positivas
+
+- Adaptacion automatica a variaciones de demanda.
+- Menor acumulacion promedio de mensajes.
+- Reduccion de transiciones innecesarias de replicas.
+- Mejor aprovechamiento de recursos en reposo.
+- Cumplimiento de los SLO en la prueba optimizada.
+- Conservacion de la integridad de los pedidos.
+- Separacion del escalado sincronico y asincronico.
+
+## Consecuencias negativas y riesgos
+
+- Dependencia de la disponibilidad de las metricas.
+- Arranques en frio en consumidores escalados a cero.
+- Posibles retrasos de escalado por ventanas temporales.
+- Mayor complejidad de monitoreo y configuracion.
+- Capacidad limitada por los recursos del nodo.
+
+Se observo que la metrica RPS puede quedar
+temporalmente indisponible despues de actualizar
+los pods. La recuperacion fue validada mediante
+trafico funcional y consultas al adaptador.
+
+## Relacion con Well-Architected Framework
+
+### Eficiencia del rendimiento
+
+El escalado automatico permite adaptar los recursos
+a la demanda observada y validar el cumplimiento
+de objetivos mediante pruebas de carga.
+
+### Fiabilidad
+
+Se mantienen replicas minimas en servicios
+sensibles a arranques en frio y se valida
+la integridad de las operaciones asincronas.
+
+### Optimizacion de costos
+
+El escalado a cero de consumidores y la reduccion
+de replicas de Pedidos en reposo permiten disminuir
+la capacidad de computo ociosa.
+
+No se cuantifica un ahorro monetario debido a que
+las pruebas se ejecutaron en un laboratorio local.
+
+### Seguridad
+
+Se utilizan autenticacion JWT, Istio mTLS,
+comunicaciones TLS y administracion de credenciales
+mediante Secrets.
+
+### Excelencia operativa
+
+Las configuraciones y scripts se mantienen
+versionados y los resultados experimentales
+se conservan como evidencias reproducibles.
+
+## Limitaciones
+
+Los resultados corresponden a un cluster de un
+solo nodo y no constituyen una certificacion
+de capacidad para produccion.
+
+Las metricas fueron observadas con intervalos
+de 15 segundos, por lo que pueden existir cambios
+intermedios no registrados.
+
+La prueba comparativa modifico varios parametros
+simultaneamente y se realizo una sola repeticion.
+Por tanto, no es posible atribuir individualmente
+las mejoras a cada ajuste.
+
+La prueba sostenida original registro cuatro
+iteraciones descartadas. En la repeticion
+optimizada no se reprodujo este incumplimiento.
+
+## Evidencias
+
+- E708: validacion de linea base.
+- E714: configuracion HPA.
+- E715: configuracion KEDA.
+- E716: monitoreo RabbitMQ.
+- E717: resultados de pruebas k6.
+- E718: monitoreo de recursos y replicas.
+- E723: configuracion optimizada.
+- E724: validacion funcional SAGA.
+- E725: validacion HPA optimizado.
+- E726: estado posterior a optimizacion.
+- E727: capturas finales de Grafana.
+- E728: integridad de datos y recuperacion.
+- E729: exportacion Prometheus.
+- E730: exportacion k6.
+- E731: analisis estadistico del autoescalado.
+
+## Conclusion
+
+Se adopta HPA multimetricas combinado con KEDA
+como estrategia de escalado de LogiAndes.
+
+La configuracion optimizada demostro mejoras
+observables de rendimiento y estabilidad,
+manteniendo la integridad de los pedidos
+aceptados y recuperando las replicas minimas
+al finalizar la demanda.
+
+## Anexo - Sondas de componentes de infraestructura
+
+La auditoria E732 confirma que todos los contenedores
+principales de los microservicios de negocio cuentan
+con requests, limits y sondas startup, readiness y
+liveness.
+
+RabbitMQ utiliza las sondas startup y readiness
+gestionadas por RabbitMQ Cluster Operator.
+
+No se incorpora una sonda liveness adicional al
+broker para evitar introducir reinicios innecesarios
+ante condiciones transitorias del cluster.
+
+Los sidecars de Istio cuentan con recursos asignados
+y sondas startup y readiness gestionadas mediante
+la configuracion de inyeccion de Istio.
+
+Estas excepciones corresponden a componentes de
+infraestructura gestionados por operadores y no
+a los contenedores de aplicacion desarrollados.
+
+Evidencias:
+
+- E732: auditoria de recursos y sondas.
+- E732-02: auditoria RabbitMQ.
+- E732-03: auditoria Istio.
+
+### Validacion final de Gateway
+
+Se incorporo una sonda startup al contenedor NGINX
+mediante el parche versionado:
+
+scaling/gateway-startup-probe-patch.yaml
+
+La modificacion se realizo despues de las pruebas
+de rendimiento.
+
+Se valido el despliegue correcto, la disponibilidad
+del servicio y la conexion HTTPS con resultado
+HTTP 200 y validacion TLS satisfactoria.
+
+Evidencia: E733-validacion-final-gateway.txt.
+
+========================================
+ARCHIVO: adr/0008-validacion-jwt.md
+========================================
+# ADR-008: Ubicacion de la validacion JWT
+
+- **Estado:** Aceptado para laboratorio
+- **Fecha:** 2026-12-13
+- **Responsable:** Gonzalo Sarmiento
+
+## Contexto
+
+LogiAndes requiere autenticar clientes externos,
+integraciones y usuarios con diferentes roles.
+
+## Decision
+
+Validar JWT en el microservicio Pedidos
+mediante un modulo de seguridad reutilizable.
+
+Keycloak actua como proveedor de identidad.
+
+El Gateway aplica TLS, WAF y rate limiting,
+mientras Pedidos realiza autenticacion JWT
+y autorizacion de operaciones.
+
+## Controles
+
+- Algoritmo permitido: RS256.
+- Validacion de firma mediante JWKS.
+- Issuer esperado: realm logiandes.
+- Audience requerida: logiandes-api.
+- Validacion de expiracion.
+- Vigencia del token: 300 segundos.
+- Validacion del tipo Bearer.
+- Autorizacion por roles.
+- JWKS interno protegido mediante mTLS.
+- HTTP 401 para autenticacion invalida.
+- HTTP 403 para permisos insuficientes.
+
+## Alternativas consideradas
+
+1. Validacion exclusivamente en Gateway.
+2. Validacion independiente en cada servicio.
+3. Validacion mediante politicas JWT de Istio.
+
+## Justificacion
+
+Pedidos concentra las operaciones de negocio
+expuestas a los clientes y permite aplicar
+autorizacion cercana a cada operacion.
+
+Facturacion utiliza identidad de servicio
+mediante Istio y no recibe solicitudes
+directas de clientes externos.
+
+## Consecuencias
+
+- Dependencia de Keycloak para claves JWKS.
+- Uso de cache de claves publicas.
+- Separacion entre autenticacion y transporte.
+- Necesidad de proteger nuevas rutas.
+- Autorizacion por objeto pendiente.
+
+## Cumplimiento
+
+- E643: Firma RS256 valida.
+- E645: JWT ausente, invalido y manipulado.
+- E646: JWKS mediante mTLS.
+- E648: JWT expirado.
+- E650: Authorization Code PKCE.
+- E651: RBAC del auditor.
+- E652: Integridad de PostgreSQL.
+- E660: Regresion SAGA con JWT.
+
+========================================
+ARCHIVO: adr/0009-nivel-paranoia-waf.md
+========================================
+# ADR-009: Nivel de paranoia OWASP CRS
+
+- **Estado:** Aceptado para laboratorio
+- **Fecha:** 2026-12-13
+- **Responsable:** Gonzalo Sarmiento
+
+## Contexto
+
+LogiAndes requiere proteger sus endpoints HTTP
+contra ataques de inyeccion y solicitudes
+maliciosas sin afectar el trafico legitimo.
+
+## Decision
+
+Implementar ModSecurity con OWASP CRS PL1.
+
+Configuracion:
+
+- SecRuleEngine On.
+- Umbral inbound: 5.
+- Umbral outbound: 4.
+- Rate limiting: 50 solicitudes/s por IP.
+- Burst: 20.
+- Respuesta HTTP 429 ante exceso de solicitudes.
+
+## Alternativas consideradas
+
+1. PL1: nivel inicial de proteccion.
+2. PL2: mayor cobertura y necesidad de ajustes.
+3. PL3 y PL4: inspeccion mas estricta con
+   mayor riesgo de falsos positivos.
+
+## Justificacion
+
+PL1 permite establecer una linea base funcional
+y detectar los ataques evaluados en el laboratorio.
+
+Durante la fase inicial DetectionOnly no se
+observaron falsos positivos en seis solicitudes
+legitimas de negocio.
+
+Posteriormente, el flujo OAuth2 PKCE activo
+la regla SSRF 934110 sobre redirect_uri.
+
+Se incorporaron dos exclusiones condicionadas
+para los endpoints auth y token de Keycloak.
+
+Las exclusiones se limitan al cliente portal,
+al redirect autorizado y a los metodos
+y condiciones correspondientes.
+
+## Consecuencias
+
+- Se conserva la inspeccion general OWASP CRS.
+- Las exclusiones son persistentes mediante ConfigMap.
+- No se desactiva globalmente la regla 934110.
+- Se requieren pruebas adicionales antes de
+  aumentar el nivel de paranoia.
+
+## Cumplimiento
+
+- E615 y E616: Evaluacion DetectionOnly.
+- E617 y E618: Activacion del bloqueo.
+- E619 y E620: SQL Injection y XSS.
+- E647: Falso positivo PKCE.
+- E649 y E653: Exclusiones y configuracion.
+- E655: Regresion SQL Injection y XSS.
+- E658: Rate limiting definitivo.
+
+## Riesgo residual
+
+PL1 no garantiza cobertura universal de ataques.
+Las exclusiones deben revisarse cuando cambien
+los clientes OAuth2 o las URI autorizadas.
+
+========================================
+ARCHIVO: adr/ADR-001-estilo-arquitectonico.md
+========================================
+# ADR-001: Estilo arquitectónico de LogiAndes
+
+- **Estado:** Aceptado como línea base académica
+- **Fecha:** 2026-11-30
+- **Responsable:** Gonzalo Sarmiento
+
+## Contexto
+LogiAndes procesa aproximadamente 18.000 pedidos diarios, con picos de hasta 3×, recibe eventos GPS de 320 conductores y genera comprobantes electrónicos que deben enviarse al SRI. La solución monolítica actual reside en un servidor físico y presenta puntos únicos de falla y limitaciones de escalabilidad.
+
+## Decisión
+Adoptar un **monolito modular desplegado en contenedores**, stateless y escalable horizontalmente, acompañado de workers independientes para la integración asíncrona de facturación. Separar lógicamente los dominios de pedidos, rastreo y facturación, con persistencia y políticas de escalado apropiadas.
+
+## Alternativas consideradas
+1. **Microservicios independientes:** ofrecen aislamiento y escalado por dominio, pero elevan la complejidad operativa, observabilidad, despliegue, redes y costos para el alcance inicial.
+2. **Monolito en una máquina virtual:** facilita migración y operación inicial, pero conserva puntos únicos de falla y limita el escalado principalmente vertical.
+3. **Monolito modular en contenedores (seleccionada):** mantiene una complejidad moderada y permite redundancia multi-AZ y escalado horizontal; exige disciplina en límites modulares y pruebas.
+
+## Consecuencias
+- Se despliega más de una instancia de aplicación detrás de una entrada redundante.
+- Los workers de facturación escalan por profundidad de cola.
+- Los módulos deben mantener contratos claros para facilitar una futura extracción de servicios.
+- El diseño no elimina el writer lógico único de cada base de datos; se mitiga con failover administrado y recuperación probada.
+
+## Cumplimiento
+- Ejecutar pruebas de carga con al menos 3× la demanda promedio estimada y verificar el objetivo p95 de la API de pedidos (<400 ms) desde Ecuador.
+- Verificar que la capa de aplicación escala horizontalmente y que una instancia puede detenerse sin interrumpir el servicio.
+- Ejecutar pruebas de contrato entre módulos y comprobar que los workers procesan la cola sin duplicar facturas ante reintentos.
+- Conservar resultados de pruebas, métricas y trazas como evidencia de aceptación.
+
+========================================
+ARCHIVO: adr/ADR-002-recuperacion-desastres.md
+========================================
+# ADR-002: Estrategia de recuperación ante desastres
+
+- **Estado:** Aceptado como línea base académica
+- **Fecha:** 2026-11-30
+- **Responsable:** Gonzalo Sarmiento
+
+## Contexto
+El servidor físico de Quito sufrió una interrupción de nueve horas y los respaldos semanales se almacenaban en la misma oficina. La pérdida de pedidos confirmados tendría impacto operativo, financiero y de atención al cliente.
+
+## Decisión
+Adoptar **Multi-AZ en la región primaria y warm standby en una segunda región**, con replicación/respaldos regionales, copias punto en el tiempo, versionado de objetos y runbooks de failover/failback. Objetivos iniciales: base transaccional RTO ≤30 min y RPO ≤1 min local / ≤5 min regional; rastreo RTO ≤2 h y RPO ≤5 min; documentos RTO ≤4 h y RPO ≤15 min. Estos objetivos deben validarse mediante ejercicios.
+
+## Alternativas consideradas
+1. **Backup/restore:** menor costo permanente, pero recuperación más lenta y mayor RTO.
+2. **Pilot light:** mantiene servicios y datos esenciales con costo menor que warm standby, aunque requiere más tiempo de escalado y activación.
+3. **Warm standby (seleccionada):** mantiene una capacidad mínima operativa y datos replicados; reduce el tiempo de recuperación a cambio de costo continuo.
+4. **Activo-activo:** ofrece continuidad potencialmente superior, pero incrementa costo y complejidad de consistencia, conflictos y operación.
+
+## Consecuencias
+- Se requiere automatizar copias, retención, cifrado y verificación de restauración.
+- El runbook debe cubrir DNS, credenciales de emergencia, conmutación y retorno.
+- La réplica no sustituye pruebas de restauración ni garantiza por sí sola RTO/RPO.
+
+## Cumplimiento
+- Realizar trimestralmente un ejercicio documentado de restauración y conmutación regional.
+- Medir el tiempo real de recuperación y la antigüedad de los datos recuperados; comparar los resultados con los RTO/RPO definidos para cada almacén.
+- Verificar integridad de copias, cifrado, versionado y disponibilidad de credenciales/runbooks de emergencia.
+- Registrar evidencias, desviaciones y acciones correctivas; la decisión no se considera validada hasta demostrar los objetivos en un ejercicio.
+
+========================================
+ARCHIVO: adr/ADR-003-modelo-despliegue.md
+========================================
+# ADR-003: Modelo de despliegue y regiones
+
+- **Estado:** Aceptado con condición previa de revisión legal
+- **Fecha:** 2026-11-30
+- **Responsable:** Gonzalo Sarmiento
+
+## Contexto
+LogiAndes opera en Quito, Guayaquil y Cuenca y trata datos de clientes, destinatarios y ubicación de conductores. El caso no impone proveedor cloud ni define presupuesto, residencia de datos o latencia medida.
+
+## Decisión
+Usar **AWS como referencia técnica**, con `sa-east-1` (São Paulo) como región primaria y `us-east-1` como recuperación warm standby. Distribuir la carga primaria en al menos dos zonas de disponibilidad. La decisión es una hipótesis de diseño, no una contratación ni una conclusión de cumplimiento. Antes de datos reales se debe validar latencia desde Ecuador, costos, requisitos contractuales y transferencias internacionales conforme a LOPDP y normativa aplicable.
+
+## Alternativas consideradas
+1. **Infraestructura local en Ecuador:** facilita control de residencia y puede reducir latencia local, pero exige capacidad de alta disponibilidad, energía, conectividad y operación propia.
+2. **Modelo híbrido:** permite conservar ciertos datos/sistemas localmente y usar nube para elasticidad; reduce algunos riesgos de residencia, pero añade complejidad de integración y operación.
+3. **Nube pública en una sola región:** reduce complejidad y costo respecto a multi-región, pero no cubre un desastre regional.
+4. **Nube pública multi-región (seleccionada como hipótesis):** mejora recuperación regional y disponibilidad de servicios administrados, a cambio de costo, latencia interregional y obligaciones de gobierno/transferencia.
+
+## Consecuencias
+- No se deben cargar datos personales reales hasta completar la evaluación de privacidad y transferencia.
+- Se deben medir p95/p99 desde las tres ciudades y realizar estimación de costos por entorno.
+- La selección de región debe revisarse si la latencia o la normativa no satisfacen los requisitos.
+
+## Cumplimiento
+- Antes de producción, obtener revisión documentada del responsable de privacidad/jurídico sobre residencia, finalidad, encargados y transferencias internacionales de datos personales.
+- Medir latencia p95/p99 desde Quito, Guayaquil y Cuenca y comparar con los objetivos de rendimiento.
+- Elaborar una estimación de costos por ambiente y región, incluyendo transferencia interregional, respaldos y warm standby.
+- Mantener la región como decisión provisional hasta completar las verificaciones legales, de latencia y costo; no cargar datos personales reales antes de la aprobación correspondiente.
+
+========================================
+ARCHIVO: adr/ADR-004-migracion-azure.md
+========================================
+# ADR-004: Implementación de infraestructura en Microsoft Azure
+
+## Estado
+
+Aceptado.
+
+## Fecha
+
+2026-12-01
+
+## Contexto
+
+En la Tarea 1 se planteó una arquitectura de referencia
+sobre AWS para el caso LogiAndes.
+
+Para la implementación práctica de la Tarea 2 se dispone
+de una suscripción Azure for Students, que permite
+utilizar recursos de infraestructura mediante créditos
+educativos sin registrar una tarjeta de crédito.
+
+## Decisión
+
+Implementar la infraestructura como código utilizando
+OpenTofu y Microsoft Azure en la región Chile Central.
+
+Se mantienen los principios de segmentación de red,
+seguridad, disponibilidad y automatización establecidos
+en la arquitectura original.
+
+## Implementación
+
+- OpenTofu como herramienta de infraestructura como código.
+- Azure Virtual Network con cuatro subredes.
+- Network Security Groups con denegación por defecto.
+- Dos servidores de aplicación en distintas zonas.
+- Un servidor bastión con HAProxy.
+- Autenticación SSH mediante llaves.
+- Azure Blob Storage como backend remoto.
+- Cifrado AES-GCM con derivación de clave PBKDF2.
+- Bloqueo remoto y versionado del estado.
+- Identidades administradas SystemAssigned.
+
+## Resultados
+
+- 40 recursos desplegados.
+- 240 solicitudes HTTP durante la prueba de fallos.
+- 234 solicitudes exitosas.
+- 6 solicitudes fallidas.
+- Disponibilidad experimental: 97,50%.
+- Detección desde la orden de apagado: 18,05 segundos.
+- Recuperación desde la orden de encendido: 26,15 segundos.
+
+## Consecuencias positivas
+
+- Aprovechamiento de los créditos educativos.
+- Automatización reproducible de infraestructura.
+- Separación de servidores de aplicación por zonas.
+- Protección del estado mediante cifrado y bloqueo.
+- Recuperación automática del balanceo de carga.
+
+## Limitaciones
+
+- Restricciones regionales y cuotas de Azure for Students.
+- Bastión y HAProxy comparten una máquina virtual,
+  constituyendo un punto único de fallo.
+- Certificado HTTPS autofirmado para fines académicos.
+- La subred de datos no incluye un servidor PostgreSQL.
+- Durante la transición del fallo se perdieron seis
+  solicitudes HTTP.
+- Fue necesario utilizar Azure Cloud Shell debido a
+  errores intermitentes de comunicación desde WSL.
+
+## Relación con decisiones anteriores
+
+Este ADR actualiza la elección del proveedor de nube
+para la implementación práctica del ADR-003, conservando
+las decisiones anteriores como registro histórico.
+
+===== TOTAL DOCUMENTOS ADR =====
+11

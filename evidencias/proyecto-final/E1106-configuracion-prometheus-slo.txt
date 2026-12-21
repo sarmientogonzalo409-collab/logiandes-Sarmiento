@@ -1,0 +1,28 @@
+===== CONFIGURACION PROMETHEUS SLO =====
+2026-12-20T19:30:41-05:00
+retention : 2d
+retentionSize : 2GB
+ruleSelector : {'matchLabels': {'release': 'monitoring'}}
+ruleNamespaceSelector : {}
+evaluationInterval : 15s
+scrapeInterval : 15s
+storage : None
+resources : {'limits': {'cpu': '2', 'memory': '1536Mi'}, 'requests': {'cpu': '250m', 'memory': '512Mi'}}
+alerting : None
+===== ALMACENAMIENTO MONITORING =====
+NAME              STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+storage-loki-0    Bound    pvc-12325013-709a-48e3-8bc9-5407ddd3b28b   5Gi        RWO            standard       <unset>                 7h2m
+storage-tempo-0   Bound    pvc-d24a0a45-c6db-40da-a317-bfed69aacd17   5Gi        RWO            standard       <unset>                 6h55m
+===== CONFIGURACION HELM =====
+NAME              	NAMESPACE 	REVISION	UPDATED                                	STATUS  	CHART                       	APP VERSION
+alloy             	monitoring	1       	2026-12-20 12:42:46.073580259 -0500 -05	deployed	alloy-1.17.0                	v1.23.0    
+loki              	monitoring	1       	2026-12-20 12:28:15.774175389 -0500 -05	deployed	loki-7.7.0                  	3.6.20     
+monitoring        	monitoring	1       	2026-12-20 09:42:51.540194186 -0500 -05	deployed	kube-prometheus-stack-96.8.2	v0.96.0    
+prometheus-adapter	monitoring	1       	2026-12-20 10:10:40.894261538 -0500 -05	deployed	prometheus-adapter-5.5.0    	v0.12.0    
+tempo             	monitoring	1       	2026-12-20 12:34:59.848694008 -0500 -05	deployed	tempo-1.24.4                	2.9.0      
+===== RECURSOS WSL =====
+               total        used        free      shared  buff/cache   available
+Mem:           9.7Gi       6.4Gi       156Mi       147Mi       3.5Gi       3.3Gi
+Swap:          4.0Gi       924Mi       3.1Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G   69G  887G   8% /

@@ -1,0 +1,27 @@
+===== ENTORNO RESTORE FINAL V2 =====
+2026-12-20T11:25:28-05:00
+===== ESTADO CONTENEDOR =====
+Estado=running Imagen=logiandes/postgres-patroni:1.0
+===== VOLUMENES RESTAURACION =====
+/home/gonzo/proyectos/logiandes-entrega/data/pgbackrest/restore-repo2.conf -> /etc/pgbackrest/pgbackrest.conf
+/home/gonzo/proyectos/logiandes-entrega/storage/tls/ca/ca.crt -> /etc/pgbackrest/storage-ca.crt
+/var/lib/docker/volumes/logiandes-data_restore-final-v2-spool/_data -> /var/spool/pgbackrest
+/var/lib/docker/volumes/logiandes-data_restore-final-v2-logs/_data -> /var/log/pgbackrest
+/var/lib/docker/volumes/logiandes-data_restore-final-v2-data/_data -> /var/lib/postgresql/data
+
+===== VOLUMENES POSTGRESQL ACTIVO =====
+/var/lib/docker/volumes/logiandes-data_pg1-spool/_data -> /var/spool/pgbackrest
+/home/gonzo/proyectos/logiandes-entrega/data/patroni/patroni.yml -> /etc/patroni/patroni.yml
+/home/gonzo/proyectos/logiandes-entrega/data/pgbackrest/pgbackrest-tarea4.conf -> /etc/pgbackrest/pgbackrest.conf
+/home/gonzo/proyectos/logiandes-entrega/storage/tls/ca/ca.crt -> /etc/pgbackrest/storage-ca.crt
+/home/gonzo/proyectos/logiandes-entrega/data/tls/pg1 -> /etc/postgresql/tls
+/var/lib/docker/volumes/logiandes-data_pg1-data/_data -> /var/lib/postgresql/data
+/var/lib/docker/volumes/logiandes-data_pg1-backup-logs/_data -> /var/log/pgbackrest
+
+===== PUERTOS PUBLICADOS =====
+===== VERSION PGBACKREST =====
+pgBackRest 2.50
+===== CONTENIDO VOLUMEN NUEVO =====
+total 8
+drwxr-xr-x 2 postgres postgres 4096 Dec  5 18:28 .
+drwxr-xr-x 1 postgres postgres 4096 Dec  5 18:28 ..

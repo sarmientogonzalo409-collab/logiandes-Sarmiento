@@ -1,0 +1,32 @@
+===== VERIFICACION UUID CONTRA POSTGRESQL =====
+2026-12-20T20:27:43-05:00
+
+REPORTE: historial-privado.json
+E644-autenticacion-api-pedidos.txt | LINEA: 25 | TIPO: NO_ENCONTRADO | ESTADO: PENDIENTE
+E645-pruebas-jwt-invalidos.txt | LINEA: 41 | TIPO: NO_ENCONTRADO | ESTADO: PENDIENTE
+E645-pruebas-jwt-invalidos.txt | LINEA: 50 | TIPO: NO_ENCONTRADO | ESTADO: PENDIENTE
+E645-pruebas-jwt-invalidos.txt | LINEA: 57 | TIPO: NO_ENCONTRADO | ESTADO: PENDIENTE
+E651-autorizacion-rbac-auditor.txt | LINEA: 26 | TIPO: NO_ENCONTRADO | ESTADO: PENDIENTE
+E651-autorizacion-rbac-auditor.txt | LINEA: 27 | TIPO: NO_ENCONTRADO | ESTADO: PENDIENTE
+E651-autorizacion-rbac-auditor.txt | LINEA: 28 | TIPO: NO_ENCONTRADO | ESTADO: PENDIENTE
+E651-autorizacion-rbac-auditor.txt | LINEA: 29 | TIPO: NO_ENCONTRADO | ESTADO: PENDIENTE
+E651-autorizacion-rbac-auditor.txt | LINEA: 30 | TIPO: NO_ENCONTRADO | ESTADO: PENDIENTE
+E651-autorizacion-rbac-auditor.txt | LINEA: 33 | TIPO: NO_ENCONTRADO | ESTADO: PENDIENTE
+E651-autorizacion-rbac-auditor.txt | LINEA: 34 | TIPO: NO_ENCONTRADO | ESTADO: PENDIENTE
+CONFIRMADOS: 0
+PENDIENTES: 11
+
+REPORTE: archivos-privado.json
+E644-autenticacion-api-pedidos.txt | LINEA: 25 | TIPO: NO_ENCONTRADO | ESTADO: PENDIENTE
+E645-pruebas-jwt-invalidos.txt | LINEA: 41 | TIPO: NO_ENCONTRADO | ESTADO: PENDIENTE
+E645-pruebas-jwt-invalidos.txt | LINEA: 50 | TIPO: NO_ENCONTRADO | ESTADO: PENDIENTE
+E645-pruebas-jwt-invalidos.txt | LINEA: 57 | TIPO: NO_ENCONTRADO | ESTADO: PENDIENTE
+E651-autorizacion-rbac-auditor.txt | LINEA: 26 | TIPO: NO_ENCONTRADO | ESTADO: PENDIENTE
+E651-autorizacion-rbac-auditor.txt | LINEA: 27 | TIPO: NO_ENCONTRADO | ESTADO: PENDIENTE
+E651-autorizacion-rbac-auditor.txt | LINEA: 28 | TIPO: NO_ENCONTRADO | ESTADO: PENDIENTE
+E651-autorizacion-rbac-auditor.txt | LINEA: 29 | TIPO: NO_ENCONTRADO | ESTADO: PENDIENTE
+E651-autorizacion-rbac-auditor.txt | LINEA: 30 | TIPO: NO_ENCONTRADO | ESTADO: PENDIENTE
+E651-autorizacion-rbac-auditor.txt | LINEA: 33 | TIPO: NO_ENCONTRADO | ESTADO: PENDIENTE
+E651-autorizacion-rbac-auditor.txt | LINEA: 34 | TIPO: NO_ENCONTRADO | ESTADO: PENDIENTE
+CONFIRMADOS: 0
+PENDIENTES: 11

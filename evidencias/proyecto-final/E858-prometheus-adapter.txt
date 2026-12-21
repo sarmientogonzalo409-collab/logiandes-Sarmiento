@@ -1,0 +1,55 @@
+===== PROMETHEUS ADAPTER PROYECTO FINAL =====
+2026-12-20T10:14:03-05:00
+NAME              	NAMESPACE 	REVISION	UPDATED                                	STATUS  	CHART                       	APP VERSION
+monitoring        	monitoring	1       	2026-12-20 09:42:51.540194186 -0500 -05	deployed	kube-prometheus-stack-96.8.2	v0.96.0    
+prometheus-adapter	monitoring	1       	2026-12-20 10:10:40.894261538 -0500 -05	deployed	prometheus-adapter-5.5.0    	v0.12.0    
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+prometheus-adapter   1/1     1            1           3m23s
+NAME                            SERVICE                         AVAILABLE   AGE
+v1beta1.custom.metrics.k8s.io   monitoring/prometheus-adapter   True        3m23s
+===== CATALOGO METRICAS PERSONALIZADAS =====
+{
+    "kind": "APIResourceList",
+    "apiVersion": "v1",
+    "groupVersion": "custom.metrics.k8s.io/v1beta1",
+    "resources": [
+        {
+            "name": "namespaces/http_requests_per_second",
+            "singularName": "",
+            "namespaced": false,
+            "kind": "MetricValueList",
+            "verbs": [
+                "get"
+            ]
+        },
+        {
+            "name": "pods/http_requests_per_second",
+            "singularName": "",
+            "namespaced": true,
+            "kind": "MetricValueList",
+            "verbs": [
+                "get"
+            ]
+        }
+    ]
+}
+===== METRICAS PERSONALIZADAS POR POD =====
+{
+    "kind": "MetricValueList",
+    "apiVersion": "custom.metrics.k8s.io/v1beta1",
+    "metadata": {},
+    "items": [
+        {
+            "describedObject": {
+                "kind": "Pod",
+                "namespace": "logiandes",
+                "name": "pedidos-7cfbbc586-8dhfg",
+                "apiVersion": "/v1"
+            },
+            "metricName": "http_requests_per_second",
+            "timestamp": "2026-12-20T15:14:04Z",
+            "value": "0",
+            "selector": null
+        }
+    ]
+}

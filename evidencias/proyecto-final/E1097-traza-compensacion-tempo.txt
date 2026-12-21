@@ -1,0 +1,1175 @@
+===== TRAZA SAGA COMPENSACION =====
+2026-12-20T19:21:53-05:00
+TRACE ID: 5093021db0b7a440ce6750d0e319c95e
+{
+    "batches": [
+        {
+            "resource": {
+                "attributes": [
+                    {
+                        "key": "deployment.environment.name",
+                        "value": {
+                            "stringValue": "proyecto-final"
+                        }
+                    },
+                    {
+                        "key": "service.instance.id",
+                        "value": {
+                            "stringValue": "9b4fdf47-4081-423d-82f5-0e1a0061f683"
+                        }
+                    },
+                    {
+                        "key": "telemetry.sdk.language",
+                        "value": {
+                            "stringValue": "python"
+                        }
+                    },
+                    {
+                        "key": "telemetry.sdk.name",
+                        "value": {
+                            "stringValue": "opentelemetry"
+                        }
+                    },
+                    {
+                        "key": "telemetry.sdk.version",
+                        "value": {
+                            "stringValue": "1.46.1"
+                        }
+                    },
+                    {
+                        "key": "service.name",
+                        "value": {
+                            "stringValue": "pedidos"
+                        }
+                    }
+                ]
+            },
+            "scopeSpans": [
+                {
+                    "scope": {
+                        "name": "logiandes"
+                    },
+                    "spans": [
+                        {
+                            "traceId": "UJMCHbC3pEDOZ1DQ4xnJXg==",
+                            "spanId": "KWMmORWpoM8=",
+                            "name": "POST /pedidos",
+                            "kind": "SPAN_KIND_SERVER",
+                            "startTimeUnixNano": "1797811909532654266",
+                            "endTimeUnixNano": "1797811909837475957",
+                            "attributes": [
+                                {
+                                    "key": "http.request.method",
+                                    "value": {
+                                        "stringValue": "POST"
+                                    }
+                                },
+                                {
+                                    "key": "http.route",
+                                    "value": {
+                                        "stringValue": "/pedidos"
+                                    }
+                                },
+                                {
+                                    "key": "http.response.status_code",
+                                    "value": {
+                                        "intValue": "201"
+                                    }
+                                }
+                            ],
+                            "status": {}
+                        }
+                    ]
+                },
+                {
+                    "scope": {
+                        "name": "fastapi",
+                        "version": "0.168.0"
+                    },
+                    "spans": [
+                        {
+                            "traceId": "UJMCHbC3pEDOZ1DQ4xnJXg==",
+                            "spanId": "i4WU0Mon3V4=",
+                            "parentSpanId": "KWMmORWpoM8=",
+                            "name": "fastapi.dependencies",
+                            "kind": "SPAN_KIND_INTERNAL",
+                            "startTimeUnixNano": "1797811909540184655",
+                            "endTimeUnixNano": "1797811909778172038",
+                            "attributes": [
+                                {
+                                    "key": "code.function.name",
+                                    "value": {
+                                        "stringValue": "services.pedidos.app.crear_pedido"
+                                    }
+                                }
+                            ],
+                            "status": {}
+                        },
+                        {
+                            "traceId": "UJMCHbC3pEDOZ1DQ4xnJXg==",
+                            "spanId": "ND697FUOKec=",
+                            "parentSpanId": "KWMmORWpoM8=",
+                            "name": "fastapi.endpoint",
+                            "kind": "SPAN_KIND_INTERNAL",
+                            "startTimeUnixNano": "1797811909779007265",
+                            "endTimeUnixNano": "1797811909835615947",
+                            "attributes": [
+                                {
+                                    "key": "code.function.name",
+                                    "value": {
+                                        "stringValue": "services.pedidos.app.crear_pedido"
+                                    }
+                                }
+                            ],
+                            "status": {}
+                        },
+                        {
+                            "traceId": "UJMCHbC3pEDOZ1DQ4xnJXg==",
+                            "spanId": "0ukd622iqtc=",
+                            "parentSpanId": "KWMmORWpoM8=",
+                            "name": "fastapi.serialization",
+                            "kind": "SPAN_KIND_INTERNAL",
+                            "startTimeUnixNano": "1797811909836286175",
+                            "endTimeUnixNano": "1797811909836389145",
+                            "attributes": [
+                                {
+                                    "key": "code.function.name",
+                                    "value": {
+                                        "stringValue": "services.pedidos.app.crear_pedido"
+                                    }
+                                }
+                            ],
+                            "status": {}
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "resource": {
+                "attributes": [
+                    {
+                        "key": "deployment.environment.name",
+                        "value": {
+                            "stringValue": "proyecto-final"
+                        }
+                    },
+                    {
+                        "key": "service.instance.id",
+                        "value": {
+                            "stringValue": "0ed57d57-b9fe-42a1-8028-79d519b0e554"
+                        }
+                    },
+                    {
+                        "key": "telemetry.sdk.language",
+                        "value": {
+                            "stringValue": "python"
+                        }
+                    },
+                    {
+                        "key": "telemetry.sdk.name",
+                        "value": {
+                            "stringValue": "opentelemetry"
+                        }
+                    },
+                    {
+                        "key": "telemetry.sdk.version",
+                        "value": {
+                            "stringValue": "1.46.1"
+                        }
+                    },
+                    {
+                        "key": "service.name",
+                        "value": {
+                            "stringValue": "outbox"
+                        }
+                    }
+                ]
+            },
+            "scopeSpans": [
+                {
+                    "scope": {
+                        "name": "logiandes"
+                    },
+                    "spans": [
+                        {
+                            "traceId": "UJMCHbC3pEDOZ1DQ4xnJXg==",
+                            "spanId": "HROwWTFpnz0=",
+                            "parentSpanId": "ND697FUOKec=",
+                            "name": "rabbitmq.publish",
+                            "kind": "SPAN_KIND_PRODUCER",
+                            "startTimeUnixNano": "1797811910039170255",
+                            "endTimeUnixNano": "1797811910052594704",
+                            "attributes": [
+                                {
+                                    "key": "messaging.system",
+                                    "value": {
+                                        "stringValue": "rabbitmq"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.destination.name",
+                                    "value": {
+                                        "stringValue": "logiandes.events"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.operation.name",
+                                    "value": {
+                                        "stringValue": "publish"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.rabbitmq.destination.routing_key",
+                                    "value": {
+                                        "stringValue": "pedido.creado.v1"
+                                    }
+                                }
+                            ],
+                            "status": {}
+                        },
+                        {
+                            "traceId": "UJMCHbC3pEDOZ1DQ4xnJXg==",
+                            "spanId": "wYs48ogldhk=",
+                            "parentSpanId": "aiXOUQfbfJ4=",
+                            "name": "rabbitmq.publish",
+                            "kind": "SPAN_KIND_PRODUCER",
+                            "startTimeUnixNano": "1797811910154513880",
+                            "endTimeUnixNano": "1797811910160489315",
+                            "attributes": [
+                                {
+                                    "key": "messaging.system",
+                                    "value": {
+                                        "stringValue": "rabbitmq"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.destination.name",
+                                    "value": {
+                                        "stringValue": "logiandes.commands"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.operation.name",
+                                    "value": {
+                                        "stringValue": "publish"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.rabbitmq.destination.routing_key",
+                                    "value": {
+                                        "stringValue": "credito.reservar.v1"
+                                    }
+                                }
+                            ],
+                            "status": {}
+                        },
+                        {
+                            "traceId": "UJMCHbC3pEDOZ1DQ4xnJXg==",
+                            "spanId": "PqLEG8nILBA=",
+                            "parentSpanId": "tgesVyog2Ik=",
+                            "name": "rabbitmq.publish",
+                            "kind": "SPAN_KIND_PRODUCER",
+                            "startTimeUnixNano": "1797811910429640514",
+                            "endTimeUnixNano": "1797811910436530127",
+                            "attributes": [
+                                {
+                                    "key": "messaging.system",
+                                    "value": {
+                                        "stringValue": "rabbitmq"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.destination.name",
+                                    "value": {
+                                        "stringValue": "logiandes.events"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.operation.name",
+                                    "value": {
+                                        "stringValue": "publish"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.rabbitmq.destination.routing_key",
+                                    "value": {
+                                        "stringValue": "credito.reservado.v1"
+                                    }
+                                }
+                            ],
+                            "status": {}
+                        },
+                        {
+                            "traceId": "UJMCHbC3pEDOZ1DQ4xnJXg==",
+                            "spanId": "ygLcVRKbrGQ=",
+                            "parentSpanId": "o2dcLUdPDnI=",
+                            "name": "rabbitmq.publish",
+                            "kind": "SPAN_KIND_PRODUCER",
+                            "startTimeUnixNano": "1797811910755073130",
+                            "endTimeUnixNano": "1797811910762259608",
+                            "attributes": [
+                                {
+                                    "key": "messaging.system",
+                                    "value": {
+                                        "stringValue": "rabbitmq"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.destination.name",
+                                    "value": {
+                                        "stringValue": "logiandes.commands"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.operation.name",
+                                    "value": {
+                                        "stringValue": "publish"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.rabbitmq.destination.routing_key",
+                                    "value": {
+                                        "stringValue": "vehiculo.asignar.v1"
+                                    }
+                                }
+                            ],
+                            "status": {}
+                        },
+                        {
+                            "traceId": "UJMCHbC3pEDOZ1DQ4xnJXg==",
+                            "spanId": "plq9XNXVYvI=",
+                            "parentSpanId": "Vv8C2WJHmDc=",
+                            "name": "rabbitmq.publish",
+                            "kind": "SPAN_KIND_PRODUCER",
+                            "startTimeUnixNano": "1797811911034701965",
+                            "endTimeUnixNano": "1797811911040015108",
+                            "attributes": [
+                                {
+                                    "key": "messaging.system",
+                                    "value": {
+                                        "stringValue": "rabbitmq"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.destination.name",
+                                    "value": {
+                                        "stringValue": "logiandes.events"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.operation.name",
+                                    "value": {
+                                        "stringValue": "publish"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.rabbitmq.destination.routing_key",
+                                    "value": {
+                                        "stringValue": "vehiculo.asignado.v1"
+                                    }
+                                }
+                            ],
+                            "status": {}
+                        },
+                        {
+                            "traceId": "UJMCHbC3pEDOZ1DQ4xnJXg==",
+                            "spanId": "hvIEifKY/Cg=",
+                            "parentSpanId": "U54TY093WLo=",
+                            "name": "rabbitmq.publish",
+                            "kind": "SPAN_KIND_PRODUCER",
+                            "startTimeUnixNano": "1797811911321350958",
+                            "endTimeUnixNano": "1797811911327527534",
+                            "attributes": [
+                                {
+                                    "key": "messaging.system",
+                                    "value": {
+                                        "stringValue": "rabbitmq"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.destination.name",
+                                    "value": {
+                                        "stringValue": "logiandes.commands"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.operation.name",
+                                    "value": {
+                                        "stringValue": "publish"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.rabbitmq.destination.routing_key",
+                                    "value": {
+                                        "stringValue": "vehiculo.liberar.v1"
+                                    }
+                                }
+                            ],
+                            "status": {}
+                        },
+                        {
+                            "traceId": "UJMCHbC3pEDOZ1DQ4xnJXg==",
+                            "spanId": "ex5vepMPSo0=",
+                            "parentSpanId": "c+2vXKAo3Ec=",
+                            "name": "rabbitmq.publish",
+                            "kind": "SPAN_KIND_PRODUCER",
+                            "startTimeUnixNano": "1797811911573789685",
+                            "endTimeUnixNano": "1797811911580136410",
+                            "attributes": [
+                                {
+                                    "key": "messaging.system",
+                                    "value": {
+                                        "stringValue": "rabbitmq"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.destination.name",
+                                    "value": {
+                                        "stringValue": "logiandes.events"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.operation.name",
+                                    "value": {
+                                        "stringValue": "publish"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.rabbitmq.destination.routing_key",
+                                    "value": {
+                                        "stringValue": "vehiculo.liberado.v1"
+                                    }
+                                }
+                            ],
+                            "status": {}
+                        },
+                        {
+                            "traceId": "UJMCHbC3pEDOZ1DQ4xnJXg==",
+                            "spanId": "v8wXNEBd9mY=",
+                            "parentSpanId": "XNUs4LbfFkY=",
+                            "name": "rabbitmq.publish",
+                            "kind": "SPAN_KIND_PRODUCER",
+                            "startTimeUnixNano": "1797811911843664352",
+                            "endTimeUnixNano": "1797811911854458182",
+                            "attributes": [
+                                {
+                                    "key": "messaging.system",
+                                    "value": {
+                                        "stringValue": "rabbitmq"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.destination.name",
+                                    "value": {
+                                        "stringValue": "logiandes.commands"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.operation.name",
+                                    "value": {
+                                        "stringValue": "publish"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.rabbitmq.destination.routing_key",
+                                    "value": {
+                                        "stringValue": "credito.liberar.v1"
+                                    }
+                                }
+                            ],
+                            "status": {}
+                        },
+                        {
+                            "traceId": "UJMCHbC3pEDOZ1DQ4xnJXg==",
+                            "spanId": "8Yrcj0RiS9M=",
+                            "parentSpanId": "u9i02dYl0qg=",
+                            "name": "rabbitmq.publish",
+                            "kind": "SPAN_KIND_PRODUCER",
+                            "startTimeUnixNano": "1797811912101582827",
+                            "endTimeUnixNano": "1797811912108640408",
+                            "attributes": [
+                                {
+                                    "key": "messaging.system",
+                                    "value": {
+                                        "stringValue": "rabbitmq"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.destination.name",
+                                    "value": {
+                                        "stringValue": "logiandes.events"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.operation.name",
+                                    "value": {
+                                        "stringValue": "publish"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.rabbitmq.destination.routing_key",
+                                    "value": {
+                                        "stringValue": "credito.liberado.v1"
+                                    }
+                                }
+                            ],
+                            "status": {}
+                        },
+                        {
+                            "traceId": "UJMCHbC3pEDOZ1DQ4xnJXg==",
+                            "spanId": "fZXSMTD5e3E=",
+                            "parentSpanId": "5jM701WjSE8=",
+                            "name": "rabbitmq.publish",
+                            "kind": "SPAN_KIND_PRODUCER",
+                            "startTimeUnixNano": "1797811912348418603",
+                            "endTimeUnixNano": "1797811912360538556",
+                            "attributes": [
+                                {
+                                    "key": "messaging.system",
+                                    "value": {
+                                        "stringValue": "rabbitmq"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.destination.name",
+                                    "value": {
+                                        "stringValue": "logiandes.events"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.operation.name",
+                                    "value": {
+                                        "stringValue": "publish"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.rabbitmq.destination.routing_key",
+                                    "value": {
+                                        "stringValue": "pedido.cancelado.v1"
+                                    }
+                                }
+                            ],
+                            "status": {}
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "resource": {
+                "attributes": [
+                    {
+                        "key": "deployment.environment.name",
+                        "value": {
+                            "stringValue": "proyecto-final"
+                        }
+                    },
+                    {
+                        "key": "service.instance.id",
+                        "value": {
+                            "stringValue": "42132662-b4d1-4fc4-84cc-b04c291f21a5"
+                        }
+                    },
+                    {
+                        "key": "telemetry.sdk.language",
+                        "value": {
+                            "stringValue": "python"
+                        }
+                    },
+                    {
+                        "key": "telemetry.sdk.name",
+                        "value": {
+                            "stringValue": "opentelemetry"
+                        }
+                    },
+                    {
+                        "key": "telemetry.sdk.version",
+                        "value": {
+                            "stringValue": "1.46.1"
+                        }
+                    },
+                    {
+                        "key": "service.name",
+                        "value": {
+                            "stringValue": "rastreo"
+                        }
+                    }
+                ]
+            },
+            "scopeSpans": [
+                {
+                    "scope": {
+                        "name": "logiandes"
+                    },
+                    "spans": [
+                        {
+                            "traceId": "UJMCHbC3pEDOZ1DQ4xnJXg==",
+                            "spanId": "n+BGMAzANeo=",
+                            "parentSpanId": "HROwWTFpnz0=",
+                            "name": "rabbitmq.consume rastreo",
+                            "kind": "SPAN_KIND_CONSUMER",
+                            "startTimeUnixNano": "1797811910049896751",
+                            "endTimeUnixNano": "1797811910127409922",
+                            "attributes": [
+                                {
+                                    "key": "messaging.system",
+                                    "value": {
+                                        "stringValue": "rabbitmq"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.destination.name",
+                                    "value": {
+                                        "stringValue": "rastreo.q"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.operation.name",
+                                    "value": {
+                                        "stringValue": "process"
+                                    }
+                                }
+                            ],
+                            "status": {}
+                        },
+                        {
+                            "traceId": "UJMCHbC3pEDOZ1DQ4xnJXg==",
+                            "spanId": "n3LQSvyanBE=",
+                            "parentSpanId": "fZXSMTD5e3E=",
+                            "name": "rabbitmq.consume rastreo",
+                            "kind": "SPAN_KIND_CONSUMER",
+                            "startTimeUnixNano": "1797811912357593774",
+                            "endTimeUnixNano": "1797811912492090625",
+                            "attributes": [
+                                {
+                                    "key": "messaging.system",
+                                    "value": {
+                                        "stringValue": "rabbitmq"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.destination.name",
+                                    "value": {
+                                        "stringValue": "rastreo.q"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.operation.name",
+                                    "value": {
+                                        "stringValue": "process"
+                                    }
+                                }
+                            ],
+                            "status": {}
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "resource": {
+                "attributes": [
+                    {
+                        "key": "deployment.environment.name",
+                        "value": {
+                            "stringValue": "proyecto-final"
+                        }
+                    },
+                    {
+                        "key": "service.instance.id",
+                        "value": {
+                            "stringValue": "f30b270d-d407-4b32-b5b5-bb23d2a2054d"
+                        }
+                    },
+                    {
+                        "key": "telemetry.sdk.language",
+                        "value": {
+                            "stringValue": "python"
+                        }
+                    },
+                    {
+                        "key": "telemetry.sdk.name",
+                        "value": {
+                            "stringValue": "opentelemetry"
+                        }
+                    },
+                    {
+                        "key": "telemetry.sdk.version",
+                        "value": {
+                            "stringValue": "1.46.1"
+                        }
+                    },
+                    {
+                        "key": "service.name",
+                        "value": {
+                            "stringValue": "orquestador"
+                        }
+                    }
+                ]
+            },
+            "scopeSpans": [
+                {
+                    "scope": {
+                        "name": "logiandes"
+                    },
+                    "spans": [
+                        {
+                            "traceId": "UJMCHbC3pEDOZ1DQ4xnJXg==",
+                            "spanId": "aiXOUQfbfJ4=",
+                            "parentSpanId": "HROwWTFpnz0=",
+                            "name": "rabbitmq.consume orquestador",
+                            "kind": "SPAN_KIND_CONSUMER",
+                            "startTimeUnixNano": "1797811910054040108",
+                            "endTimeUnixNano": "1797811910144608294",
+                            "attributes": [
+                                {
+                                    "key": "messaging.system",
+                                    "value": {
+                                        "stringValue": "rabbitmq"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.destination.name",
+                                    "value": {
+                                        "stringValue": "orquestador.q"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.operation.name",
+                                    "value": {
+                                        "stringValue": "process"
+                                    }
+                                }
+                            ],
+                            "status": {}
+                        },
+                        {
+                            "traceId": "UJMCHbC3pEDOZ1DQ4xnJXg==",
+                            "spanId": "o2dcLUdPDnI=",
+                            "parentSpanId": "PqLEG8nILBA=",
+                            "name": "rabbitmq.consume orquestador",
+                            "kind": "SPAN_KIND_CONSUMER",
+                            "startTimeUnixNano": "1797811910561052859",
+                            "endTimeUnixNano": "1797811910617879390",
+                            "attributes": [
+                                {
+                                    "key": "messaging.system",
+                                    "value": {
+                                        "stringValue": "rabbitmq"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.destination.name",
+                                    "value": {
+                                        "stringValue": "orquestador.q"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.operation.name",
+                                    "value": {
+                                        "stringValue": "process"
+                                    }
+                                }
+                            ],
+                            "status": {}
+                        },
+                        {
+                            "traceId": "UJMCHbC3pEDOZ1DQ4xnJXg==",
+                            "spanId": "U54TY093WLo=",
+                            "parentSpanId": "plq9XNXVYvI=",
+                            "name": "rabbitmq.consume orquestador",
+                            "kind": "SPAN_KIND_CONSUMER",
+                            "startTimeUnixNano": "1797811911058546677",
+                            "endTimeUnixNano": "1797811911107750900",
+                            "attributes": [
+                                {
+                                    "key": "messaging.system",
+                                    "value": {
+                                        "stringValue": "rabbitmq"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.destination.name",
+                                    "value": {
+                                        "stringValue": "orquestador.q"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.operation.name",
+                                    "value": {
+                                        "stringValue": "process"
+                                    }
+                                }
+                            ],
+                            "status": {}
+                        },
+                        {
+                            "traceId": "UJMCHbC3pEDOZ1DQ4xnJXg==",
+                            "spanId": "XNUs4LbfFkY=",
+                            "parentSpanId": "ex5vepMPSo0=",
+                            "name": "rabbitmq.consume orquestador",
+                            "kind": "SPAN_KIND_CONSUMER",
+                            "startTimeUnixNano": "1797811911578065132",
+                            "endTimeUnixNano": "1797811911628757591",
+                            "attributes": [
+                                {
+                                    "key": "messaging.system",
+                                    "value": {
+                                        "stringValue": "rabbitmq"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.destination.name",
+                                    "value": {
+                                        "stringValue": "orquestador.q"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.operation.name",
+                                    "value": {
+                                        "stringValue": "process"
+                                    }
+                                }
+                            ],
+                            "status": {}
+                        },
+                        {
+                            "traceId": "UJMCHbC3pEDOZ1DQ4xnJXg==",
+                            "spanId": "5jM701WjSE8=",
+                            "parentSpanId": "8Yrcj0RiS9M=",
+                            "name": "rabbitmq.consume orquestador",
+                            "kind": "SPAN_KIND_CONSUMER",
+                            "startTimeUnixNano": "1797811912107794049",
+                            "endTimeUnixNano": "1797811912146535885",
+                            "attributes": [
+                                {
+                                    "key": "messaging.system",
+                                    "value": {
+                                        "stringValue": "rabbitmq"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.destination.name",
+                                    "value": {
+                                        "stringValue": "orquestador.q"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.operation.name",
+                                    "value": {
+                                        "stringValue": "process"
+                                    }
+                                }
+                            ],
+                            "status": {}
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "resource": {
+                "attributes": [
+                    {
+                        "key": "deployment.environment.name",
+                        "value": {
+                            "stringValue": "proyecto-final"
+                        }
+                    },
+                    {
+                        "key": "service.instance.id",
+                        "value": {
+                            "stringValue": "a1caf33b-4482-43a1-a881-9d444a11a2fb"
+                        }
+                    },
+                    {
+                        "key": "telemetry.sdk.language",
+                        "value": {
+                            "stringValue": "python"
+                        }
+                    },
+                    {
+                        "key": "telemetry.sdk.name",
+                        "value": {
+                            "stringValue": "opentelemetry"
+                        }
+                    },
+                    {
+                        "key": "telemetry.sdk.version",
+                        "value": {
+                            "stringValue": "1.46.1"
+                        }
+                    },
+                    {
+                        "key": "service.name",
+                        "value": {
+                            "stringValue": "credito"
+                        }
+                    }
+                ]
+            },
+            "scopeSpans": [
+                {
+                    "scope": {
+                        "name": "logiandes"
+                    },
+                    "spans": [
+                        {
+                            "traceId": "UJMCHbC3pEDOZ1DQ4xnJXg==",
+                            "spanId": "tgesVyog2Ik=",
+                            "parentSpanId": "wYs48ogldhk=",
+                            "name": "rabbitmq.consume credito",
+                            "kind": "SPAN_KIND_CONSUMER",
+                            "startTimeUnixNano": "1797811910346955132",
+                            "endTimeUnixNano": "1797811910379405267",
+                            "attributes": [
+                                {
+                                    "key": "messaging.system",
+                                    "value": {
+                                        "stringValue": "rabbitmq"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.destination.name",
+                                    "value": {
+                                        "stringValue": "credito.q"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.operation.name",
+                                    "value": {
+                                        "stringValue": "process"
+                                    }
+                                }
+                            ],
+                            "status": {}
+                        },
+                        {
+                            "traceId": "UJMCHbC3pEDOZ1DQ4xnJXg==",
+                            "spanId": "u9i02dYl0qg=",
+                            "parentSpanId": "v8wXNEBd9mY=",
+                            "name": "rabbitmq.consume credito",
+                            "kind": "SPAN_KIND_CONSUMER",
+                            "startTimeUnixNano": "1797811911853163641",
+                            "endTimeUnixNano": "1797811911893645476",
+                            "attributes": [
+                                {
+                                    "key": "messaging.system",
+                                    "value": {
+                                        "stringValue": "rabbitmq"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.destination.name",
+                                    "value": {
+                                        "stringValue": "credito.q"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.operation.name",
+                                    "value": {
+                                        "stringValue": "process"
+                                    }
+                                }
+                            ],
+                            "status": {}
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "resource": {
+                "attributes": [
+                    {
+                        "key": "deployment.environment.name",
+                        "value": {
+                            "stringValue": "proyecto-final"
+                        }
+                    },
+                    {
+                        "key": "service.instance.id",
+                        "value": {
+                            "stringValue": "2ba789c8-8840-4de2-8032-761867355c51"
+                        }
+                    },
+                    {
+                        "key": "telemetry.sdk.language",
+                        "value": {
+                            "stringValue": "python"
+                        }
+                    },
+                    {
+                        "key": "telemetry.sdk.name",
+                        "value": {
+                            "stringValue": "opentelemetry"
+                        }
+                    },
+                    {
+                        "key": "telemetry.sdk.version",
+                        "value": {
+                            "stringValue": "1.46.1"
+                        }
+                    },
+                    {
+                        "key": "service.name",
+                        "value": {
+                            "stringValue": "despacho"
+                        }
+                    }
+                ]
+            },
+            "scopeSpans": [
+                {
+                    "scope": {
+                        "name": "logiandes"
+                    },
+                    "spans": [
+                        {
+                            "traceId": "UJMCHbC3pEDOZ1DQ4xnJXg==",
+                            "spanId": "Vv8C2WJHmDc=",
+                            "parentSpanId": "ygLcVRKbrGQ=",
+                            "name": "rabbitmq.consume despacho",
+                            "kind": "SPAN_KIND_CONSUMER",
+                            "startTimeUnixNano": "1797811910801345309",
+                            "endTimeUnixNano": "1797811910842229060",
+                            "attributes": [
+                                {
+                                    "key": "messaging.system",
+                                    "value": {
+                                        "stringValue": "rabbitmq"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.destination.name",
+                                    "value": {
+                                        "stringValue": "despacho.q"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.operation.name",
+                                    "value": {
+                                        "stringValue": "process"
+                                    }
+                                }
+                            ],
+                            "status": {}
+                        },
+                        {
+                            "traceId": "UJMCHbC3pEDOZ1DQ4xnJXg==",
+                            "spanId": "c+2vXKAo3Ec=",
+                            "parentSpanId": "hvIEifKY/Cg=",
+                            "name": "rabbitmq.consume despacho",
+                            "kind": "SPAN_KIND_CONSUMER",
+                            "startTimeUnixNano": "1797811911326738330",
+                            "endTimeUnixNano": "1797811911365976868",
+                            "attributes": [
+                                {
+                                    "key": "messaging.system",
+                                    "value": {
+                                        "stringValue": "rabbitmq"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.destination.name",
+                                    "value": {
+                                        "stringValue": "despacho.q"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.operation.name",
+                                    "value": {
+                                        "stringValue": "process"
+                                    }
+                                }
+                            ],
+                            "status": {}
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "resource": {
+                "attributes": [
+                    {
+                        "key": "deployment.environment.name",
+                        "value": {
+                            "stringValue": "proyecto-final"
+                        }
+                    },
+                    {
+                        "key": "service.instance.id",
+                        "value": {
+                            "stringValue": "92ebafef-6edc-4d08-b5d9-e4c4fda145e6"
+                        }
+                    },
+                    {
+                        "key": "telemetry.sdk.language",
+                        "value": {
+                            "stringValue": "python"
+                        }
+                    },
+                    {
+                        "key": "telemetry.sdk.name",
+                        "value": {
+                            "stringValue": "opentelemetry"
+                        }
+                    },
+                    {
+                        "key": "telemetry.sdk.version",
+                        "value": {
+                            "stringValue": "1.46.1"
+                        }
+                    },
+                    {
+                        "key": "service.name",
+                        "value": {
+                            "stringValue": "notificaciones"
+                        }
+                    }
+                ]
+            },
+            "scopeSpans": [
+                {
+                    "scope": {
+                        "name": "logiandes"
+                    },
+                    "spans": [
+                        {
+                            "traceId": "UJMCHbC3pEDOZ1DQ4xnJXg==",
+                            "spanId": "mIn05fhqCuo=",
+                            "parentSpanId": "fZXSMTD5e3E=",
+                            "name": "rabbitmq.consume notificaciones",
+                            "kind": "SPAN_KIND_CONSUMER",
+                            "startTimeUnixNano": "1797811924040133207",
+                            "endTimeUnixNano": "1797811924134422600",
+                            "attributes": [
+                                {
+                                    "key": "messaging.system",
+                                    "value": {
+                                        "stringValue": "rabbitmq"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.destination.name",
+                                    "value": {
+                                        "stringValue": "notificaciones.q"
+                                    }
+                                },
+                                {
+                                    "key": "messaging.operation.name",
+                                    "value": {
+                                        "stringValue": "process"
+                                    }
+                                }
+                            ],
+                            "status": {}
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

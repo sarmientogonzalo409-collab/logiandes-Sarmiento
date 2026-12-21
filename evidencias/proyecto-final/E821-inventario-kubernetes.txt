@@ -1,0 +1,80 @@
+=== E821 INVENTARIO KUBERNETES ===
+2026-12-19T23:58:59-05:00
+=== VERSION KIND ===
+kind v0.33.0 go1.26.7 linux/amd64
+=== CLUSTER ===
+logiandes
+=== NODOS ===
+NAME                      STATUS   ROLES           AGE     VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION                              CONTAINER-RUNTIME
+logiandes-control-plane   Ready    control-plane   6d16h   v1.37.0   172.21.0.2    <none>        Debian GNU/Linux 13 (trixie)   6.18.58.1-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+=== HELM ===
+NAME              	NAMESPACE  	REVISION	UPDATED                                	STATUS  	CHART                       	APP VERSION
+keda              	keda       	2       	2026-12-18 23:06:50.352385309 -0500 -05	deployed	keda-2.21.2                 	2.21.2     
+metrics-server    	kube-system	1       	2026-12-18 22:05:25.551647591 -0500 -05	deployed	metrics-server-3.14.0       	0.9.0      
+monitoring        	monitoring 	4       	2026-12-18 23:45:15.387906879 -0500 -05	deployed	kube-prometheus-stack-96.8.2	v0.96.0    
+prometheus-adapter	monitoring 	1       	2026-12-18 22:50:59.221846345 -0500 -05	deployed	prometheus-adapter-5.5.0    	v0.12.0    
+=== VOLUMENES ===
+NAME                                       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM                                               STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+pvc-70172c9a-781a-4f33-93b8-ee231a0d9546   5Gi        RWO            Delete           Bound    logiandes/persistence-logiandes-rabbitmq-server-2   standard       <unset>                          6d16h
+pvc-7100444d-7326-424d-957d-0ddae0a6f7ef   5Gi        RWO            Delete           Bound    logiandes/persistence-logiandes-rabbitmq-server-0   standard       <unset>                          6d16h
+pvc-f2871ceb-1a8c-480f-bdbb-429865eed6ec   5Gi        RWO            Delete           Bound    logiandes/persistence-logiandes-rabbitmq-server-1   standard       <unset>                          6d16h
+NAMESPACE   NAME                                      STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+logiandes   persistence-logiandes-rabbitmq-server-0   Bound    pvc-7100444d-7326-424d-957d-0ddae0a6f7ef   5Gi        RWO            standard       <unset>                 6d16h
+logiandes   persistence-logiandes-rabbitmq-server-1   Bound    pvc-f2871ceb-1a8c-480f-bdbb-429865eed6ec   5Gi        RWO            standard       <unset>                 6d16h
+logiandes   persistence-logiandes-rabbitmq-server-2   Bound    pvc-70172c9a-781a-4f33-93b8-ee231a0d9546   5Gi        RWO            standard       <unset>                 6d16h
+=== RECURSOS RESERVADOS ===
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests      Limits
+  --------           --------      ------
+  cpu                5725m (71%)   23350m (291%)
+  memory             6722Mi (67%)  16072Mi (161%)
+  ephemeral-storage  0 (0%)        0 (0%)
+  hugepages-1Gi      0 (0%)        0 (0%)
+  hugepages-2Mi      0 (0%)        0 (0%)
+Events:              <none>
+=== MEMORIA WSL ===
+               total        used        free      shared  buff/cache   available
+Mem:           9.7Gi       5.8Gi       200Mi       329Mi       4.3Gi       3.9Gi
+Swap:          4.0Gi        33Mi       4.0Gi
+=== CONSUMO KUBERNETES ===
+NAME                      CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+logiandes-control-plane   951m         11%      5363Mi          53%         
+NAMESPACE            NAME                                                   CPU(cores)   MEMORY(bytes)   
+kube-system          kube-apiserver-logiandes-control-plane                 98m          758Mi           
+monitoring           monitoring-grafana-54cbc4595b-45h2x                    13m          637Mi           
+logiandes            keycloak-579587f56-dwpsd                               4m           555Mi           
+monitoring           prometheus-monitoring-kube-prometheus-prometheus-0     14m          283Mi           
+kube-system          kube-controller-manager-logiandes-control-plane        16m          136Mi           
+logiandes            logiandes-rabbitmq-server-1                            8m           135Mi           
+logiandes            logiandes-rabbitmq-server-0                            7m           130Mi           
+logiandes            logiandes-rabbitmq-server-2                            8m           124Mi           
+istio-system         istiod-54cc7597d8-l67s2                                3m           118Mi           
+logiandes            pedidos-7cfbbc586-2mh7p                                53m          107Mi           
+logiandes            gateway-6ff4b7f9fb-f8rzc                               3m           100Mi           
+logiandes            pedidos-7cfbbc586-xqzmx                                58m          98Mi            
+logiandes            pedidos-7cfbbc586-wvhhh                                42m          94Mi            
+kube-system          etcd-logiandes-control-plane                           35m          92Mi            
+logiandes            facturacion-74b46cb67-jsdm2                            56m          86Mi            
+logiandes            despacho-547df9dfbf-xdgkm                              30m          85Mi            
+keda                 keda-operator-6f4d94f8dd-vmfjg                         4m           79Mi            
+logiandes            credito-b88dc888f-gpfgp                                25m          76Mi            
+logiandes            rastreo-7ffbd56f7f-bk89n                               61m          68Mi            
+logiandes            outbox-5879b9b58-95qcc                                 96m          66Mi            
+monitoring           prometheus-adapter-5f7f7d46fb-kqgjq                    4m           65Mi            
+logiandes            orquestador-7464c66fbb-vnpgm                           56m          65Mi            
+keda                 keda-operator-metrics-apiserver-7f65c9b555-mp4ld       3m           62Mi            
+monitoring           monitoring-kube-state-metrics-59cc8d989-j55lx          2m           61Mi            
+cert-manager         cert-manager-cainjector-b7d8cdb95-x4qms                1m           57Mi            
+kube-system          kube-scheduler-logiandes-control-plane                 7m           54Mi            
+kube-system          metrics-server-5dc477fc46-68qkx                        3m           49Mi            
+keda                 keda-admission-webhooks-869965f8c-prpz5                3m           48Mi            
+cert-manager         cert-manager-64497b768f-jmjcv                          1m           43Mi            
+rabbitmq-system      rabbitmq-cluster-operator-5cf579ddf6-tnwr9             2m           42Mi            
+monitoring           monitoring-kube-prometheus-operator-6c89f8f864-ktpzt   4m           40Mi            
+kube-system          coredns-559f6c778d-hp524                               2m           39Mi            
+local-path-storage   local-path-provisioner-75f7fc7dc5-pck4f                1m           34Mi            
+kube-system          kube-proxy-hpvs8                                       1m           33Mi            
+kube-system          coredns-559f6c778d-b4l4z                               2m           31Mi            
+kube-system          kindnet-vwdl5                                          1m           29Mi            
+cert-manager         cert-manager-webhook-58fc97f776-qgwhn                  1m           27Mi            

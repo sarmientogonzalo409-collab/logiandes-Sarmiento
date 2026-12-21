@@ -1,0 +1,11 @@
+===== VALIDACION SERVER DRY RUN LOKI =====
+2026-12-20T12:26:46-05:00
+serviceaccount/loki created (server dry run)
+configmap/loki created (server dry run)
+configmap/loki-runtime created (server dry run)
+clusterrole.rbac.authorization.k8s.io/loki-clusterrole created (server dry run)
+clusterrolebinding.rbac.authorization.k8s.io/loki-clusterrolebinding created (server dry run)
+service/loki-memberlist created (server dry run)
+service/loki-headless created (server dry run)
+service/loki created (server dry run)
+statefulset.apps/loki created (server dry run)

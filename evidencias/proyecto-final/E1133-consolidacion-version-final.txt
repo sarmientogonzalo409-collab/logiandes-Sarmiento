@@ -1,0 +1,57 @@
+===== CONSOLIDACION VERSION FINAL =====
+2026-12-20T20:01:31-05:00
+===== ACTUALIZACION GENERADOR =====
+===== ACTUALIZACION NETWORK TEST =====
+===== ACTUALIZACION ESQUEMA SQL =====
+COLUMNA TRACE_CONTEXT INCORPORADA
+===== VALIDACION GENERADOR =====
+GENERADO: k8s/apps/pedidos-deployment.json
+GENERADO: k8s/apps/outbox-deployment.json
+GENERADO: k8s/apps/rastreo-deployment.json
+GENERADO: k8s/apps/facturacion-worker-deployment.json
+GENERADO: k8s/apps/facturacion-deployment.json
+GENERADO: k8s/apps/notificaciones-deployment.json
+GENERADO: k8s/apps/orquestador-deployment.json
+GENERADO: k8s/apps/credito-deployment.json
+GENERADO: k8s/apps/despacho-deployment.json
+TOTAL DEPLOYMENTS: 9
+===== VERSIONES ACTUALIZADAS =====
+118:        "image": "logiandes-services:8.0.0",
+268:        app["image"] = "logiandes-services:8.0.0"
+===== ESQUEMA ACTUALIZADO =====
+CREATE TABLE IF NOT EXISTS tarea5.outbox (
+    message_id UUID PRIMARY KEY,
+    pedido_id UUID NOT NULL REFERENCES tarea5.pedidos(id),
+    exchange VARCHAR(100) NOT NULL,
+    routing_key VARCHAR(100) NOT NULL,
+    payload JSONB NOT NULL,
+    trace_context JSONB NOT NULL DEFAULT '{}'::jsonb,
+    creado_en TIMESTAMPTZ NOT NULL DEFAULT now(),
+    publicado_en TIMESTAMPTZ,
+    intentos INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE INDEX IF NOT EXISTS idx_outbox_pendientes
+===== CAMBIOS REALIZADOS =====
+ .gitignore                                  |  18 ++++
+ README.md                                   | 126 ++++++++++++++++++++++++++++
+ data/compose.backup.yaml                    |   4 +
+ k8s/apps/credito-deployment.json            |   2 +-
+ k8s/apps/despacho-deployment.json           |   2 +-
+ k8s/apps/facturacion-deployment.json        |   2 +-
+ k8s/apps/facturacion-worker-deployment.json |   2 +-
+ k8s/apps/notificaciones-deployment.json     |   2 +-
+ k8s/apps/orquestador-deployment.json        |   2 +-
+ k8s/apps/outbox-deployment.json             |   2 +-
+ k8s/apps/pedidos-deployment.json            |   2 +-
+ k8s/apps/rastreo-deployment.json            |   2 +-
+ security/scripts/generate_deployments.py    |   4 +-
+ services/common/consumer.py                 |  59 ++++++++++++-
+ services/common/messages.py                 |   9 +-
+ services/facturacion/app.py                 |   5 ++
+ services/outbox/relay.py                    | 108 +++++++++++++++++-------
+ services/pedidos/app.py                     |  11 ++-
+ services/requirements.txt                   |   2 +
+ services/sql/001_init_tarea5.sql            |   1 +
+ 20 files changed, 320 insertions(+), 45 deletions(-)
+RESULTADO: CONSOLIDACION VERSION FINAL OK

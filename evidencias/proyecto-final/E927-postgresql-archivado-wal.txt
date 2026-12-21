@@ -1,0 +1,30 @@
+===== VALIDACION POSTGRESQL PATRONI =====
+2026-12-20T11:17:10-05:00
+===== POSTGRESQL PG1 =====
+ en_recuperacion |   rol   
+-----------------+---------
+ f               | PRIMARY
+(1 row)
+
+===== POSTGRESQL PG2 =====
+ en_recuperacion |   rol   
+-----------------+---------
+ t               | REPLICA
+(1 row)
+
+===== POSTGRESQL PG3 =====
+ en_recuperacion |   rol   
+-----------------+---------
+ t               | REPLICA
+(1 row)
+
+===== CONFIGURACION PATRONI =====
+/etc/patroni
+/etc/patroni/patroni.yml
+find: '/etc/ssl/private': Permission denied
+===== ESTADO ARCHIVADO WAL =====
+ archived_count |    last_archived_wal     |      last_archived_time       | failed_count | last_failed_wal  |       last_failed_time        
+----------------+--------------------------+-------------------------------+--------------+------------------+-------------------------------
+             59 | 00000010000000020000000F | 2026-12-20 16:15:52.271172+00 |          120 | 00000010.history | 2026-12-20 16:10:00.577304+00
+(1 row)
+

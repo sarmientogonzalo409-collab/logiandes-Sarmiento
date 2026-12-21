@@ -1,0 +1,86 @@
+===== COMPOSE RESTORE FINAL =====
+services:
+  restore-final:
+    image: logiandes/postgres-patroni:1.0
+    hostname: restore-final
+    restart: "no"
+
+    entrypoint:
+      - /bin/sh
+      - -c
+
+    command:
+      - "sleep infinity"
+
+    env_file:
+      - .env.repo2
+
+    volumes:
+      - restore-final-data:/var/lib/postgresql/data
+      - ./pgbackrest/restore-repo2.conf:/etc/pgbackrest/pgbackrest.conf:ro
+      - ../storage/tls/ca/ca.crt:/etc/pgbackrest/storage-ca.crt:ro
+      - restore-final-spool:/var/spool/pgbackrest
+      - restore-final-logs:/var/log/pgbackrest
+
+    networks:
+      - data-net
+
+volumes:
+  restore-final-data:
+  restore-final-spool:
+  restore-final-logs:
+===== RESTAURACION ANTERIOR =====
+=== E815 RESTAURACION PROYECTO FINAL ===
+Inicio: 2026-12-19T23:37:14-05:00
+2026-12-20 04:37:14.577 P00   INFO: restore command begin 2.50: --archive-mode=off --exec-id=33-f5af5050 --log-level-console=info --log-level-file=detail --log-path=/var/log/pgbackrest --pg1-path=/var/lib/postgresql/data/pgdata --process-max=2 --repo=2 --repo2-cipher-pass=<redacted> --repo2-cipher-type=aes-256-cbc --repo2-path=/pgbackrest --repo2-s3-bucket=pg-backups --repo2-s3-endpoint=s3-storage --repo2-s3-key=<redacted> --repo2-s3-key-secret=<redacted> --repo2-s3-region=us-east-1 --repo2-s3-uri-style=path --repo2-storage-ca-file=/etc/pgbackrest/storage-ca.crt --repo2-storage-port=9000 --repo2-storage-verify-tls --repo2-type=s3 --set=20261220-043451F --stanza=logiandes --target-action=promote --type=immediate
+2026-12-20 04:37:14.624 P00   INFO: repo2: restore backup set 20261220-043451F, recovery will start at 2026-12-20 04:34:51
+2026-12-20 04:37:25.671 P00   INFO: write updated /var/lib/postgresql/data/pgdata/postgresql.auto.conf
+2026-12-20 04:37:25.680 P00   INFO: restore global/pg_control (performed last to ensure aborted restores cannot be started)
+2026-12-20 04:37:25.682 P00   INFO: restore size = 235.4MB, file total = 2137
+2026-12-20 04:37:25.683 P00   INFO: restore command end: completed successfully (11108ms)
+Fin: 2026-12-19T23:37:25-05:00
+Duracion segundos: 11
+Codigo de salida: 0
+===== TIEMPO RECUPERACION ANTERIOR =====
+=== TIEMPO DE RECUPERACION ===
+2026-12-19T23:38:18-05:00
+Tiempo total observado: 64 segundos
+===== VALIDACION INTEGRIDAD ANTERIOR =====
+=== E818 VALIDACION DE INTEGRIDAD ===
+2026-12-19T23:38:48-05:00
+=== COMPARACION DE CONTEOS ===
+OK: Conteos identicos
+=== COMPARACION SHA256 ===
+OK: Hashes SHA256 identicos
+=== TOTAL REGISTROS RESTAURADOS ===
+783367
+===== RECUPERACION WAL ANTERIOR =====
+=== E819 RECUPERACION WAL ===
+2026-12-19T23:39:41-05:00
+2026-12-20 04:37:46.316 UTC [64] LOG:  starting backup recovery with redo LSN 1/D1000028, checkpoint LSN 1/D1000060, on timeline ID 15
+2026-12-20 04:37:46.350 UTC [64] LOG:  restored log file "0000000F.history" from archive
+2026-12-20 04:37:46.441 UTC [64] LOG:  restored log file "0000000F00000001000000D1" from archive
+2026-12-20 04:37:46.567 UTC [64] LOG:  restored log file "0000000F00000001000000D2" from archive
+2026-12-20 04:37:46.605 UTC [64] LOG:  completed backup recovery with redo LSN 1/D1000028 and end LSN 1/D2000088
+2026-12-20 04:37:46.605 UTC [64] LOG:  consistent recovery state reached at 1/D2000088
+2026-12-20 04:37:46.687 UTC [64] LOG:  restored log file "0000000F00000001000000D2" from archive
+2026-12-20 04:37:46.731 UTC [64] LOG:  selected new timeline ID: 16
+2026-12-20 04:37:46.822 UTC [64] LOG:  restored log file "0000000F.history" from archive
+2026-12-20 04:37:46.826 UTC [64] LOG:  archive recovery complete
+2026-12-20 04:37:46.852 UTC [61] LOG:  database system is ready to accept connections
+=== ESTADO POSTGRESQL RESTAURADO ===
+ pg_is_in_recovery | pg_last_wal_replay_lsn 
+-------------------+------------------------
+ f                 | 1/D2000088
+(1 row)
+
+ archive_mode 
+--------------
+ off
+(1 row)
+
+ listen_addresses 
+------------------
+ 
+(1 row)
+

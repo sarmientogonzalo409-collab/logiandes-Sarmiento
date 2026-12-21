@@ -1,0 +1,226 @@
+===== INVENTARIO DOCUMENTACION =====
+2026-12-20T11:58:54-05:00
+GUIA_GITHUB.md
+LEEME_PRIMERO.md
+README.md
+adr/0004-modo-de-replicacion.md
+adr/0005-residencia-de-datos.md
+adr/0006-coordinacion-saga.md
+adr/0007-malla-de-servicios.md
+adr/0008-estrategia-de-escalado.md
+adr/0008-validacion-jwt.md
+adr/0009-nivel-paranoia-waf.md
+adr/ADR-001-estilo-arquitectonico.md
+adr/ADR-002-recuperacion-desastres.md
+adr/ADR-003-modelo-despliegue.md
+adr/ADR-004-migracion-azure.md
+data/README.md
+diagramas/arquitectura-datos-tarea3.mmd
+diagramas/arquitectura-mensajeria-tarea5.mmd
+diagramas/arquitectura-seguridad-tarea6.mmd
+diagramas/arquitectura-storage-tarea4.mmd
+diagramas/contenedores-tarea5.mmd
+diagramas/contenedores.mmd
+diagramas/contexto.mmd
+diagramas/despliegue-azure.mmd
+diagramas/secuencia-saga-tarea5.mmd
+informe/Sarmiento_Gonzalo_Tarea1.pdf
+informe/Sarmiento_Gonzalo_Tarea2.pdf
+informe/Sarmiento_Gonzalo_Tarea3.pdf
+informe/Sarmiento_Gonzalo_Tarea4.pdf
+informe/Sarmiento_Gonzalo_Tarea5.pdf
+informe/Sarmiento_Gonzalo_Tarea7.pdf
+informe/WELL_ARCHITECTED_TAREA5.md
+messaging/CATALOGO_EVENTOS.md
+security/INDICE-EVIDENCIAS.md
+security/REPRODUCIBILIDAD.md
+security/keycloak/ANALISIS-JDBC.md
+security/stride/ANALISIS-AUTORIZACION.md
+security/stride/ANALISIS-MTLS.md
+security/stride/ANALISIS-RATE-LIMITING.md
+security/stride/ANALISIS-WAF.md
+security/stride/STRIDE-FINAL.md
+security/stride/STRIDE-INICIAL.md
+security/stride/WELL-ARCHITECTED-SEGURIDAD.md
+storage/POLITICA_RETENCION.md
+storage/README.md
+storage/evidencias-tarea4/README.md
+===== DIRECTORIOS PRINCIPALES =====
+adr/
+chaos/
+data/
+diagramas/
+docs/
+evidencias/
+informe/
+infra/
+k8s/
+load/
+messaging/
+observability/
+scaling/
+scripts/
+security/
+services/
+storage/
+===== README PRINCIPAL =====
+# LogiAndes: propuesta de arquitectura de solución
+
+## Información académica
+
+| Campo | Descripción |
+|---|---|
+| Proyecto | LogiAndes |
+| Estudiante | Gonzalo Sarmiento |
+| Actividad | Tarea 1 – Diseño de arquitectura inicial y evaluación Well-Architected |
+| Tipo de documento | Propuesta académica de arquitectura |
+
+## 1. Descripción del proyecto
+
+LogiAndes es un caso de estudio orientado al diseño de una solución tecnológica para apoyar los procesos de una empresa comercial y logística. La propuesta define una arquitectura inicial en la nube, considerando la disponibilidad de los servicios, la protección de la información, la continuidad operativa, la capacidad de evolución y la mantenibilidad de la solución.
+
+## 2. Objetivo del repositorio
+
+Centralizar los artefactos técnicos y académicos que sustentan la propuesta de arquitectura: informe principal, diagramas de arquitectura basados en C4 y registros de decisiones arquitectónicas (ADR).
+
+## 3. Estructura del repositorio
+
+```text
+LogiAndes_Tarea1/
+├── adr/
+│   ├── ADR-001-estilo-arquitectonico.md
+│   ├── ADR-002-recuperacion-desastres.md
+│   └── ADR-003-modelo-despliegue.md
+├── diagramas/
+│   ├── contexto.mmd
+│   └── contenedores.mmd
+├── informe/
+│   └── Sarmiento_Gonzalo_Tarea1.pdf
+├── README.md
+├── GUIA_GITHUB.md
+└── .gitignore
+```
+
+## 4. Artefactos de arquitectura
+
+- **Informe académico:** presenta el alcance, las características arquitectónicas, los indicadores SLI/SLO, objetivos de recuperación, evaluación Well-Architected, conclusiones y próximos pasos.
+- **Modelo C4 – Contexto:** representa el sistema LogiAndes, sus actores y las relaciones con sistemas externos.
+- **Modelo C4 – Contenedores:** describe los principales bloques de software, sus responsabilidades y relaciones.
+- **ADR-001 – Estilo arquitectónico:** documenta la selección del estilo arquitectónico y sus compensaciones.
+- **ADR-002 – Recuperación ante desastres:** registra las decisiones relacionadas con continuidad y recuperación.
+- **ADR-003 – Modelo de despliegue:** describe el enfoque de despliegue propuesto y sus consideraciones.
+
+Los diagramas se encuentran en formato Mermaid (`.mmd`) y pueden visualizarse directamente en GitHub o mediante [Mermaid Live Editor](https://mermaid.live/).
+
+## 5. Consideraciones y supuestos
+
+Este repositorio contiene un diseño de referencia con fines académicos; no representa una infraestructura desplegada ni evidencia de pruebas operativas. Los valores de SLI/SLO, RTO/RPO y disponibilidad son objetivos de diseño que deberán validarse mediante pruebas, monitoreo y datos reales de operación.
+
+La selección de regiones de nube indicada en el informe constituye un supuesto técnico de la propuesta. Antes de procesar información personal real, deberán evaluarse los requisitos legales, regulatorios y de privacidad aplicables en Ecuador, incluidas las condiciones para transferencias internacionales de datos.
+
+## 6. Repositorio y entrega
+
+**Repositorio Git:** [LogiAndes – Gonzalo Sarmiento](https://github.com/sarmientogonzalo409-collab/logiandes-Sarmiento)
+
+El informe final está disponible en `informe/Sarmiento_Gonzalo_Tarea1.pdf`. Para la entrega académica, debe cargarse ese documento en el aula virtual con el nombre `Sarmiento_Gonzalo_Tarea1.pdf`, de acuerdo con las indicaciones de la actividad.
+
+---
+
+# Tarea 2 - Infraestructura como codigo
+
+## Objetivo
+
+Implementar y validar una infraestructura de nube
+automatizada, segura y tolerante a fallos para LogiAndes.
+
+## Tecnologias utilizadas
+
+- Microsoft Azure for Students.
+- OpenTofu 1.13.11.
+- AzureRM 4.81.0.
+- Ubuntu Server 24.04 LTS.
+- HAProxy.
+- Python 3.
+- TFLint.
+- Gitleaks.
+- Azure CLI.
+
+## Arquitectura implementada
+
+La infraestructura se despliega en Chile Central
+y contempla:
+
+- Una red virtual 10.0.0.0/16.
+- Una subred publica.
+- Dos subredes privadas de aplicaciones.
+- Una subred aislada de datos.
+- Dos servidores de aplicacion en diferentes zonas.
+- Un servidor bastion con HAProxy.
+- Grupos de seguridad con denegacion por defecto.
+- Acceso SSH mediante llaves.
+- Backend remoto cifrado en Azure Blob Storage.
+
+## Estructura del proyecto
+
+| Directorio | Descripcion |
+|---|---|
+| adr/ | Decisiones de arquitectura |
+| diagramas/ | Diagramas de la solucion |
+| infra/envs/dev/ | Configuracion del entorno DEV |
+| infra/modules/network/ | Modulo de red y seguridad |
+| infra/modules/compute/ | Modulo de maquinas virtuales |
+| scripts/ | Monitoreo de disponibilidad |
+| informe/ | Informes academicos |
+
+## Procedimiento de despliegue
+
+1. Autenticarse en Azure mediante Azure CLI.
+2. Preparar el almacenamiento remoto y sus permisos.
+3. Configurar el backend correspondiente.
+4. Crear terraform.tfvars desde el archivo de ejemplo.
+5. Configurar la variable TF_VAR_state_passphrase.
+6. Ejecutar tofu init.
+7. Ejecutar tofu fmt -check -recursive.
+8. Ejecutar tofu validate.
+9. Ejecutar TFLint y Gitleaks.
+10. Ejecutar tofu plan y revisar los cambios.
+11. Ejecutar tofu apply con el plan aprobado.
+
+## Resultados de la implementacion
+
+| Indicador | Resultado |
+|---|---:|
+| Recursos desplegados | 40 |
+| Maquinas virtuales | 3 |
+| Zonas de disponibilidad de aplicaciones | 2 |
+| Solicitudes HTTP | 240 |
+| Solicitudes exitosas | 234 |
+| Solicitudes fallidas | 6 |
+| Disponibilidad experimental | 97,50% |
+| Deteccion desde orden de apagado | 18,05 s |
+| Recuperacion desde orden de encendido | 26,15 s |
+| Versiones del estado observadas | 37 |
+
+## Seguridad
+
+- Cifrado del estado y planes mediante AES-GCM.
+- Derivacion de clave mediante PBKDF2.
+- Bloqueo remoto mediante Azure Blob Lease.
+- Versionado del estado remoto.
+- Autenticacion SSH mediante llave publica.
+- Acceso root y contrasenas deshabilitados en la
+  configuracion SSH de las aplicaciones.
+- Segmentacion de red mediante NSG.
+
+## Limitaciones
+
+El bastion y HAProxy comparten una maquina virtual
+debido a las restricciones de cuota de la suscripcion.
+
+La tolerancia a fallos demostrada corresponde a la capa
+de aplicaciones, no al balanceador de carga.
+
+La disponibilidad obtenida corresponde exclusivamente
+a la ventana experimental de monitoreo.
+
+La subred de datos se encuentra reservada para una

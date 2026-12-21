@@ -1,0 +1,150 @@
+flowchart TB
+
+    CLIENTE["Clientes corporativos / Portal auditor"]
+
+    subgraph K8S["Kubernetes Kind - 3 nodos"]
+
+        subgraph SEGURIDAD["Seguridad perimetral e identidad"]
+            GW["Gateway HTTPS
+            Nginx + ModSecurity + OWASP CRS"]
+            KC["Keycloak
+            OAuth2 / OIDC / JWT / PKCE"]
+        end
+
+        subgraph MESH["Istio - mTLS STRICT"]
+            PED["Pedidos API - HPA 2 a 3"]
+            OUT["Transactional Outbox"]
+            ORQ["Orquestador SAGA"]
+            CRE["Credito"]
+            DES["Despacho"]
+            FAC["Facturacion API"]
+            FACW["Facturacion Worker - KEDA"]
+            RAS["Rastreo - KEDA"]
+            NOT["Notificaciones - KEDA"]
+        end
+
+        subgraph RMQ["RabbitMQ - 3 nodos"]
+            R1["RabbitMQ 0"]
+            R2["RabbitMQ 1"]
+            R3["RabbitMQ 2"]
+            Q["30 colas Quorum
+            Retry / DLQ"]
+            R1 --- R2
+            R2 --- R3
+            R3 --- R1
+            R1 --- Q
+            R2 --- Q
+            R3 --- Q
+        end
+
+        subgraph OBS["Observabilidad"]
+            PROM["Prometheus"]
+            GRAF["Grafana - 22 paneles"]
+            MS["Metrics Server"]
+            PA["Prometheus Adapter"]
+            HPA["HPA"]
+            KEDA["KEDA"]
+        end
+    end
+
+    subgraph DATOS["Capa de datos - Docker"]
+        HAP["HAProxy PostgreSQL"]
+
+        PG1["PostgreSQL / Patroni PG1"]
+        PG2["PostgreSQL / Patroni PG2"]
+        PG3["PostgreSQL / Patroni PG3"]
+
+        HAP --> PG1
+        HAP --> PG2
+        HAP --> PG3
+
+        PG1 <-.-> PG2
+        PG2 <-.-> PG3
+        PG3 <-.-> PG1
+
+        PGB["pgBackRest
+        FULL / DIFF / WAL"]
+    end
+
+    subgraph STORAGE["Almacenamiento cifrado"]
+        S3LOCAL["MinIO independiente
+        Repositorio 1"]
+
+        S3HAP["HAProxy S3"]
+
+        M1["MinIO 1"]
+        M2["MinIO 2"]
+        M3["MinIO 3"]
+        M4["MinIO 4"]
+
+        KES["KES"]
+        VAULT["Vault - Raft"]
+
+        S3HAP --> M1
+        S3HAP --> M2
+        S3HAP --> M3
+        S3HAP --> M4
+
+        M1 --> KES
+        M2 --> KES
+        M3 --> KES
+        M4 --> KES
+
+        KES --> VAULT
+    end
+
+    CLIENTE -->|HTTPS| GW
+    GW --> KC
+    GW --> PED
+    PED -->|JWKS| KC
+    PED -->|mTLS| FAC
+    PED -->|PostgreSQL TLS| HAP
+
+    OUT --> HAP
+    OUT -->|AMQP TLS| Q
+
+    Q <--> ORQ
+    Q <--> CRE
+    Q <--> DES
+    Q <--> FACW
+    Q <--> RAS
+    Q <--> NOT
+
+    ORQ --> HAP
+    CRE --> HAP
+    DES --> HAP
+    FAC --> HAP
+    FACW --> HAP
+    RAS --> HAP
+    NOT --> HAP
+
+    PG1 -.-> PGB
+    PG2 -.-> PGB
+    PG3 -.-> PGB
+
+    PGB -->|Repositorio 1| S3LOCAL
+    PGB -->|Repositorio 2| S3HAP
+
+    PROM -.-> MESH
+    PROM -.-> RMQ
+
+    PROM --> GRAF
+    PROM --> PA
+    PA --> HPA
+    MS --> HPA
+    HPA -.-> PED
+
+    RMQ -.-> KEDA
+    KEDA -.-> FACW
+    KEDA -.-> NOT
+    KEDA -.-> RAS
+
+    classDef security fill:#dbeafe,stroke:#2563eb,color:#111827
+    classDef data fill:#dcfce7,stroke:#16a34a,color:#111827
+    classDef monitor fill:#fef3c7,stroke:#d97706,color:#111827
+    classDef service fill:#f1f5f9,stroke:#64748b,color:#111827
+
+    class GW,KC,KES,VAULT security
+    class PG1,PG2,PG3,PGB,M1,M2,M3,M4,S3LOCAL,HAP,S3HAP data
+    class PROM,GRAF,MS,PA,HPA,KEDA monitor
+    class PED,OUT,ORQ,CRE,DES,FAC,FACW,RAS,NOT service

@@ -1,0 +1,52 @@
+===== RECUPERACION MINIO Y KES =====
+2026-12-20T11:11:27-05:00
+===== ESTADO CONTENEDORES =====
+NAMES                            STATUS
+logiandes-storage-minio4-1       Up 19 seconds
+logiandes-storage-minio2-1       Up 21 seconds
+logiandes-storage-minio1-1       Up 23 seconds
+logiandes-storage-minio3-1       Up 17 seconds
+logiandes-storage-kes-1          Up 49 seconds
+logiandes-storage-vault-1        Up 2 hours
+logiandes-storage-s3-storage-1   Up 2 hours
+===== LOGS KES =====
+Error: Error making API request.
+
+URL: PUT https://vault:8200/v1/auth/approle/login
+Code: 503. Errors:
+
+* Vault is sealed
+Error: Error making API request.
+
+URL: PUT https://vault:8200/v1/auth/approle/login
+Code: 503. Errors:
+
+* Vault is sealed
+Version                           2025-03-12T09-35-18Z    commit=3516828509b215fe55dde6676f219f79f101aea8
+Runtime                           go1.24.1 linux/amd64    compiler=gc
+License                           AGPLv3                  https://www.gnu.org/licenses/agpl-3.0.html
+Copyright                         MinIO, Inc.  2015-2026  https://min.io
+
+KMS                               Hashicorp Vault: https://vault:8200
+API                               · https://127.0.0.1:7373
+            · https://10.0.21.51:7373
+
+Docs                              https://min.io/docs/kes
+
+Admin                             003f48944519258b0c457990da4131ba630131ba4881e86d68045842c3f169c1
+Logs                              error=stderr level=INFO
+
+=> Server is up and running...
+
+
+===== MINIO 1 =====
+Estado=running Reinicios=135 ExitCode=0
+
+===== MINIO 2 =====
+Estado=running Reinicios=135 ExitCode=0
+
+===== MINIO 3 =====
+Estado=running Reinicios=135 ExitCode=0
+
+===== MINIO 4 =====
+Estado=running Reinicios=135 ExitCode=0

@@ -1,0 +1,42 @@
+===== RESULTADO FINAL RETRY DLQ =====
+2026-12-20T11:00:32-05:00
+Timeout: 60.0 seconds ...
+Listing queues for vhost logiandes ...
+name	type	messages_ready	messages_unacknowledged	consumers
+despacho.retry.120s	quorum	0	0	0
+despacho.retry.5s	quorum	0	0	0
+despacho.dlq	quorum	0	0	0
+orquestador.q	quorum	0	0	1
+facturacion.q	quorum	0	0	0
+rastreo.dlq	quorum	0	0	0
+rastreo.retry.120s	quorum	0	0	0
+rastreo.retry.30s	quorum	1	0	0
+notificaciones.q	quorum	0	0	0
+rastreo.q	quorum	0	0	1
+notificaciones.retry.30s	quorum	0	0	0
+despacho.retry.30s	quorum	0	0	0
+notificaciones.dlq	quorum	0	0	0
+credito.retry.5s	quorum	0	0	0
+facturacion.dlq	quorum	0	0	0
+despacho.q	quorum	0	0	1
+credito.retry.120s	quorum	0	0	0
+facturacion.retry.5s	quorum	0	0	0
+notificaciones.retry.5s	quorum	0	0	0
+notificaciones.retry.120s	quorum	0	0	0
+credito.retry.30s	quorum	0	0	0
+credito.q	quorum	0	0	1
+orquestador.retry.5s	quorum	0	0	0
+facturacion.retry.120s	quorum	0	0	0
+orquestador.retry.120s	quorum	0	0	0
+facturacion.retry.30s	quorum	0	0	0
+rastreo.retry.5s	quorum	0	0	0
+orquestador.retry.30s	quorum	0	0	0
+credito.dlq	quorum	0	0	0
+orquestador.dlq	quorum	0	0	0
+===== ESTADO FINAL COLAS RASTREO =====
+2026-12-20T11:01:37-05:00
+rastreo.dlq	quorum	0	0	0
+rastreo.retry.120s	quorum	1	0	0
+rastreo.retry.30s	quorum	0	0	0
+rastreo.q	quorum	0	0	1
+rastreo.retry.5s	quorum	0	0	0

@@ -1,0 +1,40 @@
+===== SCRIPTS ALMACENAMIENTO =====
+total 48K
+-rwxr-xr-x 1 gonzo gonzo 1.4K Dec  6 20:50 configure_kes.sh
+-rwxr-xr-x 1 gonzo gonzo 3.7K Dec  6 20:39 configure_vault.sh
+-rwxr-xr-x 1 gonzo gonzo  549 Dec  6 20:03 create_iam_aliases.sh
+-rwxr-xr-x 1 gonzo gonzo  949 Dec  6 20:02 create_iam_users.sh
+-rwxr-xr-x 1 gonzo gonzo 2.6K Dec  6 19:31 generate_tls.sh
+-rwxr-xr-x 1 gonzo gonzo  304 Dec  6 20:54 kes.sh
+-rwxr-xr-x 1 gonzo gonzo  184 Dec  6 19:39 mc.sh
+-rwxr-xr-x 1 gonzo gonzo 3.6K Dec  6 20:06 test_iam.sh
+-rwxr-xr-x 1 gonzo gonzo 1.5K Dec  6 20:58 test_kes_crypto.sh
+-rwxr-xr-x 1 gonzo gonzo 1.5K Dec  6 21:10 test_key_rotation.sh
+-rwxr-xr-x 1 gonzo gonzo 1.9K Dec  6 21:05 test_sse_kms.sh
+-rwxr-xr-x 1 gonzo gonzo 1.4K Dec  6 20:36 unseal_vault.sh
+===== ARCHIVOS PGBACKREST =====
+./storage/policies/pgbackrest.json
+find: ‘./storage/secrets/mc-config/share’: Permission denied
+./storage/secrets/iam/pgbackrest.env
+./storage/evidencias/E96_Politica_PgBackRest_Ajustada.json
+./storage/evidencias/E95_Politica_PgBackRest_Original.json
+./storage/evidencias/E74_Cifrado_Metadatos_PgBackRest.txt
+./storage/evidencias/E97_Politica_PgBackRest_Aplicada.txt
+./storage/evidencias-tarea4/E96_Politica_PgBackRest_Ajustada.json
+./storage/evidencias-tarea4/E95_Politica_PgBackRest_Original.json
+./storage/evidencias-tarea4/E74_Cifrado_Metadatos_PgBackRest.txt
+./storage/evidencias-tarea4/E97_Politica_PgBackRest_Aplicada.txt
+./data/pgbackrest/pgbackrest.conf
+./data/pgbackrest/pgbackrest-tarea4.conf
+./data/compose.pgbackrest.yaml
+./data/minio/pgbackrest-policy.json
+===== EVIDENCIAS TAREA 4 =====
+evidencias/proyecto-final/E806-validacion-backups.txt
+evidencias/proyecto-final/E807-vault-kes.txt
+evidencias/proyecto-final/E911-recuperacion-vault-kes-minio.txt
+evidencias/proyecto-final/E814E-hash-post-backup.txt
+evidencias/proyecto-final/E813-pre-backup.txt
+evidencias/proyecto-final/E913-recuperacion-minio-kes.txt
+evidencias/proyecto-final/E814D-info-backup-repo2.txt
+evidencias/proyecto-final/E809-repositorios-backup.txt
+evidencias/proyecto-final/E805-recuperacion-minio.txt

@@ -1,0 +1,42 @@
+===== PROPAGACION OPENTELEMETRY OUTBOX =====
+2026-12-20T19:12:41-05:00
+             referencia             |   estado   | eventos | eventos_con_traza | trazas_distintas | pendientes 
+------------------------------------+------------+---------+-------------------+------------------+------------
+ PF-JWT-69faff85-FALLO_CONFIRMACION | CANCELADO  |      10 |                10 |                1 |          0
+ PF-JWT-69faff85-NORMAL             | CONFIRMADO |       6 |                 6 |                1 |          0
+ PF-JWT-69faff85-SIN_CREDITO        | CANCELADO  |       4 |                 4 |                1 |          0
+ PF-JWT-69faff85-SIN_VEHICULO       | CANCELADO  |       8 |                 8 |                1 |          0
+(4 rows)
+
+             referencia             |        routing_key        |             trace_id             |  parent_span_id  | publicado 
+------------------------------------+---------------------------+----------------------------------+------------------+-----------
+ PF-JWT-69faff85-FALLO_CONFIRMACION | pedido.creado.v1          | 5093021db0b7a440ce6750d0e319c95e | 343ebdec550e29e7 | t
+ PF-JWT-69faff85-FALLO_CONFIRMACION | credito.reservar.v1       | 5093021db0b7a440ce6750d0e319c95e | 6a25ce5107db7c9e | t
+ PF-JWT-69faff85-FALLO_CONFIRMACION | credito.reservado.v1      | 5093021db0b7a440ce6750d0e319c95e | b607ac572a20d889 | t
+ PF-JWT-69faff85-FALLO_CONFIRMACION | vehiculo.asignar.v1       | 5093021db0b7a440ce6750d0e319c95e | a3675c2d474f0e72 | t
+ PF-JWT-69faff85-FALLO_CONFIRMACION | vehiculo.asignado.v1      | 5093021db0b7a440ce6750d0e319c95e | 56ff02d962479837 | t
+ PF-JWT-69faff85-FALLO_CONFIRMACION | vehiculo.liberar.v1       | 5093021db0b7a440ce6750d0e319c95e | 539e13634f7758ba | t
+ PF-JWT-69faff85-FALLO_CONFIRMACION | vehiculo.liberado.v1      | 5093021db0b7a440ce6750d0e319c95e | 73edaf5ca028dc47 | t
+ PF-JWT-69faff85-FALLO_CONFIRMACION | credito.liberar.v1        | 5093021db0b7a440ce6750d0e319c95e | 5cd52ce0b6df1646 | t
+ PF-JWT-69faff85-FALLO_CONFIRMACION | credito.liberado.v1       | 5093021db0b7a440ce6750d0e319c95e | bbd8b4d9d625d2a8 | t
+ PF-JWT-69faff85-FALLO_CONFIRMACION | pedido.cancelado.v1       | 5093021db0b7a440ce6750d0e319c95e | e6333bd355a3484f | t
+ PF-JWT-69faff85-NORMAL             | pedido.creado.v1          | 422d1884a6ca6138f70c7ddc1f610bbb | b0c7c7e8264ceb77 | t
+ PF-JWT-69faff85-NORMAL             | credito.reservar.v1       | 422d1884a6ca6138f70c7ddc1f610bbb | 95487222791a4510 | t
+ PF-JWT-69faff85-NORMAL             | credito.reservado.v1      | 422d1884a6ca6138f70c7ddc1f610bbb | d8ec6193014aa073 | t
+ PF-JWT-69faff85-NORMAL             | vehiculo.asignar.v1       | 422d1884a6ca6138f70c7ddc1f610bbb | e705391e2e556c0e | t
+ PF-JWT-69faff85-NORMAL             | vehiculo.asignado.v1      | 422d1884a6ca6138f70c7ddc1f610bbb | 0aa3df8ebd6d39c0 | t
+ PF-JWT-69faff85-NORMAL             | pedido.confirmado.v1      | 422d1884a6ca6138f70c7ddc1f610bbb | 64c8ebf6a8aeb840 | t
+ PF-JWT-69faff85-SIN_CREDITO        | pedido.creado.v1          | 79caf3492e74e093002d362d7a941a9b | b17d647ae1e757b9 | t
+ PF-JWT-69faff85-SIN_CREDITO        | credito.reservar.v1       | 79caf3492e74e093002d362d7a941a9b | 750226d6ac116211 | t
+ PF-JWT-69faff85-SIN_CREDITO        | credito.rechazado.v1      | 79caf3492e74e093002d362d7a941a9b | 945f3ec41e7ce269 | t
+ PF-JWT-69faff85-SIN_CREDITO        | pedido.cancelado.v1       | 79caf3492e74e093002d362d7a941a9b | 47ba6237508c7c30 | t
+ PF-JWT-69faff85-SIN_VEHICULO       | pedido.creado.v1          | 5f81a2c17723d72c6349a28e947b5b11 | 66267f4eb0892780 | t
+ PF-JWT-69faff85-SIN_VEHICULO       | credito.reservar.v1       | 5f81a2c17723d72c6349a28e947b5b11 | 53dcd615bd5536fb | t
+ PF-JWT-69faff85-SIN_VEHICULO       | credito.reservado.v1      | 5f81a2c17723d72c6349a28e947b5b11 | 12b96e5f40a274d7 | t
+ PF-JWT-69faff85-SIN_VEHICULO       | vehiculo.asignar.v1       | 5f81a2c17723d72c6349a28e947b5b11 | 86e126aa8349c569 | t
+ PF-JWT-69faff85-SIN_VEHICULO       | vehiculo.no_disponible.v1 | 5f81a2c17723d72c6349a28e947b5b11 | c6f3afa4812dc8e1 | t
+ PF-JWT-69faff85-SIN_VEHICULO       | credito.liberar.v1        | 5f81a2c17723d72c6349a28e947b5b11 | 8b307b4033a2ba19 | t
+ PF-JWT-69faff85-SIN_VEHICULO       | credito.liberado.v1       | 5f81a2c17723d72c6349a28e947b5b11 | 50fbd3b4dde7f664 | t
+ PF-JWT-69faff85-SIN_VEHICULO       | pedido.cancelado.v1       | 5f81a2c17723d72c6349a28e947b5b11 | ca2951426e5c8c2d | t
+(28 rows)
+

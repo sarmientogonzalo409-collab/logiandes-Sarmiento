@@ -1,0 +1,79 @@
+===== VALIDACION DEFINITIVA SSE-KMS =====
+2026-12-20T11:16:09-05:00
+======================================
+BUCKET: pg-backups
+CLAVE ESPERADA: clave-pgbackups-1
+======================================
+===== CARGA DEL OBJETO =====
+ 0 B / ? 1048576 bytes -> `pgbackrest/pg-backups/proyecto-final/sse-20261220-111609/pgbackups.bin`
+===== METADATOS DEL OBJETO =====
+Name      : pgbackups.bin
+Date      : 2026-12-20 16:16:10 UTC 
+Size      : 1.0 MiB 
+ETag      : 79e36407978faba0000798e19dcf41af-1 
+VersionID : 32a10c3f-4e9c-4e0a-92d5-0ba4fdecc750 
+Type      : file 
+Checksum  : CRC32C:RhDXGA==-1
+Encryption: SSE-KMS (arn:aws:kms:clave-pgbackups-1)
+Metadata  :
+  Content-Type: application/octet-stream 
+OK: Cifrado SSE-KMS confirmado
+OK: Clave KMS correcta
+===== RECUPERACION DEL OBJETO =====
+===== VALIDACION SHA-256 =====
+48cb6286d0958de70e87e998a5645e647b33f0b93f54eaee500cffa7112252d2  secrets/pruebas-sse/pgbackups.bin
+48cb6286d0958de70e87e998a5645e647b33f0b93f54eaee500cffa7112252d2  secrets/pruebas-sse/pgbackups-final-recuperado.bin
+OK: Integridad del objeto recuperado
+
+======================================
+BUCKET: documentos
+CLAVE ESPERADA: clave-documentos-2
+======================================
+===== CARGA DEL OBJETO =====
+ 0 B / ?  1.00 MiB / ?  7.91 MiB/s1048576 bytes -> `documentos/documentos/proyecto-final/sse-20261220-111609/documentos.bin`
+===== METADATOS DEL OBJETO =====
+Name      : documentos.bin
+Date      : 2026-12-20 16:16:12 UTC 
+Size      : 1.0 MiB 
+ETag      : 7242dce6c2fa7f355ec0b67e4317291f-1 
+VersionID : 06625342-aad1-4f66-b5fd-c4a38fdea617 
+Type      : file 
+Checksum  : CRC32C:NRcwtw==-1
+Encryption: SSE-KMS (arn:aws:kms:clave-documentos-2)
+Metadata  :
+  Content-Type: application/octet-stream 
+OK: Cifrado SSE-KMS confirmado
+OK: Clave KMS correcta
+===== RECUPERACION DEL OBJETO =====
+===== VALIDACION SHA-256 =====
+f70b0448247580084f30992c8c09c62a82dbd6d6cd0a73bb59ed48b858eb2184  secrets/pruebas-sse/documentos.bin
+f70b0448247580084f30992c8c09c62a82dbd6d6cd0a73bb59ed48b858eb2184  secrets/pruebas-sse/documentos-final-recuperado.bin
+OK: Integridad del objeto recuperado
+
+======================================
+BUCKET: evidencias
+CLAVE ESPERADA: clave-evidencias-1
+======================================
+===== CARGA DEL OBJETO =====
+ 0 B / ? 1048576 bytes -> `evidencias/evidencias/proyecto-final/sse-20261220-111609/evidencias.bin`
+===== METADATOS DEL OBJETO =====
+Name      : evidencias.bin
+Date      : 2026-12-20 16:16:14 UTC 
+Size      : 1.0 MiB 
+ETag      : 1cf0ed41e0d73a6f551fc6064175cb6b-1 
+Type      : file 
+Checksum  : CRC32C:higLIA==-1
+Encryption: SSE-KMS (arn:aws:kms:clave-evidencias-1)
+Metadata  :
+  Content-Type: application/octet-stream 
+OK: Cifrado SSE-KMS confirmado
+OK: Clave KMS correcta
+===== RECUPERACION DEL OBJETO =====
+===== VALIDACION SHA-256 =====
+5c04f7f8c9c514d4d9c50993cdb4f6de4992010edc6f93f5e02bacb5cb20b5e2  secrets/pruebas-sse/evidencias.bin
+5c04f7f8c9c514d4d9c50993cdb4f6de4992010edc6f93f5e02bacb5cb20b5e2  secrets/pruebas-sse/evidencias-final-recuperado.bin
+OK: Integridad del objeto recuperado
+
+======================================
+RESULTADO: 3/3 BUCKETS SSE-KMS VALIDADOS
+======================================

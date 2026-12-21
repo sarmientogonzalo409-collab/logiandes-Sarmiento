@@ -1,0 +1,11 @@
+===== VALIDACION IMAGEN 8.0.0 =====
+2026-12-20T19:01:37-05:00
+ID=sha256:82f54aa6e0db5c00211d56341e09277d0c8398f1a81df5efda4fc66f5d00c999 SIZE=207973774 USER=10001:10001
+===== DEPENDENCIAS =====
+No broken requirements found.
+===== VERSIONES OPENTELEMETRY =====
+opentelemetry-api 1.46.1
+opentelemetry-sdk 1.46.1
+opentelemetry-exporter-otlp-proto-http 1.46.1
+===== IMPORTACION DE MODULOS =====
+IMPORTACIONES OK

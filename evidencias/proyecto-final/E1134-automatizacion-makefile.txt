@@ -1,0 +1,61 @@
+===== CORRECCION Y VALIDACION MAKEFILE =====
+2026-12-20T20:04:04-05:00
+FORMATO GITIGNORE CORREGIDO
+===== VALIDACION DE CODIGO =====
+python3 -m py_compile security/scripts/generate_deployments.py
+python3 -m py_compile services/common/tracing.py
+python3 -m py_compile observability/slo/generate_rules.py
+python3 -m py_compile observability/grafana/generate_slo_dashboard.py
+python3 -m py_compile docs/finops/calculate_costs.py
+git diff --check
+===== SIMULACION DESPLIEGUE =====
+docker build -t logiandes-services:8.0.0 .
+kind load docker-image logiandes-services:8.0.0 --name logiandes-final
+python3 security/scripts/generate_deployments.py
+docker exec -i -u postgres logiandes-data-pg3-1 psql -X -v ON_ERROR_STOP=1 -d logi < observability/tracing/migrations/002_outbox_trace_context.sql
+kubectl --context kind-logiandes-final -n logiandes apply -f k8s/apps/
+kubectl --context kind-logiandes-final apply -f observability/grafana/loki-datasource.yaml
+kubectl --context kind-logiandes-final apply -f observability/grafana/tempo-datasource.yaml
+kubectl --context kind-logiandes-final apply -f observability/alerts/logiandes-slo.json
+kubectl --context kind-logiandes-final apply -f observability/grafana/logiandes-slo-configmap.json
+===== ESTADO ACTUAL =====
+kubectl --context kind-logiandes-final get nodes
+NAME                            STATUS   ROLES           AGE   VERSION
+logiandes-final-control-plane   Ready    control-plane   19h   v1.37.0
+logiandes-final-worker          Ready    <none>          19h   v1.37.0
+logiandes-final-worker2         Ready    <none>          19h   v1.37.0
+kubectl --context kind-logiandes-final -n logiandes get pods
+NAME                           READY   STATUS    RESTARTS       AGE
+credito-588fd589f6-g4bnn       2/2     Running   0              59m
+despacho-68697bf5b6-lj7kh      2/2     Running   0              21m
+facturacion-675975dc48-cbgt7   2/2     Running   0              58m
+gateway-744d848d7c-pxl7x       2/2     Running   0              10h
+keycloak-579587f56-hnd7f       2/2     Running   2 (11h ago)    18h
+logiandes-rabbitmq-server-0    1/1     Running   1 (11h ago)    19h
+logiandes-rabbitmq-server-1    1/1     Running   1 (11h ago)    19h
+logiandes-rabbitmq-server-2    1/1     Running   1 (11h ago)    19h
+network-test-652n7             1/1     Running   10 (54m ago)   10h
+network-test-9sxlh             1/1     Running   10 (54m ago)   10h
+network-test-rtmst             1/1     Running   10 (54m ago)   10h
+orquestador-6f95b9679f-j4mv2   2/2     Running   0              59m
+outbox-5d456bb6b7-mgq6l        2/2     Running   0              58m
+pedidos-ff4d9dcff-7sbpk        2/2     Running   0              57m
+pedidos-ff4d9dcff-hmlz7        2/2     Running   0              50m
+pedidos-ff4d9dcff-z724n        2/2     Running   0              21m
+rastreo-b597c47d-94k9q         2/2     Running   0              21m
+kubectl --context kind-logiandes-final -n logiandes get scaledobjects
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   9h
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   9h
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   9h
+kubectl --context kind-logiandes-final -n monitoring get pods
+NAME                                                   READY   STATUS    RESTARTS   AGE
+alloy-7c8b847bc5-8j6qx                                 2/2     Running   0          7h21m
+loki-0                                                 2/2     Running   0          7h35m
+monitoring-grafana-5cf546cbcd-nzq7t                    3/3     Running   0          10h
+monitoring-kube-prometheus-operator-6c89f8f864-hxrr7   1/1     Running   0          10h
+monitoring-kube-state-metrics-59cc8d989-68b6b          1/1     Running   0          10h
+prometheus-adapter-5f7f7d46fb-758jf                    1/1     Running   0          9h
+prometheus-monitoring-kube-prometheus-prometheus-0     2/2     Running   0          10h
+tempo-0                                                1/1     Running   0          7h29m
+RESULTADO: VALIDACION MAKEFILE OK

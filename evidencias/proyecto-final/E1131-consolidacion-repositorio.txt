@@ -1,0 +1,97 @@
+===== CONSOLIDACION REPOSITORIO FINAL =====
+2026-12-20T19:59:41-05:00
+===== RAMA ACTUAL =====
+proyecto-final
+===== ESTRUCTURA PRINCIPAL =====
+total 132
+drwx------ 20 gonzo gonzo  4096 Dec 19 12:28 .
+drwxr-xr-x  8 gonzo gonzo  4096 Dec 13 14:59 ..
+-rw-r--r--  1 gonzo gonzo   431 Dec 18 23:55 .dockerignore
+drwx------  7 gonzo gonzo  4096 Dec 20 19:58 .git
+-rw-r--r--  1 gonzo gonzo   260 Dec 19 12:09 .gitattributes
+-rw-------  1 gonzo gonzo  2176 Dec 20 11:57 .gitignore
+-rw-r--r--  1 gonzo gonzo   492 Dec 13 10:02 Dockerfile
+-rw-------  1 gonzo gonzo  2452 Dec  1 14:58 GUIA_GITHUB.md
+-rw-------  1 gonzo gonzo   373 Dec  1 14:58 LEEME_PRIMERO.md
+-rw-------  1 gonzo gonzo 26843 Dec 20 12:19 README.md
+drwx------  2 gonzo gonzo  4096 Dec 19 12:00 adr
+drwxr-xr-x  3 gonzo gonzo  4096 Dec 20 19:38 chaos
+drwxr-xr-x 12 gonzo gonzo  4096 Dec 20 11:25 data
+drwx------  2 gonzo gonzo  4096 Dec 20 12:19 diagramas
+drwxr-xr-x  4 gonzo gonzo  4096 Dec 20 19:57 docs
+drwxr-xr-x  6 gonzo gonzo  4096 Dec 19 12:28 evidencias
+drwx------  2 gonzo gonzo  4096 Dec 19 12:17 informe
+drwxr-xr-x  4 gonzo gonzo  4096 Nov 30 23:59 infra
+drwxr-xr-x  8 gonzo gonzo  4096 Dec 20 00:12 k8s
+drwxr-xr-x  4 gonzo gonzo  4096 Dec 20 19:55 load
+drwxr-xr-x  9 gonzo gonzo  4096 Dec 13 09:25 messaging
+drwxr-xr-x 10 gonzo gonzo  4096 Dec 20 12:25 observability
+drwxr-xr-x  4 gonzo gonzo  4096 Dec 20 09:42 scaling
+drwx------  3 gonzo gonzo  4096 Dec  1 15:02 scripts
+drwxr-xr-x  7 gonzo gonzo  4096 Dec 13 16:39 security
+drwxr-xr-x 18 gonzo gonzo  4096 Dec 13 08:43 services
+drwxr-xr-x 12 gonzo gonzo  4096 Dec  7 22:43 storage
+===== DOCUMENTACION =====
+docs/finops/calculate_costs.py
+docs/finops/escenarios-costos.csv
+docs/proyecto-final/ARQUITECTURA.md
+docs/proyecto-final/AUDITORIA-SEGURIDAD.md
+docs/proyecto-final/DESPLIEGUE.md
+docs/proyecto-final/INDICE-EVIDENCIAS.md
+docs/proyecto-final/LIMITACIONES.md
+docs/proyecto-final/MANUAL-OPERACION.md
+docs/proyecto-final/RESULTADOS.md
+===== DIAGRAMAS Y ADR =====
+./adr/ADR-001-estilo-arquitectonico.md
+./adr/ADR-002-recuperacion-desastres.md
+./adr/ADR-003-modelo-despliegue.md
+./adr/ADR-004-migracion-azure.md
+./diagramas/arquitectura-datos-tarea3.mmd
+./diagramas/arquitectura-mensajeria-tarea5.mmd
+./diagramas/arquitectura-proyecto-final.mmd
+./diagramas/arquitectura-seguridad-tarea6.mmd
+./diagramas/arquitectura-storage-tarea4.mmd
+./diagramas/contenedores-tarea5.mmd
+./diagramas/contenedores.mmd
+./diagramas/contexto.mmd
+./diagramas/despliegue-azure.mmd
+./diagramas/secuencia-saga-tarea5.mmd
+===== AUTOMATIZACION =====
+./README.md
+./data/README.md
+./storage/README.md
+===== CAMBIOS GIT =====
+ M .gitignore
+ M README.md
+ M data/compose.backup.yaml
+ M services/common/consumer.py
+ M services/common/messages.py
+ M services/facturacion/app.py
+ M services/outbox/relay.py
+ M services/pedidos/app.py
+ M services/requirements.txt
+?? data/compose.restore-final-v2.yaml
+?? data/compose.restore-final.yaml
+?? data/scripts/hash-integrity-final.sh
+?? data/scripts/proyecto-final/
+?? data/scripts/validate-integrity-final.sh
+?? diagramas/arquitectura-proyecto-final.mmd
+?? diagramas/arquitectura-proyecto-final.png
+?? diagramas/arquitectura-proyecto-final.svg
+?? docs/
+?? evidencias/proyecto-final/
+?? k8s/cluster/
+?? load/proyecto-final/
+?? messaging/k8s/rabbitmq-cluster-final.yaml
+?? messaging/k8s/storageclass-final.yaml
+?? observability/
+?? scaling/proyecto-final/
+?? security/tests/proyecto-final/
+?? services/common/tracing.py
+?? services/tests/proyecto-final/
+?? storage/scripts/test_kes_crypto_final.sh
+?? storage/scripts/test_sse_kms_failover_final.sh
+?? storage/scripts/test_sse_kms_final.sh
+===== VERSIONES DE MICROSERVICIOS =====
+===== TOTAL EVIDENCIAS =====
+326

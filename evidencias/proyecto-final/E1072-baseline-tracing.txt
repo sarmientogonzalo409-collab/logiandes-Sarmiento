@@ -1,0 +1,33 @@
+===== BASELINE ANTES DE OPENTELEMETRY =====
+2026-12-20T19:03:24-05:00
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+credito              1/1     1            1           9h
+despacho             1/1     1            1           9h
+facturacion          1/1     1            1           9h
+facturacion-worker   0/0     0            0           9h
+gateway              1/1     1            1           9h
+keycloak             1/1     1            1           17h
+notificaciones       0/0     0            0           9h
+orquestador          1/1     1            1           9h
+outbox               1/1     1            1           9h
+pedidos              2/2     2            2           9h
+rastreo              1/1     1            1           9h
+===== HPA =====
+NAME                                 REFERENCE                       TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+api-pedidos                          Deployment/pedidos              cpu: 28%/60%, 0/2    2         3         2          8h
+keda-hpa-facturacion-worker-scaler   Deployment/facturacion-worker   <unknown>/20 (avg)   1         2         0          8h
+keda-hpa-notificaciones-scaler       Deployment/notificaciones       <unknown>/20 (avg)   1         2         0          8h
+keda-hpa-rastreo-scaler              Deployment/rastreo              0/20 (avg)           1         2         1          8h
+===== KEDA =====
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   8h
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   8h
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   8h
+===== RECURSOS =====
+NAME                            CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+logiandes-final-control-plane   275m         3%       1653Mi          16%         
+logiandes-final-worker          348m         4%       2242Mi          22%         
+logiandes-final-worker2         801m         10%      2495Mi          25%         
+               total        used        free      shared  buff/cache   available
+Mem:           9.7Gi       6.1Gi       154Mi       123Mi       3.8Gi       3.6Gi
+Swap:          4.0Gi       941Mi       3.1Gi

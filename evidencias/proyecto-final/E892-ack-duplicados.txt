@@ -1,0 +1,49 @@
+===== VALIDACION ACK DUPLICADOS =====
+2026-12-20T10:55:44-05:00
+
+===== SERVICIO: facturacion-worker =====
+TOTAL DUPLICADOS IGNORADOS:
+0
+
+===== SERVICIO: notificaciones =====
+TOTAL DUPLICADOS IGNORADOS:
+0
+
+===== SERVICIO: rastreo =====
+[pod/rastreo-7ffbd56f7f-2g696/rastreo] 2026-12-20 15:55:30,824 INFO ACK DUPLICADO IGNORADO id=309a4e74-190b-4b05-aebc-a62d6e432475
+[pod/rastreo-7ffbd56f7f-2g696/rastreo] 2026-12-20 15:55:30,848 INFO ACK DUPLICADO IGNORADO id=309a4e74-190b-4b05-aebc-a62d6e432475
+[pod/rastreo-7ffbd56f7f-2g696/rastreo] 2026-12-20 15:55:30,868 INFO ACK DUPLICADO IGNORADO id=309a4e74-190b-4b05-aebc-a62d6e432475
+[pod/rastreo-7ffbd56f7f-2g696/rastreo] 2026-12-20 15:55:30,906 INFO ACK DUPLICADO IGNORADO id=309a4e74-190b-4b05-aebc-a62d6e432475
+[pod/rastreo-7ffbd56f7f-2g696/rastreo] 2026-12-20 15:55:30,925 INFO ACK DUPLICADO IGNORADO id=309a4e74-190b-4b05-aebc-a62d6e432475
+TOTAL DUPLICADOS IGNORADOS:
+5
+===== VALIDACION COMPLEMENTARIA ACK =====
+2026-12-20T10:57:14-05:00
+===== SERVICIO: facturacion-worker =====
+NO FUE POSIBLE RECUPERAR LOGS:
+error: container facturacion-worker is not valid for pod facturacion-worker-76659c4b96-96kh4 out of: facturacion, istio-init (init), istio-proxy (init)
+===== SERVICIO: notificaciones =====
+[pod/notificaciones-7dd9456495-5xwdz/notificaciones] 2026-12-20 15:55:47,042 INFO ACK DUPLICADO IGNORADO id=309a4e74-190b-4b05-aebc-a62d6e432475
+[pod/notificaciones-7dd9456495-5xwdz/notificaciones] 2026-12-20 15:55:47,069 INFO ACK DUPLICADO IGNORADO id=309a4e74-190b-4b05-aebc-a62d6e432475
+[pod/notificaciones-7dd9456495-5xwdz/notificaciones] 2026-12-20 15:55:47,097 INFO ACK DUPLICADO IGNORADO id=309a4e74-190b-4b05-aebc-a62d6e432475
+[pod/notificaciones-7dd9456495-5xwdz/notificaciones] 2026-12-20 15:55:47,133 INFO ACK DUPLICADO IGNORADO id=309a4e74-190b-4b05-aebc-a62d6e432475
+[pod/notificaciones-7dd9456495-5xwdz/notificaciones] 2026-12-20 15:55:47,159 INFO ACK DUPLICADO IGNORADO id=309a4e74-190b-4b05-aebc-a62d6e432475
+TOTAL DUPLICADOS IGNORADOS:
+5
+===== SERVICIO: rastreo =====
+[pod/rastreo-7ffbd56f7f-2g696/rastreo] 2026-12-20 15:55:30,824 INFO ACK DUPLICADO IGNORADO id=309a4e74-190b-4b05-aebc-a62d6e432475
+[pod/rastreo-7ffbd56f7f-2g696/rastreo] 2026-12-20 15:55:30,848 INFO ACK DUPLICADO IGNORADO id=309a4e74-190b-4b05-aebc-a62d6e432475
+[pod/rastreo-7ffbd56f7f-2g696/rastreo] 2026-12-20 15:55:30,868 INFO ACK DUPLICADO IGNORADO id=309a4e74-190b-4b05-aebc-a62d6e432475
+[pod/rastreo-7ffbd56f7f-2g696/rastreo] 2026-12-20 15:55:30,906 INFO ACK DUPLICADO IGNORADO id=309a4e74-190b-4b05-aebc-a62d6e432475
+[pod/rastreo-7ffbd56f7f-2g696/rastreo] 2026-12-20 15:55:30,925 INFO ACK DUPLICADO IGNORADO id=309a4e74-190b-4b05-aebc-a62d6e432475
+TOTAL DUPLICADOS IGNORADOS:
+5
+===== ACK DUPLICADOS FACTURACION =====
+2026-12-20T10:57:51-05:00
+[pod/facturacion-worker-76659c4b96-96kh4/facturacion] 2026-12-20 15:55:46,806 INFO ACK DUPLICADO IGNORADO id=309a4e74-190b-4b05-aebc-a62d6e432475
+[pod/facturacion-worker-76659c4b96-96kh4/facturacion] 2026-12-20 15:55:46,844 INFO ACK DUPLICADO IGNORADO id=309a4e74-190b-4b05-aebc-a62d6e432475
+[pod/facturacion-worker-76659c4b96-96kh4/facturacion] 2026-12-20 15:55:46,874 INFO ACK DUPLICADO IGNORADO id=309a4e74-190b-4b05-aebc-a62d6e432475
+[pod/facturacion-worker-76659c4b96-96kh4/facturacion] 2026-12-20 15:55:46,905 INFO ACK DUPLICADO IGNORADO id=309a4e74-190b-4b05-aebc-a62d6e432475
+[pod/facturacion-worker-76659c4b96-96kh4/facturacion] 2026-12-20 15:55:46,937 INFO ACK DUPLICADO IGNORADO id=309a4e74-190b-4b05-aebc-a62d6e432475
+TOTAL DUPLICADOS IGNORADOS:
+5

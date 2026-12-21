@@ -1,0 +1,39 @@
+===== EXPERIMENTO DRENADO CONTROLADO =====
+2026-12-20T19:42:05-05:00
+node/logiandes-final-worker cordoned
+evicting pod logiandes/rastreo-b597c47d-gm76c
+evicting pod logiandes/despacho-68697bf5b6-272zj
+evicting pod logiandes/pedidos-ff4d9dcff-48747
+pod/pedidos-ff4d9dcff-48747 evicted
+pod/despacho-68697bf5b6-272zj evicted
+pod/rastreo-b597c47d-gm76c evicted
+node/logiandes-final-worker drained
+===== RECUPERACION MICROSERVICIOS =====
+deployment "pedidos" successfully rolled out
+deployment "despacho" successfully rolled out
+deployment "rastreo" successfully rolled out
+2026-12-20T19:42:38-05:00
+===== DISTRIBUCION POSTERIOR =====
+NAME                           READY   STATUS    RESTARTS       AGE   IP            NODE                            NOMINATED NODE   READINESS GATES
+credito-588fd589f6-g4bnn       2/2     Running   0              38m   10.244.1.28   logiandes-final-worker2         <none>           <none>
+despacho-68697bf5b6-lj7kh      2/2     Running   0              32s   10.244.1.37   logiandes-final-worker2         <none>           <none>
+facturacion-675975dc48-cbgt7   2/2     Running   0              36m   10.244.1.31   logiandes-final-worker2         <none>           <none>
+gateway-744d848d7c-pxl7x       2/2     Running   0              10h   10.244.1.11   logiandes-final-worker2         <none>           <none>
+keycloak-579587f56-hnd7f       2/2     Running   2 (10h ago)    18h   10.244.1.4    logiandes-final-worker2         <none>           <none>
+logiandes-rabbitmq-server-0    1/1     Running   1 (10h ago)    18h   10.244.1.3    logiandes-final-worker2         <none>           <none>
+logiandes-rabbitmq-server-1    1/1     Running   1 (10h ago)    18h   10.244.0.5    logiandes-final-control-plane   <none>           <none>
+logiandes-rabbitmq-server-2    1/1     Running   1 (10h ago)    18h   10.244.2.6    logiandes-final-worker          <none>           <none>
+network-test-652n7             1/1     Running   10 (33m ago)   10h   10.244.2.7    logiandes-final-worker          <none>           <none>
+network-test-9sxlh             1/1     Running   10 (33m ago)   10h   10.244.1.5    logiandes-final-worker2         <none>           <none>
+network-test-rtmst             1/1     Running   10 (33m ago)   10h   10.244.0.6    logiandes-final-control-plane   <none>           <none>
+orquestador-6f95b9679f-j4mv2   2/2     Running   0              38m   10.244.1.29   logiandes-final-worker2         <none>           <none>
+outbox-5d456bb6b7-mgq6l        2/2     Running   0              37m   10.244.1.30   logiandes-final-worker2         <none>           <none>
+pedidos-ff4d9dcff-7sbpk        2/2     Running   0              36m   10.244.1.32   logiandes-final-worker2         <none>           <none>
+pedidos-ff4d9dcff-hmlz7        2/2     Running   0              28m   10.244.1.34   logiandes-final-worker2         <none>           <none>
+pedidos-ff4d9dcff-z724n        2/2     Running   0              32s   10.244.1.35   logiandes-final-worker2         <none>           <none>
+rastreo-b597c47d-94k9q         2/2     Running   0              32s   10.244.1.36   logiandes-final-worker2         <none>           <none>
+NAME                            STATUS                     ROLES           AGE   VERSION
+logiandes-final-control-plane   Ready                      control-plane   19h   v1.37.0
+logiandes-final-worker          Ready,SchedulingDisabled   <none>          19h   v1.37.0
+logiandes-final-worker2         Ready                      <none>          19h   v1.37.0
+node/logiandes-final-worker uncordoned

@@ -1,0 +1,167 @@
+=== E830 RABBITMQ MULTINODO ===
+2026-12-20T00:44:58-05:00
+=== MANIFIESTO ===
+apiVersion: rabbitmq.com/v1beta1
+kind: RabbitmqCluster
+metadata:
+  name: logiandes-rabbitmq
+  namespace: logiandes
+
+spec:
+  replicas: 3
+
+  image: rabbitmq:4.2.9-management
+
+  resources:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      cpu: "1"
+      memory: 1Gi
+
+  persistence:
+    storageClassName: rabbitmq-retain
+    storage: 5Gi
+
+  tls:
+    secretName: rabbitmq-tls
+    disableNonTLSListeners: true
+
+  tolerations:
+    - key: node-role.kubernetes.io/control-plane
+      operator: Exists
+      effect: NoSchedule
+
+  affinity:
+    podAntiAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        - labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: logiandes-rabbitmq
+          topologyKey: kubernetes.io/hostname
+
+  rabbitmq:
+    additionalConfig: |
+      vm_memory_high_watermark.relative = 0.6
+      disk_free_limit.absolute = 1GB
+      default_queue_type = quorum
+=== CERTIFICADOS ===
+NAME           READY   SECRET         AGE
+logiandes-ca   True    logiandes-ca   5m37s
+rabbitmq-tls   True    rabbitmq-tls   5m37s
+=== DISTRIBUCION ===
+NAME                          READY   STATUS    RESTARTS   AGE     IP           NODE                            NOMINATED NODE   READINESS GATES
+logiandes-rabbitmq-server-0   1/1     Running   0          2m17s   10.244.1.6   logiandes-final-worker2         <none>           <none>
+logiandes-rabbitmq-server-1   1/1     Running   0          2m17s   10.244.0.7   logiandes-final-control-plane   <none>           <none>
+logiandes-rabbitmq-server-2   1/1     Running   0          2m17s   10.244.2.7   logiandes-final-worker          <none>           <none>
+=== PERSISTENCIA ===
+NAME                                      STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS      VOLUMEATTRIBUTESCLASS   AGE
+persistence-logiandes-rabbitmq-server-0   Bound    pvc-a718141b-3586-4d2f-96fe-cb91bf6b4704   5Gi        RWO            rabbitmq-retain   <unset>                 2m17s
+persistence-logiandes-rabbitmq-server-1   Bound    pvc-07494dec-fd13-4dae-99c1-264f5039a89b   5Gi        RWO            rabbitmq-retain   <unset>                 2m17s
+persistence-logiandes-rabbitmq-server-2   Bound    pvc-46efae9c-6b2f-4996-9f17-1f2550497400   5Gi        RWO            rabbitmq-retain   <unset>                 2m17s
+NAME                                       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM                                               STORAGECLASS      VOLUMEATTRIBUTESCLASS   REASON   AGE
+pvc-07494dec-fd13-4dae-99c1-264f5039a89b   5Gi        RWO            Retain           Bound    logiandes/persistence-logiandes-rabbitmq-server-1   rabbitmq-retain   <unset>                          2m12s
+pvc-46efae9c-6b2f-4996-9f17-1f2550497400   5Gi        RWO            Retain           Bound    logiandes/persistence-logiandes-rabbitmq-server-2   rabbitmq-retain   <unset>                          2m11s
+pvc-a718141b-3586-4d2f-96fe-cb91bf6b4704   5Gi        RWO            Retain           Bound    logiandes/persistence-logiandes-rabbitmq-server-0   rabbitmq-retain   <unset>                          2m11s
+=== CLUSTER RABBITMQ ===
+Cluster status of node rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes ...
+Basics
+
+Cluster name: logiandes-rabbitmq
+Total CPU cores available cluster-wide: 24
+
+Cluster Tags
+
+(none)
+
+Disk Nodes
+
+rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes
+rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes
+rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes
+
+Running Nodes
+
+rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes
+rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes
+rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes
+
+Versions
+
+rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes: RabbitMQ 4.2.9 on Erlang 27.3.4.20
+rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes: RabbitMQ 4.2.9 on Erlang 27.3.4.20
+rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes: RabbitMQ 4.2.9 on Erlang 27.3.4.20
+
+CPU Cores
+
+Node: rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, available CPU cores: 8
+Node: rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, available CPU cores: 8
+Node: rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes, available CPU cores: 8
+
+Maintenance status
+
+Node: rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, status: not under maintenance
+Node: rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, status: not under maintenance
+Node: rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes, status: not under maintenance
+
+Alarms
+
+(none)
+
+Network Partitions
+
+(none)
+
+Listeners
+
+Node: rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 15671, protocol: https, purpose: HTTP API over TLS (HTTPS)
+Node: rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 15692, protocol: http/prometheus, purpose: Prometheus exporter API over HTTP
+Node: rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 15691, protocol: https/prometheus, purpose: Prometheus exporter API over TLS (HTTPS)
+Node: rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 25672, protocol: clustering, purpose: inter-node and CLI tool communication
+Node: rabbit@logiandes-rabbitmq-server-0.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 5671, protocol: amqp/ssl, purpose: AMQP 0-9-1 and AMQP 1.0 over TLS
+Node: rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 15671, protocol: https, purpose: HTTP API over TLS (HTTPS)
+Node: rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 15692, protocol: http/prometheus, purpose: Prometheus exporter API over HTTP
+Node: rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 15691, protocol: https/prometheus, purpose: Prometheus exporter API over TLS (HTTPS)
+Node: rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 25672, protocol: clustering, purpose: inter-node and CLI tool communication
+Node: rabbit@logiandes-rabbitmq-server-1.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 5671, protocol: amqp/ssl, purpose: AMQP 0-9-1 and AMQP 1.0 over TLS
+Node: rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 15671, protocol: https, purpose: HTTP API over TLS (HTTPS)
+Node: rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 15692, protocol: http/prometheus, purpose: Prometheus exporter API over HTTP
+Node: rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 15691, protocol: https/prometheus, purpose: Prometheus exporter API over TLS (HTTPS)
+Node: rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 25672, protocol: clustering, purpose: inter-node and CLI tool communication
+Node: rabbit@logiandes-rabbitmq-server-2.logiandes-rabbitmq-nodes.logiandes, interface: [::], port: 5671, protocol: amqp/ssl, purpose: AMQP 0-9-1 and AMQP 1.0 over TLS
+
+Feature flags
+
+Flag: classic_mirrored_queue_version, state: enabled
+Flag: classic_queue_type_delivery_support, state: enabled
+Flag: detailed_queues_endpoint, state: enabled
+Flag: direct_exchange_routing_v2, state: enabled
+Flag: drop_unroutable_metric, state: enabled
+Flag: empty_basic_get_metric, state: enabled
+Flag: feature_flags_v2, state: enabled
+Flag: implicit_default_bindings, state: enabled
+Flag: khepri_db, state: enabled
+Flag: listener_records_in_ets, state: enabled
+Flag: maintenance_mode_status, state: enabled
+Flag: message_containers, state: enabled
+Flag: message_containers_deaths_v2, state: enabled
+Flag: quorum_queue, state: enabled
+Flag: quorum_queue_non_voters, state: enabled
+Flag: rabbit_exchange_type_local_random, state: enabled
+Flag: rabbitmq_4.0.0, state: enabled
+Flag: rabbitmq_4.1.0, state: enabled
+Flag: rabbitmq_4.2.0, state: enabled
+Flag: restart_streams, state: enabled
+Flag: stream_filtering, state: enabled
+Flag: stream_queue, state: enabled
+Flag: stream_sac_coordinator_unblock_group, state: enabled
+Flag: stream_single_active_consumer, state: enabled
+Flag: stream_update_config_command, state: enabled
+Flag: tracking_records_in_ets, state: enabled
+Flag: user_limits, state: enabled
+Flag: virtual_host_metadata, state: enabled
+=== RECURSOS ===
+               total        used        free      shared  buff/cache   available
+Mem:           9.7Gi       3.3Gi       194Mi       340Mi       6.8Gi       6.5Gi
+Swap:          4.0Gi       212Mi       3.8Gi

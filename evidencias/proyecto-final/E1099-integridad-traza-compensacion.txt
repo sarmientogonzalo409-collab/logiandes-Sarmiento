@@ -1,0 +1,30 @@
+===== INTEGRIDAD TRAZA COMPENSACION =====
+2026-12-20T19:23:14-05:00
+credito : 2 spans
+despacho : 2 spans
+notificaciones : 1 spans
+orquestador : 5 spans
+outbox : 10 spans
+pedidos : 4 spans
+rastreo : 2 spans
+
+TOTAL SERVICIOS: 7
+TOTAL SPANS: 26
+TRACE IDS: {'5093021db0b7a440ce6750d0e319c95e'}
+SPANS RAIZ: 1
+SPANS HUERFANOS: 0
+DURACION: 14.602 s
+
+===== EVENTOS REGISTRADOS =====
+credito.liberado.v1
+credito.liberar.v1
+credito.reservado.v1
+credito.reservar.v1
+pedido.cancelado.v1
+pedido.creado.v1
+vehiculo.asignado.v1
+vehiculo.asignar.v1
+vehiculo.liberado.v1
+vehiculo.liberar.v1
+
+RESULTADO: TRAZA COMPENSATORIA OK

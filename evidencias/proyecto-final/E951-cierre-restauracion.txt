@@ -1,0 +1,8 @@
+===== CIERRE RESTAURACION AISLADA =====
+2026-12-20T11:31:14-05:00
+waiting for server to shut down.... done
+server stopped
+logiandes-data-restore-final-v2-1
+Estado=exited
+Volumen conservado=logiandes-data_restore-final-v2-data
+RESULTADO: FASE 64 COMPLETADA

@@ -1,0 +1,41 @@
+===== PEDIDOS =====
+                 referencia                  |   estado   | monto  | duracion_segundos 
+---------------------------------------------+------------+--------+-------------------
+ PF-FAILOVER-RMQ-d6cbabb7-FALLO_CONFIRMACION | CANCELADO  | 150.00 |             1.730
+ PF-FAILOVER-RMQ-d6cbabb7-NORMAL             | CONFIRMADO | 150.00 |             1.216
+ PF-FAILOVER-RMQ-d6cbabb7-SIN_CREDITO        | CANCELADO  | 150.00 |             0.671
+ PF-FAILOVER-RMQ-d6cbabb7-SIN_VEHICULO       | CANCELADO  | 150.00 |             1.476
+(4 rows)
+
+===== CREDITOS VEHICULOS FACTURAS =====
+                 referencia                  |  credito  | vehiculo | factura | monto_factura 
+---------------------------------------------+-----------+----------+---------+---------------
+ PF-FAILOVER-RMQ-d6cbabb7-FALLO_CONFIRMACION | LIBERADO  | LIBERADO |         |              
+ PF-FAILOVER-RMQ-d6cbabb7-NORMAL             | RESERVADO | ASIGNADO |   31925 |        150.00
+ PF-FAILOVER-RMQ-d6cbabb7-SIN_CREDITO        |           |          |         |              
+ PF-FAILOVER-RMQ-d6cbabb7-SIN_VEHICULO       | LIBERADO  |          |         |              
+(4 rows)
+
+===== COMPENSACIONES =====
+                 referencia                  |      accion      
+---------------------------------------------+------------------
+ PF-FAILOVER-RMQ-d6cbabb7-FALLO_CONFIRMACION | LIBERAR_CREDITO
+ PF-FAILOVER-RMQ-d6cbabb7-FALLO_CONFIRMACION | LIBERAR_VEHICULO
+ PF-FAILOVER-RMQ-d6cbabb7-SIN_VEHICULO       | LIBERAR_CREDITO
+(3 rows)
+
+===== OUTBOX =====
+ total | publicados | pendientes 
+-------+------------+------------
+    28 |         28 |          0
+(1 row)
+
+===== NOTIFICACIONES =====
+                 referencia                  |     tipo     
+---------------------------------------------+--------------
+ PF-FAILOVER-RMQ-d6cbabb7-FALLO_CONFIRMACION | CANCELACION
+ PF-FAILOVER-RMQ-d6cbabb7-NORMAL             | CONFIRMACION
+ PF-FAILOVER-RMQ-d6cbabb7-SIN_CREDITO        | CANCELACION
+ PF-FAILOVER-RMQ-d6cbabb7-SIN_VEHICULO       | CANCELACION
+(4 rows)
+

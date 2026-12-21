@@ -1,0 +1,268 @@
+===== INSTRUMENTACION RABBITMQ OPENTELEMETRY =====
+2026-12-20T19:00:14-05:00
+CODIGO VALIDACION: 0
+===== CAMBIOS OUTBOX RELAY =====
+diff --git a/services/outbox/relay.py b/services/outbox/relay.py
+index 6324c3c..f44c0bb 100644
+--- a/services/outbox/relay.py
++++ b/services/outbox/relay.py
+@@ -3,6 +3,13 @@ import time
+ import logging
+ import pika
+ 
++from opentelemetry import trace
++from services.common.tracing import (
++    setup_tracing,
++    extract_trace_context,
++    get_trace_headers
++)
++
+ from services.common.worker_health import WorkerHealth
+ from services.common.db import get_connection
+ from services.common.rabbitmq import get_rabbit_connection
+@@ -13,8 +20,21 @@ logging.basicConfig(
+ )
+ 
+ logger = logging.getLogger("outbox")
++tracer = setup_tracing("outbox")
+ logging.getLogger("pika").setLevel(logging.WARNING)
+ 
++for handler in logging.getLogger().handlers:
++    handler.setFormatter(logging.Formatter(
++        "%(asctime)s %(levelname)s "
++        "trace_id=%(trace_id)s "
++        "span_id=%(span_id)s %(message)s",
++        defaults={
++            "trace_id": "-",
++            "span_id": "-"
++        }
++    ))
++
++
+ 
+ def publish_pending(channel):
+ 
+@@ -25,7 +45,8 @@ def publish_pending(channel):
+                 SELECT message_id,
+                        exchange,
+                        routing_key,
+-                       payload
++                       payload,
++                       trace_context
+                 FROM tarea5.outbox
+                 WHERE publicado_en IS NULL
+                 ORDER BY creado_en, message_id
+@@ -35,34 +56,63 @@ def publish_pending(channel):
+ 
+             rows = cur.fetchall()
+ 
+-            for message_id, exchange, routing_key, payload in rows:
+-
+-                channel.basic_publish(
+-                    exchange=exchange,
+-                    routing_key=routing_key,
+-                    body=json.dumps(payload).encode("utf-8"),
+-                    properties=pika.BasicProperties(
+-                        message_id=str(message_id),
+-                        content_type="application/json",
+-                        delivery_mode=2,
+-                        type=routing_key,
+-                        correlation_id=payload["pedido_id"]
+-                    ),
+-                    mandatory=True
+-                )
+-
+-                cur.execute("""
+-                    UPDATE tarea5.outbox
+-                    SET publicado_en = clock_timestamp(),
+-                        intentos = intentos + 1
+-                    WHERE message_id = %s
+-                """, (message_id,))
+-
+-                logger.info(
+-                    "BROKER CONFIRM message_id=%s tipo=%s",
+-                    message_id,
+-                    routing_key
+-                )
++            for message_id, exchange, routing_key, payload, trace_context in rows:
++
++                parent = extract_trace_context(trace_context)
++
++                with tracer.start_as_current_span(
++                    "rabbitmq.publish",
++                    context=parent,
++                    kind=trace.SpanKind.PRODUCER,
++                    record_exception=False,
++                    set_status_on_exception=True
++                ) as span:
++
++                    span.set_attribute(
++                        "messaging.system", "rabbitmq"
++                    )
++
++                    span.set_attribute(
++                        "messaging.destination.name", exchange
++                    )
++
++                    span.set_attribute(
++                        "messaging.operation.name", "publish"
++                    )
++
++                    span.set_attribute(
++                        "messaging.rabbitmq.destination.routing_key",
++                        routing_key
++                    )
++
++                    channel.basic_publish(
++                        exchange=exchange,
++                        routing_key=routing_key,
++                        body=json.dumps(payload).encode("utf-8"),
++                        properties=pika.BasicProperties(
++                            message_id=str(message_id),
++                            content_type="application/json",
++                            delivery_mode=2,
++                            type=routing_key,
++                            correlation_id=payload["pedido_id"],
++                            headers=get_trace_headers()
++                        ),
++                        mandatory=True
++                    )
++
++                    cur.execute("""
++                        UPDATE tarea5.outbox
++                        SET publicado_en = clock_timestamp(),
++                            intentos = intentos + 1
++                        WHERE message_id = %s
++                    """, (message_id,))
++
++                    logger.info(
++                        "BROKER CONFIRM message_id=%s tipo=%s",
++                        message_id,
++                        routing_key
++                    )
++
+ 
+     return len(rows)
+ 
+===== CAMBIOS CONSUMIDORES =====
+diff --git a/services/common/consumer.py b/services/common/consumer.py
+index 2f9c700..1e6edcd 100644
+--- a/services/common/consumer.py
++++ b/services/common/consumer.py
+@@ -3,6 +3,13 @@ import time
+ import logging
+ import pika
+ 
++from opentelemetry import trace
++from services.common.tracing import (
++    setup_tracing,
++    extract_trace_context,
++    get_trace_headers
++)
++
+ from jsonschema import validate, FormatChecker
+ from services.common.messages import SCHEMA
+ from services.common.db import get_connection
+@@ -15,6 +22,18 @@ logging.basicConfig(
+ 
+ logging.getLogger("pika").setLevel(logging.WARNING)
+ 
++for handler in logging.getLogger().handlers:
++    handler.setFormatter(logging.Formatter(
++        "%(asctime)s %(levelname)s "
++        "trace_id=%(trace_id)s "
++        "span_id=%(span_id)s %(message)s",
++        defaults={
++            "trace_id": "-",
++            "span_id": "-"
++        }
++    ))
++
++
+ RETRY_DELAYS = [5, 30, 120]
+ 
+ 
+@@ -58,6 +77,7 @@ def run_consumer(service, handler):
+     health.start()
+ 
+     logger = logging.getLogger(service)
++    tracer = setup_tracing(service)
+ 
+     while True:
+ 
+@@ -71,7 +91,7 @@ def run_consumer(service, handler):
+             channel.basic_qos(prefetch_count=20)
+             channel.confirm_delivery()
+ 
+-            def callback(ch, method, properties, body):
++            def process_delivery(ch, method, properties, body):
+ 
+                 headers = dict(properties.headers or {})
+                 attempt = int(headers.get("x-retry-count", 0))
+@@ -117,11 +137,16 @@ def run_consumer(service, handler):
+                         exc
+                     )
+ 
++                    trace.get_current_span().set_status(
++                        trace.StatusCode.ERROR
++                    )
++
+                     if attempt < len(RETRY_DELAYS):
+ 
+                         delay = RETRY_DELAYS[attempt]
+ 
+                         headers["x-retry-count"] = attempt + 1
++                        headers.update(get_trace_headers())
+ 
+                         ch.basic_publish(
+                             exchange="logiandes.retry",
+@@ -161,6 +186,38 @@ def run_consumer(service, handler):
+                             properties.message_id
+                         )
+ 
++            def callback(ch, method, properties, body):
++
++                parent = extract_trace_context(
++                    properties.headers or {}
++                )
++
++                with tracer.start_as_current_span(
++                    f"rabbitmq.consume {service}",
++                    context=parent,
++                    kind=trace.SpanKind.CONSUMER,
++                    record_exception=False,
++                    set_status_on_exception=True
++                ) as span:
++
++                    span.set_attribute(
++                        "messaging.system", "rabbitmq"
++                    )
++
++                    span.set_attribute(
++                        "messaging.destination.name",
++                        f"{service}.q"
++                    )
++
++                    span.set_attribute(
++                        "messaging.operation.name",
++                        "process"
++                    )
++
++                    process_delivery(
++                        ch, method, properties, body
++                    )
++
+             channel.basic_consume(
+                 queue=f"{service}.q",
+                 on_message_callback=callback,
+===== RESUMEN DE CAMBIOS =====
+ .gitignore                  |  18 +++++++
+ README.md                   | 126 ++++++++++++++++++++++++++++++++++++++++++++
+ data/compose.backup.yaml    |   4 ++
+ services/common/consumer.py |  59 ++++++++++++++++++++-
+ services/common/messages.py |   9 ++--
+ services/facturacion/app.py |   5 ++
+ services/outbox/relay.py    | 108 +++++++++++++++++++++++++++----------
+ services/pedidos/app.py     |  11 +++-
+ services/requirements.txt   |   2 +
+ 9 files changed, 308 insertions(+), 34 deletions(-)

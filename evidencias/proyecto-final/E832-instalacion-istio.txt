@@ -1,0 +1,52 @@
+=== E832 INSTALACION ISTIO ===
+2026-12-20T01:05:49-05:00
+=== VERSION ===
+client version: 1.32.0
+control plane version: 1.32.0
+data plane version: none
+=== CONFIGURACION ===
+apiVersion: install.istio.io/v1alpha1
+kind: IstioOperator
+spec:
+  profile: minimal
+
+  meshConfig:
+    accessLogFile: /dev/stdout
+
+  values:
+    global:
+      proxy:
+        resources:
+          requests:
+            cpu: 50m
+            memory: 64Mi
+          limits:
+            cpu: 500m
+            memory: 256Mi
+=== OPTIMIZACION ===
+spec:
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
+  template:
+    spec:
+      containers:
+        - name: discovery
+          resources:
+            requests:
+              cpu: 500m
+              memory: 512Mi
+=== PODS ISTIO ===
+NAME                      READY   STATUS    RESTARTS   AGE   IP           NODE                     NOMINATED NODE   READINESS GATES
+istiod-54cc7597d8-prggh   1/1     Running   0          93s   10.244.2.8   logiandes-final-worker   <none>           <none>
+=== NODOS ===
+NAME                            STATUS   ROLES           AGE   VERSION
+logiandes-final-control-plane   Ready    control-plane   38m   v1.37.0
+logiandes-final-worker          Ready    <none>          38m   v1.37.0
+logiandes-final-worker2         Ready    <none>          38m   v1.37.0
+=== RECURSOS ===
+               total        used        free      shared  buff/cache   available
+Mem:           9.7Gi       3.4Gi       115Mi       338Mi       6.7Gi       6.3Gi
+Swap:          4.0Gi       223Mi       3.8Gi

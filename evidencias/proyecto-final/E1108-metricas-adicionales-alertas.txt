@@ -1,0 +1,127 @@
+===== METRICAS ADICIONALES SLO ALERTAS =====
+2026-12-20T19:32:46-05:00
+
+===== TARGETS UP Y DOWN =====
+{'job': 'kubelet'} = 9
+{'job': 'monitoring-kube-prometheus-prometheus'} = 2
+{'job': 'kube-proxy'} = 3
+{'job': 'monitoring-kube-prometheus-operator'} = 1
+{'job': 'kube-controller-manager'} = 1
+{'job': 'kube-scheduler'} = 1
+{'job': 'kube-etcd'} = 1
+{'job': 'coredns'} = 2
+{'job': 'monitoring-grafana'} = 1
+{'job': 'kube-state-metrics'} = 1
+{'job': 'apiserver'} = 1
+{'job': 'monitoring/istio-envoy'} = 11
+{'job': 'logiandes-rabbitmq'} = 3
+
+===== REPLICAS DESEADAS =====
+{'__name__': 'kube_deployment_spec_replicas', 'container': 'kube-state-metrics', 'deployment': 'rastreo', 'endpoint': 'http', 'instance': '10.244.2.14:8080', 'job': 'kube-state-metrics', 'namespace': 'logiandes', 'pod': 'monitoring-kube-state-metrics-59cc8d989-68b6b', 'service': 'monitoring-kube-state-metrics'} = 1
+{'__name__': 'kube_deployment_spec_replicas', 'container': 'kube-state-metrics', 'deployment': 'despacho', 'endpoint': 'http', 'instance': '10.244.2.14:8080', 'job': 'kube-state-metrics', 'namespace': 'logiandes', 'pod': 'monitoring-kube-state-metrics-59cc8d989-68b6b', 'service': 'monitoring-kube-state-metrics'} = 1
+{'__name__': 'kube_deployment_spec_replicas', 'container': 'kube-state-metrics', 'deployment': 'gateway', 'endpoint': 'http', 'instance': '10.244.2.14:8080', 'job': 'kube-state-metrics', 'namespace': 'logiandes', 'pod': 'monitoring-kube-state-metrics-59cc8d989-68b6b', 'service': 'monitoring-kube-state-metrics'} = 1
+{'__name__': 'kube_deployment_spec_replicas', 'container': 'kube-state-metrics', 'deployment': 'pedidos', 'endpoint': 'http', 'instance': '10.244.2.14:8080', 'job': 'kube-state-metrics', 'namespace': 'logiandes', 'pod': 'monitoring-kube-state-metrics-59cc8d989-68b6b', 'service': 'monitoring-kube-state-metrics'} = 3
+{'__name__': 'kube_deployment_spec_replicas', 'container': 'kube-state-metrics', 'deployment': 'outbox', 'endpoint': 'http', 'instance': '10.244.2.14:8080', 'job': 'kube-state-metrics', 'namespace': 'logiandes', 'pod': 'monitoring-kube-state-metrics-59cc8d989-68b6b', 'service': 'monitoring-kube-state-metrics'} = 1
+{'__name__': 'kube_deployment_spec_replicas', 'container': 'kube-state-metrics', 'deployment': 'keycloak', 'endpoint': 'http', 'instance': '10.244.2.14:8080', 'job': 'kube-state-metrics', 'namespace': 'logiandes', 'pod': 'monitoring-kube-state-metrics-59cc8d989-68b6b', 'service': 'monitoring-kube-state-metrics'} = 1
+{'__name__': 'kube_deployment_spec_replicas', 'container': 'kube-state-metrics', 'deployment': 'notificaciones', 'endpoint': 'http', 'instance': '10.244.2.14:8080', 'job': 'kube-state-metrics', 'namespace': 'logiandes', 'pod': 'monitoring-kube-state-metrics-59cc8d989-68b6b', 'service': 'monitoring-kube-state-metrics'} = 0
+{'__name__': 'kube_deployment_spec_replicas', 'container': 'kube-state-metrics', 'deployment': 'credito', 'endpoint': 'http', 'instance': '10.244.2.14:8080', 'job': 'kube-state-metrics', 'namespace': 'logiandes', 'pod': 'monitoring-kube-state-metrics-59cc8d989-68b6b', 'service': 'monitoring-kube-state-metrics'} = 1
+{'__name__': 'kube_deployment_spec_replicas', 'container': 'kube-state-metrics', 'deployment': 'facturacion-worker', 'endpoint': 'http', 'instance': '10.244.2.14:8080', 'job': 'kube-state-metrics', 'namespace': 'logiandes', 'pod': 'monitoring-kube-state-metrics-59cc8d989-68b6b', 'service': 'monitoring-kube-state-metrics'} = 0
+{'__name__': 'kube_deployment_spec_replicas', 'container': 'kube-state-metrics', 'deployment': 'facturacion', 'endpoint': 'http', 'instance': '10.244.2.14:8080', 'job': 'kube-state-metrics', 'namespace': 'logiandes', 'pod': 'monitoring-kube-state-metrics-59cc8d989-68b6b', 'service': 'monitoring-kube-state-metrics'} = 1
+{'__name__': 'kube_deployment_spec_replicas', 'container': 'kube-state-metrics', 'deployment': 'orquestador', 'endpoint': 'http', 'instance': '10.244.2.14:8080', 'job': 'kube-state-metrics', 'namespace': 'logiandes', 'pod': 'monitoring-kube-state-metrics-59cc8d989-68b6b', 'service': 'monitoring-kube-state-metrics'} = 1
+
+===== REPLICAS NO DISPONIBLES =====
+{'__name__': 'kube_deployment_status_replicas_unavailable', 'container': 'kube-state-metrics', 'deployment': 'rastreo', 'endpoint': 'http', 'instance': '10.244.2.14:8080', 'job': 'kube-state-metrics', 'namespace': 'logiandes', 'pod': 'monitoring-kube-state-metrics-59cc8d989-68b6b', 'service': 'monitoring-kube-state-metrics'} = 0
+{'__name__': 'kube_deployment_status_replicas_unavailable', 'container': 'kube-state-metrics', 'deployment': 'despacho', 'endpoint': 'http', 'instance': '10.244.2.14:8080', 'job': 'kube-state-metrics', 'namespace': 'logiandes', 'pod': 'monitoring-kube-state-metrics-59cc8d989-68b6b', 'service': 'monitoring-kube-state-metrics'} = 0
+{'__name__': 'kube_deployment_status_replicas_unavailable', 'container': 'kube-state-metrics', 'deployment': 'gateway', 'endpoint': 'http', 'instance': '10.244.2.14:8080', 'job': 'kube-state-metrics', 'namespace': 'logiandes', 'pod': 'monitoring-kube-state-metrics-59cc8d989-68b6b', 'service': 'monitoring-kube-state-metrics'} = 0
+{'__name__': 'kube_deployment_status_replicas_unavailable', 'container': 'kube-state-metrics', 'deployment': 'pedidos', 'endpoint': 'http', 'instance': '10.244.2.14:8080', 'job': 'kube-state-metrics', 'namespace': 'logiandes', 'pod': 'monitoring-kube-state-metrics-59cc8d989-68b6b', 'service': 'monitoring-kube-state-metrics'} = 0
+{'__name__': 'kube_deployment_status_replicas_unavailable', 'container': 'kube-state-metrics', 'deployment': 'outbox', 'endpoint': 'http', 'instance': '10.244.2.14:8080', 'job': 'kube-state-metrics', 'namespace': 'logiandes', 'pod': 'monitoring-kube-state-metrics-59cc8d989-68b6b', 'service': 'monitoring-kube-state-metrics'} = 0
+{'__name__': 'kube_deployment_status_replicas_unavailable', 'container': 'kube-state-metrics', 'deployment': 'keycloak', 'endpoint': 'http', 'instance': '10.244.2.14:8080', 'job': 'kube-state-metrics', 'namespace': 'logiandes', 'pod': 'monitoring-kube-state-metrics-59cc8d989-68b6b', 'service': 'monitoring-kube-state-metrics'} = 0
+{'__name__': 'kube_deployment_status_replicas_unavailable', 'container': 'kube-state-metrics', 'deployment': 'notificaciones', 'endpoint': 'http', 'instance': '10.244.2.14:8080', 'job': 'kube-state-metrics', 'namespace': 'logiandes', 'pod': 'monitoring-kube-state-metrics-59cc8d989-68b6b', 'service': 'monitoring-kube-state-metrics'} = 0
+{'__name__': 'kube_deployment_status_replicas_unavailable', 'container': 'kube-state-metrics', 'deployment': 'credito', 'endpoint': 'http', 'instance': '10.244.2.14:8080', 'job': 'kube-state-metrics', 'namespace': 'logiandes', 'pod': 'monitoring-kube-state-metrics-59cc8d989-68b6b', 'service': 'monitoring-kube-state-metrics'} = 0
+{'__name__': 'kube_deployment_status_replicas_unavailable', 'container': 'kube-state-metrics', 'deployment': 'facturacion-worker', 'endpoint': 'http', 'instance': '10.244.2.14:8080', 'job': 'kube-state-metrics', 'namespace': 'logiandes', 'pod': 'monitoring-kube-state-metrics-59cc8d989-68b6b', 'service': 'monitoring-kube-state-metrics'} = 0
+{'__name__': 'kube_deployment_status_replicas_unavailable', 'container': 'kube-state-metrics', 'deployment': 'facturacion', 'endpoint': 'http', 'instance': '10.244.2.14:8080', 'job': 'kube-state-metrics', 'namespace': 'logiandes', 'pod': 'monitoring-kube-state-metrics-59cc8d989-68b6b', 'service': 'monitoring-kube-state-metrics'} = 0
+{'__name__': 'kube_deployment_status_replicas_unavailable', 'container': 'kube-state-metrics', 'deployment': 'orquestador', 'endpoint': 'http', 'instance': '10.244.2.14:8080', 'job': 'kube-state-metrics', 'namespace': 'logiandes', 'pod': 'monitoring-kube-state-metrics-59cc8d989-68b6b', 'service': 'monitoring-kube-state-metrics'} = 0
+
+===== CONSUMIDORES RABBITMQ =====
+{'queue': 'facturacion.dlq'} = 0
+{'queue': 'despacho.q'} = 1
+{'queue': 'rastreo.q'} = 1
+{'queue': 'despacho.retry.120s'} = 0
+{'queue': 'despacho.dlq'} = 0
+{'queue': 'notificaciones.retry.5s'} = 0
+{'queue': 'facturacion.retry.120s'} = 0
+{'queue': 'notificaciones.retry.30s'} = 0
+{'queue': 'notificaciones.retry.120s'} = 0
+{'queue': 'despacho.retry.30s'} = 0
+{'queue': 'rastreo.retry.5s'} = 0
+{'queue': 'rastreo.retry.120s'} = 0
+{'queue': 'credito.dlq'} = 0
+{'queue': 'credito.retry.30s'} = 0
+{'queue': 'orquestador.dlq'} = 0
+{'queue': 'notificaciones.q'} = 0
+{'queue': 'despacho.retry.5s'} = 0
+{'queue': 'credito.retry.120s'} = 0
+{'queue': 'facturacion.retry.5s'} = 0
+{'queue': 'credito.q'} = 1
+{'queue': 'orquestador.retry.5s'} = 0
+{'queue': 'facturacion.retry.30s'} = 0
+{'queue': 'orquestador.retry.120s'} = 0
+{'queue': 'orquestador.q'} = 1
+{'queue': 'facturacion.q'} = 0
+{'queue': 'rastreo.dlq'} = 0
+{'queue': 'notificaciones.dlq'} = 0
+{'queue': 'rastreo.retry.30s'} = 0
+{'queue': 'credito.retry.5s'} = 0
+{'queue': 'orquestador.retry.30s'} = 0
+
+===== MENSAJES SIN ACK =====
+{'queue': 'facturacion.dlq'} = 0
+{'queue': 'despacho.q'} = 0
+{'queue': 'rastreo.q'} = 0
+{'queue': 'despacho.retry.120s'} = 0
+{'queue': 'despacho.dlq'} = 0
+{'queue': 'notificaciones.retry.5s'} = 0
+{'queue': 'facturacion.retry.120s'} = 0
+{'queue': 'notificaciones.retry.30s'} = 0
+{'queue': 'notificaciones.retry.120s'} = 0
+{'queue': 'despacho.retry.30s'} = 0
+{'queue': 'rastreo.retry.5s'} = 0
+{'queue': 'rastreo.retry.120s'} = 0
+{'queue': 'credito.dlq'} = 0
+{'queue': 'credito.retry.30s'} = 0
+{'queue': 'orquestador.dlq'} = 0
+{'queue': 'notificaciones.q'} = 0
+{'queue': 'despacho.retry.5s'} = 0
+{'queue': 'credito.retry.120s'} = 0
+{'queue': 'facturacion.retry.5s'} = 0
+{'queue': 'credito.q'} = 0
+{'queue': 'orquestador.retry.5s'} = 0
+{'queue': 'facturacion.retry.30s'} = 0
+{'queue': 'orquestador.retry.120s'} = 0
+{'queue': 'orquestador.q'} = 0
+{'queue': 'facturacion.q'} = 0
+{'queue': 'rastreo.dlq'} = 0
+{'queue': 'notificaciones.dlq'} = 0
+{'queue': 'rastreo.retry.30s'} = 0
+{'queue': 'credito.retry.5s'} = 0
+{'queue': 'orquestador.retry.30s'} = 0
+
+===== DLQ =====
+{'queue': 'facturacion.dlq'} = 0
+{'queue': 'despacho.dlq'} = 0
+{'queue': 'credito.dlq'} = 0
+{'queue': 'orquestador.dlq'} = 0
+{'queue': 'rastreo.dlq'} = 1
+{'queue': 'notificaciones.dlq'} = 0
+
+===== METRICAS POSTGRESQL =====
+SIN SERIES DISPONIBLES
+
+===== METRICAS WAF =====
+SIN SERIES DISPONIBLES
+
+===== TAMANO TSDB =====
+{'__name__': 'prometheus_tsdb_storage_blocks_bytes', 'container': 'prometheus', 'endpoint': 'http-web', 'instance': '10.244.1.13:9090', 'job': 'monitoring-kube-prometheus-prometheus', 'namespace': 'monitoring', 'pod': 'prometheus-monitoring-kube-prometheus-prometheus-0', 'service': 'monitoring-kube-prometheus-prometheus'} = 162234955
+
+===== SERIES ACTIVAS =====
+{'__name__': 'prometheus_tsdb_head_series', 'container': 'prometheus', 'endpoint': 'http-web', 'instance': '10.244.1.13:9090', 'job': 'monitoring-kube-prometheus-prometheus', 'namespace': 'monitoring', 'pod': 'prometheus-monitoring-kube-prometheus-prometheus-0', 'service': 'monitoring-kube-prometheus-prometheus'} = 79346

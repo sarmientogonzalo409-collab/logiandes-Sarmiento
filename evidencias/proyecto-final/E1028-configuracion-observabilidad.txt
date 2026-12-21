@@ -1,0 +1,23 @@
+===== CONFIGURACION LOKI =====
+59:deploymentMode: SimpleScalable
+70:loki:
+1058:gateway:
+1460:singleBinary:
+1582:write:
+1724:read:
+1861:backend:
+3664:resultsCache:
+3775:chunksCache:
+4041:minio:
+===== CONFIGURACION TEMPO =====
+12:replicas: 1
+23:tempo:
+350:service:
+369:persistence:
+===== CONFIGURACION ALLOY =====
+34:alloy:
+177:rbac:
+243:serviceAccount:
+257:configReloader:
+294:controller:
+531:service:

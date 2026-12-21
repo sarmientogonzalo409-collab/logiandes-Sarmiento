@@ -1,0 +1,25 @@
+===== ESTADO VAULT =====
+2026-12-20T11:08:50-05:00
+Key                     Value
+---                     -----
+Seal Type               shamir
+Initialized             true
+Sealed                  true
+Total Shares            5
+Threshold               3
+Unseal Progress         0/3
+Unseal Nonce            n/a
+Version                 1.20.4
+Build Date              2025-09-23T13:22:38Z
+Storage Type            raft
+Removed From Cluster    false
+HA Enabled              true
+===== VOLUMENES VAULT =====
+/var/lib/docker/volumes/3290aaf248e53d1247b0be7e7a334706a4065e8aa0e69ac8bc64288f75af7a9c/_data -> /vault/file
+/var/lib/docker/volumes/c9bdd975d4791bc2884f18b9ddf52ecf89181049bec7d22ee5af0ea77b73c0a1/_data -> /vault/logs
+/home/gonzo/proyectos/logiandes-entrega/storage/tls/vault -> /certs
+/home/gonzo/proyectos/logiandes-entrega/storage/vault/vault.hcl -> /vault/config/vault.hcl
+/var/lib/docker/volumes/logiandes-storage_vault-data/_data -> /vault/data
+
+===== REDES VAULT =====
+{"logiandes-data":{"IPAMConfig":{"IPv4Address":"10.0.21.50","IPv6Address":""},"Links":null,"Aliases":["logiandes-storage-vault-1","vault"],"DriverOpts":null,"GwPriority":0,"NetworkID":"fa834529bd8c078ad08642751645459a76d56f714b07609b3cf93a8a5b6b1bc1","EndpointID":"e32901087ee99e2d87f73f5a0258ba198ef5c50e26326cc752a629a099f0ce5b","Gateway":"","IPAddress":"10.0.21.50","MacAddress":"a6:e1:2e:1a:4e:8a","IPPrefixLen":24,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"DNSNames":["logiandes-storage-vault-1","vault","accf9d4226f8"]}}

@@ -33,7 +33,7 @@
         "containers": [
           {
             "name": "credito",
-            "image": "logiandes-services:7.0.0",
+            "image": "logiandes-services:8.0.0",
             "imagePullPolicy": "Never",
             "command": [
               "python",

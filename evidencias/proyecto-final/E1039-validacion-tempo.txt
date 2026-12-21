@@ -1,0 +1,44 @@
+===== VALIDACION CONFIGURACION TEMPO =====
+2026-12-20T12:33:47-05:00
+===== RECURSOS GENERADOS =====
+      1 kind: ConfigMap
+      1 kind: Service
+      1 kind: ServiceAccount
+      1 kind: StatefulSet
+===== IMAGENES REQUERIDAS =====
+        image: docker.io/grafana/tempo:2.9.0
+===== PUERTOS OTLP =====
+57:                  endpoint: 0.0.0.0:4317
+59:                  endpoint: 0.0.0.0:4318
+63:          http_listen_port: 3200
+105:    port: 3200
+107:    targetPort: 3200
+129:    port: 4317
+131:    targetPort: 4317
+133:    port: 4318
+135:    targetPort: 4318
+182:        - containerPort: 3200
+198:        - containerPort: 4317
+202:        - containerPort: 4318
+210:              port: 3200
+219:              port: 3200
+===== ALMACENAMIENTO =====
+  volumeClaimTemplates:
+    - apiVersion: v1
+      kind: PersistentVolumeClaim
+      metadata:
+        name: storage
+        annotations:
+          null
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        resources:
+          requests:
+            storage: "5Gi"
+        storageClassName: standard
+===== SERVER DRY RUN =====
+serviceaccount/tempo created (server dry run)
+configmap/tempo created (server dry run)
+service/tempo created (server dry run)
+statefulset.apps/tempo created (server dry run)

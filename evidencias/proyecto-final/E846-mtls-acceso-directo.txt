@@ -1,0 +1,14 @@
+===== PRUEBAS NEGATIVAS MTLS =====
+2026-12-20T09:24:07-05:00
+===== POD: network-test-652n7 =====
+Pedidos CONEXION RECHAZADA: [Errno 104] Connection reset by peer
+Facturacion CONEXION RECHAZADA: [Errno 104] Connection reset by peer
+Keycloak CONEXION RECHAZADA: [Errno 104] Connection reset by peer
+===== POD: network-test-9sxlh =====
+Pedidos CONEXION RECHAZADA: [Errno 104] Connection reset by peer
+Facturacion CONEXION RECHAZADA: [Errno 104] Connection reset by peer
+Keycloak CONEXION RECHAZADA: [Errno 104] Connection reset by peer
+===== POD: network-test-rtmst =====
+Pedidos CONEXION RECHAZADA: [Errno 104] Connection reset by peer
+Facturacion CONEXION RECHAZADA: [Errno 104] Connection reset by peer
+Keycloak CONEXION RECHAZADA: [Errno 104] Connection reset by peer

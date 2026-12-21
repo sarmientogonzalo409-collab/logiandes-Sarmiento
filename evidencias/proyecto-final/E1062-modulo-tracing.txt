@@ -1,0 +1,8 @@
+===== MODULO COMUN TRACING =====
+2026-12-20T18:56:32-05:00
+CODIGO VALIDACION SINTAXIS: 0
+-rw------- 1 gonzo gonzo 2.5K Dec 20 18:56 services/common/tracing.py
+===== FUNCIONES IMPLEMENTADAS =====
+22:def setup_tracing(service_name):
+81:def get_trace_headers():
+94:def extract_trace_context(headers):

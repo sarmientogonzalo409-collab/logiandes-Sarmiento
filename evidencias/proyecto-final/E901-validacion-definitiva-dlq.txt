@@ -1,0 +1,42 @@
+===== VALIDACION DEFINITIVA RETRY DLQ =====
+2026-12-20T11:02:22-05:00
+===== LOGS DEL MENSAJE =====
+[pod/rastreo-7ffbd56f7f-2g696/rastreo] 2026-12-20 16:00:24,728 ERROR ERROR PROCESAMIENTO id=65785270-e3b3-4523-850d-b54118e9af4c error=message_id inconsistente
+[pod/rastreo-7ffbd56f7f-2g696/rastreo] 2026-12-20 16:00:24,817 WARNING RETRY 5s id=65785270-e3b3-4523-850d-b54118e9af4c intento=1
+[pod/rastreo-7ffbd56f7f-2g696/rastreo] 2026-12-20 16:00:29,831 ERROR ERROR PROCESAMIENTO id=65785270-e3b3-4523-850d-b54118e9af4c error=message_id inconsistente
+[pod/rastreo-7ffbd56f7f-2g696/rastreo] 2026-12-20 16:00:29,842 WARNING RETRY 30s id=65785270-e3b3-4523-850d-b54118e9af4c intento=2
+[pod/rastreo-7ffbd56f7f-2g696/rastreo] 2026-12-20 16:00:59,857 ERROR ERROR PROCESAMIENTO id=65785270-e3b3-4523-850d-b54118e9af4c error=message_id inconsistente
+[pod/rastreo-7ffbd56f7f-2g696/rastreo] 2026-12-20 16:00:59,866 WARNING RETRY 120s id=65785270-e3b3-4523-850d-b54118e9af4c intento=3
+===== CONTADORES =====
+ERROR PROCESAMIENTO:
+3
+RETRY 5s:
+1
+RETRY 30s:
+1
+RETRY 120s:
+1
+DLQ:
+0
+===== ESTADO FINAL COLAS =====
+rastreo.dlq	0	0	0
+rastreo.retry.120s	1	0	0
+rastreo.retry.30s	0	0	0
+rastreo.q	0	0	1
+rastreo.retry.5s	0	0	0
+===== CONFIRMACION FINAL DLQ =====
+2026-12-20T11:03:08-05:00
+[pod/rastreo-7ffbd56f7f-2g696/rastreo] 2026-12-20 16:00:24,728 ERROR ERROR PROCESAMIENTO id=65785270-e3b3-4523-850d-b54118e9af4c error=message_id inconsistente
+[pod/rastreo-7ffbd56f7f-2g696/rastreo] 2026-12-20 16:00:24,817 WARNING RETRY 5s id=65785270-e3b3-4523-850d-b54118e9af4c intento=1
+[pod/rastreo-7ffbd56f7f-2g696/rastreo] 2026-12-20 16:00:29,831 ERROR ERROR PROCESAMIENTO id=65785270-e3b3-4523-850d-b54118e9af4c error=message_id inconsistente
+[pod/rastreo-7ffbd56f7f-2g696/rastreo] 2026-12-20 16:00:29,842 WARNING RETRY 30s id=65785270-e3b3-4523-850d-b54118e9af4c intento=2
+[pod/rastreo-7ffbd56f7f-2g696/rastreo] 2026-12-20 16:00:59,857 ERROR ERROR PROCESAMIENTO id=65785270-e3b3-4523-850d-b54118e9af4c error=message_id inconsistente
+[pod/rastreo-7ffbd56f7f-2g696/rastreo] 2026-12-20 16:00:59,866 WARNING RETRY 120s id=65785270-e3b3-4523-850d-b54118e9af4c intento=3
+[pod/rastreo-7ffbd56f7f-2g696/rastreo] 2026-12-20 16:02:59,880 ERROR ERROR PROCESAMIENTO id=65785270-e3b3-4523-850d-b54118e9af4c error=message_id inconsistente
+[pod/rastreo-7ffbd56f7f-2g696/rastreo] 2026-12-20 16:02:59,881 ERROR DLQ id=65785270-e3b3-4523-850d-b54118e9af4c reintentos agotados
+===== COLAS RASTREO =====
+rastreo.dlq	1	0	0
+rastreo.retry.120s	0	0	0
+rastreo.retry.30s	0	0	0
+rastreo.q	0	0	1
+rastreo.retry.5s	0	0	0

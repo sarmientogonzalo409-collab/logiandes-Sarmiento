@@ -1,0 +1,32 @@
+===== VALIDACION PERSISTENCIA SAGA KEDA =====
+2026-12-20T10:27:11-05:00
+===== PEDIDOS =====
+             referencia              |   estado   | monto  | duracion_saga_segundos 
+-------------------------------------+------------+--------+------------------------
+ PF-KEDA-4fa995c3-FALLO_CONFIRMACION | CANCELADO  | 150.00 |                  1.515
+ PF-KEDA-4fa995c3-NORMAL             | CONFIRMADO | 150.00 |                  0.759
+ PF-KEDA-4fa995c3-SIN_CREDITO        | CANCELADO  | 150.00 |                  0.529
+ PF-KEDA-4fa995c3-SIN_VEHICULO       | CANCELADO  | 150.00 |                  0.836
+(4 rows)
+
+===== FACTURAS =====
+       referencia        | factura_id | monto  |           creado_en           
+-------------------------+------------+--------+-------------------------------
+ PF-KEDA-4fa995c3-NORMAL |      31590 | 150.00 | 2026-12-20 15:25:45.093526+00
+(1 row)
+
+===== NOTIFICACIONES =====
+             referencia              |     tipo     |           creado_en           
+-------------------------------------+--------------+-------------------------------
+ PF-KEDA-4fa995c3-FALLO_CONFIRMACION | CANCELACION  | 2026-12-20 15:25:45.132022+00
+ PF-KEDA-4fa995c3-NORMAL             | CONFIRMACION | 2026-12-20 15:25:45.078048+00
+ PF-KEDA-4fa995c3-SIN_CREDITO        | CANCELACION  | 2026-12-20 15:25:45.046213+00
+ PF-KEDA-4fa995c3-SIN_VEHICULO       | CANCELACION  | 2026-12-20 15:25:45.106654+00
+(4 rows)
+
+===== OUTBOX =====
+ total_eventos | publicados | pendientes 
+---------------+------------+------------
+            28 |         28 |          0
+(1 row)
+

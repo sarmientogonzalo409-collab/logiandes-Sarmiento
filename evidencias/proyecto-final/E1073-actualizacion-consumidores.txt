@@ -1,0 +1,29 @@
+===== ACTUALIZACION CONSUMIDORES 8.0.0 =====
+2026-12-20T19:04:05-05:00
+===== ACTUALIZANDO credito =====
+deployment.apps/credito image updated
+Waiting for deployment "credito" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "credito" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "credito" rollout to finish: 1 old replicas are pending termination...
+deployment "credito" successfully rolled out
+===== ACTUALIZANDO despacho =====
+deployment.apps/despacho image updated
+Waiting for deployment "despacho" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "despacho" rollout to finish: 1 old replicas are pending termination...
+deployment "despacho" successfully rolled out
+===== ACTUALIZANDO orquestador =====
+deployment.apps/orquestador image updated
+Waiting for deployment "orquestador" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "orquestador" rollout to finish: 1 old replicas are pending termination...
+deployment "orquestador" successfully rolled out
+===== ACTUALIZANDO rastreo =====
+deployment.apps/rastreo image updated
+Waiting for deployment "rastreo" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "rastreo" rollout to finish: 1 old replicas are pending termination...
+deployment "rastreo" successfully rolled out
+===== ACTUALIZANDO facturacion-worker =====
+deployment.apps/facturacion-worker image updated
+deployment "facturacion-worker" successfully rolled out
+===== ACTUALIZANDO notificaciones =====
+deployment.apps/notificaciones image updated
+deployment "notificaciones" successfully rolled out

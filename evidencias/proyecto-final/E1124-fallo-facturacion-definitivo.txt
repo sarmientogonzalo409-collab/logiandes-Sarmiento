@@ -1,0 +1,64 @@
+===== EXPERIMENTO DEFINITIVO FACTURACION =====
+2026-12-20T19:48:23-05:00
+scaledobject.keda.sh/facturacion-worker-scaler annotated
+scaledobject.keda.sh/facturacion-worker-scaler condition met
+deployment.apps/facturacion-worker scaled
+deployment "facturacion-worker" successfully rolled out
+===== SUSPENSION CONFIRMADA =====
+2026-12-20T19:48:24-05:00
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      True     rabbitmq   rabbitmq-tls-auth   9h
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   9h
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   9h
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+facturacion-worker   0/0     0            0           10h
+===== GENERACION DE PEDIDOS =====
+HTTP: 200
+ALGORITMO: RS256
+KEY ID: qXtyjAUA0BtcToyeRhn4ya2adm4dawqlchnxAkYYoxo
+ISSUER: https://api.logiandes.local:8443/realms/logiandes
+AUDIENCE: logiandes-api
+CLIENTE: integraciones
+USUARIO: service-account-integraciones
+ROLES: ['cliente-corporativo']
+VIGENCIA: 300 segundos
+RESULTADO: TOKEN EMITIDO CON CLAIMS ESPERADOS
+NOTA: FIRMA CRIPTOGRAFICA PENDIENTE DE VALIDAR
+AUTENTICACION JWT: HABILITADA
+PREFIJO DE PRUEBA: PF-JWT-9b90c951
+
+ESCENARIO: NORMAL
+HTTP: 201
+RESPUESTA: {"pedido_id":"8e086219-cf30-4d91-90cb-3b8984240bea","message_id":"1be74b69-31d6-4d28-a07b-95fc21c653fa","estado":"PENDIENTE","referencia":"PF-JWT-9b90c951-NORMAL"}
+
+ESCENARIO: SIN_CREDITO
+HTTP: 201
+RESPUESTA: {"pedido_id":"acd1a3ba-471c-478b-b5d1-38e8cea0411b","message_id":"8b18bd26-7815-4148-a87f-e5d519b2fcde","estado":"PENDIENTE","referencia":"PF-JWT-9b90c951-SIN_CREDITO"}
+
+ESCENARIO: SIN_VEHICULO
+HTTP: 201
+RESPUESTA: {"pedido_id":"20fc28a4-50dd-4a08-aaf8-f20be98da2c1","message_id":"45e25581-0b9f-45be-af52-8c56f7b125a7","estado":"PENDIENTE","referencia":"PF-JWT-9b90c951-SIN_VEHICULO"}
+
+ESCENARIO: FALLO_CONFIRMACION
+HTTP: 201
+RESPUESTA: {"pedido_id":"864a38da-3e0a-43d9-9218-bc0e82d916bd","message_id":"b875e36d-fd20-4b36-8650-e8a605abf060","estado":"PENDIENTE","referencia":"PF-JWT-9b90c951-FALLO_CONFIRMACION"}
+
+===== VALIDACION ESTADOS FINALES =====
+ESCENARIO=NORMAL PEDIDO=8e086219-cf30-4d91-90cb-3b8984240bea ESTADO=CONFIRMADO ESPERADO=CONFIRMADO
+ESCENARIO=SIN_CREDITO PEDIDO=acd1a3ba-471c-478b-b5d1-38e8cea0411b ESTADO=CANCELADO ESPERADO=CANCELADO
+ESCENARIO=SIN_VEHICULO PEDIDO=20fc28a4-50dd-4a08-aaf8-f20be98da2c1 ESTADO=CANCELADO ESPERADO=CANCELADO
+ESCENARIO=FALLO_CONFIRMACION PEDIDO=864a38da-3e0a-43d9-9218-bc0e82d916bd ESTADO=CANCELADO ESPERADO=CANCELADO
+
+RESULTADO: 4 DE 4 PRUEBAS EXITOSAS
+PREFIJO: PF-JWT-9b90c951
+===== ESTADO DURANTE INDISPONIBILIDAD =====
+NAME                        SCALETARGETKIND      SCALETARGETNAME      MIN   MAX   READY   ACTIVE   FALLBACK   PAUSED   TRIGGERS   AUTHENTICATIONS     AGE
+facturacion-worker-scaler   apps/v1.Deployment   facturacion-worker   0     2     True    False    False      True     rabbitmq   rabbitmq-tls-auth   9h
+notificaciones-scaler       apps/v1.Deployment   notificaciones       0     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   9h
+rastreo-scaler              apps/v1.Deployment   rastreo              1     2     True    False    False      False    rabbitmq   rabbitmq-tls-auth   9h
+NAME                 READY   UP-TO-DATE   AVAILABLE   AGE
+facturacion-worker   0/0     0            0           10h
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{},"value":[1797814156.371,"1"]}]}}
+===== REACTIVACION CONSUMIDOR =====
+2026-12-20T19:49:16-05:00
+scaledobject.keda.sh/facturacion-worker-scaler annotated
